@@ -51,6 +51,9 @@ export interface PlayerAnswer {
   correct: boolean;
   // The learner opened 💡 before answering.
   hinted: boolean;
+  // 作答時間 (規劃書 17 §2.13): absent when the learner left the app
+  // meanwhile or took over 3 minutes.
+  ms?: number;
 }
 
 export interface PlayerCallbacks {

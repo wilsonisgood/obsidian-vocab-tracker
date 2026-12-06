@@ -2,7 +2,8 @@ import type { Component } from "obsidian";
 import { t } from "../../../core/i18n";
 import { GRAMMAR_TOPICS } from "../../../core/grammar/catalog";
 import { dueTopics } from "../../../core/grammar/progress";
-import type { GrammarProgress, GrammarSighting } from "../../../core/model/grammar";
+import type { GrammarProgress, GrammarSighting, GrammarTopicStatus } from "../../../core/model/grammar";
+import { topicById } from "../../../core/grammar/catalog";
 import type { CefrLevel } from "../../../core/model/settings";
 import type { AiStatus } from "../../../services/ai/AiService";
 import {
@@ -55,7 +56,24 @@ export interface GrammarTabDeps {
   // weakFocuses(learner.learnEvents(), { track: "grammar", ... }) → topic ids.
   weakTopicIds(): string[];
   aiStatus(): AiStatus;
+  // 規劃書 17 M2 「練還缺的」: a goal's practice (its own pool lane and the
+  // topics it still needs). Without it a goal filter is ignored.
+  goalPractice?(goalId: string): GoalPractice | undefined;
   now?(): Date;
+}
+
+export interface GoalPractice {
+  goalId: string;
+  title: string;
+  // QuestionService on the goal's lane, with the goal as sceneHint.
+  api: GrammarPracticeApi;
+  // Grammar topic ids of the goal not mastered yet (live), and all of them.
+  missing(): string[];
+  all(): string[];
+  status(topicId: string): GrammarTopicStatus;
+  objectives(topicId: string): { stable: number; total: number };
+  // Back to the goal page.
+  back(): void;
 }
 
 export function grammarTab(deps: GrammarTabDeps): PracticeTabDef {
@@ -67,9 +85,12 @@ export function grammarTab(deps: GrammarTabDeps): PracticeTabDef {
       el.addClass("vt-pr-grammar");
       let alive = true;
       ctx.component.register(() => (alive = false));
-      void deps.ready().then(() => {
-        if (alive) new GrammarTabView(el, deps, ctx.filters, ctx.component).start();
-      });
+      const mountView = () => {
+        if (!alive) return;
+        el.empty();
+        new GrammarTabView(el, deps, ctx.filters, ctx.component, mountView).start();
+      };
+      void deps.ready().then(mountView);
     },
   };
 }
@@ -83,30 +104,56 @@ class GrammarTabView {
   private sweeping = false;
   private alive = true;
   private byId = new Map<string, GrammarQuestionLike>();
+  // Goal mode (規劃書 17 §2.12): the goal being practised, this round's
+  // answers and the statuses when the round started.
+  private goal: GoalPractice | null = null;
+  private round: { topicId: string; correct: boolean }[] = [];
+  private roundStart = new Map<string, GrammarTopicStatus>();
+  private summaryEl: HTMLElement | null = null;
+  // A view for the tab's whole content; dropped when the goal ends.
+  private disposers: (() => void)[] = [];
 
   constructor(
     private el: HTMLElement,
     private deps: GrammarTabDeps,
     private filters: { get(t: "grammar"): unknown; set(t: "grammar", v: unknown): void },
-    private owner: Component
+    private owner: Component,
+    private remount: () => void
   ) {
     this.filter = parseGrammarFilter(filters.get("grammar"));
+    if (this.filter.goal) this.goal = deps.goalPractice?.(this.filter.goal) ?? null;
+  }
+
+  private get api(): GrammarPracticeApi {
+    return this.goal?.api ?? this.api;
+  }
+
+  // What the pool is filled for: the goal's missing topics in goal mode.
+  private effectiveFilter(): GrammarFilter {
+    if (!this.goal) return this.filter;
+    // Everything mastered: keep reviewing the goal's own topics (never the
+    // learner's general starting band an empty topic list would mean).
+    const missing = this.goal.missing();
+    return { stages: [], topics: missing.length ? missing : this.goal.all() };
   }
 
   start(): void {
-    const { api } = this.deps;
+    const api = this.api;
     this.ctl = new RefillController({
       poolSize: () => api.poolQuestions().length,
       threshold: REFILL_THRESHOLD,
       run: (signal) => this.refill(signal),
     });
-    this.owner.register(() => {
-      this.alive = false;
-      this.ctl.dispose();
-    });
+    this.owner.register(() => this.dispose());
 
     const barEl = this.el.createDiv();
-    this.renderBar(barEl);
+    if (this.goal) {
+      const goal = this.goal;
+      this.renderGoalBar(barEl, goal);
+      // The chips' status dots follow each answer.
+      this.disposers.push(api.events.on("pool:change", () => this.renderGoalBar(barEl, goal)));
+    } else this.renderBar(barEl);
+    this.summaryEl = this.el.createDiv({ cls: "vt-pr-goal-summary" });
     this.noteEl = this.el.createDiv({ cls: "vt-pr-grammar-note" });
     const playerEl = this.el.createDiv({ cls: "vt-pr-grammar-player" });
 
@@ -119,8 +166,12 @@ class GrammarTabView {
         callbacks: {
           onAnswer: (a) => {
             const q = this.byId.get(a.question.id);
-            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false });
+            if (q && this.goal) this.noteRoundAnswer(this.goal, q.topicId, a.correct);
+            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false, ms: a.ms, qtype: a.question.kind });
             this.ctl.afterAction();
+          },
+          onEmpty: () => {
+            if (this.goal && this.round.length) this.showRoundSummary(this.goal);
           },
           onSkip: (pq) => {
             const q = this.byId.get(pq.id);
@@ -134,22 +185,20 @@ class GrammarTabView {
 
     this.renderMistakes(this.el.createDiv({ cls: "vt-pr-mistakes" }));
 
-    this.owner.register(
+    this.disposers.push(
       api.events.on("pool:change", () => {
         this.sweep();
         this.player.refresh();
         this.updateMistakeCount();
-      })
-    );
-    this.owner.register(api.events.on("refill:start", () => this.player.refresh()));
-    this.owner.register(
+      }),
+      api.events.on("refill:start", () => this.player.refresh()),
       api.events.on("refill:end", ({ error }) => {
         this.showError(error);
         this.player.refresh();
       })
     );
 
-    api.applyFilter(this.filter);
+    api.applyFilter(this.effectiveFilter());
     this.sweep();
     this.player.refresh();
     // An empty pool waits for 「開始出題」; a part-filled one tops up.
@@ -185,7 +234,7 @@ class GrammarTabView {
         groups.splice(0, groups.length, ...grammarGroups(this.filter, level));
         bar.update(filterToValue(this.filter));
         this.clearError();
-        deps.api.applyFilter(this.filter);
+        this.api.applyFilter(this.filter);
         this.sweep();
         this.player.refresh();
         this.ctl.filterChanged();
@@ -193,12 +242,110 @@ class GrammarTabView {
     });
   }
 
+  private dispose(): void {
+    this.alive = false;
+    this.ctl?.dispose();
+    for (const off of this.disposers.splice(0)) off();
+    this.player?.unload();
+  }
+
+  // ── Goal mode (規劃書 17 §2.12) ────────────────────────────────
+
+  // 「‹ 回到目標 目標：寫過去的工作經歷 · 只出還沒掌握的 3 個主題」 and the
+  // topics' status chips; 「一般練習」 drops the goal and remounts the tab.
+  private renderGoalBar(el: HTMLElement, goal: GoalPractice): void {
+    el.empty();
+    el.addClass("vt-pr-goal-bar");
+    const row = el.createDiv({ cls: "vt-pr-goal-row" });
+    const back = row.createEl("button", { cls: "vt-pr-goal-back", text: t("goal.practice.back"), attr: { type: "button" } });
+    back.addEventListener("click", () => this.leaveGoal(true));
+    const missing = goal.missing();
+    row.createSpan({
+      cls: "vt-pr-goal-text",
+      text: t("goal.practice.bar", { title: goal.title, n: missing.length }),
+    });
+    const normal = row.createEl("button", { cls: "vt-pr-goal-normal", text: t("goal.practice.normal"), attr: { type: "button" } });
+    normal.addEventListener("click", () => this.leaveGoal(false));
+    const chips = el.createDiv({ cls: "vt-pr-goal-chips" });
+    for (const id of goal.all()) {
+      const topic = topicById(id);
+      if (!topic) continue;
+      const st = goal.status(id);
+      const c = chips.createSpan({ cls: ["vt-pr-goal-chip", `is-${st}`] });
+      c.createSpan({ cls: ["vt-gr-dot", `is-${st}`], attr: { "aria-hidden": "true" } });
+      c.createSpan({ text: topic.title });
+    }
+  }
+
+  private leaveGoal(back: boolean): void {
+    const goal = this.goal;
+    const { goal: _g, ...rest } = this.filter;
+    void _g;
+    this.filters.set("grammar", rest);
+    if (back && goal) goal.back();
+    this.dispose();
+    this.remount();
+  }
+
+  private noteRoundAnswer(goal: GoalPractice, topicId: string, correct: boolean): void {
+    if (!this.round.length) {
+      this.roundStart = new Map(goal.all().map((id) => [id, goal.status(id)]));
+      this.summaryEl?.empty();
+    }
+    this.round.push({ topicId, correct });
+  }
+
+  // 一輪做完 (§2.12 #4): per topic — right this round, 重點 x/y 已穩 and the
+  // status change; the mastery bar; 回到目標 / 再來一輪.
+  private showRoundSummary(goal: GoalPractice): void {
+    const box = this.summaryEl;
+    if (!box) return;
+    box.empty();
+    const right = this.round.filter((r) => r.correct).length;
+    box.createDiv({ cls: "vt-pr-goal-sum-title", text: t("goal.practice.roundDone", { right, total: this.round.length }) });
+    const list = box.createDiv({ cls: "vt-pr-goal-sum-list" });
+    const order = [...new Set(this.round.map((r) => r.topicId))];
+    for (const id of order) {
+      const topic = topicById(id);
+      if (!topic) continue;
+      const mine = this.round.filter((r) => r.topicId === id);
+      const before = this.roundStart.get(id) ?? "new";
+      const after = goal.status(id);
+      const obj = goal.objectives(id);
+      const row = list.createDiv({ cls: "vt-pr-goal-sum-row" });
+      row.createSpan({ cls: ["vt-gr-dot", `is-${after}`], attr: { "aria-hidden": "true" } });
+      row.createSpan({ cls: "vt-pr-goal-sum-name", text: topic.title });
+      row.createSpan({ cls: "vt-pr-goal-sum-n", text: t("goal.practice.topicRight", { right: mine.filter((r) => r.correct).length, total: mine.length }) });
+      row.createSpan({ cls: "vt-pr-goal-sum-n", text: t("goal.practice.objectives", { stable: obj.stable, total: obj.total }) });
+      const change = before === after ? t(`goal.status.${after}`) : `${t(`goal.status.${before}`)} → ${after === "mastered" ? "✓ " : ""}${t(`goal.status.${after}`)}`;
+      row.createSpan({ cls: ["vt-pr-goal-sum-change", before !== after ? "is-changed" : "is-same"], text: change });
+    }
+    box.createDiv({ cls: "vt-pr-goal-sum-note", text: t("goal.practice.bar.rule") });
+    const btns = box.createDiv({ cls: "vt-pr-goal-sum-btns" });
+    const all = goal.all();
+    const have = all.length - goal.missing().length;
+    learnButton(btns, { label: t("goal.practice.backWith", { n: have, m: all.length }), icon: "arrow-left", onClick: () => this.leaveGoal(true) });
+    if (goal.missing().length) {
+      learnButton(btns, {
+        label: t("goal.practice.again"),
+        icon: "rotate-ccw",
+        cta: true,
+        onClick: () => {
+          this.round = [];
+          box.empty();
+          this.api.applyFilter(this.effectiveFilter());
+          this.ctl.manual();
+        },
+      });
+    }
+  }
+
   // ── Pool ───────────────────────────────────────────────────────
 
   private questions(): PlayerQuestion[] {
     const out: PlayerQuestion[] = [];
     this.byId.clear();
-    for (const q of this.deps.api.poolQuestions()) {
+    for (const q of this.api.poolQuestions()) {
       const pq = toPlayerQuestion(q);
       if (!pq) continue;
       this.byId.set(q.id, q);
@@ -213,26 +360,26 @@ class GrammarTabView {
     if (this.sweeping) return;
     this.sweeping = true;
     try {
-      const bad = this.deps.api.poolQuestions().filter((q) => !toPlayerQuestion(q));
-      for (const q of bad) this.deps.api.skip(q);
+      const bad = this.api.poolQuestions().filter((q) => !toPlayerQuestion(q));
+      for (const q of bad) this.api.skip(q);
     } finally {
       this.sweeping = false;
     }
   }
 
   private refill(signal: AbortSignal): void {
-    const { api } = this.deps;
+    const api = this.api;
     if (!this.alive || api.isRefilling()) return;
-    api.refill(this.filter, { signal }).catch((e: unknown) => this.showError(e));
+    api.refill(this.effectiveFilter(), { signal }).catch((e: unknown) => this.showError(e));
   }
 
   private canStart(): boolean {
     return (
       this.alive &&
       !this.ctl.paused &&
-      !this.deps.api.isRefilling() &&
+      !this.api.isRefilling() &&
       this.deps.aiStatus() === "ready" &&
-      this.deps.api.poolQuestions().length === 0
+      this.api.poolQuestions().length === 0
     );
   }
 
@@ -241,7 +388,7 @@ class GrammarTabView {
   }
 
   private emptyText(): string {
-    if (this.deps.api.isRefilling()) return t("practice.grammar.preparing");
+    if (this.api.isRefilling()) return t("practice.grammar.preparing");
     if (this.canStart()) return t("practice.startHint");
     const s = this.deps.aiStatus();
     if (s === "disabled") return t("practice.grammar.aiOff");
@@ -266,7 +413,7 @@ class GrammarTabView {
   // ── 錯題區 ─────────────────────────────────────────────────────
 
   private groups(): MistakeGroupView[] {
-    return groupMistakes(this.deps.api.mistakeQuestions());
+    return groupMistakes(this.api.mistakeQuestions());
   }
 
   private updateMistakeCount(): void {
@@ -312,7 +459,7 @@ class GrammarTabView {
         });
         if (isOpen) {
           redoHandle = mountMistakeRedo(group.createDiv({ cls: "vt-pr-redo" }), {
-            api: this.deps.api,
+            api: this.api,
             mountPlayer: this.deps.mountPlayer,
             owner: this.owner,
             errorTag: g.errorTag,
@@ -367,7 +514,7 @@ export function mountMistakeRedo(host: HTMLElement, o: MistakeRedoOptions): Play
         onAnswer: (a) => {
           done.add(a.question.id);
           const q = byId.get(a.question.id);
-          if (q) o.api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true });
+          if (q) o.api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true, ms: a.ms, qtype: a.question.kind });
           o.onChange?.();
         },
         onSkip: (pq) => {

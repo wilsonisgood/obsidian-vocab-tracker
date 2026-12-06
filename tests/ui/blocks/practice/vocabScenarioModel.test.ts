@@ -35,6 +35,10 @@ describe("pickScenarioEntries", () => {
     const few = [e("a", { definitionZh: " " }), e("b", { liked: false }), e("c", { deletedAt: "x" }), e("d")];
     expect(pickScenarioEntries(few, {}, now).map((x) => x.id)).toEqual(["d"]);
   });
+  it("a word saved without definitionZh doesn't break the 混合 tab", () => {
+    const bare = e("bare", { definitionZh: undefined as unknown as string });
+    expect(pickScenarioEntries([bare, e("d")], {}, now).map((x) => x.id)).toEqual(["d"]);
+  });
   it("applies the pos filter; status 'new' keeps only new cards", () => {
     const list = [e("n1"), e("v1", { partOfSpeech: "v." }), e("r", reviewed("2026-10-01T00:00:00Z"))];
     expect(pickScenarioEntries(list, { pos: ["v."] }, now).map((x) => x.id)).toEqual(["v1"]);

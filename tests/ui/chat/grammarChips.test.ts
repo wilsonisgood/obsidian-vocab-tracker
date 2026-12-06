@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { setLocale } from "../../../src/core/i18n";
 import { chipsLabel, displayContent, grammarChips } from "../../../src/ui/chat/grammarChips";
-import { stageLabel } from "../../../src/ui/grammar/labels";
+import { routeOf } from "../../../src/core/grammar/routes";
 import { GRAMMAR_TASK_ID } from "../../../src/core/grammar/sightings";
 import { topicById } from "../../../src/core/grammar/catalog";
 import type { Turn } from "../../../src/core/model/thread";
@@ -33,12 +33,12 @@ describe("displayContent (shown, copied)", () => {
 describe("grammarChips", () => {
   const ids = ["past-simple", "present-perfect-vs-past", "passive-basic"];
 
-  it("one chip per known topic, in trailer order, labelled title · stage", () => {
+  it("one chip per known topic, in trailer order, labelled route · title", () => {
     const chips = grammarChips(answer(`x\n<!-- vt-grammar: ${ids.join(", ")} -->`));
     expect(chips.map((c) => c.topicId)).toEqual(ids);
     const t = topicById("present-perfect-vs-past")!;
-    expect(chips[1]).toEqual({ topicId: t.id, label: `${t.title} · ${stageLabel(t.stage)}`, stage: t.stage });
-    expect(chips.every((c) => /· (基礎|中級|進階)$/.test(c.label))).toBe(true);
+    expect(chips[1]).toEqual({ topicId: t.id, label: `${routeOf(t.id)!.route.title} · ${t.title}`, stage: t.stage });
+    expect(chips.some((c) => /基礎|中級|進階/.test(c.label))).toBe(false);
   });
 
   it("the chip row label", () => {

@@ -3,7 +3,7 @@ import { topicById } from "../../../src/core/grammar/catalog";
 import { migrateGrammar } from "../../../src/core/learner/migrateGrammar";
 import type { GrammarQuestion, GrammarSighting } from "../../../src/core/model/grammar";
 import { GRAMMAR_SHARD, GrammarStore } from "../../../src/services/grammar/GrammarStore";
-import { gradeThreadId, questionLine, QuestionService, REFILL_THREAD_ID, questionThreadId } from "../../../src/services/grammar/QuestionService";
+import { gradeThreadId, questionLine, QuestionService, REFILL_THREAD_ID, questionThreadId, refillThreadOf } from "../../../src/services/grammar/QuestionService";
 import { LearnerStore } from "../../../src/services/learner/LearnerStore";
 import { MemoryStorage } from "../ai/fakes";
 import { FakePreparingAi, result } from "../learn/fakes";
@@ -48,7 +48,10 @@ class StatusAi extends FakePreparingAi {
   }
 }
 
-function setup(reply: unknown = scenario(), opts: { sightings?: () => GrammarSighting[]; useMySentences?: () => boolean } = {}) {
+function setup(
+  reply: unknown = scenario(),
+  opts: { sightings?: () => GrammarSighting[]; useMySentences?: () => boolean; lane?: string; sceneHint?: () => string | undefined } = {}
+) {
   const storage = new MemoryStorage();
   let tick = Date.parse("2026-10-13T08:00:00Z");
   const clock = () => new Date((tick += 1000));
@@ -72,6 +75,26 @@ async function filled(reply?: unknown) {
 }
 
 const events = (l: LearnerStore) => l.learnEvents({ track: "grammar" });
+
+describe("QuestionService: a goal's own lane (規劃書 17 §2.5)", () => {
+  it("fills only the goal lane, on its own thread, with the goal as the scene; the hub pool stays empty", async () => {
+    const ctx = setup(scenario(), { lane: "goal:g1", sceneHint: () => "寫過去的工作經歷" });
+    await ctx.learner.ensureLoaded();
+    await ctx.service.refill(FILTER);
+    expect(ctx.learner.pool("grammar")).toEqual([]);
+    expect(ctx.learner.pool("grammar", "goal:g1")).toHaveLength(6);
+    expect(ctx.service.poolQuestions()).toHaveLength(6);
+    expect(ctx.ai.threadIds).toEqual([refillThreadOf("goal:g1")]);
+    const sys = ctx.ai.requests[0].system.map((b) => b.text).join("\n");
+    expect(sys).toContain("〔情境〕情境要和「寫過去的工作經歷」有關。");
+  });
+
+  it("without a sceneHint the request has no scene block (same as before)", async () => {
+    const ctx = await filled();
+    const sys = ctx.ai.requests[0].system.map((b) => b.text).join("\n");
+    expect(sys).not.toContain("〔情境〕");
+  });
+});
 
 describe("QuestionService.refill", () => {
   it("asks for one scenario, stores it and puts it in the pool", async () => {

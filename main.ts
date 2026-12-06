@@ -45,6 +45,18 @@ import { LearnStore } from "./src/services/learn/LearnStore";
 import { GrammarStore } from "./src/services/grammar/GrammarStore";
 import { LearnerStore } from "./src/services/learner/LearnerStore";
 import { GlossService } from "./src/services/learner/GlossService";
+import { GrammarNoteService } from "./src/services/grammar/GrammarNoteService";
+import { openGoalModal, type GoalModalDeps } from "./src/ui/goals/GoalModal";
+import { routeOf, routeTopicIds } from "./src/core/grammar/routes";
+import { GoalService, type AddGoalWord } from "./src/services/goals/GoalService";
+import { goalLane, vocabSkills } from "./src/core/goals/model";
+import { setVocabGoalSource } from "./src/ui/blocks/practice/vocabFilterModel";
+import type { GoalProviders } from "./src/core/goals/providers";
+import { grammarGoalProvider } from "./src/core/grammar/goalProvider";
+import { vocabGoalProvider } from "./src/core/vocab/goalProvider";
+import { answerPace, paceLines } from "./src/core/learner/answerPace";
+import { dueTopics, topicStatuses } from "./src/core/grammar/progress";
+import { catalogPromptList, GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
 import { NoteGlossCache } from "./src/ui/word/noteGlossCache";
 import { NoteReviewPanels } from "./src/ui/reading/NoteReviewPanel";
 import { glossOf, type NoteGloss } from "./src/core/learner/gloss";
@@ -218,6 +230,10 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   grammarVisuals!: VisualService;
   scenario!: ScenarioService;
   learnerModel!: LearnerModel;
+  grammarNote!: GrammarNoteService;
+  goals!: GoalService;
+  // 規劃書 17 M2: each goal's 「練還缺的」 has its own grammar pool lane.
+  goalQuestions!: (goalId: string) => QuestionService;
   families!: FamilyService;
   emoji!: EmojiService;
   // 第十九波 D2b (1016 #9–#13): daily diary.
@@ -357,14 +373,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       notes: this.notes,
       anchors: this.anchors,
       // 學習夥伴 (規劃書 15 §7.3): what the buddy knows about the learner.
-      buddyContext: async (taskId) => {
-        const latest = await this.report?.latest();
-        const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
-        const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
-        // 最近討論只在「聊聊最近讀的」與自己輸入／點建議話題時附上。
-        const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
-        return buddyContext(this.learnerModel.snapshot(), md, recent);
-      },
+      buddyContext: (taskId) => this.buddyBackground(taskId),
       // 隨機分享最近讀的: paragraphs discussed and words touched in the last two weeks.
       shareMaterial: async () => {
         await this.loadLearner();
@@ -478,6 +487,76 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       level: () => this.store.settings.learner?.level ?? "",
     });
     setProfileDeps({ learnerModel: this.learnerModel });
+    // 規劃書 17 §1.6: Buddy 的話 on the grammar map.
+    this.grammarNote = new GrammarNoteService({
+      ai,
+      learner: {
+        ensureLoaded: () => this.loadLearner(),
+        learnEvents: () => this.learner.learnEvents(),
+        grammarNote: () => this.learner.grammarNote(),
+        setGrammarNote: (n) => this.learner.setGrammarNote(n),
+      },
+      aiReady: () => this.ai.status() === "ready",
+      background: () => this.buddyBackground("grammar.recentNote"),
+      topicTitle: (id) => topicById(id)?.title ?? id,
+      answerOf: (qid) => this.grammar.question(qid)?.answer,
+      dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id) => this.grammar.progress(id), new Date()).map((t) => t.title),
+    });
+    // 規劃書 17 M2: 我的目標.
+    this.goals = new GoalService({
+      ai,
+      store: {
+        ensureLoaded: () => this.loadLearner(),
+        goals: () => this.learner.goals(),
+        upsertGoal: (g) => this.learner.upsertGoal(g),
+      },
+      providers: () => this.goalProviders(),
+      aiReady: () => this.ai.status() === "ready",
+      planContext: async () => {
+        const st = this.topicStatusMap();
+        const ids = (want: string) => [...st].filter(([, s]) => s === want).map(([id]) => id);
+        return {
+          level: this.store.settings.learner?.level ?? "",
+          catalog: catalogPromptList(),
+          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+          background: await this.buddyBackground("goal.plan"),
+          pace: paceLines(answerPace(this.learner.learnEvents())),
+        };
+      },
+      difficulty: (id) => topicById(id)?.difficulty,
+      order: (id) => GRAMMAR_TOPICS.findIndex((t) => t.id === id),
+      topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
+      addWord: (w) => this.addGoalWord(w),
+    });
+    // 複習這些單字: the vocab tab's 「我的目標」 chip.
+    setVocabGoalSource({
+      options: () =>
+        this.goals
+          .list()
+          .filter((g) => this.goalWordIds(g.id).length > 0)
+          .map((g) => ({ id: g.id, label: g.title.zh || g.text })),
+      wordIds: (id) => this.goalWordIds(id),
+    });
+    const goalQuestions = new Map<string, QuestionService>();
+    this.goalQuestions = (goalId) => {
+      let q = goalQuestions.get(goalId);
+      if (!q) {
+        q = new QuestionService({
+          grammar: this.grammar,
+          ai,
+          recentWords: () => this.recentWords(),
+          retention: () => this.srs.settings().retention,
+          sightings: () => grammarSightings(this.threads.paragraphThreads()),
+          useMySentences: () => resolveGrammarSettings(this.store.settings.grammar).useMySentences,
+          learner: this.learner,
+          level: () => this.store.settings.learner?.level ?? "",
+          lane: goalLane(goalId),
+          sceneHint: () => this.goals.get(goalId)?.text,
+        });
+        goalQuestions.set(goalId, q);
+      }
+      return q;
+    };
     this.families = new FamilyService({
       ai,
       vocab: this.store,
@@ -812,6 +891,11 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       callback: () => this.openEntryFile("buddy"),
     });
     this.addCommand({
+      id: "new-goal",
+      name: t("command.goal.new"),
+      callback: () => openGoalModal(this),
+    });
+    this.addCommand({
       id: "open-dna",
       name: t("command.openDna"),
       callback: () => this.openEntryFile("dna"),
@@ -945,6 +1029,95 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     // Last: the steps above can still announce changes (stopped answers).
     await this.exporter?.flush();
     this.exporter?.dispose();
+  }
+
+  // 學習夥伴 (規劃書 15 §7.3): what Buddy knows about the learner. The
+  // recent discussions only go with 「聊聊最近讀的」 and the learner's own
+  // questions / suggested topics.
+  private async buddyBackground(taskId: string): Promise<string> {
+    const latest = await this.report?.latest();
+    const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
+    const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
+    const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
+    return buddyContext(this.learnerModel.snapshot(), md, recent);
+  }
+
+  // Grammar topic statuses right now (all 85).
+  topicStatusMap() {
+    return topicStatuses(GRAMMAR_TOPICS, this.grammar.attempts(), (id) => this.grammar.progress(id), new Date());
+  }
+
+  goalProviders(): GoalProviders {
+    let cache: ReturnType<VocabTrackerPlugin["topicStatusMap"]> | null = null;
+    const statusOf = (id: string) => (cache ??= this.topicStatusMap()).get(id) ?? "new";
+    return {
+      grammar: grammarGoalProvider({ statusOf, attempts: (id) => this.grammar.attempts(id) }),
+      vocab: vocabGoalProvider(() => this.store.entries),
+    };
+  }
+
+  // 我的目標's ＋ 加入 (規劃書 17 §2.11): like the 字族 flow — an existing
+  // word is only liked (and gets the example if it has none); a new one is
+  // created liked, with exam labels, the goal's example sentence and
+  // `origin: goal:<id>`, then filled from the dictionary (the goal's
+  // Chinese stays when the dictionary has none).
+  private async addGoalWord(w: AddGoalWord): Promise<VocabEntry | undefined> {
+    const k = w.word.trim().toLowerCase();
+    const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
+    if (existing) {
+      if (!existing.example && w.example) {
+        existing.example = w.example;
+        await this.store.touch(existing);
+      }
+      if (!existing.liked) await this.store.setLiked(existing, true);
+      new Notice(t("goal.vocab.added", { word: existing.word }));
+      return existing;
+    }
+    const entry = this.newEntry(String(Date.now()), w.word.trim(), {
+      level: this.examLabels(this.wordlists.match(w.word)?.tags ?? []).join(", "),
+      example: w.example,
+      definitionZh: w.zh,
+      liked: true,
+      origin: w.origin as VocabEntry["origin"],
+    });
+    await this.store.addEntry(entry);
+    void this.enrichEntry(entry, { quiet: true });
+    new Notice(t("goal.vocab.added", { word: entry.word }));
+    return entry;
+  }
+
+  goalModalDeps(): GoalModalDeps {
+    return {
+      goals: this.goals,
+      topicTitle: (id) => topicById(id)?.title ?? id,
+      topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
+      routeTopics: (id) => {
+        const w = routeOf(id);
+        return w ? routeTopicIds(w.route) : [];
+      },
+    };
+  }
+
+  // The vocab entries of a goal's phrases that are in the list.
+  goalWordIds(goalId: string): string[] {
+    const g = this.goals.get(goalId);
+    if (!g) return [];
+    const vocab = vocabGoalProvider(() => this.store.entries);
+    return vocabSkills(g)
+      .map(({ skill }) => vocab.entryId(skill))
+      .filter((x): x is string => !!x);
+  }
+
+  // Word page's 「來源：我的目標 › …」 (wordHeader).
+  goalTitle(goalId: string): string | undefined {
+    const g = this.goals?.get(goalId);
+    return g ? g.title.zh || g.text : undefined;
+  }
+
+  // Shows a goal on the grammar map's 我的目標 tab.
+  async openGoal(goalId: string): Promise<void> {
+    this.goals.focus(goalId);
+    await this.openEntryFile("grammar");
   }
 
   // Memoized: startup and the weekly report (its ready()) both wait on it.

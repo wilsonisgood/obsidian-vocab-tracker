@@ -1,10 +1,11 @@
 import { TypedEmitter } from "../../core/events";
+import type { GoalRecord } from "../../core/goals/model";
 import { migrateGrammar } from "../../core/learner/migrateGrammar";
 import type { GrammarAttempt, GrammarQuestion } from "../../core/model/grammar";
 import { localDayOf, normalizePickKey, readingId, sortKinds } from "../../core/learner/reading";
 import { asksFromThreads } from "../../core/learner/asks";
 import type { Thread } from "../../core/model/thread";
-import type { AskEvent, DiaryPick, DiaryPickKind, LearnEvent, LearnerShard, MistakeItem, ParagraphGloss, PoolItem, ReadingKind, ReadingVisit, Track, WordTouch } from "../../core/model/learner";
+import type { AskEvent, DiaryPick, GrammarNote, DiaryPickKind, LearnEvent, LearnerShard, MistakeItem, ParagraphGloss, PoolItem, ReadingKind, ReadingVisit, Track, WordTouch } from "../../core/model/learner";
 import type { PracticeQuestion, ScenarioTrack } from "../../core/model/practice";
 import { isCefrTier, type CefrTier } from "../../core/wordlists/cefr";
 import type { StoragePort } from "../../core/ports";
@@ -33,6 +34,8 @@ export interface LearnerEvents {
   "filter:change": Track;
   "question:upsert": PracticeQuestion[];
   "gloss:change": ParagraphGloss;
+  "note:change": GrammarNote;
+  "goal:change": GoalRecord;
   // The in-memory data was replaced by a merge with the disk copy (sync).
   "learner:reloaded": void;
 }
@@ -296,6 +299,31 @@ export class LearnerStore {
   upsertGloss(g: ParagraphGloss): void {
     this.upsert((this.data.glosses ??= []), g);
     this.events.emit("gloss:change", g);
+    this.scheduleWrite();
+  }
+
+  // ── Buddy's grammar note (規劃書 17 §1.6) ──────────────────────
+
+  grammarNote(): GrammarNote | undefined {
+    return this.data.grammarNote;
+  }
+
+  setGrammarNote(note: GrammarNote): void {
+    this.data.grammarNote = note;
+    this.events.emit("note:change", note);
+    this.scheduleWrite();
+  }
+
+  // ── 我的目標 (規劃書 17 M2) ─────────────────────────────────────
+
+  // Every goal, tombstones included (GoalService filters).
+  goals(): readonly GoalRecord[] {
+    return this.data.goals ?? [];
+  }
+
+  upsertGoal(g: GoalRecord): void {
+    this.upsert((this.data.goals ??= []), g);
+    this.events.emit("goal:change", g);
     this.scheduleWrite();
   }
 

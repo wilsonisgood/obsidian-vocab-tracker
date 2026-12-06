@@ -29,6 +29,7 @@ import { runStructured } from "../learn/structured";
 import type { LearnerStore } from "../learner/LearnerStore";
 import type { GrammarStore } from "./GrammarStore";
 import type { GrammarPracticeApi } from "./practiceApi";
+import { stampPace } from "../../core/learner/answerPace";
 
 // The question bank's front desk (wave 15 P, 1013 §1.3): asks the AI for a
 // batch of questions once, stores them, hands practice rounds what's in the
@@ -77,6 +78,11 @@ export interface QuestionServiceDeps {
   useMySentences?: () => boolean;
   // FSRS request_retention (the same setting as the word cards).
   retention?: () => number;
+  // 規劃書 17 M2: a goal's own pool lane (PoolItem.lane `goal:<id>`), so its
+  // questions never touch the practice hub's pool…
+  lane?: string;
+  // …and a scene the questions should be about (the goal's text).
+  sceneHint?: () => string | undefined;
   clock?: () => Date;
   newId?: () => string;
 }
@@ -100,6 +106,11 @@ export function questionThreadId(topicId: string): string {
 }
 
 export const REFILL_THREAD_ID = "grammar:pool";
+
+// One refill at a time per pool lane (a goal's lane has its own).
+export function refillThreadOf(lane?: string): string {
+  return lane ? `${REFILL_THREAD_ID}:${lane}` : REFILL_THREAD_ID;
+}
 
 // One AI grading at a time per question (R2).
 export function gradeThreadId(questionId: string): string {
@@ -186,6 +197,8 @@ export class QuestionService implements GrammarPracticeApi {
         .map((q) => q.stem),
       sentences: topicIds.flatMap((id) => this.sentences(id)),
     };
+    const hint = this.deps.sceneHint?.()?.trim();
+    if (hint) input.sceneHint = hint;
     const { value: scenario } = await runStructured(this.deps.ai, grammarQuestionsFor(targets, input.sentences), input, {
       threadId,
       signal: extra.signal,
@@ -247,9 +260,9 @@ export class QuestionService implements GrammarPracticeApi {
     try {
       await Promise.all([learner.ensureLoaded(), this.deps.grammar.ensureLoaded()]);
       this.dropUnaskable();
-      if (!needsRefill(learner.pool(GRAMMAR), GRAMMAR)) return;
+      if (!needsRefill(learner.pool(GRAMMAR, this.deps.lane), GRAMMAR)) return;
       if (!this.aiReady()) return;
-      const room = poolRoom(learner.pool(GRAMMAR), GRAMMAR);
+      const room = poolRoom(learner.pool(GRAMMAR, this.deps.lane), GRAMMAR);
       const count = Math.min(DEFAULT_QUESTION_COUNT, room);
       if (count <= 0) return;
       const f = parseGrammarFilter(filter);
@@ -257,7 +270,7 @@ export class QuestionService implements GrammarPracticeApi {
       if (!targets.length) return;
       started = true;
       this.events.emit("refill:start", undefined);
-      const saved = await this.makeScenario(targets, count, REFILL_THREAD_ID, {
+      const saved = await this.makeScenario(targets, count, refillThreadOf(this.deps.lane), {
         weakness: this.weakness(targets),
         previous: this.previousScenario(),
         signal: opts.signal,
@@ -268,12 +281,13 @@ export class QuestionService implements GrammarPracticeApi {
         keep = saved.filter((q) => allowed.has(q.topicId));
       }
       const added = addToPool(
-        learner.pool(GRAMMAR),
+        learner.pool(GRAMMAR, this.deps.lane),
         GRAMMAR,
         keep.map((q) => ({ questionId: q.id, scenarioId: q.scenario?.id })),
         this.clock()
       );
-      if (added.length) learner.upsertPool(added);
+      const lane = this.deps.lane;
+      if (added.length) learner.upsertPool(lane ? added.map((i) => ({ ...i, lane })) : added);
       this.refilling = false;
       this.events.emit("refill:end", {});
       this.events.emit("pool:change", undefined);
@@ -346,7 +360,7 @@ export class QuestionService implements GrammarPracticeApi {
   // 〔上一段〕: the scene and last two sentences of the scenario at the end
   // of the pool, so the next one carries on from it.
   private previousScenario(): PreviousScenario | undefined {
-    const live = this.deps.learner!.pool(GRAMMAR);
+    const live = this.deps.learner!.pool(GRAMMAR, this.deps.lane);
     for (let i = live.length - 1; i >= 0; i--) {
       const last = this.deps.grammar.question(live[i].questionId)?.scenario;
       if (!last) continue;
@@ -368,7 +382,7 @@ export class QuestionService implements GrammarPracticeApi {
     if (!learner) return;
     const now = this.clock();
     const out = learner
-      .pool(GRAMMAR)
+      .pool(GRAMMAR, this.deps.lane)
       .filter((i) => !isClickable(this.deps.grammar.question(i.questionId) ?? ({ type: "blank", retiredAt: "x" } as GrammarQuestion)))
       .map((i) => removeFromPool(i, this.deps.grammar.question(i.questionId)?.retiredAt ? "retired" : "filtered", now));
     if (out.length) learner.upsertPool(out);
@@ -380,7 +394,7 @@ export class QuestionService implements GrammarPracticeApi {
     const learner = this.deps.learner;
     if (!learner) return [];
     const out: GrammarQuestion[] = [];
-    for (const i of learner.pool(GRAMMAR)) {
+    for (const i of learner.pool(GRAMMAR, this.deps.lane)) {
       const q = this.deps.grammar.question(i.questionId);
       if (q && isClickable(q)) out.push(q);
     }
@@ -405,7 +419,7 @@ export class QuestionService implements GrammarPracticeApi {
     this.currentFilter = filter;
     const allowed = new Set(topicsInFilter(parseGrammarFilter(filter), this.deps.level?.() ?? ""));
     const now = this.clock();
-    const items = learner.pool(GRAMMAR);
+    const items = learner.pool(GRAMMAR, this.deps.lane);
     const gone = items.filter((i) => {
       const q = this.deps.grammar.question(i.questionId);
       return !q || !allowed.has(q.topicId);
@@ -420,7 +434,7 @@ export class QuestionService implements GrammarPracticeApi {
     q: GrammarQuestion,
     optionText: string,
     correct: boolean,
-    opts: { hinted: boolean; fromMistakes: boolean }
+    opts: { hinted: boolean; fromMistakes: boolean; ms?: number; qtype?: string }
   ): void {
     const attempt = this.record(q, optionText, correct);
     const learner = this.deps.learner;
@@ -436,6 +450,7 @@ export class QuestionService implements GrammarPracticeApi {
       questionId: q.id,
     };
     if (!correct) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
 
     const now = this.clock();
@@ -485,7 +500,7 @@ export class QuestionService implements GrammarPracticeApi {
   private leavePool(q: GrammarQuestion, reason: PoolRemoveReason): void {
     const learner = this.deps.learner;
     if (!learner) return;
-    const items = learner.pool(GRAMMAR);
+    const items = learner.pool(GRAMMAR, this.deps.lane);
     const item = items.find((i) => i.questionId === q.id);
     if (!item) return;
     learner.upsertPool([removeFromPool(item, reason, this.clock())]);

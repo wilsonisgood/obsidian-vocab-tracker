@@ -2,6 +2,7 @@ import { MarkdownRenderChild, Notice, setIcon, type MarkdownPostProcessorContext
 import { t } from "../../core/i18n";
 import type { VocabEntry } from "../../core/model/entry";
 import { originFamilyId, type Family } from "../../core/model/family";
+import { originGoalId } from "../../core/goals/model";
 import type { BreakdownPart, WordBreakdown } from "../../core/model/morpheme";
 import type { WordMeta } from "../../core/model/wordMeta";
 import { noteBasename } from "../../core/text/slug";
@@ -81,6 +82,10 @@ export interface WordHeaderHost {
     // breakdown on its next unrelated redraw, just not live.
     events?: { on(event: "wordMeta:upsert", fn: (meta: WordMeta) => void): () => void };
   };
+  // 規劃書 17 §2.11: a word added from a goal (origin "goal:<id>") —
+  // the goal's title, and the chip's click to its page. Optional.
+  goalTitle?(goalId: string): string | undefined;
+  openGoal?(goalId: string): unknown;
   // Opens 字族樹.md (the chip's click); main.ts has it.
   openEntryFile?(id: "families", where?: "current" | "tab"): unknown;
   // Per-word emoji (09 §7.1 A7). EmojiService already satisfies this
@@ -425,6 +430,23 @@ class WordHeaderBlock extends MarkdownRenderChild {
   // 「來源：字族樹 clothing 服裝 › 舞台」 — a word added from a family; a
   // click opens 字族樹.md on that family with the word highlighted.
   private renderOrigin(parent: HTMLElement, entry: VocabEntry): void {
+    const goalId = originGoalId(entry.origin);
+    if (goalId) {
+      const title = this.host.goalTitle?.(goalId);
+      const el = chip(parent, "git-fork", title ? t("wordPage.originGoal", { name: title }) : t("wordPage.originGoalGone"));
+      el.addClass("vt-wh-origin");
+      const open = this.host.openGoal;
+      if (!title || !open) return;
+      el.addClass("is-link");
+      el.setAttr("role", "link");
+      el.tabIndex = 0;
+      const go = () => void open.call(this.host, goalId);
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") go();
+      });
+      return;
+    }
     const familyId = originFamilyId(entry.origin);
     if (!familyId) return;
     const view = originView(entry, this.host.learn?.family(familyId));

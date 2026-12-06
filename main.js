@@ -5,16 +5,16 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __defNormalProp = (obj2, key6, value) => key6 in obj2 ? __defProp(obj2, key6, { enumerable: true, configurable: true, writable: true, value }) : obj2[key6] = value;
+var __defNormalProp = (obj3, key7, value) => key7 in obj3 ? __defProp(obj3, key7, { enumerable: true, configurable: true, writable: true, value }) : obj3[key7] = value;
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key6 of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key6) && key6 !== except)
-        __defProp(to, key6, { get: () => from[key6], enumerable: !(desc = __getOwnPropDesc(from, key6)) || desc.enumerable });
+    for (let key7 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key7) && key7 !== except)
+        __defProp(to, key7, { get: () => from[key7], enumerable: !(desc = __getOwnPropDesc(from, key7)) || desc.enumerable });
   }
   return to;
 };
@@ -27,7 +27,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var __publicField = (obj2, key6, value) => __defNormalProp(obj2, typeof key6 !== "symbol" ? key6 + "" : key6, value);
+var __publicField = (obj3, key7, value) => __defNormalProp(obj3, typeof key7 !== "symbol" ? key7 + "" : key7, value);
 
 // main.ts
 var main_exports = {};
@@ -35,7 +35,7 @@ __export(main_exports, {
   default: () => VocabTrackerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian74 = require("obsidian");
+var import_obsidian76 = require("obsidian");
 
 // src/core/text/wordRe.ts
 function escapeRe(s2) {
@@ -60,7 +60,7 @@ function replaceOutsideCode(content, re, repl) {
     if (inFence) continue;
     lines4[i] = lines4[i].replace(
       /(`[^`]*`)|([^`]+)/g,
-      (_m, code, text) => code != null ? code : text.replace(re, repl)
+      (_m, code, text2) => code != null ? code : text2.replace(re, repl)
     );
   }
   return lines4.join("\n");
@@ -70,14 +70,14 @@ function wrapOutsideCode(content, re) {
 }
 
 // src/core/text/sentence.ts
-function extractSentence(text, start4, end, node) {
+function extractSentence(text2, start4, end, node) {
   let s2 = start4;
   let e = end;
-  while (s2 > 0 && !/[.!?\n]/.test(text[s2 - 1])) s2--;
-  while (e < text.length && !/[.!?\n]/.test(text[e])) e++;
-  if (e < text.length && /[.!?]/.test(text[e])) e++;
-  const sentence2 = text.slice(s2, e).trim();
-  if ((s2 > 0 || e < text.length) && node && node.parentElement) {
+  while (s2 > 0 && !/[.!?\n]/.test(text2[s2 - 1])) s2--;
+  while (e < text2.length && !/[.!?\n]/.test(text2[e])) e++;
+  if (e < text2.length && /[.!?]/.test(text2[e])) e++;
+  const sentence2 = text2.slice(s2, e).trim();
+  if ((s2 > 0 || e < text2.length) && node && node.parentElement) {
     return sentence2;
   }
   const block = node && node.parentElement && node.parentElement.closest("p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6");
@@ -120,8 +120,8 @@ function findSourceLine(content, word, sentence2) {
 var import_obsidian = require("obsidian");
 var HTTP_TIMEOUT_MS = 8e3;
 var ObsidianHttp = class {
-  encodeQueryParam(text) {
-    return import_obsidian.Platform.isMobile ? text : encodeURIComponent(text);
+  encodeQueryParam(text2) {
+    return import_obsidian.Platform.isMobile ? text2 : encodeURIComponent(text2);
   }
   async get(url) {
     const res = await withTimeout((0, import_obsidian.requestUrl)({ url, throw: false }), HTTP_TIMEOUT_MS);
@@ -133,10 +133,10 @@ var ObsidianHttp = class {
     };
   }
 };
-function withTimeout(p, ms9) {
+function withTimeout(p, ms10) {
   let timer2;
   const timeout2 = new Promise((_, reject) => {
-    timer2 = setTimeout(() => reject(new Error(`timed out after ${ms9 / 1e3}s`)), ms9);
+    timer2 = setTimeout(() => reject(new Error(`timed out after ${ms10 / 1e3}s`)), ms10);
   });
   return Promise.race([p, timeout2]).finally(() => clearTimeout(timer2));
 }
@@ -195,12 +195,12 @@ var ObsidianStorage = class {
     if (!BACKUP_NAME.test(name) || name.includes("..")) throw new Error(`ObsidianStorage: bad backup name "${name}"`);
     return (0, import_obsidian2.normalizePath)(`${this.backupFolder}/${name}`);
   }
-  async writeBackupFile(name, text) {
+  async writeBackupFile(name, text2) {
     const adapter = this.plugin.app.vault.adapter;
     const dir = this.backupFolder;
     if (!await adapter.exists(dir)) await adapter.mkdir(dir);
     const path = this.backupPath(name);
-    await adapter.write(path, text);
+    await adapter.write(path, text2);
     return path;
   }
   // Plain file names of the *.json files in backup/.
@@ -239,11 +239,11 @@ var ObsidianStorage = class {
     for (const path of files) {
       const m2 = /\/([\w.-]+)\.json$/.exec(path);
       if (!m2 || m2[1] === "data") continue;
-      const text = await adapter.read(path);
+      const text2 = await adapter.read(path);
       try {
-        out[m2[1]] = JSON.parse(text);
+        out[m2[1]] = JSON.parse(text2);
       } catch (e) {
-        out[m2[1]] = text;
+        out[m2[1]] = text2;
       }
     }
     return out;
@@ -350,13 +350,13 @@ async function fetchDatamuseDefinition(http, w2) {
     throw new DictionaryError("network", `Datamuse request failed (${errorMessage(e)})`, { cause: e });
   }
   if (res.status !== 200) throw new Error(`Datamuse API returned HTTP ${res.status}`);
-  let arr2;
+  let arr3;
   try {
-    arr2 = res.json;
+    arr3 = res.json;
   } catch (e) {
     throw new Error("couldn't parse Datamuse response", { cause: e });
   }
-  const defs = Array.isArray(arr2) && Array.isArray((_a = arr2[0]) == null ? void 0 : _a.defs) ? arr2[0].defs : [];
+  const defs = Array.isArray(arr3) && Array.isArray((_a = arr3[0]) == null ? void 0 : _a.defs) ? arr3[0].defs : [];
   if (defs.length === 0) throw new DictionaryError("notFound", `"${w2}" not found in dictionary`);
   const [posTag, definition] = defs[0].split("	");
   const partOfSpeech = (_c = (_b = POS_MAP[posTag]) != null ? _b : posTag) != null ? _c : "";
@@ -402,14 +402,14 @@ function formatSensesZh(dict) {
   }
   return parts.join("\uFF1B");
 }
-async function translateWithGoogle(http, text) {
-  return (await googleTranslate(http, text, false)).text;
+async function translateWithGoogle(http, text2) {
+  return (await googleTranslate(http, text2, false)).text;
 }
-async function translateWithGoogleSenses(http, text) {
-  return googleTranslate(http, text, true);
+async function translateWithGoogleSenses(http, text2) {
+  return googleTranslate(http, text2, true);
 }
-async function googleTranslate(http, text, withSenses) {
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t${withSenses ? "&dt=bd" : ""}&q=${http.encodeQueryParam(text)}`;
+async function googleTranslate(http, text2, withSenses) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t${withSenses ? "&dt=bd" : ""}&q=${http.encodeQueryParam(text2)}`;
   let res;
   try {
     res = await http.get(url);
@@ -430,9 +430,9 @@ async function googleTranslate(http, text, withSenses) {
 }
 
 // src/services/dictionary/translate/mymemory.ts
-async function translateWithMyMemory(http, text) {
+async function translateWithMyMemory(http, text2) {
   var _a;
-  const url = `https://api.mymemory.translated.net/get?q=${http.encodeQueryParam(text)}&langpair=en|zh-TW`;
+  const url = `https://api.mymemory.translated.net/get?q=${http.encodeQueryParam(text2)}&langpair=en|zh-TW`;
   let res;
   try {
     res = await http.get(url);
@@ -491,13 +491,13 @@ var DictionaryService = class {
   }
   // Translation is a bonus — failure here must not sink the definition
   // fetch, so it soft-fails to "".
-  async translateToZhTW(text) {
-    if (!text) return "";
+  async translateToZhTW(text2) {
+    if (!text2) return "";
     try {
-      return await translateWithGoogle(this.http, text);
+      return await translateWithGoogle(this.http, text2);
     } catch (primaryErr) {
       try {
-        return await translateWithMyMemory(this.http, text);
+        return await translateWithMyMemory(this.http, text2);
       } catch (fallbackErr) {
         console.error("Vocab Tracker: translation failed", primaryErr, fallbackErr);
         return "";
@@ -630,22 +630,22 @@ function resolveReportSettings(raw) {
 var SETTINGS_SECTIONS = ["ui", "ai", "learner", "srs", "wordlists", "files", "anchors", "grammar", "diary", "report"];
 function stampMs(iso) {
   if (typeof iso !== "string" || !iso) return 0;
-  const ms9 = new Date(iso).getTime();
-  return Number.isNaN(ms9) ? 0 : ms9;
+  const ms10 = new Date(iso).getTime();
+  return Number.isNaN(ms10) ? 0 : ms10;
 }
 function legacyStamp(s2) {
-  const ms9 = stampMs(s2.updatedAt);
+  const ms10 = stampMs(s2.updatedAt);
   let newest2 = 0;
   for (const v5 of Object.values(s2)) {
     if (v5 && typeof v5 === "object") newest2 = Math.max(newest2, stampMs(v5.updatedAt));
   }
-  return ms9 > newest2 ? { ms: ms9, iso: s2.updatedAt } : null;
+  return ms10 > newest2 ? { ms: ms10, iso: s2.updatedAt } : null;
 }
 function carryLegacyStamp(s2) {
   const legacy = legacyStamp(s2);
   if (!legacy) return;
-  for (const key6 of SETTINGS_SECTIONS) {
-    const section4 = s2[key6];
+  for (const key7 of SETTINGS_SECTIONS) {
+    const section4 = s2[key7];
     if (section4 && typeof section4 === "object" && stampMs(section4.updatedAt) < legacy.ms) section4.updatedAt = legacy.iso;
   }
 }
@@ -704,22 +704,22 @@ function sectionFingerprint(section4) {
 }
 function snapshotSettingsSections(s2) {
   const out = {};
-  for (const key6 of SETTINGS_SECTIONS) {
-    const section4 = s2[key6];
-    out[key6] = { fingerprint: sectionFingerprint(section4), updatedAt: section4 == null ? void 0 : section4.updatedAt };
+  for (const key7 of SETTINGS_SECTIONS) {
+    const section4 = s2[key7];
+    out[key7] = { fingerprint: sectionFingerprint(section4), updatedAt: section4 == null ? void 0 : section4.updatedAt };
   }
   return out;
 }
 function stampChangedSections(s2, before, stamp) {
   const changed = [];
-  for (const key6 of SETTINGS_SECTIONS) {
-    const section4 = s2[key6];
+  for (const key7 of SETTINGS_SECTIONS) {
+    const section4 = s2[key7];
     if (!section4 || typeof section4 !== "object") continue;
-    if (sectionFingerprint(section4) !== before[key6].fingerprint) {
+    if (sectionFingerprint(section4) !== before[key7].fingerprint) {
       section4.updatedAt = stamp;
-      changed.push(key6);
-    } else if (before[key6].updatedAt !== void 0) {
-      section4.updatedAt = before[key6].updatedAt;
+      changed.push(key7);
+    } else if (before[key7].updatedAt !== void 0) {
+      section4.updatedAt = before[key7].updatedAt;
     } else {
       delete section4.updatedAt;
     }
@@ -983,7 +983,7 @@ function pickSection(local, remote, localLegacy, remoteLegacy, lTop, rTop) {
 }
 function restFingerprint(s2) {
   const rest = { ...s2 };
-  for (const key6 of SETTINGS_SECTIONS) delete rest[key6];
+  for (const key7 of SETTINGS_SECTIONS) delete rest[key7];
   return sectionFingerprint(rest);
 }
 function mergeSettings(local, remote) {
@@ -995,10 +995,10 @@ function mergeSettings(local, remote) {
   const out = { ...remoteNewer ? remote : local };
   const localLegacy = legacyStamp(local);
   const remoteLegacy = legacyStamp(remote);
-  for (const key6 of SETTINGS_SECTIONS) {
-    const picked2 = pickSection(local[key6], remote[key6], localLegacy, remoteLegacy, l4, r);
-    if (picked2 === void 0) delete out[key6];
-    else out[key6] = picked2;
+  for (const key7 of SETTINGS_SECTIONS) {
+    const picked2 = pickSection(local[key7], remote[key7], localLegacy, remoteLegacy, l4, r);
+    if (picked2 === void 0) delete out[key7];
+    else out[key7] = picked2;
   }
   return out;
 }
@@ -1723,9 +1723,6 @@ var en = {
   // services/backup/format.ts morphemes count, alongside settings.backup.summary.trivia.
   "settings.backup.summary.morphemes": "{n} morphemes",
   // ── Grammar learning (wave 15): shared stage / errorTag labels are in ui/grammar/labels.ts ──
-  "grammar.stage.1": "Basic",
-  "grammar.stage.2": "Intermediate",
-  "grammar.stage.3": "Advanced",
   "grammar.errorTag.tense-choice": "Tense choice",
   "grammar.errorTag.aspect": "Aspect",
   "grammar.errorTag.agreement": "Agreement",
@@ -1757,14 +1754,7 @@ var en = {
   "grammar.sidebar.due": "Due for review",
   "grammar.sidebar.practice": "Practice",
   "grammar.map.title": "Grammar map",
-  "grammar.map.stage": "Grammar level",
   "grammar.map.loading": "Loading\u2026",
-  "grammar.map.next": "Up next",
-  "grammar.map.start": "Start",
-  "grammar.map.due": "{n} topics to review today",
-  "grammar.map.review": "Review",
-  "grammar.map.empty": "No topics at this level.",
-  "grammar.map.locked": "Not learned yet: {list}",
   "grammar.map.mistakes": "Mistakes ({n})",
   "grammar.map.mistakes.empty": "No mistakes right now.",
   "grammar.map.mistakes.count": "{n} questions",
@@ -1775,8 +1765,153 @@ var en = {
   "grammar.map.status.learning": "Learning",
   "grammar.map.status.mastered": "Mastered",
   "grammar.map.status.due": "Due",
+  "command.goal.new": "New English goal",
+  "grammar.map.tab.skills": "Skills",
+  "grammar.map.tab.goals": "My goals",
+  "practice.vocab.goal": "My goals",
+  "wordPage.originGoal": "From: My goals \u203A {name}",
+  "wordPage.originGoalGone": "From: My goals (deleted)",
+  "goal.none": "No goals yet. Tap \u201C+ New goal\u201D to pick a ready-made one or write your own.",
+  "goal.bar": "My goals",
+  "goal.add": "+ New goal",
+  "goal.buddy.aiOff": "Goals created with AI on come with a note from Buddy.",
+  "goal.buddy.writing": "Buddy is reading your learning record\u2026",
+  "goal.buddy.about": "About \u201C{title}\u201D",
+  "goal.buddy.basis": "Based on: {list}",
+  "goal.buddy.rewriting": "Rewriting from your record\u2026",
+  "goal.source.ai": "Your own (planned by AI)",
+  "goal.source.preset": "Ready-made goal",
+  "goal.sum.grammar": "Grammar {m}/{n}",
+  "goal.sum.vocab": "Words {m}/{n}",
+  "goal.replanning": "Re-planning\u2026",
+  "goal.menu": "More",
+  "goal.menu.replan": "Plan again",
+  "goal.menu.adjust": "Adjust",
+  "goal.menu.delete": "Delete goal",
+  "goal.mod.sample": "Sample",
+  "goal.mod.sample.sum": "The grammar it uses is coloured",
+  "goal.mod.sample.hint": "Hover a coloured phrase to light up its grammar row.",
+  "goal.mod.grammar": "Grammar",
+  "goal.mod.grammar.sum": "You have {m}/{n} \xB7 {k} to strengthen \xB7 about {r} rounds",
+  "goal.mod.grammar.all": "You have everything this goal needs",
+  "goal.mod.grammar.ring": "{m}/{n} grammar topics in hand",
+  "goal.mod.grammar.strengthen": "{n} to strengthen this time",
+  "goal.mod.grammar.have": "\u2713 {n} you already have",
+  "goal.kind.rich": "Richer",
+  "goal.kind.precise": "More precise",
+  "goal.status.new": "Not started",
+  "goal.status.learning": "Learning",
+  "goal.status.mastered": "Mastered",
+  "goal.status.due": "Due",
+  "goal.row.mastered": "Mastered",
+  "goal.row.due": "Time to review \xB7 about {r} questions",
+  "goal.row.progress": "{m}/{n} key points steady \xB7 about {r} more questions",
+  "goal.row.openTopic": "Open topic",
+  "goal.mod.vocab": "Words & phrases",
+  "goal.mod.vocab.sum": "In your list {m}/{n} \xB7 familiar {k}",
+  "goal.mod.vocab.ring": "{m}/{n} in your list",
+  "goal.mod.vocab.hint": "Tap + to add to your list; they show up in word review as usual",
+  "goal.mod.vocab.allIn": "All in your list",
+  "goal.mod.vocab.addAll": "+ Add all ({n})",
+  "goal.vocab.add": "+ Add",
+  "goal.vocab.addLabel": "Add \u201C{word}\u201D to your list",
+  "goal.vocab.adding": "Adding\u2026",
+  "goal.vocab.added": "Added \u201C{word}\u201D",
+  "goal.vocab.learning": "Learning",
+  "goal.vocab.mature": "Familiar",
+  "goal.vocab.notIn": "Not in your list yet. Once added, this sentence becomes its example and its source is \u201CMy goals \u203A {title}\u201D.",
+  "goal.vocab.fromGoal": "\u2442 From: My goals \u203A {title}",
+  "goal.vocab.fromList": "\u2442 Already in your list",
+  "goal.vocab.openWord": "Open word page",
+  "goal.vocab.review": "Review these words",
+  "goal.practice.cta": "Practise the {n} missing",
+  "goal.practice.hint": "{n} per round \xB7 about {r} rounds",
+  "goal.practice.allDone": "All grammar in hand \u2713",
+  "goal.practice.back": "\u2039 Back to goal",
+  "goal.practice.bar": "Goal: {title} \xB7 only the {n} topics not mastered yet",
+  "goal.practice.normal": "Back to normal practice",
+  "goal.practice.roundDone": "Round done: {right} / {total} right",
+  "goal.practice.topicRight": "This round {right}/{total}",
+  "goal.practice.objectives": "{stable}/{total} key points steady",
+  "goal.practice.bar.rule": "A key point counts as mastered after at least 3 answers with 4 of the last 5 right, so it usually takes a few rounds. Wrong answers went to Mistakes.",
+  "goal.practice.backWith": "Back to goal ({n}/{m} in hand)",
+  "goal.practice.again": "Another round",
+  "goal.new.title": "New English goal",
+  "goal.new.ask": "What do you want to do in English?",
+  "goal.new.placeholder": "e.g. Write a thank-you note to a former colleague",
+  "goal.new.try": "Try:",
+  "goal.new.idea1": "Write a thank-you note to a former colleague",
+  "goal.new.idea2": "Give a progress update in a meeting",
+  "goal.new.idea3": "Write a restaurant review",
+  "goal.new.plan": "Plan it",
+  "goal.new.planHint": "One AI call, about 5\u201310 seconds",
+  "goal.new.aiOff": "Your own goals need AI to plan them; turn AI on in settings. The ready-made goals below don't.",
+  "goal.new.presets": "Or pick a ready-made goal (no AI)",
+  "goal.new.added": "Already in your goals",
+  "goal.new.have": "You have {m}/{n}",
+  "goal.new.step1": "Reading your learning record",
+  "goal.new.step2": "Writing a sample one step beyond where you are",
+  "goal.new.step3": "Picking what to strengthen",
+  "goal.new.step4": "Collecting phrases and a note from Buddy",
+  "goal.new.cancel": "Cancel",
+  "goal.new.base": "{n} you already know that the sample uses",
+  "goal.new.vocabCount": "Plus {n} words and phrases",
+  "goal.new.create": "Create goal",
+  "goal.new.replan": "Plan again",
+  "goal.new.edit": "Change description",
+  "goal.new.rejectTitle": "That doesn't look like an English writing or speaking task",
+  "goal.new.rejectHint": "A goal is something you want to write or say in English, e.g. \u201Cwrite a thank-you note\u201D or \u201Cgive a progress update\u201D.",
+  "goal.new.failed": "Couldn't plan it: {msg}. Your text is still here; try again.",
+  "goal.new.retry": "Try again",
+  "goal.adjust.title": "Adjust \u201C{title}\u201D",
+  "goal.adjust.sameRoute": "More from the same routes",
+  "goal.adjust.save": "Save",
+  "goal.adjust.needOne": "Keep at least one grammar topic.",
+  "goal.delete.title": "Delete \u201C{title}\u201D?",
+  "goal.delete.body": "Only the goal goes. Your answers, mistakes and the words you added stay.",
+  "goal.delete.yes": "Delete",
+  "grammar.map.buddy.name": "Buddy",
+  "grammar.map.buddy.aiOff": "Turn on AI and Buddy will look at what you practised lately and leave you a note here.",
+  "grammar.map.buddy.failed": "Couldn't update \u2014 will try again next time",
+  "grammar.map.buddy.foot": "Based on your last 3 sessions, your answer pace per question type and your learning record \xB7 rewritten only after new practice",
+  "grammar.map.buddy.writing": "Buddy is looking at your recent practice\u2026",
+  "grammar.map.buddy.rewriting": "Rewriting for your new practice\u2026",
+  "grammar.map.recent.title": "Recent practice",
+  "grammar.map.recent.summary": "Last {n} sessions \xB7 {q} questions \xB7 {c} correct",
+  "grammar.map.recent.none": "No practice yet \u2014 pick a route below to start.",
+  "grammar.map.recent.count": "{n} questions",
+  "grammar.map.recent.continue": "Continue where I left off",
+  "grammar.map.recent.review": "Review {n} due",
+  "grammar.map.when.today": "Today {time}",
+  "grammar.map.when.yesterday": "Yesterday {time}",
+  "grammar.map.when.date": "{m}/{d} ({wd})",
+  "grammar.map.weekday.0": "Sun",
+  "grammar.map.weekday.1": "Mon",
+  "grammar.map.weekday.2": "Tue",
+  "grammar.map.weekday.3": "Wed",
+  "grammar.map.weekday.4": "Thu",
+  "grammar.map.weekday.5": "Fri",
+  "grammar.map.weekday.6": "Sat",
+  "grammar.map.routes": "{n} skill routes",
+  "grammar.map.expandAll": "Expand all",
+  "grammar.map.collapseAll": "Collapse all",
+  "grammar.map.remembered": "Open routes and the stage each shows are remembered (on this device only).",
+  "grammar.map.ringPractised": "{m}/{n} topics mastered, {p} more practised",
+  "grammar.map.ring": "{m}/{n} topics mastered",
+  "grammar.map.steps": "Stages",
+  "grammar.map.recommended": "Start here",
+  "grammar.map.canDo": "You'll be able to: {text}",
+  "grammar.map.tryIt": "Try it: {text}",
+  "grammar.map.practiceStage": "Practise this stage",
+  "grammar.map.practiceStageHint": "Only this stage's topics",
+  "practice.grammar.route": "Route",
+  "practice.grammar.step": "Stage",
+  "practice.grammar.allRoutes": "All routes",
+  "practice.grammar.byLevel": "Topics for your level",
+  "practice.grammar.topicCount": "{n} topics",
+  "practice.grammar.topicsMore": "{list}\u2026 ({n} topics)",
   "grammar.topic.difficulty": "Level {n}",
-  "grammar.topic.objectives": "Objectives",
+  "grammar.topic.objectives": "Key points",
   "grammar.topic.sightings": "In your reading",
   "grammar.topic.sightings.empty": "Nothing yet. Use the Grammar action on a paragraph discussion while reading; patterns it finds are listed here.",
   "grammar.topic.related": "Related topics",
@@ -1834,7 +1969,6 @@ var en = {
   "practice.player.ask.pick": "Pick the word that fits the blank",
   "practice.player.ask.find-error": "Which part is wrong?",
   "practice.grammar.label": "Grammar",
-  "practice.grammar.stage": "Stage",
   "practice.grammar.topic": "Topics",
   "practice.grammar.quickWeek": "Read this week",
   "practice.grammar.quickDue": "Due for review",
@@ -2712,9 +2846,6 @@ var zhTW = {
   // services/backup/format.ts 字素摘要，照 settings.backup.summary.trivia 的寫法。
   "settings.backup.summary.morphemes": "{n} \u500B\u5B57\u7D20",
   // ── 文法學習（第十五波）：stage / errorTag 共用標籤在 ui/grammar/labels.ts ──
-  "grammar.stage.1": "\u57FA\u790E",
-  "grammar.stage.2": "\u4E2D\u7D1A",
-  "grammar.stage.3": "\u9032\u968E",
   "grammar.errorTag.tense-choice": "\u6642\u614B\u9078\u64C7",
   "grammar.errorTag.aspect": "\u6642\u8C8C",
   "grammar.errorTag.agreement": "\u4E3B\u8A5E\u52D5\u8A5E\u4E00\u81F4",
@@ -2746,14 +2877,7 @@ var zhTW = {
   "grammar.sidebar.due": "\u5F85\u8907\u7FD2",
   "grammar.sidebar.practice": "\u7DF4\u7FD2",
   "grammar.map.title": "\u6587\u6CD5\u5730\u5716",
-  "grammar.map.stage": "\u6587\u6CD5\u7B49\u7D1A",
   "grammar.map.loading": "\u8F09\u5165\u4E2D\u2026",
-  "grammar.map.next": "\u5EFA\u8B70\u4E0B\u4E00\u500B",
-  "grammar.map.start": "\u958B\u59CB",
-  "grammar.map.due": "\u4ECA\u5929\u5F85\u8907\u7FD2 {n} \u500B\u4E3B\u984C",
-  "grammar.map.review": "\u8907\u7FD2",
-  "grammar.map.empty": "\u9019\u500B\u7B49\u7D1A\u6C92\u6709\u4E3B\u984C\u3002",
-  "grammar.map.locked": "\u524D\u7F6E\u4E3B\u984C\u9084\u6C92\u5B78\uFF1A{list}",
   "grammar.map.mistakes": "\u932F\u984C\u672C\uFF08{n}\uFF09",
   "grammar.map.mistakes.empty": "\u76EE\u524D\u6C92\u6709\u932F\u984C\u3002",
   "grammar.map.mistakes.count": "{n} \u984C",
@@ -2764,8 +2888,153 @@ var zhTW = {
   "grammar.map.status.learning": "\u5B78\u7FD2\u4E2D",
   "grammar.map.status.mastered": "\u5DF2\u638C\u63E1",
   "grammar.map.status.due": "\u5F85\u8907\u7FD2",
+  "command.goal.new": "\u65B0\u589E\u82F1\u6587\u76EE\u6A19",
+  "grammar.map.tab.skills": "\u80FD\u529B\u6A21\u7D44",
+  "grammar.map.tab.goals": "\u6211\u7684\u76EE\u6A19",
+  "practice.vocab.goal": "\u6211\u7684\u76EE\u6A19",
+  "wordPage.originGoal": "\u4F86\u6E90\uFF1A\u6211\u7684\u76EE\u6A19 \u203A {name}",
+  "wordPage.originGoalGone": "\u4F86\u6E90\uFF1A\u6211\u7684\u76EE\u6A19\uFF08\u5DF2\u522A\u9664\uFF09",
+  "goal.none": "\u9084\u6C92\u6709\u76EE\u6A19\u3002\u6309\u300C\uFF0B \u65B0\u589E\u76EE\u6A19\u300D\u6311\u4E00\u500B\u9810\u8A2D\u76EE\u6A19\uFF0C\u6216\u81EA\u5DF1\u5BEB\u4E00\u500B\u3002",
+  "goal.bar": "\u6211\u7684\u76EE\u6A19",
+  "goal.add": "\uFF0B \u65B0\u589E\u76EE\u6A19",
+  "goal.buddy.aiOff": "\u958B\u555F AI \u5F8C\u5EFA\u7ACB\u7684\u76EE\u6A19\uFF0C\u6703\u9644\u4E0A\u4E00\u6BB5 Buddy \u7684\u8A71\u3002",
+  "goal.buddy.writing": "Buddy \u6B63\u5728\u770B\u4F60\u7684\u5B78\u7FD2\u7D00\u9304\u2026",
+  "goal.buddy.about": "\u95DC\u65BC\u300C{title}\u300D",
+  "goal.buddy.basis": "\u53C3\u8003\u4E86\u4F60\u7684\u7D00\u9304\uFF1A{list}",
+  "goal.buddy.rewriting": "\u6B63\u5728\u4F9D\u4F60\u7684\u7D00\u9304\u91CD\u5BEB\u2026",
+  "goal.source.ai": "\u81EA\u5DF1\u5BEB\uFF08AI \u62C6\u89E3\uFF09",
+  "goal.source.preset": "\u9810\u8A2D\u76EE\u6A19",
+  "goal.sum.grammar": "\u6587\u6CD5 {m}/{n}",
+  "goal.sum.vocab": "\u55AE\u5B57 {m}/{n}",
+  "goal.replanning": "\u91CD\u65B0\u62C6\u89E3\u4E2D\u2026",
+  "goal.menu": "\u66F4\u591A",
+  "goal.menu.replan": "\u91CD\u65B0\u62C6\u89E3",
+  "goal.menu.adjust": "\u8ABF\u6574\u5167\u5BB9",
+  "goal.menu.delete": "\u522A\u9664\u76EE\u6A19",
+  "goal.mod.sample": "\u7BC4\u4F8B\u6210\u54C1",
+  "goal.mod.sample.sum": "\u7528\u5230\u7684\u6587\u6CD5\u7528\u984F\u8272\u6A19\u51FA",
+  "goal.mod.sample.hint": "\u6ED1\u904E\u4E0A\u8272\u7684\u5B57\uFF0C\u6587\u6CD5\u6A21\u7D44\u88E1\u5C0D\u61C9\u7684\u90A3\u4E00\u5217\u6703\u4EAE\u8D77\u4F86\u3002",
+  "goal.mod.grammar": "\u6587\u6CD5",
+  "goal.mod.grammar.sum": "\u5DF2\u5177\u5099 {m}/{n} \xB7 \u9019\u6B21\u8981\u52A0\u5F37 {k} \u500B \xB7 \u9810\u4F30\u7D04 {r} \u8F2A",
+  "goal.mod.grammar.all": "\u9019\u500B\u76EE\u6A19\u9700\u8981\u7684\u90FD\u6703\u4E86",
+  "goal.mod.grammar.ring": "\u5DF2\u5177\u5099 {m}/{n} \u500B\u6587\u6CD5",
+  "goal.mod.grammar.strengthen": "\u9019\u6B21\u8981\u52A0\u5F37\u7684 {n} \u500B",
+  "goal.mod.grammar.have": "\u2713 \u5DF2\u5177\u5099\u7684 {n} \u500B",
+  "goal.kind.rich": "\u66F4\u8C50\u5BCC",
+  "goal.kind.precise": "\u66F4\u7CBE\u6E96",
+  "goal.status.new": "\u5C1A\u672A\u958B\u59CB",
+  "goal.status.learning": "\u5B78\u7FD2\u4E2D",
+  "goal.status.mastered": "\u5DF2\u638C\u63E1",
+  "goal.status.due": "\u5F85\u8907\u7FD2",
+  "goal.row.mastered": "\u5DF2\u7D93\u638C\u63E1",
+  "goal.row.due": "\u8A72\u8907\u7FD2\u4E86 \xB7 \u7D04 {r} \u984C",
+  "goal.row.progress": "\u91CD\u9EDE {m}/{n} \u5DF2\u7A69 \xB7 \u7D04\u9084\u8981 {r} \u984C",
+  "goal.row.openTopic": "\u958B\u4E3B\u984C\u9801",
+  "goal.mod.vocab": "\u55AE\u5B57\u8207\u642D\u914D",
+  "goal.mod.vocab.sum": "\u5728\u55AE\u5B57\u5EAB {m}/{n} \xB7 \u5DF2\u719F\u6089 {k}",
+  "goal.mod.vocab.ring": "\u5728\u55AE\u5B57\u5EAB {m}/{n}",
+  "goal.mod.vocab.hint": "\u6309 \uFF0B \u52A0\u9032\u55AE\u5B57\u5EAB\uFF0C\u6703\u7167\u5E38\u51FA\u73FE\u5728\u55AE\u5B57\u8907\u7FD2",
+  "goal.mod.vocab.allIn": "\u90FD\u5728\u55AE\u5B57\u5EAB\u4E86",
+  "goal.mod.vocab.addAll": "\uFF0B \u5168\u90E8\u52A0\u5165\uFF08{n}\uFF09",
+  "goal.vocab.add": "\uFF0B \u52A0\u5165",
+  "goal.vocab.addLabel": "\u628A\u300C{word}\u300D\u52A0\u5165\u55AE\u5B57\u5EAB",
+  "goal.vocab.adding": "\u52A0\u5165\u4E2D\u2026",
+  "goal.vocab.added": "\u5DF2\u52A0\u5165\u300C{word}\u300D",
+  "goal.vocab.learning": "\u5B78\u7FD2\u4E2D",
+  "goal.vocab.mature": "\u5DF2\u719F\u6089",
+  "goal.vocab.notIn": "\u9084\u6C92\u5728\u55AE\u5B57\u5EAB\u3002\u52A0\u5165\u5F8C\u4F8B\u53E5\u5C31\u7528\u9019\u4E00\u53E5\uFF0C\u4F86\u6E90\u6A19\u6210\u300C\u6211\u7684\u76EE\u6A19 \u203A {title}\u300D\u3002",
+  "goal.vocab.fromGoal": "\u2442 \u4F86\u6E90\uFF1A\u6211\u7684\u76EE\u6A19 \u203A {title}",
+  "goal.vocab.fromList": "\u2442 \u539F\u672C\u5C31\u5728\u55AE\u5B57\u5EAB",
+  "goal.vocab.openWord": "\u6253\u958B\u55AE\u5B57\u9801",
+  "goal.vocab.review": "\u8907\u7FD2\u9019\u4E9B\u55AE\u5B57",
+  "goal.practice.cta": "\u7DF4\u9084\u7F3A\u7684\u6587\u6CD5 {n} \u500B",
+  "goal.practice.hint": "\u6BCF\u8F2A {n} \u984C \xB7 \u9810\u4F30\u7D04 {r} \u8F2A",
+  "goal.practice.allDone": "\u6587\u6CD5\u5168\u90E8\u5177\u5099 \u2713",
+  "goal.practice.back": "\u2039 \u56DE\u5230\u76EE\u6A19",
+  "goal.practice.bar": "\u76EE\u6A19\uFF1A{title} \xB7 \u53EA\u51FA\u9084\u6C92\u638C\u63E1\u7684 {n} \u500B\u4E3B\u984C",
+  "goal.practice.normal": "\u6539\u6210\u4E00\u822C\u7DF4\u7FD2",
+  "goal.practice.roundDone": "\u9019\u8F2A\u505A\u5B8C\u4E86\uFF1A\u7B54\u5C0D {right} / {total} \u984C",
+  "goal.practice.topicRight": "\u9019\u8F2A {right}/{total}",
+  "goal.practice.objectives": "\u91CD\u9EDE {stable}/{total} \u5DF2\u7A69",
+  "goal.practice.bar.rule": "\u6BCF\u500B\u5B78\u7FD2\u91CD\u9EDE\u81F3\u5C11\u7B54\u904E 3 \u984C\u3001\u6700\u8FD1 5 \u984C\u5C0D 4 \u984C\u624D\u7B97\u638C\u63E1\uFF0C\u6240\u4EE5\u901A\u5E38\u8981\u7DF4\u597D\u5E7E\u8F2A\u3002\u7B54\u932F\u7684\u5DF2\u9032\u932F\u984C\u5340\u3002",
+  "goal.practice.backWith": "\u56DE\u5230\u76EE\u6A19\uFF08\u5DF2\u5177\u5099 {n}/{m}\uFF09",
+  "goal.practice.again": "\u518D\u4F86\u4E00\u8F2A",
+  "goal.new.title": "\u65B0\u589E\u82F1\u6587\u76EE\u6A19",
+  "goal.new.ask": "\u4F60\u60F3\u7528\u82F1\u6587\u5B8C\u6210\u4EC0\u9EBC\uFF1F",
+  "goal.new.placeholder": "\u4F8B\u5982\uFF1A\u5BEB\u4E00\u5C01\u611F\u8B1D\u4FE1\u7D66\u524D\u540C\u4E8B",
+  "goal.new.try": "\u8A66\u8A66\uFF1A",
+  "goal.new.idea1": "\u5BEB\u4E00\u5C01\u611F\u8B1D\u4FE1\u7D66\u524D\u540C\u4E8B",
+  "goal.new.idea2": "\u5728\u6703\u8B70\u4E0A\u5831\u544A\u9032\u5EA6",
+  "goal.new.idea3": "\u5BEB\u4E00\u5247\u9910\u5EF3\u8A55\u8AD6",
+  "goal.new.plan": "\u62C6\u89E3",
+  "goal.new.planHint": "\u6703\u547C\u53EB\u4E00\u6B21 AI\uFF0C\u5927\u7D04 5\u201310 \u79D2",
+  "goal.new.aiOff": "\u81EA\u5DF1\u5BEB\u7684\u76EE\u6A19\u9700\u8981 AI \u4F86\u62C6\u89E3\uFF0C\u8ACB\u5148\u5728\u8A2D\u5B9A\u958B\u555F AI\u3002\u4E0B\u9762\u7684\u9810\u8A2D\u76EE\u6A19\u4E0D\u9700\u8981 AI\u3002",
+  "goal.new.presets": "\u6216\u6311\u4E00\u500B\u9810\u8A2D\u76EE\u6A19\uFF08\u4E0D\u7528 AI\uFF09",
+  "goal.new.added": "\u5DF2\u5728\u4F60\u7684\u76EE\u6A19\u88E1",
+  "goal.new.have": "\u4F60\u5DF2\u5177\u5099 {m}/{n}",
+  "goal.new.step1": "\u8B80\u4F60\u7684\u5B78\u7FD2\u7D00\u9304",
+  "goal.new.step2": "\u5BEB\u4E00\u6BB5\u6BD4\u4F60\u73FE\u5728\u518D\u9032\u4E00\u6B65\u7684\u7BC4\u6587",
+  "goal.new.step3": "\u6311\u51FA\u9019\u6B21\u8981\u52A0\u5F37\u7684\u5BEB\u6CD5",
+  "goal.new.step4": "\u6574\u7406\u8A5E\u5F59\u3001\u5BEB\u4E00\u6BB5 Buddy \u7684\u8A71",
+  "goal.new.cancel": "\u53D6\u6D88",
+  "goal.new.base": "\u4F60\u5DF2\u7D93\u6703\u3001\u7BC4\u6587\u6703\u7528\u5230\u7684 {n} \u500B",
+  "goal.new.vocabCount": "\u53E6\u6709 {n} \u500B\u8A5E\u5F59\u8207\u642D\u914D",
+  "goal.new.create": "\u5EFA\u7ACB\u76EE\u6A19",
+  "goal.new.replan": "\u91CD\u65B0\u62C6\u89E3",
+  "goal.new.edit": "\u6539\u63CF\u8FF0",
+  "goal.new.rejectTitle": "\u9019\u4E0D\u50CF\u662F\u82F1\u6587\u8868\u9054\u7684\u4EFB\u52D9",
+  "goal.new.rejectHint": "\u76EE\u6A19\u8981\u662F\u4E00\u4EF6\u4F60\u60F3\u7528\u82F1\u6587\u5BEB\u6216\u8AAA\u7684\u4E8B\uFF0C\u4F8B\u5982\u300C\u5BEB\u4E00\u5C01\u611F\u8B1D\u4FE1\u300D\u300C\u5728\u6703\u8B70\u4E0A\u5831\u544A\u9032\u5EA6\u300D\u3002",
+  "goal.new.failed": "\u62C6\u89E3\u6C92\u6709\u6210\u529F\uFF1A{msg}\u3002\u8F38\u5165\u7684\u6587\u5B57\u9084\u5728\uFF0C\u53EF\u4EE5\u518D\u8A66\u4E00\u6B21\u3002",
+  "goal.new.retry": "\u518D\u8A66\u4E00\u6B21",
+  "goal.adjust.title": "\u8ABF\u6574\u300C{title}\u300D",
+  "goal.adjust.sameRoute": "\u540C\u4E00\u689D\u8DEF\u7DDA\u9084\u53EF\u4EE5\u52A0",
+  "goal.adjust.save": "\u5132\u5B58",
+  "goal.adjust.needOne": "\u81F3\u5C11\u8981\u7559\u4E00\u500B\u6587\u6CD5\u4E3B\u984C\u3002",
+  "goal.delete.title": "\u522A\u9664\u300C{title}\u300D\uFF1F",
+  "goal.delete.body": "\u53EA\u6703\u522A\u6389\u9019\u500B\u76EE\u6A19\u3002\u7B54\u984C\u7D00\u9304\u3001\u932F\u984C\u548C\u5DF2\u52A0\u5165\u7684\u55AE\u5B57\u90FD\u6703\u4FDD\u7559\u3002",
+  "goal.delete.yes": "\u522A\u9664",
+  "grammar.map.buddy.name": "Buddy",
+  "grammar.map.buddy.aiOff": "\u958B\u555F AI \u5F8C\uFF0CBuddy \u6703\u5728\u9019\u88E1\u770B\u770B\u4F60\u6700\u8FD1\u7DF4\u4E86\u4EC0\u9EBC\uFF0C\u7559\u4E00\u6BB5\u8A71\u7D66\u4F60\u3002",
+  "grammar.map.buddy.failed": "\u66F4\u65B0\u5931\u6557\uFF0C\u4E0B\u6B21\u518D\u8A66",
+  "grammar.map.buddy.foot": "\u770B\u4E86\u6700\u8FD1 3 \u6B21\u7DF4\u7FD2\u3001\u5404\u984C\u578B\u7684\u4F5C\u7B54\u901F\u5EA6\u548C\u4F60\u7684\u5B78\u7FD2\u7D00\u9304 \xB7 \u6709\u65B0\u7684\u7DF4\u7FD2\u624D\u6703\u91CD\u5BEB",
+  "grammar.map.buddy.writing": "Buddy \u6B63\u5728\u770B\u4F60\u6700\u8FD1\u7684\u7DF4\u7FD2\u2026",
+  "grammar.map.buddy.rewriting": "\u6B63\u5728\u4F9D\u65B0\u7684\u7DF4\u7FD2\u91CD\u5BEB\u2026",
+  "grammar.map.recent.title": "\u6700\u8FD1\u7DF4\u7FD2",
+  "grammar.map.recent.summary": "\u6700\u8FD1 {n} \u6B21 \xB7 {q} \u984C \xB7 \u7B54\u5C0D {c} \u984C",
+  "grammar.map.recent.none": "\u9084\u6C92\u6709\u7DF4\u7FD2\u7D00\u9304\uFF0C\u5F9E\u4E0B\u9762\u6311\u4E00\u689D\u8DEF\u7DDA\u958B\u59CB\u5427\u3002",
+  "grammar.map.recent.count": "{n} \u984C",
+  "grammar.map.recent.continue": "\u63A5\u8457\u7DF4\u4E0A\u6B21\u7684",
+  "grammar.map.recent.review": "\u8907\u7FD2 {n} \u500B\u5F85\u8907\u7FD2",
+  "grammar.map.when.today": "\u4ECA\u5929 {time}",
+  "grammar.map.when.yesterday": "\u6628\u5929 {time}",
+  "grammar.map.when.date": "{m}/{d}\uFF08{wd}\uFF09",
+  "grammar.map.weekday.0": "\u65E5",
+  "grammar.map.weekday.1": "\u4E00",
+  "grammar.map.weekday.2": "\u4E8C",
+  "grammar.map.weekday.3": "\u4E09",
+  "grammar.map.weekday.4": "\u56DB",
+  "grammar.map.weekday.5": "\u4E94",
+  "grammar.map.weekday.6": "\u516D",
+  "grammar.map.routes": "{n} \u689D\u80FD\u529B\u8DEF\u7DDA",
+  "grammar.map.expandAll": "\u5168\u90E8\u5C55\u958B",
+  "grammar.map.collapseAll": "\u5168\u90E8\u6536\u5408",
+  "grammar.map.remembered": "\u5C55\u958B\u54EA\u5E7E\u689D\u3001\u5404\u505C\u5728\u7B2C\u5E7E\u95DC\u90FD\u6703\u8A18\u4F4F\uFF08\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\uFF09\u3002",
+  "grammar.map.ringPractised": "\u5DF2\u638C\u63E1 {m}/{n} \u500B\u4E3B\u984C\uFF0C\u53E6\u6709 {p} \u500B\u7DF4\u904E\u9084\u6C92\u638C\u63E1",
+  "grammar.map.ring": "\u5DF2\u638C\u63E1 {m}/{n} \u500B\u4E3B\u984C",
+  "grammar.map.steps": "\u95DC\u5361",
+  "grammar.map.recommended": "\u5EFA\u8B70\u5F9E\u9019\u88E1\u958B\u59CB",
+  "grammar.map.canDo": "\u5B78\u5B8C\u4F60\u80FD\uFF1A{text}",
+  "grammar.map.tryIt": "\u63DB\u4F60\u8A66\u8A66\uFF1A{text}",
+  "grammar.map.practiceStage": "\u7DF4\u9019\u4E00\u95DC",
+  "grammar.map.practiceStageHint": "\u53EA\u51FA\u9019\u4E00\u95DC\u7684\u4E3B\u984C",
+  "practice.grammar.route": "\u8DEF\u7DDA",
+  "practice.grammar.step": "\u95DC\u5361",
+  "practice.grammar.allRoutes": "\u5168\u90E8\u8DEF\u7DDA",
+  "practice.grammar.byLevel": "\u4F9D\u7A0B\u5EA6\u6311\u4E3B\u984C",
+  "practice.grammar.topicCount": "{n} \u500B\u4E3B\u984C",
+  "practice.grammar.topicsMore": "{list} \u7B49 {n} \u500B\u4E3B\u984C",
   "grammar.topic.difficulty": "\u96E3\u5EA6 {n}",
-  "grammar.topic.objectives": "\u5B78\u7FD2\u76EE\u6A19",
+  "grammar.topic.objectives": "\u5B78\u7FD2\u91CD\u9EDE",
   "grammar.topic.sightings": "\u5728\u4F60\u7684\u6587\u7AE0\u88E1",
   "grammar.topic.sightings.empty": "\u9084\u6C92\u6709\u3002\u7528\u6BB5\u843D\u8A0E\u8AD6\u7684\u300C\u6587\u6CD5\u300D\u89E3\u6790\u8B80\u6587\u7AE0\uFF0C\u6293\u5230\u7684\u53E5\u578B\u6703\u5217\u5728\u9019\u88E1\u3002",
   "grammar.topic.related": "\u76F8\u95DC\u4E3B\u984C",
@@ -2823,7 +3092,6 @@ var zhTW = {
   "practice.player.ask.pick": "\u9078\u51FA\u6700\u9069\u5408\u586B\u5165\u7A7A\u683C\u7684\u5B57",
   "practice.player.ask.find-error": "\u54EA\u500B\u90E8\u5206\u6709\u932F\uFF1F",
   "practice.grammar.label": "\u6587\u6CD5",
-  "practice.grammar.stage": "\u968E\u6BB5",
   "practice.grammar.topic": "\u4E3B\u984C",
   "practice.grammar.quickWeek": "\u672C\u9031\u8B80\u5230\u7684",
   "practice.grammar.quickDue": "\u5F85\u8907\u7FD2",
@@ -3062,9 +3330,9 @@ function resolveLocale(setting, appLanguage) {
 function joinWords(words) {
   return words.join(activeLocale === "zh-TW" ? "\u3001" : ", ");
 }
-function t(key6, params) {
+function t(key7, params) {
   var _a;
-  const template = (_a = dictionaries[activeLocale][key6]) != null ? _a : dictionaries.en[key6];
+  const template = (_a = dictionaries[activeLocale][key7]) != null ? _a : dictionaries.en[key7];
   if (!params) return template;
   return template.replace(
     /\{(\w+)\}/g,
@@ -3300,11 +3568,11 @@ var Pronouncer = class {
     );
     this.cache.set(url, c4);
     const max = (_a = this.deps.cacheSize) != null ? _a : DEFAULT_CACHE_SIZE;
-    for (const [key6, old] of this.cache) {
+    for (const [key7, old] of this.cache) {
       if (this.cache.size <= max) break;
       if (old === c4 || ((_b = this.current) == null ? void 0 : _b.clip) === old.clip) continue;
       this.drop(old);
-      this.cache.delete(key6);
+      this.cache.delete(key7);
     }
     return c4;
   }
@@ -3397,13 +3665,13 @@ var Pronouncer = class {
       clip5.on("error", fallBack)
     );
     if (this.source === "auto" && !c4.ready) {
-      const ms9 = (_a = this.deps.timeoutMs) != null ? _a : DEFAULT_TIMEOUT_MS;
+      const ms10 = (_a = this.deps.timeoutMs) != null ? _a : DEFAULT_TIMEOUT_MS;
       a2.timer = setTimeout(() => {
         a2.timer = null;
         if (!this.live(a2) || fellBack || a2.state === "playing") return;
         c4.timedOut = true;
         fallBack();
-      }, ms9);
+      }, ms10);
     }
     try {
       clip5.rewind();
@@ -3547,7 +3815,7 @@ function browserSpeaker() {
   var _a;
   const w2 = typeof window !== "undefined" ? window : void 0;
   const synth = (_a = w2 == null ? void 0 : w2.speechSynthesis) != null ? _a : null;
-  return new Speaker(synth, (text) => new SpeechSynthesisUtterance(text));
+  return new Speaker(synth, (text2) => new SpeechSynthesisUtterance(text2));
 }
 var shared = null;
 function sharedSpeaker() {
@@ -3652,23 +3920,23 @@ function paint() {
     applyPronounceState(b.el, active && active.key === b.key ? active.state : "idle");
   }
 }
-function track(el2, key6) {
+function track(el2, key7) {
   if (buttons.size > 100) {
     for (const b of buttons) if (!b.el.isConnected) buttons.delete(b);
   }
-  buttons.add({ el: el2, key: key6 });
+  buttons.add({ el: el2, key: key7 });
   el2.addClass("vt-pronounce");
-  applyPronounceState(el2, active && active.key === key6 ? active.state : "idle");
+  applyPronounceState(el2, active && active.key === key7 ? active.state : "idle");
 }
 function pronounce(entry) {
-  const key6 = keyOf(entry);
+  const key7 = keyOf(entry);
   const mine = ++token;
   return pronouncer().pronounce(entry, (state) => {
     if (state === "idle") {
       if ((active == null ? void 0 : active.token) !== mine) return;
       active = null;
     } else {
-      active = { key: key6, state, token: mine };
+      active = { key: key7, state, token: mine };
     }
     paint();
   }).then((via) => {
@@ -3700,9 +3968,9 @@ function preloadPronunciation(entry) {
 }
 function stopPronouncingIn(root2) {
   if (!active) return;
-  const key6 = active.key;
+  const key7 = active.key;
   for (const b of buttons) {
-    if (b.key === key6 && root2.contains(b.el)) {
+    if (b.key === key7 && root2.contains(b.el)) {
       shared2 == null ? void 0 : shared2.stop();
       return;
     }
@@ -3751,9 +4019,9 @@ var WORD_TEMPLATE = `\u3014\u55AE\u5B57\u3015{{word}}
 {{otherExamples}}{{/otherExamples}}`;
 var TOKEN_RE = /[a-z0-9]+(?:['-][a-z0-9]+)*/g;
 var MAX_GAP = 3;
-function tokens(text) {
+function tokens(text2) {
   var _a;
-  return (_a = text.toLowerCase().replace(/[‘’]/g, "'").replace(/[‐‑]/g, "-").match(TOKEN_RE)) != null ? _a : [];
+  return (_a = text2.toLowerCase().replace(/[‘’]/g, "'").replace(/[‐‑]/g, "-").match(TOKEN_RE)) != null ? _a : [];
 }
 var isConsonant = (c4) => /[b-df-hj-np-tv-z]/.test(c4);
 var ACCIDENTAL = /* @__PURE__ */ new Set(["she", "the", "her"]);
@@ -3954,8 +4222,8 @@ function composeRequest(p) {
   var _a, _b;
   const system = [
     { text: p.base, cache: true },
-    ...((_a = p.cached) != null ? _a : []).map((text) => ({ text, cache: true })),
-    ...((_b = p.context) != null ? _b : []).filter(Boolean).map((text) => ({ text })),
+    ...((_a = p.cached) != null ? _a : []).map((text2) => ({ text: text2, cache: true })),
+    ...((_b = p.context) != null ? _b : []).filter(Boolean).map((text2) => ({ text: text2 })),
     { text: renderProfile(p.profile) }
   ];
   const history = trimHistory(p.history);
@@ -4049,11 +4317,11 @@ var LIST_MARKER_RE = /^\s*([-*+]|\d+[.)])\s/;
 function indentOf(line2) {
   return line2.length - line2.trimStart().length;
 }
-function stripLinkUrls(text) {
-  return text.replace(/\]\([^)\n]*\)/g, "]");
+function stripLinkUrls(text2) {
+  return text2.replace(/\]\([^)\n]*\)/g, "]");
 }
-function visibleLength(text) {
-  return stripLinkUrls(text).length;
+function visibleLength(text2) {
+  return stripLinkUrls(text2).length;
 }
 function splitListItems(lines4, absoluteStart) {
   const indent = indentOf(lines4[0]);
@@ -4141,8 +4409,8 @@ function paragraphAtLine(markdown, line2) {
   const index2 = spans.findIndex((p) => line2 >= p.lineStart && line2 <= p.lineEnd);
   return index2 < 0 ? null : { index: index2, text: spans[index2].text };
 }
-function plainParagraph(text) {
-  return text.replace(/==([^=\n]+)==/g, "$1").replace(/\s+\^[A-Za-z0-9-]+\s*$/, "").trim();
+function plainParagraph(text2) {
+  return text2.replace(/==([^=\n]+)==/g, "$1").replace(/\s+\^[A-Za-z0-9-]+\s*$/, "").trim();
 }
 
 // src/services/threads/wordInput.ts
@@ -4190,12 +4458,12 @@ function linkParagraphRefs(root2, open) {
   const nodes = [];
   for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
   for (const node of nodes) {
-    const text = (_a = node.nodeValue) != null ? _a : "";
+    const text2 = (_a = node.nodeValue) != null ? _a : "";
     const frag = document.createDocumentFragment();
     let last2 = 0;
-    for (const m2 of text.matchAll(REF_RE)) {
+    for (const m2 of text2.matchAll(REF_RE)) {
       const i = (_b = m2.index) != null ? _b : 0;
-      if (i > last2) frag.appendChild(document.createTextNode(text.slice(last2, i)));
+      if (i > last2) frag.appendChild(document.createTextNode(text2.slice(last2, i)));
       const n = Number(m2[1]);
       const ref = document.createElement("span");
       ref.className = "vt-para-ref";
@@ -4210,7 +4478,7 @@ function linkParagraphRefs(root2, open) {
       last2 = i + m2[0].length;
     }
     if (last2 === 0) continue;
-    if (last2 < text.length) frag.appendChild(document.createTextNode(text.slice(last2)));
+    if (last2 < text2.length) frag.appendChild(document.createTextNode(text2.slice(last2)));
     node.replaceWith(frag);
   }
 }
@@ -4237,8 +4505,8 @@ var SECRET_PATTERNS = [
   [/\bAIza[0-9A-Za-z_-]{20,}/g, "[REDACTED]"],
   [/\b(Bearer|x-api-key:?)\s+[A-Za-z0-9._~+/=-]{8,}/gi, "$1 [REDACTED]"]
 ];
-function redactSecrets(text, extra = []) {
-  let out = text;
+function redactSecrets(text2, extra = []) {
+  let out = text2;
   for (const secret of extra) if (secret && secret.length >= 8) out = out.split(secret).join("[REDACTED]");
   for (const [re, to] of SECRET_PATTERNS) out = out.replace(re, to);
   return out;
@@ -4407,10 +4675,10 @@ function bubble(opts) {
 
 // src/ui/mobile/actionNotice.ts
 var import_obsidian8 = require("obsidian");
-function actionNotice(text, actions, durationMs = 5e3, onTap) {
+function actionNotice(text2, actions, durationMs = 5e3, onTap) {
   const frag = createFragment((f) => {
     const wrap = f.createDiv({ cls: "vt-action-notice" });
-    const label = wrap.createSpan({ cls: "vt-action-notice-text", text });
+    const label = wrap.createSpan({ cls: "vt-action-notice-text", text: text2 });
     if (onTap) {
       label.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -4435,7 +4703,7 @@ function actionNotice(text, actions, durationMs = 5e3, onTap) {
 // src/ui/kit/undoable.ts
 var DEFAULT_MS = 6e3;
 var realScheduler = {
-  setTimeout: (fn, ms9) => setTimeout(fn, ms9),
+  setTimeout: (fn, ms10) => setTimeout(fn, ms10),
   clearTimeout: (handle) => clearTimeout(handle)
 };
 var UndoableQueue = class {
@@ -4478,9 +4746,9 @@ var UndoableQueue = class {
 var sharedQueue = new UndoableQueue();
 function runUndoable(opts) {
   var _a;
-  const ms9 = (_a = opts.ms) != null ? _a : DEFAULT_MS;
+  const ms10 = (_a = opts.ms) != null ? _a : DEFAULT_MS;
   const { restore } = sharedQueue.start(opts);
-  actionNotice(opts.message, [{ label: t("undo.action"), run: restore }], ms9);
+  actionNotice(opts.message, [{ label: t("undo.action"), run: restore }], ms10);
 }
 function flushUndoables() {
   sharedQueue.flush();
@@ -4490,8 +4758,8 @@ function flushUndoables() {
 var SUGGESTION_MAX_CHARS = 14;
 var MAX_SUGGESTIONS = 3;
 var LINE_RE = /(?:^|\n)[ \t]*〔接著聊〕[^\n]*(?:\n[\s\S]*)?$/;
-function parseSuggestions(text) {
-  const m2 = /〔接著聊〕([^\n]*)/.exec(text);
+function parseSuggestions(text2) {
+  const m2 = /〔接著聊〕([^\n]*)/.exec(text2);
   if (!m2) return [];
   const out = [];
   for (const raw of m2[1].split(/[｜|]/)) {
@@ -4502,12 +4770,12 @@ function parseSuggestions(text) {
   }
   return out;
 }
-function stripSuggestions(text) {
-  if (!text.includes("\u3014")) return text;
-  let out = text.replace(LINE_RE, "");
+function stripSuggestions(text2) {
+  if (!text2.includes("\u3014")) return text2;
+  let out = text2.replace(LINE_RE, "");
   const tail = /(?:^|\n)[ \t]*(〔(?:接(?:著(?:聊)?)?)?)$/.exec(out);
   if (tail) out = out.slice(0, out.length - tail[0].length);
-  return out === text ? text : out.replace(/\s+$/, "");
+  return out === text2 ? text2 : out.replace(/\s+$/, "");
 }
 function latestSuggestions(thread) {
   var _a;
@@ -5354,7 +5622,7 @@ function build() {
         title: d.title,
         pattern: d.pattern,
         summary: d.summary,
-        objectives: d.obj.map(([id2, text]) => ({ id: id2, text })),
+        objectives: d.obj.map(([id2, text2]) => ({ id: id2, text: text2 })),
         prerequisites: (_a = d.pre) != null ? _a : [],
         related: (_b = related.get(d.id)) != null ? _b : [],
         ...d.hint ? { promptHint: d.hint } : {}
@@ -5421,10 +5689,10 @@ function grammarSightings(threads) {
       }
       if (turn.taskId !== GRAMMAR_TASK_ID || turn.status !== "done") continue;
       for (const topicId of parseGrammarTrailer(turn.content)) {
-        const key6 = `${thread.id}\0${topicId}`;
-        const prev = out.get(key6);
+        const key7 = `${thread.id}\0${topicId}`;
+        const prev = out.get(key7);
         if (prev && Date.parse(prev.at) > Date.parse(turn.at)) continue;
-        out.set(key6, {
+        out.set(key7, {
           topicId,
           threadId: thread.id,
           turnId: turn.id,
@@ -5451,12 +5719,341 @@ function sightingsOfPath(sightings, path) {
   return sightings.filter((s2) => s2.path === path);
 }
 
-// src/ui/grammar/labels.ts
-function stageLabel(stage) {
-  return t(`grammar.stage.${stage}`);
+// src/core/grammar/routes.ts
+function route(id2, title, questName, canDo, stages) {
+  return {
+    id: id2,
+    title,
+    questName,
+    canDo,
+    stages: stages.map(([t2, c4, ex2, ids, shared3, tryIt], i) => ({
+      id: `${id2}/${i + 1}`,
+      title: t2,
+      canDo: c4,
+      examples: ex2,
+      topicIds: ids,
+      ...(shared3 == null ? void 0 : shared3.length) ? { shared: shared3 } : {},
+      ...tryIt ? { tryIt } : {}
+    }))
+  };
 }
-function errorTagLabel(tag) {
-  return t(`grammar.errorTag.${tag}`);
+var ROUTES = [
+  route("intro", "\u4ECB\u7D39\u8207\u63D0\u554F", "\u65B0\u624B\u6751", "\u4ECB\u7D39\u81EA\u5DF1\u548C\u8EAB\u908A\u7684\u4EBA\u4E8B\u7269\uFF0C\u4E5F\u80FD\u958B\u53E3\u554F\u554F\u984C", [
+    [
+      "\u4ECB\u7D39\u4EBA\u548C\u6771\u897F",
+      "\u8AAA\u51FA\u9019\u662F\u4EC0\u9EBC\u3001\u8AB0\u662F\u8AB0\u3001\u9019\u88E1\u6709\u4EC0\u9EBC",
+      ["This is my brother, Ken. There's a cat in his room.", "Those books are mine, and I've got two more at home."],
+      ["be-verb", "personal-pronouns", "noun-plurals", "demonstratives", "there-is-are", "have-got"],
+      [],
+      "\u4ECB\u7D39\u4E00\u4E0B\u4F60\u623F\u9593\u88E1\u6709\u4EC0\u9EBC"
+    ],
+    [
+      "\u958B\u53E3\u554F\u3001\u8ACB\u4EBA\u505A",
+      "\u554F\u5225\u4EBA\u554F\u984C\u3001\u8ACB\u5225\u4EBA\u505A\u4E8B\u3001\u8AAA\u51FA\u6771\u897F\u662F\u8AB0\u7684",
+      ["Where do you live? Did you see Amy's bag?", "Please close the window. I can do it myself."],
+      ["do-does-did-questions", "wh-questions", "imperatives", "possessive-s", "reflexive-pronouns"],
+      [],
+      "\u554F\u65B0\u540C\u4E8B\u4E09\u500B\u554F\u984C\uFF0C\u8A8D\u8B58\u4E00\u4E0B\u4ED6"
+    ]
+  ]),
+  route("time", "\u8AAA\u904E\u53BB\u3001\u73FE\u5728\u3001\u672A\u4F86", "\u6642\u5149\u65C5\u4EBA", "\u628A\u4E00\u4EF6\u4E8B\u7684\u904E\u53BB\u3001\u73FE\u5728\u3001\u672A\u4F86\u8AAA\u6E05\u695A", [
+    [
+      "\u6B64\u523B\u8207\u65E5\u5E38",
+      "\u63CF\u8FF0\u6BCF\u5929\u7684\u7FD2\u6163\u548C\u6B63\u5728\u767C\u751F\u7684\u4E8B",
+      ["I usually take the bus, but today I'm walking.", "I always have coffee at eight in the morning."],
+      ["present-simple", "present-continuous", "frequency-adverbs"],
+      ["prepositions-time-place"],
+      "\u8AAA\u8AAA\u4F60\u5E73\u5E38\u7684\u65E9\u4E0A\uFF0C\u548C\u6B64\u523B\u6B63\u5728\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u6628\u5929\u3001\u4EE5\u524D\u8207\u660E\u5929",
+      "\u8B1B\u6628\u5929\u767C\u751F\u7684\u4E8B\u3001\u4EE5\u524D\u7684\u7FD2\u6163\u3001\u63A5\u4E0B\u4F86\u7684\u8A08\u756B",
+      ["I used to live in Tainan. Last year I moved to Taipei.", "Next month I'm going to visit my parents."],
+      ["past-simple", "used-to-past-habit", "future-will-going-to"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u5C0F\u6642\u5019\u5E38\u505A\u3001\u73FE\u5728\u4E0D\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u5F9E\u904E\u53BB\u5230\u73FE\u5728",
+      "\u8AC7\u4EBA\u751F\u7D93\u9A57\uFF0C\u548C\u4E00\u76F4\u6301\u7E8C\u5230\u73FE\u5728\u7684\u4E8B",
+      ["I've been learning English for three years.", "Have you ever tried stinky tofu? I tried it last week."],
+      ["present-perfect-intro", "present-perfect-vs-past", "present-perfect-continuous"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u5B78\u67D0\u6A23\u6771\u897F\u591A\u4E45\u4E86"
+    ],
+    [
+      "\u8AAA\u4E00\u500B\u5B8C\u6574\u7684\u6545\u4E8B",
+      "\u628A\u5E7E\u4EF6\u4E8B\u4F9D\u5148\u5F8C\u8AAA\u6210\u4E00\u500B\u6545\u4E8B\uFF0C\u4E5F\u80FD\u8AC7\u672A\u4F86\u67D0\u500B\u6642\u9593\u9EDE",
+      ["By the time I got to the station, the train had left.", "This time next week, I'll be lying on a beach."],
+      ["past-perfect", "future-time-clauses", "future-continuous-perfect"],
+      [],
+      "\u8AAA\u4E00\u6B21\u5DEE\u9EDE\u8D95\u4E0D\u4E0A\u8ECA\u3001\u98DB\u6A5F\u6216\u7D04\u6703\u7684\u7D93\u9A57"
+    ],
+    [
+      "\u6642\u9593\u7684\u7D30\u7BC0",
+      "\u7CBE\u6E96\u8868\u9054\u6642\u9593\u7684\u7D30\u5FAE\u5DEE\u5225\uFF0C\u5F9E\u904E\u53BB\u7684\u89D2\u5EA6\u8AC7\u672A\u4F86",
+      ["I was going to call you, but I forgot.", "She told me she would be late, so I've been reading."],
+      ["perfect-vs-progressive-nuance", "future-in-the-past"],
+      ["reported-speech"],
+      "\u8AAA\u4E00\u4EF6\u4F60\u672C\u4F86\u6253\u7B97\u505A\u3001\u5F8C\u4F86\u6C92\u505A\u7684\u4E8B"
+    ]
+  ]),
+  route("place", "\u4F4D\u7F6E\u3001\u6642\u9593\u8207\u642D\u914D", "\u7A7A\u9593\u63A2\u96AA\u5BB6", "\u7CBE\u78BA\u63CF\u8FF0\u4F4D\u7F6E\u3001\u6642\u9593\uFF0C\u7528\u5C0D\u56FA\u5B9A\u642D\u914D", [
+    [
+      "\u5728\u54EA\u88E1\u3001\u4EC0\u9EBC\u6642\u5019",
+      "\u8AAA\u6E05\u695A\u5728\u54EA\u88E1\u3001\u4EC0\u9EBC\u6642\u5019",
+      ["The meeting is at three on Monday, in Room 5.", "I was born in May, in a small town."],
+      ["prepositions-time-place"],
+      [],
+      "\u7D04\u670B\u53CB\u898B\u9762\uFF1A\u8AAA\u6E05\u695A\u65E5\u671F\u3001\u6642\u9593\u548C\u5730\u9EDE"
+    ],
+    [
+      "\u56FA\u5B9A\u642D\u6A94",
+      "\u7528\u5C0D depend on\u3001good at\u3001look after \u9019\u985E\u642D\u914D",
+      ["It depends on the weather.", "I'm good at cooking, so I look after dinner at home."],
+      ["verb-preposition", "adjective-preposition", "phrasal-verbs"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5F88\u64C5\u9577\u3001\u548C\u4E00\u4EF6\u4F60\u5F88\u6015\u7684\u4E8B"
+    ],
+    [
+      "\u4ECB\u7CFB\u8A5E\u7684\u610F\u601D",
+      "\u7528\u4ECB\u7CFB\u8A5E\u8868\u9054\u539F\u56E0\u3001\u65B9\u5F0F\u548C\u62BD\u8C61\u7684\u95DC\u4FC2",
+      ["He was praised for his courage.", "We solved the problem by working together."],
+      ["preposition-meaning", "preposition-abstract"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u662F\u9760\u4EC0\u9EBC\u65B9\u6CD5\u8A18\u55AE\u5B57\u7684"
+    ]
+  ]),
+  route("build", "\u628A\u53E5\u5B50\u8B8A\u9577", "\u53E5\u5B50\u5EFA\u7BC9\u5E2B", "\u628A\u597D\u5E7E\u500B\u60F3\u6CD5\u7D44\u6210\u4E00\u500B\u81EA\u7136\u7684\u9577\u53E5", [
+    [
+      "\u63A5\u8D77\u5169\u500B\u60F3\u6CD5",
+      "\u7528 because / but / who / which \u628A\u5169\u53E5\u63A5\u6210\u4E00\u53E5",
+      ["I stayed home because it was raining.", "I have a friend who speaks four languages."],
+      ["basic-conjunctions", "relative-clauses-basic"],
+      [],
+      "\u628A\u300C\u6211\u559C\u6B61\u9019\u5BB6\u5E97\u300D\u548C\u4E00\u500B\u7406\u7531\u63A5\u6210\u4E00\u53E5"
+    ],
+    [
+      "\u52A0\u4E0A\u4FEE\u98FE",
+      "\u5728\u53E5\u5B50\u88E1\u88DC\u5145\u8AAA\u660E\u300C\u54EA\u4E00\u500B\u300D\u300C\u4EC0\u9EBC\u4E8B\u300D",
+      ["My sister, who lives in Paris, doesn't know what I do.", "Feeling tired, I went to bed early."],
+      ["relative-clauses-defining-non", "noun-clauses", "participle-clauses-intro"],
+      [],
+      "\u4ECB\u7D39\u4E00\u4F4D\u670B\u53CB\uFF0C\u9806\u4FBF\u88DC\u5145\u4ED6\u4F4F\u54EA\u88E1\u3001\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u9AD8\u968E\u53E5\u69CB",
+      "\u5BEB\u51FA\u7CBE\u7C21\u53C8\u6B63\u5F0F\u7684\u8907\u96DC\u53E5",
+      ["Having finished the report, she left early.", "The reason for the delay was a lack of staff."],
+      ["advanced-relative-clauses", "participle-reduced-clauses", "nominalization", "ellipsis-substitution"],
+      [],
+      "\u7528\u4E00\u53E5\u8A71\u4EA4\u4EE3\u4F60\u4ECA\u5929\u5B8C\u6210\u4E86\u4EC0\u9EBC\u3001\u63A5\u8457\u505A\u4E86\u4EC0\u9EBC"
+    ]
+  ]),
+  route("verb", "\u52D5\u8A5E\u7684\u5F62\u5F0F", "\u52D5\u8A5E\u934A\u91D1\u5E2B", "\u7528\u5C0D doing / to do\u3001\u88AB\u52D5\u3001\u4F7F\u5F79", [
+    [
+      "\u52D5\u8A5E\u5F8C\u9762\u63A5\u4EC0\u9EBC",
+      "\u77E5\u9053 enjoy doing\u3001want to do\uFF0C\u8AAA\u51FA\u505A\u4E8B\u7684\u76EE\u7684",
+      ["I enjoy cooking, and I want to learn some new dishes.", "I went out to buy some eggs."],
+      ["gerund-infinitive-intro", "purpose-to-infinitive"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5F88\u4EAB\u53D7\u505A\u7684\u4E8B\uFF0C\u548C\u4F60\u6700\u8FD1\u60F3\u5B78\u7684\u6771\u897F"
+    ],
+    [
+      "\u63DB\u500B\u89D2\u5EA6\u8AAA",
+      "\u7528\u88AB\u52D5\u8A9E\u614B\u628A\u7126\u9EDE\u653E\u5728\u300C\u4E8B\u60C5\u300D\u800C\u4E0D\u662F\u300C\u8AB0\u505A\u7684\u300D",
+      ["The bridge was built in 1990.", "The new library is being designed by a local team."],
+      ["passive-basic", "passive-advanced", "impersonal-passive"],
+      [],
+      "\u4ECB\u7D39\u4F60\u5BB6\u9644\u8FD1\u4E00\u68DF\u5EFA\u7BC9\uFF1A\u4EC0\u9EBC\u6642\u5019\u84CB\u7684\u3001\u88AB\u62FF\u4F86\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u610F\u601D\u6703\u8B8A\u7684\u52D5\u8A5E",
+      "\u5206\u6E05 stop doing / stop to do\uFF0C\u8AAA\u51FA\u300C\u8ACB\u4EBA\u505A\u300D\u300C\u770B\u898B\u67D0\u4EBA\u5728\u505A\u300D",
+      ["I stopped to buy coffee on the way.", "She made me wait, and I'm not used to waiting."],
+      ["gerund-vs-infinitive-meaning", "used-to-be-used-to", "causative-perception-verbs"],
+      ["participle-adjectives"],
+      "\u8AAA\u4E00\u4EF6\u4F60\u525B\u642C\u5BB6\u6216\u63DB\u5DE5\u4F5C\u6642\u9084\u4E0D\u7FD2\u6163\u7684\u4E8B"
+    ]
+  ]),
+  route("cond", "\u689D\u4EF6\u8207\u5047\u8A2D", "\u5047\u8A2D\u9B54\u6CD5\u5E2B", "\u8868\u9054\u689D\u4EF6\u3001\u60F3\u50CF\u548C\u907A\u61BE", [
+    [
+      "\u5982\u679C\u2026\u2026\u5C31\u2026\u2026",
+      "\u8AAA\u51FA\u689D\u4EF6\u548C\u7D50\u679C\uFF0C\u4E5F\u6703\u7528 unless\u3001in case",
+      ["If it rains tomorrow, we'll stay home.", "Take an umbrella in case it rains."],
+      ["conditionals-basic", "conditionals-real", "unless-in-case-as-long-as"],
+      [],
+      "\u8AAA\u8AAA\u660E\u5929\u653E\u5047\u7684\u8A71\u4F60\u6703\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u60F3\u50CF\u8207\u5F8C\u6094",
+      "\u8AAA\u300C\u8981\u662F\u7576\u521D\u2026\u73FE\u5728\u5C31\u2026\u300D\uFF0C\u8868\u9054\u60F3\u50CF\u548C\u5F8C\u6094",
+      ["If I had more time, I would travel more.", "I wish I had studied harder when I was in school."],
+      ["conditionals-unreal", "wish-if-only", "mixed-conditionals"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5E0C\u671B\u7576\u521D\u505A\u4E86\u4E0D\u4E00\u6A23\u9078\u64C7\u7684\u4E8B"
+    ],
+    [
+      "\u6B63\u5F0F\u7684\u5047\u8A2D",
+      "\u7528 Had I known\u2026 \u9019\u7A2E\u6B63\u5F0F\u5BEB\u6CD5",
+      ["Had I known about the traffic, I would have left earlier.", "Should you have any questions, please let me know."],
+      ["formal-conditional-inversion"],
+      [],
+      "\u7528\u6B63\u5F0F\u7684\u8A9E\u6C23\uFF0C\u5728 email \u7D50\u5C3E\u8ACB\u5C0D\u65B9\u6709\u554F\u984C\u518D\u806F\u7D61"
+    ]
+  ]),
+  route("tone", "\u8A9E\u6C23\uFF1A\u80FD\u529B\u3001\u63A8\u6E2C\u3001\u5EFA\u8B70", "\u8A9E\u6C23\u8ABF\u97F3\u5E2B", "\u8ABF\u6574\u7FA9\u52D9\u3001\u63A8\u6E2C\u3001\u5EFA\u8B70\u548C\u6B63\u5F0F\u7A0B\u5EA6", [
+    [
+      "\u80FD\u529B\u8207\u7FA9\u52D9",
+      "\u8AAA\u51FA\u6703\u4E0D\u6703\u3001\u53EF\u4E0D\u53EF\u4EE5\u3001\u4E00\u5B9A\u8981",
+      ["I can swim, but I have to work tomorrow.", "You mustn't park here."],
+      ["can-cant", "must-vs-have-to"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u6703\u505A\u7684\u4E8B\uFF0C\u548C\u4E00\u4EF6\u9019\u9031\u4E00\u5B9A\u5F97\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u63A8\u6E2C\u8207\u5EFA\u8B70",
+      "\u59D4\u5A49\u5730\u63A8\u6E2C\u548C\u5EFA\u8B70\uFF08must have been\u3001had better\uFF09",
+      ["She must have missed the bus.", "You'd better leave now, or you might be late."],
+      ["modals-deduction", "would-rather-had-better", "modals-nuance"],
+      [],
+      "\u670B\u53CB\u9072\u5230\u9084\u6C92\u56DE\u8A0A\u606F\uFF0C\u731C\u731C\u770B\u767C\u751F\u4E86\u4EC0\u9EBC"
+    ],
+    [
+      "\u8A9E\u6C23\u8207\u8A9E\u9AD4",
+      "\u540C\u4E00\u4EF6\u4E8B\u5BEB\u6210\u8F15\u9B06\u7248\u548C\u6B63\u5F0F\u7248",
+      ["It's a nice day, isn't it?", "Reportedly, the plan has changed. We regret any inconvenience."],
+      ["question-tags", "stance-adverbs", "register-choice"],
+      [],
+      "\u628A\u300C\u6211\u660E\u5929\u4E0D\u80FD\u53BB\u300D\u5BEB\u6210\u50B3\u7D66\u670B\u53CB\u548C\u5BC4\u7D66\u4E3B\u7BA1\u7684\u5169\u500B\u7248\u672C"
+    ]
+  ]),
+  route("paint", "\u5F62\u5BB9\u8207\u6BD4\u8F03", "\u63CF\u7E6A\u5E2B", "\u751F\u52D5\u5730\u5F62\u5BB9\u3001\u6E05\u695A\u5730\u6BD4\u8F03", [
+    [
+      "\u5F62\u5BB9\u5F97\u66F4\u751F\u52D5",
+      "\u5206\u6E05 bored / boring\uFF0C\u7528\u526F\u8A5E\u4FEE\u98FE\u52D5\u4F5C",
+      ["I was bored because the movie was boring.", "She sings beautifully, and she always practises hard."],
+      ["adjectives-adverbs", "participle-adjectives"],
+      ["frequency-adverbs"],
+      "\u5F62\u5BB9\u4E00\u90E8\u8B93\u4F60\u5F88\u5931\u671B\u7684\u96FB\u5F71"
+    ],
+    [
+      "\u6BD4\u4E00\u6BD4",
+      "\u6BD4\u8F03\u5169\u6A23\u6771\u897F\uFF0C\u8AAA\u51FA\u300C\u8D8A\u4F86\u8D8A\u2026\u300D\u300C\u6700\u2026\u4E4B\u4E00\u300D",
+      ["This phone is much cheaper than that one.", "It's getting colder and colder. It's one of the coldest winters ever."],
+      ["comparatives-superlatives", "comparison-advanced"],
+      [],
+      "\u6BD4\u8F03\u4F60\u4F4F\u904E\u7684\u5169\u500B\u5730\u65B9"
+    ]
+  ]),
+  route("qty", "\u54EA\u4E00\u500B\u3001\u6709\u591A\u5C11", "\u6578\u91CF\u7375\u4EBA", "\u8AAA\u6E96\u300C\u54EA\u4E00\u500B\u3001\u591A\u5C11\u3001\u5168\u90E8\u9084\u662F\u4E00\u90E8\u5206\u300D", [
+    [
+      "a / the / some",
+      "\u7528\u5C0D\u51A0\u8A5E\u548C\u91CF\u8A5E",
+      ["I need some water and an apple.", "There isn't much milk left, but we have a lot of eggs."],
+      ["articles-basic", "countable-uncountable", "some-any-much-many"],
+      [],
+      "\u8AAA\u8AAA\u51B0\u7BB1\u88E1\u9084\u5269\u4EC0\u9EBC\u3001\u7F3A\u4EC0\u9EBC"
+    ],
+    [
+      "\u5168\u90E8\u3001\u6BCF\u500B\u3001\u6C92\u6709",
+      "\u8AAA\u51FA\u300C\u5169\u500B\u90FD\u300D\u300C\u6BCF\u4E00\u500B\u300D\u300C\u5E7E\u4E4E\u6C92\u6709\u300D",
+      ["Both of my parents work.", "Each student has a locker, but few of them use it."],
+      ["all-both-each", "negation-quantifiers-advanced"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u7684\u670B\u53CB\u5011\uFF1A\u5927\u5BB6\u90FD\u559C\u6B61\u4EC0\u9EBC\u3001\u5E7E\u4E4E\u6C92\u4EBA\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u7CBE\u6E96\u6307\u6D89",
+      "\u641E\u5B9A the number of / a number of\u3001each of\u2026 is \u9019\u985E\u96E3\u9EDE",
+      ["The number of students is growing.", "A number of people have asked about the course."],
+      ["articles-advanced", "determiners-reference", "agreement-difficult"],
+      [],
+      "\u63CF\u8FF0\u4E00\u500B\u6700\u8FD1\u8B8A\u591A\u6216\u8B8A\u5C11\u7684\u73FE\u8C61"
+    ]
+  ]),
+  route("link", "\u8F49\u6298\u3001\u8F49\u8FF0\u8207\u9023\u8CAB", "\u929C\u63A5\u5927\u5E2B", "\u8F49\u8FF0\u5225\u4EBA\u7684\u8A71\uFF0C\u5BEB\u51FA\u524D\u5F8C\u9023\u8CAB\u7684\u6BB5\u843D", [
+    [
+      "\u8F49\u6298\u8207\u8B93\u6B65",
+      "\u7528 although\u3001however\u3001despite \u8868\u9054\u8F49\u6298",
+      ["Although it was late, she kept working.", "The hotel was old. However, the staff were lovely."],
+      ["concession-contrast"],
+      ["basic-conjunctions"],
+      "\u8AAA\u4E00\u4EF6\u300C\u96D6\u7136\u5F88\u7D2F\uFF0C\u9084\u662F\u505A\u4E86\u300D\u7684\u4E8B"
+    ],
+    [
+      "\u8F49\u8FF0",
+      "\u8F49\u8FF0\u5225\u4EBA\u8AAA\u904E\u7684\u8A71",
+      ["He said he would come.", "My boss asked me whether I could stay late."],
+      ["reported-speech"],
+      [],
+      "\u8F49\u8FF0\u4E00\u53E5\u4ECA\u5929\u6709\u4EBA\u5C0D\u4F60\u8AAA\u7684\u8A71"
+    ],
+    [
+      "\u6574\u7BC7\u4E32\u8D77\u4F86",
+      "\u5BEB\u51FA\u6BB5\u843D\u4E4B\u9593\u6709\u908F\u8F2F\u7684\u6587\u7AE0",
+      ["Prices rose sharply, whereas wages stayed flat.", "In addition, the new plan is cheaper. As a result, most people prefer it."],
+      ["discourse-connectors"],
+      ["ellipsis-substitution"],
+      "\u7528\u4E09\u53E5\u8A71\u8AAA\u660E\u4F60\u70BA\u4EC0\u9EBC\u60F3\u63DB\u5DE5\u4F5C\u6216\u642C\u5BB6"
+    ]
+  ]),
+  route("focus", "\u5F37\u8ABF\u8207\u7126\u9EDE", "\u8868\u9054\u85DD\u8853\u5BB6", "\u6C7A\u5B9A\u53E5\u5B50\u7684\u7126\u9EDE\uFF0C\u5F37\u8ABF\u6700\u60F3\u8AAA\u7684\u4E8B", [
+    [
+      "\u5F37\u8ABF",
+      "\u7528 It was\u2026 that\u3001What I need is\u2026 \u5F37\u8ABF\u91CD\u9EDE",
+      ["What I need is more time.", "It was my sister who found the keys."],
+      ["emphasis-do-so-such", "cleft-sentences", "formal-it-object"],
+      [],
+      "\u5F37\u8ABF\u4E00\u4EF6\u4F60\u73FE\u5728\u6700\u9700\u8981\u7684\u6771\u897F"
+    ],
+    [
+      "\u5012\u88DD",
+      "\u7528 Never have I\u2026 \u9019\u7A2E\u5012\u88DD\u88FD\u9020\u6548\u679C",
+      ["Never have I seen such a mess.", "Tired as I was, I finished the report."],
+      ["negative-inversion", "concessive-inversion"],
+      [],
+      "\u7528\u5012\u88DD\u8AAA\u4E00\u500B\u4F60\u5F9E\u4F86\u6C92\u898B\u904E\u7684\u666F\u8C61"
+    ],
+    [
+      "\u8CC7\u8A0A\u7684\u9806\u5E8F",
+      "\u5B89\u6392\u820A\u8CC7\u8A0A\u548C\u65B0\u8CC7\u8A0A\u7684\u9806\u5E8F\uFF0C\u8B93\u6587\u7AE0\u8B80\u8D77\u4F86\u9806",
+      ["Most surprising was the price.", "Not until the end did I understand the story."],
+      ["word-order-information-structure", "advanced-negation"],
+      [],
+      "\u4ECB\u7D39\u4E00\u5BB6\u5E97\uFF0C\u628A\u6700\u8B93\u4F60\u9A5A\u8A1D\u7684\u5730\u65B9\u653E\u5728\u53E5\u5B50\u958B\u982D"
+    ]
+  ])
+];
+var ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
+var MAIN = /* @__PURE__ */ new Map();
+for (const r of ROUTES) r.stages.forEach((s2, index2) => s2.topicIds.forEach((id2) => MAIN.set(id2, { route: r, stage: s2, index: index2 })));
+var STAGE_BY_ID = /* @__PURE__ */ new Map();
+for (const r of ROUTES) r.stages.forEach((stage, index2) => STAGE_BY_ID.set(stage.id, { route: r, stage, index: index2 }));
+function stageById(id2) {
+  return STAGE_BY_ID.get(id2);
+}
+function routeById(id2) {
+  return ROUTE_BY_ID.get(id2);
+}
+function routeOf(topicId) {
+  return MAIN.get(topicId);
+}
+function stageTopics(stage) {
+  var _a;
+  return [...stage.topicIds, ...(_a = stage.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
+}
+function routeTopicIds(r) {
+  return [...new Set(r.stages.flatMap((s2) => {
+    var _a;
+    return [...s2.topicIds, ...(_a = s2.shared) != null ? _a : []];
+  }))];
+}
+function stageMark(index2) {
+  return String.fromCharCode(9312 + index2);
+}
+function difficultyDots(difficulty) {
+  return difficulty >= 7 ? "\u25CF\u25CF\u25CF" : difficulty >= 4 ? "\u25CF\u25CF\u25CB" : "\u25CF\u25CB\u25CB";
 }
 
 // src/ui/chat/grammarChips.ts
@@ -5467,11 +6064,12 @@ function displayContent(content) {
   return stripSuggestions(stripGrammarTrailer(content));
 }
 function grammarChips(turn) {
+  var _a, _b;
   if (turn.role !== "assistant" || turn.taskId !== GRAMMAR_TASK_ID || turn.status !== "done") return [];
   const out = [];
   for (const id2 of parseGrammarTrailer(turn.content)) {
     const topic = topicById(id2);
-    if (topic) out.push({ topicId: id2, label: `${topic.title} \xB7 ${stageLabel(topic.stage)}`, stage: topic.stage });
+    if (topic) out.push({ topicId: id2, label: `${(_b = (_a = routeOf(id2)) == null ? void 0 : _a.route.title) != null ? _b : ""} \xB7 ${topic.title}`, stage: topic.stage });
   }
   return out;
 }
@@ -5577,8 +6175,8 @@ var ChatPanel = class extends import_obsidian9.Component {
     void threads.ensureLoaded().then(() => {
       if (this.alive) this.renderTurns();
     });
-    void ((_a = this.opts.origin) == null ? void 0 : _a.then((text) => {
-      this.originText = text;
+    void ((_a = this.opts.origin) == null ? void 0 : _a.then((text2) => {
+      this.originText = text2;
       if (this.alive) this.renderMeta(threads.get(threadId));
     }));
   }
@@ -5721,10 +6319,10 @@ var ChatPanel = class extends import_obsidian9.Component {
     if (turn.status === "error") {
       actions.push({ label: t("ai.action.retry"), icon: "rotate-ccw", onClick: () => this.run(() => this.opts.retry(turn.id)) });
     }
-    const text = displayContent(turn.content);
-    if (text.trim()) {
+    const text2 = displayContent(turn.content);
+    if (text2.trim()) {
       if (turn.status === "done") actions.push(...(_d = (_c = (_b = this.opts).turnActions) == null ? void 0 : _c.call(_b, turn)) != null ? _d : []);
-      actions.push({ label: t("chat.action.copy"), icon: "copy", onClick: () => this.copy(text) });
+      actions.push({ label: t("chat.action.copy"), icon: "copy", onClick: () => this.copy(text2) });
     }
     let error;
     if (turn.status === "error") {
@@ -5734,9 +6332,9 @@ var ChatPanel = class extends import_obsidian9.Component {
     } else if (turn.stop === "max_tokens") {
       error = t("chat.truncated");
     }
-    const el2 = bubble({ role: "assistant", text, render: render5, actions, error });
+    const el2 = bubble({ role: "assistant", text: text2, render: render5, actions, error });
     el2.toggleClass("is-muted-error", turn.status === "aborted");
-    if (!text.trim()) el2.addClass("is-empty");
+    if (!text2.trim()) el2.addClass("is-empty");
     this.grammarChipRow(el2, turn);
     return this.withHeader(el2, turn);
   }
@@ -5780,8 +6378,8 @@ var ChatPanel = class extends import_obsidian9.Component {
   paint() {
     const body = this.streamBody;
     if (!body) return;
-    const text = displayContent(this.streamText);
-    if (!text) {
+    const text2 = displayContent(this.streamText);
+    if (!text2) {
       body.setText(t("ai.bubble.streaming"));
       body.addClass("vt-chat-waiting");
       return;
@@ -5791,7 +6389,7 @@ var ChatPanel = class extends import_obsidian9.Component {
     if (this.streamScope) this.removeChild(this.streamScope);
     const scope = this.streamScope = this.addChild(new import_obsidian9.Component());
     const tmp = createDiv();
-    void import_obsidian9.MarkdownRenderer.render(this.opts.app, text, tmp, this.opts.sourcePath, scope).then(() => {
+    void import_obsidian9.MarkdownRenderer.render(this.opts.app, text2, tmp, this.opts.sourcePath, scope).then(() => {
       if (seq !== this.paintSeq || this.streamBody !== body) return;
       body.replaceChildren(...Array.from(tmp.childNodes));
     });
@@ -5816,11 +6414,11 @@ var ChatPanel = class extends import_obsidian9.Component {
     input.setAttr("enterkeyhint", "send");
     input.placeholder = this.opts.placeholder;
     input.disabled = offline;
-    const key6 = this.opts.threadId;
-    input.value = (_a = this.opts.state.drafts.get(key6)) != null ? _a : "";
+    const key7 = this.opts.threadId;
+    input.value = (_a = this.opts.state.drafts.get(key7)) != null ? _a : "";
     autoGrow(input);
     input.addEventListener("input", () => {
-      this.opts.state.drafts.set(key6, input.value);
+      this.opts.state.drafts.set(key7, input.value);
       autoGrow(input);
     });
     input.addEventListener("keydown", (e) => {
@@ -5828,7 +6426,7 @@ var ChatPanel = class extends import_obsidian9.Component {
       e.preventDefault();
       if (!this.busy) this.submit(this.opts.customTaskId, input.value);
     });
-    input.addEventListener("focus", () => this.opts.state.focused = key6);
+    input.addEventListener("focus", () => this.opts.state.focused = key7);
     input.addEventListener("blur", () => {
       if (input.isConnected) this.opts.state.focused = null;
     });
@@ -5838,7 +6436,7 @@ var ChatPanel = class extends import_obsidian9.Component {
       if (this.busy) this.opts.threads.stop(this.opts.threadId);
       else this.submit(this.opts.customTaskId, input.value);
     });
-    if (this.opts.state.focused === key6 && !offline) {
+    if (this.opts.state.focused === key7 && !offline) {
       input.focus();
       input.setSelectionRange(input.value.length, input.value.length);
     }
@@ -5861,8 +6459,8 @@ var ChatPanel = class extends import_obsidian9.Component {
       question: ""
     }));
     for (const b of buttons2) {
-      const text = "key" in b.label ? t(b.label.key) : b.label.text;
-      const btn = quick.createEl("button", { cls: "vt-chip", text });
+      const text2 = "key" in b.label ? t(b.label.key) : b.label.text;
+      const btn = quick.createEl("button", { cls: "vt-chip", text: text2 });
       btn.disabled = this.offline;
       btn.addEventListener("click", () => this.submit(b.taskId, b.question, true));
       this.quickBtns.push(btn);
@@ -5895,9 +6493,9 @@ var ChatPanel = class extends import_obsidian9.Component {
     btn.toggleClass("is-stop", busy);
   }
   // `fromButton`: a host-defined button's question; the composer draft stays.
-  submit(taskId, text, fromButton = false) {
+  submit(taskId, text2, fromButton = false) {
     var _a;
-    const question = text.trim();
+    const question = text2.trim();
     if (taskId === this.opts.customTaskId && !question) return;
     if (this.busy) return;
     const selection2 = selectionToAttach(this.opts.attachSelection, (_a = this.opts.selection.get()) == null ? void 0 : _a.text);
@@ -5916,8 +6514,8 @@ var ChatPanel = class extends import_obsidian9.Component {
       new import_obsidian9.Notice(e instanceof Error ? e.message : String(e));
     });
   }
-  copy(text) {
-    void navigator.clipboard.writeText(text).then(
+  copy(text2) {
+    void navigator.clipboard.writeText(text2).then(
       () => new import_obsidian9.Notice(t("chat.copied")),
       (e) => console.error("Vocab Tracker: copy failed", e)
     );
@@ -5984,11 +6582,11 @@ var PREVIEW_ERROR_TTL_MS = 3e4;
 var cache = /* @__PURE__ */ new Map();
 function loadPreviewDictionary(dict, word, onSettled) {
   var _a;
-  const key6 = word.toLowerCase();
-  const hit = cache.get(key6);
+  const key7 = word.toLowerCase();
+  const hit = cache.get(key7);
   if (hit && !(hit.status === "error" && Date.now() - ((_a = hit.failedAt) != null ? _a : 0) > PREVIEW_ERROR_TTL_MS)) return hit;
   const entry = { status: "loading" };
-  cache.set(key6, entry);
+  cache.set(key7, entry);
   dict.fetchDictionary(word).then((data) => {
     entry.status = "ready";
     entry.data = data;
@@ -6146,7 +6744,7 @@ function initialLiked(entry, signals) {
 }
 
 // src/ui/word/likeAction.ts
-function unlikeEntry(plugin, entry, ms9) {
+function unlikeEntry(plugin, entry, ms10) {
   const knownTags = plugin.wordlists.index.tags;
   if (hasExamTag(entry, knownTags)) {
     void plugin.store.setLiked(entry, false);
@@ -6156,7 +6754,7 @@ function unlikeEntry(plugin, entry, ms9) {
   const word = entry.word;
   const source = entry.source;
   runUndoable({
-    ms: ms9,
+    ms: ms10,
     message: t("undo.deletedWord", { word }),
     // Soft-delete only — never plugin.deleteEntry(), which would also
     // unhighlight the note immediately. The ==mark== (and the word page)
@@ -6214,8 +6812,8 @@ function definitionClamp(scrollHeight, lineHeightPx) {
 }
 
 // src/ui/word/rowModel.ts
-async function commitEntryField(store, entry, key6, value) {
-  entry[key6] = value;
+async function commitEntryField(store, entry, key7, value) {
+  entry[key7] = value;
   if (!entry.liked) await store.setLiked(entry, true);
   else await store.touch(entry);
 }
@@ -6357,17 +6955,17 @@ function renderVocabRow(plugin, container, entry, initialState2, setState, refre
       renderFooter(body, plugin, entry, opts, scope, tab, () => redraw(), sheet ? like : void 0);
       return rowEl;
     }
-    const commitField = async (key6, value) => {
-      await commitEntryField(plugin.store, entry, key6, value);
+    const commitField = async (key7, value) => {
+      await commitEntryField(plugin.store, entry, key7, value);
       redraw();
     };
-    const mkField = (label, key6, fieldOpts = {}) => {
+    const mkField = (label, key7, fieldOpts = {}) => {
       var _a2;
-      const value = (_a2 = entry[key6]) != null ? _a2 : "";
+      const value = (_a2 = entry[key7]) != null ? _a2 : "";
       const wrap = body.createEl("div", { cls: "vt-field" });
       if (value) wrap.addClass("is-filled");
-      if (sheet && value && !editingFields.has(key6)) {
-        const expanded = expandedFields.has(key6);
+      if (sheet && value && !editingFields.has(key7)) {
+        const expanded = expandedFields.has(key7);
         const box = wrap.createDiv({ cls: "vt-field-clamp", text: value });
         box.toggleClass("is-expanded", expanded);
         const measure2 = () => {
@@ -6383,10 +6981,10 @@ function renderVocabRow(plugin, container, entry, initialState2, setState, refre
         box.onclick = (e) => {
           e.stopPropagation();
           if (!expanded && box.hasClass("is-truncated")) {
-            expandedFields.add(key6);
+            expandedFields.add(key7);
           } else if (!opts.preview) {
-            editingFields.add(key6);
-            focusField = key6;
+            editingFields.add(key7);
+            focusField = key7;
           } else {
             return;
           }
@@ -6403,7 +7001,7 @@ function renderVocabRow(plugin, container, entry, initialState2, setState, refre
         inp.placeholder = t("row.field.placeholder", { label: label.toLowerCase() });
         inp.onclick = (e) => e.stopPropagation();
         autoGrowTextarea(inp);
-        if (focusField === key6) {
+        if (focusField === key7) {
           focusField = null;
           requestAnimationFrame(() => inp.focus());
         }
@@ -6411,9 +7009,9 @@ function renderVocabRow(plugin, container, entry, initialState2, setState, refre
           inp.disabled = true;
         } else {
           inp.addEventListener("input", () => autoGrowTextarea(inp));
-          inp.onchange = () => commitField(key6, inp.value);
+          inp.onchange = () => commitField(key7, inp.value);
           inp.onblur = () => {
-            if (editingFields.delete(key6)) redraw();
+            if (editingFields.delete(key7)) redraw();
           };
         }
       } else {
@@ -6423,7 +7021,7 @@ function renderVocabRow(plugin, container, entry, initialState2, setState, refre
         inp.placeholder = t("row.field.placeholder", { label: label.toLowerCase() });
         inp.onclick = (e) => e.stopPropagation();
         if (opts.preview) inp.disabled = true;
-        else inp.onchange = () => commitField(key6, inp.value);
+        else inp.onchange = () => commitField(key7, inp.value);
       }
     };
     const loadingSheet = sheet && ((_d = opts.preview) == null ? void 0 : _d.status) === "loading";
@@ -6568,12 +7166,12 @@ function normalizeForm(s2) {
   return s2.toLowerCase().replace(/[-\s]/g, "");
 }
 function matchMorpheme(list2, type, form) {
-  const key6 = normalizeForm(form);
+  const key7 = normalizeForm(form);
   return list2.find((m2) => {
     if (m2.deletedAt || m2.mergedInto) return false;
     if (m2.type !== type) return false;
-    if (normalizeForm(m2.form) === key6) return true;
-    return m2.variants.some((v5) => normalizeForm(v5) === key6);
+    if (normalizeForm(m2.form) === key7) return true;
+    return m2.variants.some((v5) => normalizeForm(v5) === key7);
   });
 }
 function resolveMorphemeId(list2, id2) {
@@ -6590,8 +7188,8 @@ function resolveMorphemeId(list2, id2) {
   return current;
 }
 var INFLECTIONS = /* @__PURE__ */ new Set(["s", "es", "ed", "d", "ing", "er", "est", "'s"]);
-function isInflection(text) {
-  return INFLECTIONS.has(text.trim().toLowerCase());
+function isInflection(text2) {
+  return INFLECTIONS.has(text2.trim().toLowerCase());
 }
 function morphemeOrigin(id2) {
   return `dna:${id2}`;
@@ -6620,8 +7218,8 @@ function stampMs2(s2) {
 }
 function firstMs(...values) {
   for (const v5 of values) {
-    const ms9 = stampMs2(v5);
-    if (!Number.isNaN(ms9)) return ms9;
+    const ms10 = stampMs2(v5);
+    if (!Number.isNaN(ms10)) return ms10;
   }
   return 0;
 }
@@ -6692,12 +7290,12 @@ function renderGroupedVocabList(plugin, container, rows, collapsedGroups, expand
   const groups = groupEntries(rows, (_a = groupOpts.order) != null ? _a : "title", (g) => groupTitle(g, learn, false));
   const pendingTitles = [];
   for (const group of groups) {
-    const { key: key6 } = group;
-    const isCollapsed = collapsedGroups.has(key6);
+    const { key: key7 } = group;
+    const isCollapsed = collapsedGroups.has(key7);
     const known2 = group.kind !== "family" || !!learn.family(group.familyId);
     const title = groupTitle(group, learn, known2);
     const heading = container.createEl("div", { cls: "vt-group-heading" });
-    heading.setAttr("data-group-key", key6);
+    heading.setAttr("data-group-key", key7);
     const arrow = heading.createEl("span", { cls: "vt-group-arrow" });
     (0, import_obsidian11.setIcon)(arrow, isCollapsed ? "chevron-up" : "chevron-down");
     const titleEl = heading.createEl("span", { text: title, cls: "vt-group-title", attr: { "aria-label": title } });
@@ -6723,8 +7321,8 @@ function renderGroupedVocabList(plugin, container, rows, collapsedGroups, expand
     heading.createEl("span", { cls: "vt-group-spacer" });
     heading.createEl("span", { text: String(group.entries.length), cls: "vt-group-count" });
     heading.onclick = () => {
-      if (isCollapsed) collapsedGroups.delete(key6);
-      else collapsedGroups.add(key6);
+      if (isCollapsed) collapsedGroups.delete(key7);
+      else collapsedGroups.add(key7);
       refresh();
     };
     if (isCollapsed) continue;
@@ -6925,8 +7523,8 @@ var TRAILING_RE = /(?:^|\s)\^([A-Za-z0-9-]+)[ \t]*\r?$/;
 function lines(markdown) {
   return markdown.split("\n");
 }
-function trailingBlockId(text) {
-  const last2 = text.replace(/\s+$/, "");
+function trailingBlockId(text2) {
+  const last2 = text2.replace(/\s+$/, "");
   const m2 = TRAILING_RE.exec(last2);
   return m2 ? m2[1] : null;
 }
@@ -6979,8 +7577,8 @@ function utf8Bytes(s2) {
   }
   return out;
 }
-function sha1(text) {
-  const bytes = utf8Bytes(text);
+function sha1(text2) {
+  const bytes = utf8Bytes(text2);
   const bitLen = bytes.length * 8;
   bytes.push(128);
   while (bytes.length % 64 !== 56) bytes.push(0);
@@ -7038,11 +7636,11 @@ function sha1(text) {
   }
   return [h0, h1, h2, h3, h4].map((h) => (h >>> 0).toString(16).padStart(8, "0")).join("");
 }
-function normalizeParagraph(text) {
-  return text.replace(/\r\n?/g, "\n").replace(/(^|\s)\^[A-Za-z0-9-]+\s*$/, "").replace(/==([^=\n]+)==/g, "$1").normalize("NFC").replace(/\s+/g, " ").trim();
+function normalizeParagraph(text2) {
+  return text2.replace(/\r\n?/g, "\n").replace(/(^|\s)\^[A-Za-z0-9-]+\s*$/, "").replace(/==([^=\n]+)==/g, "$1").normalize("NFC").replace(/\s+/g, " ").trim();
 }
-function paragraphHash(text) {
-  return sha1(normalizeParagraph(text)).slice(0, PARAGRAPH_HASH_LENGTH);
+function paragraphHash(text2) {
+  return sha1(normalizeParagraph(text2)).slice(0, PARAGRAPH_HASH_LENGTH);
 }
 
 // src/services/anchors/sections.ts
@@ -7221,9 +7819,9 @@ function shiftedRange(content, ref, want, sections) {
   for (let d = 1; d < lines4.length; d++) {
     for (const start4 of [ref.lineStart - d, ref.lineStart + d]) {
       if (start4 < 0 || start4 + span >= lines4.length || !lines4[start4].trim()) continue;
-      const text = lines4.slice(start4, start4 + span + 1).join("\n");
-      if (normalizeParagraph(text) !== want) continue;
-      return { type: (_b = (_a = sectionAt(sections, start4 + span)) == null ? void 0 : _a.type) != null ? _b : "paragraph", lineStart: start4, lineEnd: start4 + span, text };
+      const text2 = lines4.slice(start4, start4 + span + 1).join("\n");
+      if (normalizeParagraph(text2) !== want) continue;
+      return { type: (_b = (_a = sectionAt(sections, start4 + span)) == null ? void 0 : _a.type) != null ? _b : "paragraph", lineStart: start4, lineEnd: start4 + span, text: text2 };
     }
   }
   return null;
@@ -7472,7 +8070,7 @@ function shortDate2(iso) {
 
 // src/ui/sidebar/ParagraphThreadList.ts
 function rowMeta(row) {
-  const parts = row.labels.map((key6) => t(key6));
+  const parts = row.labels.map((key7) => t(key7));
   parts.push(t("paragraph.list.count", { n: row.count }));
   const date = shortDate2(row.lastAt);
   if (date) parts.push(date);
@@ -7708,11 +8306,11 @@ var import_obsidian15 = require("obsidian");
 
 // src/core/text/tokens.ts
 var CJK_RE = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/g;
-function estimateTokens(text) {
+function estimateTokens(text2) {
   var _a, _b;
-  if (!text) return 0;
-  const cjk = (_b = (_a = text.match(CJK_RE)) == null ? void 0 : _a.length) != null ? _b : 0;
-  const rest = text.length - cjk;
+  if (!text2) return 0;
+  const cjk = (_b = (_a = text2.match(CJK_RE)) == null ? void 0 : _a.length) != null ? _b : 0;
+  const rest = text2.length - cjk;
   return cjk + Math.ceil(rest / 4);
 }
 
@@ -7885,34 +8483,34 @@ function needsBlockIdNotice(s2, sectionText2) {
 // src/ui/sidebar/routes.ts
 var LIST_ROUTE = { name: "list" };
 var REBINDING_BODY_CLS = "vt-rebinding";
-function routeKey(route) {
-  switch (route.name) {
+function routeKey(route2) {
+  switch (route2.name) {
     case "list":
       return "list";
     case "paragraph":
-      return `paragraph:${route.threadId}`;
+      return `paragraph:${route2.threadId}`;
     case "paragraph-draft":
-      return `draft:${route.section.path}:${route.section.lineStart}`;
+      return `draft:${route2.section.path}:${route2.section.lineStart}`;
   }
 }
 function sameRoute(a2, b) {
   return routeKey(a2) === routeKey(b);
 }
-function routePath(route, threadPath) {
-  switch (route.name) {
+function routePath(route2, threadPath) {
+  switch (route2.name) {
     case "list":
       return null;
     case "paragraph":
-      return threadPath(route.threadId);
+      return threadPath(route2.threadId);
     case "paragraph-draft":
-      return route.section.path;
+      return route2.section.path;
   }
 }
-function routeForActiveNote(route, activePath, threadPath) {
-  if (route.name === "list" || activePath === null) return route;
-  const path = routePath(route, threadPath);
-  if (path === null) return route.name === "paragraph-draft" ? LIST_ROUTE : route;
-  return path === activePath ? route : LIST_ROUTE;
+function routeForActiveNote(route2, activePath, threadPath) {
+  if (route2.name === "list" || activePath === null) return route2;
+  const path = routePath(route2, threadPath);
+  if (path === null) return route2.name === "paragraph-draft" ? LIST_ROUTE : route2;
+  return path === activePath ? route2 : LIST_ROUTE;
 }
 var SidebarRouter = class {
   constructor() {
@@ -7925,9 +8523,9 @@ var SidebarRouter = class {
     return this.route.name !== "list";
   }
   // Returns false when already there (nothing to redraw).
-  go(route) {
-    if (sameRoute(route, this.route)) return false;
-    this.route = route;
+  go(route2) {
+    if (sameRoute(route2, this.route)) return false;
+    this.route = route2;
     return true;
   }
   back() {
@@ -7946,9 +8544,9 @@ var SidebarRouter = class {
 
 // src/ui/sidebar/ParagraphThreadPane.ts
 var ParagraphThreadPane = class extends import_obsidian15.Component {
-  constructor(parent, route, host, chatState, nav) {
+  constructor(parent, route2, host, chatState, nav) {
     super();
-    this.route = route;
+    this.route = route2;
     this.host = host;
     this.chatState = chatState;
     this.nav = nav;
@@ -8088,9 +8686,9 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   renderChat(el2) {
     var _a, _b;
     const { app, threads, ai, selection: selection2, manifest } = this.host;
-    const route = this.route;
-    const threadId = route.name === "paragraph" ? route.threadId : this.key;
-    const sourcePath = route.name === "paragraph-draft" ? route.section.path : (_b = (_a = this.anchor()) == null ? void 0 : _a.path) != null ? _b : "";
+    const route2 = this.route;
+    const threadId = route2.name === "paragraph" ? route2.threadId : this.key;
+    const sourcePath = route2.name === "paragraph-draft" ? route2.section.path : (_b = (_a = this.anchor()) == null ? void 0 : _a.path) != null ? _b : "";
     this.addChild(
       new ChatPanel(el2, {
         app,
@@ -8103,7 +8701,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
         sourcePath,
         placeholder: t("paragraph.pane.placeholder"),
         state: this.chatState,
-        send: (req) => friendlyErrors(route.name === "paragraph-draft" ? this.sendDraft(route.section, req) : this.sendThread(threadId, req)),
+        send: (req) => friendlyErrors(route2.name === "paragraph-draft" ? this.sendDraft(route2.section, req) : this.sendThread(threadId, req)),
         retry: (turnId) => friendlyErrors(threads.retryParagraph(threadId, turnId)),
         onOpenSettings: () => openPluginSettings(app, manifest.id),
         onGrammarTopic: this.host.grammarPages ? (topicId) => {
@@ -8152,17 +8750,17 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   async refreshStatus() {
     void this.refreshAiNote();
     const seq = ++this.seq;
-    const route = this.route;
-    if (route.name === "paragraph-draft") {
-      const content = await this.readNote(route.section.path);
+    const route2 = this.route;
+    if (route2.name === "paragraph-draft") {
+      const content = await this.readNote(route2.section.path);
       if (!this.alive || seq !== this.seq || content === null) return;
-      const n = paragraphNumberAt(splitParagraphSpans(content), route.section.lineStart);
+      const n = paragraphNumberAt(splitParagraphSpans(content), route2.section.lineStart);
       this.titleEl.setText(t("paragraph.pane.title", { n }));
       return;
     }
     let where = null;
     try {
-      where = await this.host.threads.paragraphStatus(route.threadId);
+      where = await this.host.threads.paragraphStatus(route2.threadId);
     } catch (e) {
       console.error("Vocab Tracker: couldn't resolve a paragraph anchor", e);
     }
@@ -8189,7 +8787,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
     this.notesEl.appendChild(note);
     const bar2 = this.notesEl.createDiv({ cls: "vt-plist-actions" });
     const rebind = bar2.createEl("button", { cls: "vt-plist-action", text: t("paragraph.action.rebind") });
-    const id2 = route.threadId;
+    const id2 = route2.threadId;
     rebind.addEventListener("click", () => this.nav.rebind(id2));
     confirmButton(bar2, t("paragraph.action.delete"), t("paragraph.action.confirmDelete"), () => {
       void this.host.threads.deleteThread(id2).then(() => new import_obsidian15.Notice(t("paragraph.deleted")));
@@ -8440,21 +9038,6 @@ function topicStatuses(topics, attempts, progressOf, now2) {
   for (const t2 of topics) out.set(t2.id, topicStatus(t2, (_a = byTopic.get(t2.id)) != null ? _a : [], progressOf(t2.id), now2));
   return out;
 }
-function bySequence(a2, b) {
-  return a2.stage - b.stage || a2.order - b.order;
-}
-function recommendNext(topics, statusOf2, level) {
-  const start4 = startDifficulty(level);
-  const sorted = [...topics].sort(bySequence);
-  const byId = new Map(sorted.map((t2) => [t2.id, t2]));
-  const prereqOk = (t2) => t2.prerequisites.every((id2) => {
-    const p = byId.get(id2);
-    return !p || p.difficulty < start4 || statusOf2(id2) !== "new";
-  });
-  const next = sorted.find((t2) => t2.difficulty >= start4 && statusOf2(t2.id) !== "mastered" && prereqOk(t2));
-  if (next) return next;
-  return sorted.find((t2) => statusOf2(t2.id) === "learning");
-}
 function dueTopics(topics, progressOf, now2) {
   var _a;
   const due = [];
@@ -8477,7 +9060,21 @@ function parseGrammarFilter(v5) {
   if (Array.isArray(o.topics)) {
     for (const t2 of o.topics) if (typeof t2 === "string" && t2 && !topics.includes(t2)) topics.push(t2);
   }
-  return { stages, topics };
+  const f = { stages, topics };
+  if (typeof o.goal === "string" && o.goal) f.goal = o.goal;
+  const rawRoutes = Array.isArray(o.routes) ? o.routes : typeof o.route === "string" ? [o.route] : [];
+  const routes = [];
+  for (const id2 of rawRoutes) if (typeof id2 === "string" && routeById(id2) && !routes.includes(id2)) routes.push(id2);
+  if (!routes.length) return f;
+  f.routes = routes;
+  const rawSteps = Array.isArray(o.steps) ? o.steps : typeof o.step === "number" && Number.isInteger(o.step) && typeof o.route === "string" ? [`${o.route}/${o.step + 1}`] : [];
+  const steps = [];
+  for (const id2 of rawSteps) {
+    const w2 = typeof id2 === "string" ? stageById(id2) : void 0;
+    if (w2 && routes.includes(w2.route.id) && !steps.includes(w2.stage.id)) steps.push(w2.stage.id);
+  }
+  if (steps.length) f.steps = steps;
+  return f;
 }
 function stageOfDifficulty(difficulty) {
   return difficulty <= 3 ? 1 : difficulty <= 6 ? 2 : 3;
@@ -8485,216 +9082,143 @@ function stageOfDifficulty(difficulty) {
 function startStage(level) {
   return stageOfDifficulty(startDifficulty(level));
 }
+function routeScope(f) {
+  var _a;
+  const out = [];
+  const add4 = (id2) => {
+    if (!out.includes(id2)) out.push(id2);
+  };
+  for (const rid of (_a = f.routes) != null ? _a : []) {
+    const r = routeById(rid);
+    if (!r) continue;
+    const picked2 = r.stages.filter((s2) => {
+      var _a2;
+      return (_a2 = f.steps) == null ? void 0 : _a2.includes(s2.id);
+    });
+    if (picked2.length) for (const s2 of picked2) stageTopics(s2).forEach((t2) => add4(t2.id));
+    else routeTopicIds(r).forEach(add4);
+  }
+  return out;
+}
 function topicsInFilter(f, level) {
+  const want = new Set(f.topics);
+  const scope = routeScope(f);
+  if (scope.length) {
+    const named2 = scope.filter((id2) => want.has(id2));
+    return named2.length ? named2 : scope;
+  }
+  if (!f.stages.length && f.topics.length) {
+    const named2 = GRAMMAR_TOPICS.filter((t2) => want.has(t2.id));
+    if (named2.length) return named2.map((t2) => t2.id);
+  }
   const stages = f.stages.length ? f.stages : [startStage(level)];
   const inStages = GRAMMAR_TOPICS.filter((t2) => stages.includes(t2.stage));
   if (f.topics.length) {
-    const want = new Set(f.topics);
     const named2 = inStages.filter((t2) => want.has(t2.id));
     if (named2.length) return named2.map((t2) => t2.id);
   }
   return inStages.map((t2) => t2.id);
 }
 
-// src/core/model/srs.ts
-var SrsState = { New: 0, Learning: 1, Review: 2, Relearning: 3 };
-var Rating = { Again: 1, Hard: 2, Good: 3, Easy: 4 };
-var RATINGS = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
-var CARD_MODES = ["en-zh", "zh-en", "cloze", "listen"];
-var DEFAULT_SRS_SETTINGS = { retention: 0.9, dailyNew: 20 };
-function resolveSrsSettings(partial) {
-  const retention = Number(partial == null ? void 0 : partial.retention);
-  const dailyNew = Number(partial == null ? void 0 : partial.dailyNew);
-  return {
-    retention: Number.isFinite(retention) && retention > 0 ? Math.min(0.99, Math.max(0.7, retention)) : DEFAULT_SRS_SETTINGS.retention,
-    dailyNew: Number.isFinite(dailyNew) && dailyNew >= 0 ? Math.floor(dailyNew) : DEFAULT_SRS_SETTINGS.dailyNew
-  };
-}
-
-// src/ui/blocks/params.ts
-function parseBlockParams(source) {
-  const out = {};
-  for (const raw of source.split(/\r?\n/)) {
-    const line2 = raw.trim();
-    if (!line2 || line2.startsWith("#") || line2.startsWith("//")) continue;
-    const i = line2.indexOf(":");
-    if (i <= 0) continue;
-    const key6 = line2.slice(0, i).trim().toLowerCase();
-    const value = line2.slice(i + 1).trim();
-    if (key6) out[key6] = value;
-  }
-  return out;
-}
-var MODE_ALIASES = {
-  "en-zh": "en-zh",
-  "en\u2192zh": "en-zh",
-  "\u82F1\u2192\u4E2D": "en-zh",
-  "zh-en": "zh-en",
-  "zh\u2192en": "zh-en",
-  "\u4E2D\u2192\u82F1": "zh-en",
-  cloze: "cloze",
-  "\u4F8B\u53E5\u586B\u7A7A": "cloze",
-  listen: "listen",
-  "\u807D\u97F3\u62FC\u5B57": "listen"
-};
-function parseFlashcardParams(source) {
-  var _a, _b, _c;
-  const p = parseBlockParams(source);
-  const mode = (_b = MODE_ALIASES[((_a = p.mode) != null ? _a : "").toLowerCase()]) != null ? _b : CARD_MODES[0];
-  const out = { mode };
-  const src = ((_c = p.source) != null ? _c : "").replace(/^["']|["']$/g, "").replace(/^\/+/, "");
-  if (src) out.source = src;
-  const limit = Number(p.limit);
-  if (p.limit !== void 0 && Number.isInteger(limit) && limit > 0) out.limit = limit;
-  const unquote3 = (s2) => (s2 != null ? s2 : "").replace(/^["']|["']$/g, "").trim();
-  const id2 = unquote3(p.id);
-  const word = unquote3(p.word);
-  if (id2) out.id = id2;
-  else if (word) out.word = word;
-  return out;
-}
-
-// src/ui/blocks/grammarMapModel.ts
-var STAGES2 = [1, 2, 3];
-function stageOfDifficulty2(difficulty) {
-  return difficulty >= 7 ? 3 : difficulty >= 4 ? 2 : 1;
-}
-function defaultStage(level) {
-  return stageOfDifficulty2(startDifficulty(level));
-}
-function parseMapParams(source) {
-  var _a, _b;
-  const raw = ((_a = parseBlockParams(source).stage) != null ? _a : "").trim().toLowerCase();
-  if (!raw) return {};
-  const byName = {
-    \u57FA\u790E: 1,
-    basic: 1,
-    \u4E2D\u7D1A: 2,
-    intermediate: 2,
-    \u9032\u968E: 3,
-    advanced: 3
-  };
-  const n = (_b = byName[raw]) != null ? _b : Number(raw);
-  return n === 1 || n === 2 || n === 3 ? { stage: n } : {};
-}
-function statusLabel(status) {
-  return t(`grammar.map.status.${status}`);
-}
-function objectivesReached(topic, attempts) {
-  const stats = objectiveStats(topic, attempts);
-  return { reached: stats.filter((s2) => isMastered([s2])).length, total: stats.length };
-}
-function mapRows(stage, topics, statusOf2, attempts) {
-  return topics.filter((t2) => t2.stage === stage).sort((a2, b) => a2.order - b.order).map((topic) => {
-    const status = statusOf2(topic.id);
-    let statusText = statusLabel(status);
-    if (status === "learning") {
-      const { reached, total: total2 } = objectivesReached(topic, attempts);
-      statusText = `${statusText} ${reached}/${total2}`;
-    }
-    const lockedBy = status === "new" ? topic.prerequisites.map((id2) => topicById(id2)).filter((p) => !!p && statusOf2(p.id) === "new") : [];
-    return { topic, status, statusText, lockedBy };
-  });
-}
-function lockedTooltip(lockedBy) {
-  return t("grammar.map.locked", { list: joinWords(lockedBy.map((x3) => x3.title)) });
-}
-
-// src/ui/blocks/practice/filterBarModel.ts
-function selectedIds(value, groupId) {
-  var _a;
-  return (_a = value[groupId]) != null ? _a : [];
-}
-function toggleOption(value, group, optionId) {
-  const cur = selectedIds(value, group.id);
-  let next;
-  if (group.multi) next = cur.includes(optionId) ? cur.filter((x3) => x3 !== optionId) : [...cur, optionId];
-  else next = cur.includes(optionId) ? [] : [optionId];
-  const out = { ...value };
-  if (next.length > 0) out[group.id] = next;
-  else delete out[group.id];
-  return out;
-}
-function selectedLabels(value, group) {
-  const sel = selectedIds(value, group.id);
-  return group.options.filter((o) => sel.includes(o.id)).map((o) => o.label);
-}
-function parseFilterValue(raw) {
-  const out = {};
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
-  for (const [k, v5] of Object.entries(raw)) {
-    if (!Array.isArray(v5)) continue;
-    const ids = v5.filter((x3) => typeof x3 === "string" && x3 !== "");
-    if (ids.length > 0) out[k] = [...new Set(ids)];
-  }
-  return out;
-}
-function pruneValue(value, groups) {
-  const out = {};
-  for (const g of groups) {
-    const ok = new Set(g.options.map((o) => o.id));
-    const kept = selectedIds(value, g.id).filter((id2) => ok.has(id2));
-    if (kept.length > 0) out[g.id] = g.multi ? kept : kept.slice(0, 1);
-  }
-  return out;
-}
-function sameFilter(a2, b) {
-  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
-  return norm(a2) === norm(b);
+// src/ui/grammar/labels.ts
+function errorTagLabel(tag) {
+  return t(`grammar.errorTag.${tag}`);
 }
 
 // src/ui/blocks/practice/grammarTabModel.ts
 var SIGHTING_DAYS = 7;
 var REFILL_THRESHOLD = 4;
 function filterToValue(f) {
+  var _a, _b, _c;
   const v5 = {};
-  if (f.stages.length > 0) v5.stage = f.stages.map(String);
+  if ((_a = f.routes) == null ? void 0 : _a.length) v5.route = [...f.routes];
+  if (((_b = f.routes) == null ? void 0 : _b.length) && ((_c = f.steps) == null ? void 0 : _c.length)) v5.step = [...f.steps];
   if (f.topics.length > 0) v5.topic = [...f.topics];
   return v5;
 }
 function valueToFilter(v5, level) {
-  var _a, _b;
-  const stages = ((_a = v5.stage) != null ? _a : []).map(Number).filter((n) => n === 1 || n === 2 || n === 3);
-  const f = parseGrammarFilter({ stages, topics: (_b = v5.topic) != null ? _b : [] });
-  const shown = new Set(shownStages(f, level));
-  f.topics = f.topics.filter((id2) => {
-    const t2 = topicById(id2);
-    return !!t2 && shown.has(t2.stage);
-  });
+  var _a, _b, _c;
+  void level;
+  const f = parseGrammarFilter({ stages: [], topics: (_a = v5.topic) != null ? _a : [], routes: (_b = v5.route) != null ? _b : [], steps: (_c = v5.step) != null ? _c : [] });
+  const scope = routeScope(f);
+  if (scope.length) {
+    const ok = new Set(scope);
+    f.topics = f.topics.filter((id2) => ok.has(id2));
+  } else f.topics = f.topics.filter((id2) => !!topicById(id2));
   return f;
 }
-function shownStages(f, level) {
-  return f.stages.length > 0 ? f.stages : [defaultStage(level)];
+function shownTopics(f) {
+  const scope = routeScope(f);
+  return scope.length ? scope.map((id2) => topicById(id2)).filter((t2) => !!t2) : [...GRAMMAR_TOPICS];
+}
+function stepLabel(stageId, withRoute) {
+  const w2 = stageById(stageId);
+  if (!w2) return stageId;
+  const s2 = `${stageMark(w2.index)} ${w2.stage.title}`;
+  return withRoute ? `${w2.route.title} ${s2}` : s2;
 }
 function grammarGroups(f, level) {
-  const stages = new Set(shownStages(f, level));
-  return [
+  var _a;
+  void level;
+  const groups = [
     {
-      id: "stage",
-      label: t("practice.grammar.stage"),
-      multi: false,
-      options: STAGES2.map((s2) => ({ id: String(s2), label: stageLabel(s2) }))
-    },
-    {
-      id: "topic",
-      label: t("practice.grammar.topic"),
+      id: "route",
+      label: t("practice.grammar.route"),
       multi: true,
-      options: GRAMMAR_TOPICS.filter((t2) => stages.has(t2.stage)).map((t2) => ({ id: t2.id, label: t2.title }))
+      options: ROUTES.map((r) => ({ id: r.id, label: r.title }))
     }
   ];
+  const chosen = ((_a = f.routes) != null ? _a : []).map((id2) => routeById(id2)).filter((r) => !!r);
+  if (chosen.length) {
+    const many = chosen.length > 1;
+    groups.push({
+      id: "step",
+      label: t("practice.grammar.step"),
+      multi: true,
+      options: chosen.flatMap((r) => r.stages.map((s2) => ({ id: s2.id, label: stepLabel(s2.id, many) })))
+    });
+  }
+  groups.push({
+    id: "topic",
+    label: t("practice.grammar.topic"),
+    multi: true,
+    options: shownTopics(f).map((t2) => ({ id: t2.id, label: t2.title }))
+  });
+  return groups;
 }
+var SUMMARY_TOPICS_MAX = 3;
+var listOf = (labels) => labels.length > SUMMARY_TOPICS_MAX ? t("practice.grammar.topicsMore", { list: joinWords(labels.slice(0, SUMMARY_TOPICS_MAX)), n: labels.length }) : joinWords(labels);
 function grammarSummary(f, level) {
-  const groups = grammarGroups(f, level);
-  const v5 = filterToValue(f);
-  const stage = groups[0];
-  const stageText = f.stages.length > 0 ? joinWords(selectedLabels(v5, stage)) : stageLabel(defaultStage(level));
-  const topics = f.topics.length > 0 ? joinWords(selectedLabels(v5, groups[1])) : t("practice.grammar.allTopics");
-  return `${stageText} \xB7 ${topics}`;
+  var _a, _b;
+  const routes = ((_a = f.routes) != null ? _a : []).map((id2) => {
+    var _a2;
+    return (_a2 = routeById(id2)) == null ? void 0 : _a2.title;
+  }).filter((x3) => !!x3);
+  let head = routes.length ? joinWords(routes) : t("practice.grammar.allRoutes");
+  if (routes.length && ((_b = f.steps) == null ? void 0 : _b.length)) head += ` \u203A ${joinWords(f.steps.map((id2) => stepLabel(id2, routes.length > 1)))}`;
+  const named2 = shownTopics(f).filter((t2) => f.topics.includes(t2.id));
+  let topics;
+  if (named2.length) topics = listOf(named2.map((t2) => t2.title));
+  else if (routes.length) topics = t("practice.grammar.allTopics");
+  else if (f.stages.length) topics = t("practice.grammar.topicCount", { n: topicsInFilter(f, level).length });
+  else topics = t("practice.grammar.byLevel");
+  return `${head} \xB7 ${topics}`;
 }
 function filterForTopics(ids) {
   const topics = [...new Set(ids)].filter((id2) => !!topicById(id2));
-  const stages = [...new Set(topics.map((id2) => topicById(id2).stage))].sort();
-  return { stages, topics };
+  const routes = new Set(topics.map((id2) => {
+    var _a;
+    return (_a = routeOf(id2)) == null ? void 0 : _a.route.id;
+  }));
+  const f = { stages: [], topics };
+  const only = routes.size === 1 ? [...routes][0] : void 0;
+  if (only) f.routes = [only];
+  return f;
+}
+function stageFilter(routeId, step) {
+  var _a;
+  const stage = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
+  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage ? [stage.id] : [] });
 }
 function recentSightingTopics(sightings, now2, days = SIGHTING_DAYS) {
   const since = now2.getTime() - days * 24 * 60 * 60 * 1e3;
@@ -8711,13 +9235,13 @@ function grammarQuickPicks(src, level) {
 }
 function topicFilter(topicId) {
   const t2 = topicById(topicId);
-  return t2 ? { stages: [t2.stage], topics: [t2.id] } : null;
+  return t2 ? filterForTopics([t2.id]) : null;
 }
-function routeToPractice(route, topicId) {
+function routeToPractice(route2, topicId) {
   const f = topicFilter(topicId);
-  if (!f || !route.setGrammarFilter || !route.openPractice) return false;
-  route.setGrammarFilter(f);
-  route.openPractice("grammar");
+  if (!f || !route2.setGrammarFilter || !route2.openPractice) return false;
+  route2.setGrammarFilter(f);
+  route2.openPractice("grammar");
   return true;
 }
 var BLANK = /_{3,}/;
@@ -8797,8 +9321,8 @@ function isVerb(partOfSpeech) {
   return !!partOfSpeech && VERB_RE.test(partOfSpeech);
 }
 var POS_KEY_SET = new Set(POS_KEYS);
-function parsePos(text) {
-  const parts = (text != null ? text : "").split(/[,;/、]/).map((p) => p.trim()).filter(Boolean);
+function parsePos(text2) {
+  const parts = (text2 != null ? text2 : "").split(/[,;/、]/).map((p) => p.trim()).filter(Boolean);
   const found = /* @__PURE__ */ new Set();
   for (const part of parts) {
     const code = part.toLowerCase();
@@ -9062,10 +9586,10 @@ function usagePosHeadings() {
   return out;
 }
 function posOfUsageHeading(title) {
-  const text = title.trim();
+  const text2 = title.trim();
   for (const locale of ["zh-TW", "en"]) {
     for (const pos of POS_KEYS) {
-      if (posHeading(locale, pos) === text) return pos;
+      if (posHeading(locale, pos) === text2) return pos;
     }
   }
   return null;
@@ -9097,7 +9621,7 @@ var KEYS = [
 ];
 function exportLabels() {
   const labels = {};
-  for (const key6 of KEYS) labels[key6] = t(`export.${key6}`);
+  for (const key7 of KEYS) labels[key7] = t(`export.${key7}`);
   labels.usagePosHeading = usagePosHeadings();
   labels.info = t("word.tab.data");
   labels.dna = t("wordPage.section.dna");
@@ -9190,22 +9714,22 @@ var WordIndex = class {
   }
   // Ids of the learned words appearing in `text`, in order of first
   // appearance (phrases after single words), minus `exclude`.
-  mentions(text, exclude = /* @__PURE__ */ new Set()) {
+  mentions(text2, exclude = /* @__PURE__ */ new Set()) {
     var _a;
     const out = [];
     const add4 = (e) => {
       if (e && !exclude.has(e.id) && !out.includes(e.id)) out.push(e.id);
     };
-    for (const token2 of (_a = text.match(TOKEN_RE2)) != null ? _a : []) add4(this.find(token2.replace(/^['-]+|['-]+$/g, "")));
-    for (const e of this.phrases) if (buildWordRe(e.word.trim()).test(text)) add4(e);
+    for (const token2 of (_a = text2.match(TOKEN_RE2)) != null ? _a : []) add4(this.find(token2.replace(/^['-]+|['-]+$/g, "")));
+    for (const e of this.phrases) if (buildWordRe(e.word.trim()).test(text2)) add4(e);
     return out;
   }
 };
 
 // src/ui/kit/aiDebug.ts
 var import_obsidian18 = require("obsidian");
-function debugText(key6) {
-  return t(`ai.debug.${key6}`);
+function debugText(key7) {
+  return t(`ai.debug.${key7}`);
 }
 function debugReportText(d) {
   return aiDebugReport(d, { prompt: debugText("prompt"), output: debugText("output"), empty: debugText("empty") });
@@ -9238,13 +9762,13 @@ function aiDebugDetails(d) {
   section(details, debugText("output"), d.output);
   return details;
 }
-function section(parent, label, text) {
+function section(parent, label, text2) {
   parent.createDiv({ cls: "vt-ai-debug-label", text: label });
-  parent.createEl("pre", { cls: "vt-ai-debug-pre", text: text || debugText("empty") });
+  parent.createEl("pre", { cls: "vt-ai-debug-pre", text: text2 || debugText("empty") });
 }
-async function copyText(text) {
+async function copyText(text2) {
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(text2);
     new import_obsidian18.Notice(debugText("copied"));
   } catch (e) {
     new import_obsidian18.Notice(debugText("copyFailed"));
@@ -9308,8 +9832,8 @@ function learnButton(parent, opts) {
 }
 
 // src/ui/kit/dates.ts
-function dateLabel(key6, date) {
-  return t(`learn.dates.${key6}`, { date });
+function dateLabel(key7, date) {
+  return t(`learn.dates.${key7}`, { date });
 }
 var pad = (n) => String(n).padStart(2, "0");
 function dayLabel(iso, now2 = /* @__PURE__ */ new Date()) {
@@ -9332,6 +9856,64 @@ function datesText(d, first = "added") {
   if (d.added) parts.push(dateLabel(first, d.added));
   if (d.updated) parts.push(dateLabel("updated", d.updated));
   return parts.join(" \xB7 ");
+}
+
+// src/core/model/srs.ts
+var SrsState = { New: 0, Learning: 1, Review: 2, Relearning: 3 };
+var Rating = { Again: 1, Hard: 2, Good: 3, Easy: 4 };
+var RATINGS = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
+var CARD_MODES = ["en-zh", "zh-en", "cloze", "listen"];
+var DEFAULT_SRS_SETTINGS = { retention: 0.9, dailyNew: 20 };
+function resolveSrsSettings(partial) {
+  const retention = Number(partial == null ? void 0 : partial.retention);
+  const dailyNew = Number(partial == null ? void 0 : partial.dailyNew);
+  return {
+    retention: Number.isFinite(retention) && retention > 0 ? Math.min(0.99, Math.max(0.7, retention)) : DEFAULT_SRS_SETTINGS.retention,
+    dailyNew: Number.isFinite(dailyNew) && dailyNew >= 0 ? Math.floor(dailyNew) : DEFAULT_SRS_SETTINGS.dailyNew
+  };
+}
+
+// src/ui/blocks/params.ts
+function parseBlockParams(source) {
+  const out = {};
+  for (const raw of source.split(/\r?\n/)) {
+    const line2 = raw.trim();
+    if (!line2 || line2.startsWith("#") || line2.startsWith("//")) continue;
+    const i = line2.indexOf(":");
+    if (i <= 0) continue;
+    const key7 = line2.slice(0, i).trim().toLowerCase();
+    const value = line2.slice(i + 1).trim();
+    if (key7) out[key7] = value;
+  }
+  return out;
+}
+var MODE_ALIASES = {
+  "en-zh": "en-zh",
+  "en\u2192zh": "en-zh",
+  "\u82F1\u2192\u4E2D": "en-zh",
+  "zh-en": "zh-en",
+  "zh\u2192en": "zh-en",
+  "\u4E2D\u2192\u82F1": "zh-en",
+  cloze: "cloze",
+  "\u4F8B\u53E5\u586B\u7A7A": "cloze",
+  listen: "listen",
+  "\u807D\u97F3\u62FC\u5B57": "listen"
+};
+function parseFlashcardParams(source) {
+  var _a, _b, _c;
+  const p = parseBlockParams(source);
+  const mode = (_b = MODE_ALIASES[((_a = p.mode) != null ? _a : "").toLowerCase()]) != null ? _b : CARD_MODES[0];
+  const out = { mode };
+  const src = ((_c = p.source) != null ? _c : "").replace(/^["']|["']$/g, "").replace(/^\/+/, "");
+  if (src) out.source = src;
+  const limit = Number(p.limit);
+  if (p.limit !== void 0 && Number.isInteger(limit) && limit > 0) out.limit = limit;
+  const unquote3 = (s2) => (s2 != null ? s2 : "").replace(/^["']|["']$/g, "").trim();
+  const id2 = unquote3(p.id);
+  const word = unquote3(p.word);
+  if (id2) out.id = id2;
+  else if (word) out.word = word;
+  return out;
 }
 
 // src/ui/blocks/verbsModel.ts
@@ -9415,8 +9997,8 @@ function usageDates(usage, now2 = /* @__PURE__ */ new Date()) {
 }
 
 // src/ui/blocks/verbs.ts
-function l(key6, path) {
-  return path === void 0 ? t(`learn.verb.${key6}`) : t(`learn.verb.${key6}`, { path });
+function l(key7, path) {
+  return path === void 0 ? t(`learn.verb.${key7}`) : t(`learn.verb.${key7}`, { path });
 }
 var POS_ABBR2 = {
   n: "n.",
@@ -9813,19 +10395,19 @@ var FLASH_MS = 1600;
 
 // src/core/wordlists/scan.ts
 var WORD_RE = /[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]/g;
-function segmentText(text, lookup) {
+function segmentText(text2, lookup) {
   const out = [];
   let last2 = 0;
-  for (const m2 of text.matchAll(WORD_RE)) {
+  for (const m2 of text2.matchAll(WORD_RE)) {
     const tags = lookup(m2[0]);
     if (tags.length === 0) continue;
     const i = m2.index;
-    if (i > last2) out.push(text.slice(last2, i));
+    if (i > last2) out.push(text2.slice(last2, i));
     out.push({ word: m2[0], tags });
     last2 = i + m2[0].length;
   }
   if (out.length === 0) return null;
-  if (last2 < text.length) out.push(text.slice(last2));
+  if (last2 < text2.length) out.push(text2.slice(last2));
   return out;
 }
 function proseLines(markdown) {
@@ -9883,15 +10465,15 @@ var ScanAccumulator = class {
   }
   // `line` is the text's line number in the note, recorded on each word's
   // first occurrence.
-  add(text, line2 = 0) {
+  add(text2, line2 = 0) {
     var _a;
-    for (const m2 of text.matchAll(WORD_RE)) {
+    for (const m2 of text2.matchAll(WORD_RE)) {
       this.seen.add(m2[0].toLowerCase());
       const hit = this.match(m2[0]);
       if (!hit) continue;
       if (!this.hits.has(hit.base)) {
         const start4 = m2.index;
-        const sentence2 = extractSentence(text, start4, start4 + m2[0].length, null);
+        const sentence2 = extractSentence(text2, start4, start4 + m2[0].length, null);
         this.hits.set(hit.base, { word: hit.base, tags: hit.tags, line: line2, sentence: sentence2 });
       }
       for (const tag of hit.tags) {
@@ -9976,11 +10558,11 @@ function tierPageWords(words, entryById, tagsOf2) {
   const byKey = /* @__PURE__ */ new Map();
   let order = 0;
   for (const w2 of words) {
-    const key6 = w2.word.toLowerCase();
-    let rec = byKey.get(key6);
+    const key7 = w2.word.toLowerCase();
+    let rec = byKey.get(key7);
     if (!rec) {
       rec = { word: w2, morphemeLabels: [], order: order++ };
-      byKey.set(key6, rec);
+      byKey.set(key7, rec);
     }
     const label = (_a = w2.morpheme) == null ? void 0 : _a.label;
     if (label && !rec.morphemeLabels.includes(label)) rec.morphemeLabels.push(label);
@@ -10095,8 +10677,8 @@ function suggestKey(groupKey, word) {
   return `${groupKey}::${word.word.toLowerCase()}`;
 }
 function renderSuggestRow(container, page, group, row, deps) {
-  const key6 = suggestKey(group.key, row.word);
-  const busy = deps.busy.has(key6);
+  const key7 = suggestKey(group.key, row.word);
+  const busy = deps.busy.has(key7);
   const el2 = container.createDiv({ cls: ["vt-row", "vt-page-suggest"] });
   el2.setAttr("data-word", row.word.word.toLowerCase());
   if (row.word.emoji) el2.createSpan({ text: row.word.emoji, cls: "vt-page-suggest-emoji" });
@@ -10113,10 +10695,10 @@ function renderSuggestRow(container, page, group, row, deps) {
   if (!busy) {
     addBtn.onclick = (e) => {
       e.stopPropagation();
-      deps.busy.add(key6);
+      deps.busy.add(key7);
       deps.onBusyChange();
       void page.addWord(group.key, row.word).finally(() => {
-        deps.busy.delete(key6);
+        deps.busy.delete(key7);
         deps.onBusyChange();
       });
     };
@@ -10425,15 +11007,15 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
     var _a, _b, _c, _d, _e;
     const seq = ++this.noteScopeSeq;
     const hits = (_b = (_a = this.plugin.wordlists.cachedScan(file.path, file.stat.mtime)) == null ? void 0 : _a.hits) != null ? _b : [];
-    let text;
+    let text2;
     try {
-      text = await this.plugin.notes.read(file.path);
+      text2 = await this.plugin.notes.read(file.path);
     } catch (e) {
-      text = null;
+      text2 = null;
     }
     if (seq !== this.noteScopeSeq) return;
     const inflections = resolveWordlistSettings(this.plugin.store.settings.wordlists).inflections;
-    const ids = computeNoteScope(this.plugin.store.entries, hits, text, inflections);
+    const ids = computeNoteScope(this.plugin.store.entries, hits, text2, inflections);
     for (const e of this.plugin.store.entries) {
       if (!e.deletedAt && ((_c = e.source) == null ? void 0 : _c.path) === file.path) ids.add(e.id);
     }
@@ -10544,8 +11126,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   openThread(threadId) {
     this.navigate({ name: "paragraph", threadId });
   }
-  navigate(route) {
-    if (this.router.go(route)) this.draw();
+  navigate(route2) {
+    if (this.router.go(route2)) this.draw();
   }
   startRebind(threadId) {
     this.rebindThreadId = threadId;
@@ -10653,8 +11235,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   render() {
     var _a, _b;
     const active2 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
-    const route = routeForActiveNote(this.router.current, active2, this.threadPath);
-    this.router.go(route);
+    const route2 = routeForActiveNote(this.router.current, active2, this.threadPath);
+    this.router.go(route2);
     if (this.pane && sameRoute(this.pane.route, this.router.current)) return;
     this.draw();
   }
@@ -10682,11 +11264,11 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
     this.drawFilterToggle(root2);
     this.rebindEl = root2.createDiv({ cls: "vt-rebind-banner" });
     this.drawRebindBanner();
-    const route = this.router.current;
-    if (route.name === "list") {
+    const route2 = this.router.current;
+    if (route2.name === "list") {
       this.drawList(root2, scope);
     } else {
-      this.pane = scope.addChild(new ParagraphThreadPane(root2, route, this.plugin, this.wordUi.chat, this.paneNav()));
+      this.pane = scope.addChild(new ParagraphThreadPane(root2, route2, this.plugin, this.wordUi.chat, this.paneNav()));
     }
   }
   drawFilterToggle(root2) {
@@ -11088,7 +11670,7 @@ function emojiOf(meta, entry) {
   return (_a = meta == null ? void 0 : meta.emoji) != null ? _a : defaultEmoji(entry.partOfSpeech);
 }
 
-// node_modules/d3-dispatch/src/dispatch.js
+// ../../../node_modules/d3-dispatch/src/dispatch.js
 var noop = { value: () => {
 } };
 function dispatch() {
@@ -11158,7 +11740,7 @@ function set(type, name, callback) {
 }
 var dispatch_default = dispatch;
 
-// node_modules/d3-selection/src/namespaces.js
+// ../../../node_modules/d3-selection/src/namespaces.js
 var xhtml = "http://www.w3.org/1999/xhtml";
 var namespaces_default = {
   svg: "http://www.w3.org/2000/svg",
@@ -11168,14 +11750,14 @@ var namespaces_default = {
   xmlns: "http://www.w3.org/2000/xmlns/"
 };
 
-// node_modules/d3-selection/src/namespace.js
+// ../../../node_modules/d3-selection/src/namespace.js
 function namespace_default(name) {
   var prefix = name += "", i = prefix.indexOf(":");
   if (i >= 0 && (prefix = name.slice(0, i)) !== "xmlns") name = name.slice(i + 1);
   return namespaces_default.hasOwnProperty(prefix) ? { space: namespaces_default[prefix], local: name } : name;
 }
 
-// node_modules/d3-selection/src/creator.js
+// ../../../node_modules/d3-selection/src/creator.js
 function creatorInherit(name) {
   return function() {
     var document2 = this.ownerDocument, uri = this.namespaceURI;
@@ -11192,7 +11774,7 @@ function creator_default(name) {
   return (fullname.local ? creatorFixed : creatorInherit)(fullname);
 }
 
-// node_modules/d3-selection/src/selector.js
+// ../../../node_modules/d3-selection/src/selector.js
 function none() {
 }
 function selector_default(selector) {
@@ -11201,7 +11783,7 @@ function selector_default(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/select.js
+// ../../../node_modules/d3-selection/src/selection/select.js
 function select_default(select) {
   if (typeof select !== "function") select = selector_default(select);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -11215,12 +11797,12 @@ function select_default(select) {
   return new Selection(subgroups, this._parents);
 }
 
-// node_modules/d3-selection/src/array.js
+// ../../../node_modules/d3-selection/src/array.js
 function array(x3) {
   return x3 == null ? [] : Array.isArray(x3) ? x3 : Array.from(x3);
 }
 
-// node_modules/d3-selection/src/selectorAll.js
+// ../../../node_modules/d3-selection/src/selectorAll.js
 function empty() {
   return [];
 }
@@ -11230,7 +11812,7 @@ function selectorAll_default(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/selectAll.js
+// ../../../node_modules/d3-selection/src/selection/selectAll.js
 function arrayAll(select) {
   return function() {
     return array(select.apply(this, arguments));
@@ -11250,7 +11832,7 @@ function selectAll_default(select) {
   return new Selection(subgroups, parents);
 }
 
-// node_modules/d3-selection/src/matcher.js
+// ../../../node_modules/d3-selection/src/matcher.js
 function matcher_default(selector) {
   return function() {
     return this.matches(selector);
@@ -11262,7 +11844,7 @@ function childMatcher(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/selectChild.js
+// ../../../node_modules/d3-selection/src/selection/selectChild.js
 var find = Array.prototype.find;
 function childFind(match) {
   return function() {
@@ -11276,7 +11858,7 @@ function selectChild_default(match) {
   return this.select(match == null ? childFirst : childFind(typeof match === "function" ? match : childMatcher(match)));
 }
 
-// node_modules/d3-selection/src/selection/selectChildren.js
+// ../../../node_modules/d3-selection/src/selection/selectChildren.js
 var filter = Array.prototype.filter;
 function children() {
   return Array.from(this.children);
@@ -11290,7 +11872,7 @@ function selectChildren_default(match) {
   return this.selectAll(match == null ? children : childrenFilter(typeof match === "function" ? match : childMatcher(match)));
 }
 
-// node_modules/d3-selection/src/selection/filter.js
+// ../../../node_modules/d3-selection/src/selection/filter.js
 function filter_default(match) {
   if (typeof match !== "function") match = matcher_default(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -11303,12 +11885,12 @@ function filter_default(match) {
   return new Selection(subgroups, this._parents);
 }
 
-// node_modules/d3-selection/src/selection/sparse.js
+// ../../../node_modules/d3-selection/src/selection/sparse.js
 function sparse_default(update) {
   return new Array(update.length);
 }
 
-// node_modules/d3-selection/src/selection/enter.js
+// ../../../node_modules/d3-selection/src/selection/enter.js
 function enter_default() {
   return new Selection(this._enter || this._groups.map(sparse_default), this._parents);
 }
@@ -11335,14 +11917,14 @@ EnterNode.prototype = {
   }
 };
 
-// node_modules/d3-selection/src/constant.js
+// ../../../node_modules/d3-selection/src/constant.js
 function constant_default(x3) {
   return function() {
     return x3;
   };
 }
 
-// node_modules/d3-selection/src/selection/data.js
+// ../../../node_modules/d3-selection/src/selection/data.js
 function bindIndex(parent, group, enter, update, exit, data) {
   var i = 0, node, groupLength = group.length, dataLength = data.length;
   for (; i < dataLength; ++i) {
@@ -11359,11 +11941,11 @@ function bindIndex(parent, group, enter, update, exit, data) {
     }
   }
 }
-function bindKey(parent, group, enter, update, exit, data, key6) {
+function bindKey(parent, group, enter, update, exit, data, key7) {
   var i, node, nodeByKeyValue = /* @__PURE__ */ new Map(), groupLength = group.length, dataLength = data.length, keyValues = new Array(groupLength), keyValue;
   for (i = 0; i < groupLength; ++i) {
     if (node = group[i]) {
-      keyValues[i] = keyValue = key6.call(node, node.__data__, i, group) + "";
+      keyValues[i] = keyValue = key7.call(node, node.__data__, i, group) + "";
       if (nodeByKeyValue.has(keyValue)) {
         exit[i] = node;
       } else {
@@ -11372,7 +11954,7 @@ function bindKey(parent, group, enter, update, exit, data, key6) {
     }
   }
   for (i = 0; i < dataLength; ++i) {
-    keyValue = key6.call(parent, data[i], i, data) + "";
+    keyValue = key7.call(parent, data[i], i, data) + "";
     if (node = nodeByKeyValue.get(keyValue)) {
       update[i] = node;
       node.__data__ = data[i];
@@ -11390,13 +11972,13 @@ function bindKey(parent, group, enter, update, exit, data, key6) {
 function datum(node) {
   return node.__data__;
 }
-function data_default(value, key6) {
+function data_default(value, key7) {
   if (!arguments.length) return Array.from(this, datum);
-  var bind = key6 ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
+  var bind = key7 ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
   if (typeof value !== "function") value = constant_default(value);
   for (var m2 = groups.length, update = new Array(m2), enter = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
     var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
-    bind(parent, group, enterGroup, updateGroup, exitGroup, data, key6);
+    bind(parent, group, enterGroup, updateGroup, exitGroup, data, key7);
     for (var i0 = 0, i1 = 0, previous, next; i0 < dataLength; ++i0) {
       if (previous = enterGroup[i0]) {
         if (i0 >= i1) i1 = i0 + 1;
@@ -11414,12 +11996,12 @@ function arraylike(data) {
   return typeof data === "object" && "length" in data ? data : Array.from(data);
 }
 
-// node_modules/d3-selection/src/selection/exit.js
+// ../../../node_modules/d3-selection/src/selection/exit.js
 function exit_default() {
   return new Selection(this._exit || this._groups.map(sparse_default), this._parents);
 }
 
-// node_modules/d3-selection/src/selection/join.js
+// ../../../node_modules/d3-selection/src/selection/join.js
 function join_default(onenter, onupdate, onexit) {
   var enter = this.enter(), update = this, exit = this.exit();
   if (typeof onenter === "function") {
@@ -11437,7 +12019,7 @@ function join_default(onenter, onupdate, onexit) {
   return enter && update ? enter.merge(update).order() : update;
 }
 
-// node_modules/d3-selection/src/selection/merge.js
+// ../../../node_modules/d3-selection/src/selection/merge.js
 function merge_default(context) {
   var selection2 = context.selection ? context.selection() : context;
   for (var groups0 = this._groups, groups1 = selection2._groups, m0 = groups0.length, m1 = groups1.length, m2 = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m2; ++j) {
@@ -11453,7 +12035,7 @@ function merge_default(context) {
   return new Selection(merges, this._parents);
 }
 
-// node_modules/d3-selection/src/selection/order.js
+// ../../../node_modules/d3-selection/src/selection/order.js
 function order_default() {
   for (var groups = this._groups, j = -1, m2 = groups.length; ++j < m2; ) {
     for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
@@ -11466,7 +12048,7 @@ function order_default() {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/sort.js
+// ../../../node_modules/d3-selection/src/selection/sort.js
 function sort_default(compare) {
   if (!compare) compare = ascending;
   function compareNode(a2, b) {
@@ -11486,7 +12068,7 @@ function ascending(a2, b) {
   return a2 < b ? -1 : a2 > b ? 1 : a2 >= b ? 0 : NaN;
 }
 
-// node_modules/d3-selection/src/selection/call.js
+// ../../../node_modules/d3-selection/src/selection/call.js
 function call_default() {
   var callback = arguments[0];
   arguments[0] = this;
@@ -11494,12 +12076,12 @@ function call_default() {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/nodes.js
+// ../../../node_modules/d3-selection/src/selection/nodes.js
 function nodes_default() {
   return Array.from(this);
 }
 
-// node_modules/d3-selection/src/selection/node.js
+// ../../../node_modules/d3-selection/src/selection/node.js
 function node_default() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length; i < n; ++i) {
@@ -11510,19 +12092,19 @@ function node_default() {
   return null;
 }
 
-// node_modules/d3-selection/src/selection/size.js
+// ../../../node_modules/d3-selection/src/selection/size.js
 function size_default() {
   let size = 0;
   for (const node of this) ++size;
   return size;
 }
 
-// node_modules/d3-selection/src/selection/empty.js
+// ../../../node_modules/d3-selection/src/selection/empty.js
 function empty_default() {
   return !this.node();
 }
 
-// node_modules/d3-selection/src/selection/each.js
+// ../../../node_modules/d3-selection/src/selection/each.js
 function each_default(callback) {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
@@ -11532,7 +12114,7 @@ function each_default(callback) {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/attr.js
+// ../../../node_modules/d3-selection/src/selection/attr.js
 function attrRemove(name) {
   return function() {
     this.removeAttribute(name);
@@ -11576,12 +12158,12 @@ function attr_default(name, value) {
   return this.each((value == null ? fullname.local ? attrRemoveNS : attrRemove : typeof value === "function" ? fullname.local ? attrFunctionNS : attrFunction : fullname.local ? attrConstantNS : attrConstant)(fullname, value));
 }
 
-// node_modules/d3-selection/src/window.js
+// ../../../node_modules/d3-selection/src/window.js
 function window_default(node) {
   return node.ownerDocument && node.ownerDocument.defaultView || node.document && node || node.defaultView;
 }
 
-// node_modules/d3-selection/src/selection/style.js
+// ../../../node_modules/d3-selection/src/selection/style.js
 function styleRemove(name) {
   return function() {
     this.style.removeProperty(name);
@@ -11606,7 +12188,7 @@ function styleValue(node, name) {
   return node.style.getPropertyValue(name) || window_default(node).getComputedStyle(node, null).getPropertyValue(name);
 }
 
-// node_modules/d3-selection/src/selection/property.js
+// ../../../node_modules/d3-selection/src/selection/property.js
 function propertyRemove(name) {
   return function() {
     delete this[name];
@@ -11628,7 +12210,7 @@ function property_default(name, value) {
   return arguments.length > 1 ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name, value)) : this.node()[name];
 }
 
-// node_modules/d3-selection/src/selection/classed.js
+// ../../../node_modules/d3-selection/src/selection/classed.js
 function classArray(string) {
   return string.trim().split(/^|\s+/);
 }
@@ -11691,7 +12273,7 @@ function classed_default(name, value) {
   return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names, value));
 }
 
-// node_modules/d3-selection/src/selection/text.js
+// ../../../node_modules/d3-selection/src/selection/text.js
 function textRemove() {
   this.textContent = "";
 }
@@ -11710,7 +12292,7 @@ function text_default(value) {
   return arguments.length ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value)) : this.node().textContent;
 }
 
-// node_modules/d3-selection/src/selection/html.js
+// ../../../node_modules/d3-selection/src/selection/html.js
 function htmlRemove() {
   this.innerHTML = "";
 }
@@ -11729,7 +12311,7 @@ function html_default(value) {
   return arguments.length ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value)) : this.node().innerHTML;
 }
 
-// node_modules/d3-selection/src/selection/raise.js
+// ../../../node_modules/d3-selection/src/selection/raise.js
 function raise() {
   if (this.nextSibling) this.parentNode.appendChild(this);
 }
@@ -11737,7 +12319,7 @@ function raise_default() {
   return this.each(raise);
 }
 
-// node_modules/d3-selection/src/selection/lower.js
+// ../../../node_modules/d3-selection/src/selection/lower.js
 function lower() {
   if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
 }
@@ -11745,7 +12327,7 @@ function lower_default() {
   return this.each(lower);
 }
 
-// node_modules/d3-selection/src/selection/append.js
+// ../../../node_modules/d3-selection/src/selection/append.js
 function append_default(name) {
   var create2 = typeof name === "function" ? name : creator_default(name);
   return this.select(function() {
@@ -11753,7 +12335,7 @@ function append_default(name) {
   });
 }
 
-// node_modules/d3-selection/src/selection/insert.js
+// ../../../node_modules/d3-selection/src/selection/insert.js
 function constantNull() {
   return null;
 }
@@ -11764,7 +12346,7 @@ function insert_default(name, before) {
   });
 }
 
-// node_modules/d3-selection/src/selection/remove.js
+// ../../../node_modules/d3-selection/src/selection/remove.js
 function remove() {
   var parent = this.parentNode;
   if (parent) parent.removeChild(this);
@@ -11773,7 +12355,7 @@ function remove_default() {
   return this.each(remove);
 }
 
-// node_modules/d3-selection/src/selection/clone.js
+// ../../../node_modules/d3-selection/src/selection/clone.js
 function selection_cloneShallow() {
   var clone = this.cloneNode(false), parent = this.parentNode;
   return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
@@ -11786,12 +12368,12 @@ function clone_default(deep) {
   return this.select(deep ? selection_cloneDeep : selection_cloneShallow);
 }
 
-// node_modules/d3-selection/src/selection/datum.js
+// ../../../node_modules/d3-selection/src/selection/datum.js
 function datum_default(value) {
   return arguments.length ? this.property("__data__", value) : this.node().__data__;
 }
 
-// node_modules/d3-selection/src/selection/on.js
+// ../../../node_modules/d3-selection/src/selection/on.js
 function contextListener(listener) {
   return function(event) {
     listener.call(this, event, this.__data__);
@@ -11854,7 +12436,7 @@ function on_default(typename, value, options) {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/dispatch.js
+// ../../../node_modules/d3-selection/src/selection/dispatch.js
 function dispatchEvent(node, type, params) {
   var window2 = window_default(node), event = window2.CustomEvent;
   if (typeof event === "function") {
@@ -11880,7 +12462,7 @@ function dispatch_default2(type, params) {
   return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
 }
 
-// node_modules/d3-selection/src/selection/iterator.js
+// ../../../node_modules/d3-selection/src/selection/iterator.js
 function* iterator_default() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
@@ -11889,7 +12471,7 @@ function* iterator_default() {
   }
 }
 
-// node_modules/d3-selection/src/selection/index.js
+// ../../../node_modules/d3-selection/src/selection/index.js
 var root = [null];
 function Selection(groups, parents) {
   this._groups = groups;
@@ -11941,26 +12523,26 @@ Selection.prototype = selection.prototype = {
 };
 var selection_default = selection;
 
-// node_modules/d3-selection/src/select.js
+// ../../../node_modules/d3-selection/src/select.js
 function select_default2(selector) {
   return typeof selector === "string" ? new Selection([[document.querySelector(selector)]], [document.documentElement]) : new Selection([[selector]], root);
 }
 
-// node_modules/d3-selection/src/sourceEvent.js
+// ../../../node_modules/d3-selection/src/sourceEvent.js
 function sourceEvent_default(event) {
   let sourceEvent;
   while (sourceEvent = event.sourceEvent) event = sourceEvent;
   return event;
 }
 
-// node_modules/d3-selection/src/pointer.js
+// ../../../node_modules/d3-selection/src/pointer.js
 function pointer_default(event, node) {
   event = sourceEvent_default(event);
   if (node === void 0) node = event.currentTarget;
   if (node) {
-    var svg = node.ownerSVGElement || node;
-    if (svg.createSVGPoint) {
-      var point = svg.createSVGPoint();
+    var svg2 = node.ownerSVGElement || node;
+    if (svg2.createSVGPoint) {
+      var point = svg2.createSVGPoint();
       point.x = event.clientX, point.y = event.clientY;
       point = point.matrixTransform(node.getScreenCTM().inverse());
       return [point.x, point.y];
@@ -11973,7 +12555,7 @@ function pointer_default(event, node) {
   return [event.pageX, event.pageY];
 }
 
-// node_modules/d3-drag/src/noevent.js
+// ../../../node_modules/d3-drag/src/noevent.js
 var nonpassive = { passive: false };
 var nonpassivecapture = { capture: true, passive: false };
 function nopropagation(event) {
@@ -11984,7 +12566,7 @@ function noevent_default(event) {
   event.stopImmediatePropagation();
 }
 
-// node_modules/d3-drag/src/nodrag.js
+// ../../../node_modules/d3-drag/src/nodrag.js
 function nodrag_default(view) {
   var root2 = view.document.documentElement, selection2 = select_default2(view).on("dragstart.drag", noevent_default, nonpassivecapture);
   if ("onselectstart" in root2) {
@@ -12010,10 +12592,10 @@ function yesdrag(view, noclick) {
   }
 }
 
-// node_modules/d3-drag/src/constant.js
+// ../../../node_modules/d3-drag/src/constant.js
 var constant_default2 = (x3) => () => x3;
 
-// node_modules/d3-drag/src/event.js
+// ../../../node_modules/d3-drag/src/event.js
 function DragEvent(type, {
   sourceEvent,
   subject,
@@ -12045,7 +12627,7 @@ DragEvent.prototype.on = function() {
   return value === this._ ? this : value;
 };
 
-// node_modules/d3-drag/src/drag.js
+// ../../../node_modules/d3-drag/src/drag.js
 function defaultFilter(event) {
   return !event.ctrlKey && !event.button;
 }
@@ -12190,7 +12772,7 @@ function drag_default() {
   return drag;
 }
 
-// node_modules/d3-quadtree/src/add.js
+// ../../../node_modules/d3-quadtree/src/add.js
 function add_default(d) {
   const x3 = +this._x.call(null, d), y3 = +this._y.call(null, d);
   return add(this.cover(x3, y3), x3, y3, d);
@@ -12237,7 +12819,7 @@ function addAll(data) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/cover.js
+// ../../../node_modules/d3-quadtree/src/cover.js
 function cover_default(x3, y3) {
   if (isNaN(x3 = +x3) || isNaN(y3 = +y3)) return this;
   var x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1;
@@ -12273,7 +12855,7 @@ function cover_default(x3, y3) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/data.js
+// ../../../node_modules/d3-quadtree/src/data.js
 function data_default2() {
   var data = [];
   this.visit(function(node) {
@@ -12284,12 +12866,12 @@ function data_default2() {
   return data;
 }
 
-// node_modules/d3-quadtree/src/extent.js
+// ../../../node_modules/d3-quadtree/src/extent.js
 function extent_default(_) {
   return arguments.length ? this.cover(+_[0][0], +_[0][1]).cover(+_[1][0], +_[1][1]) : isNaN(this._x0) ? void 0 : [[this._x0, this._y0], [this._x1, this._y1]];
 }
 
-// node_modules/d3-quadtree/src/quad.js
+// ../../../node_modules/d3-quadtree/src/quad.js
 function quad_default(node, x0, y0, x1, y1) {
   this.node = node;
   this.x0 = x0;
@@ -12298,7 +12880,7 @@ function quad_default(node, x0, y0, x1, y1) {
   this.y1 = y1;
 }
 
-// node_modules/d3-quadtree/src/find.js
+// ../../../node_modules/d3-quadtree/src/find.js
 function find_default(x3, y3, radius) {
   var data, x0 = this._x0, y0 = this._y0, x1, y1, x22, y22, x32 = this._x1, y32 = this._y1, quads = [], node = this._root, q, i;
   if (node) quads.push(new quad_default(node, x0, y0, x32, y32));
@@ -12336,7 +12918,7 @@ function find_default(x3, y3, radius) {
   return data;
 }
 
-// node_modules/d3-quadtree/src/remove.js
+// ../../../node_modules/d3-quadtree/src/remove.js
 function remove_default2(d) {
   if (isNaN(x3 = +this._x.call(null, d)) || isNaN(y3 = +this._y.call(null, d))) return this;
   var parent, node = this._root, retainer, previous, next, x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1, x3, y3, xm, ym, right, bottom, i, j;
@@ -12366,12 +12948,12 @@ function removeAll(data) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/root.js
+// ../../../node_modules/d3-quadtree/src/root.js
 function root_default() {
   return this._root;
 }
 
-// node_modules/d3-quadtree/src/size.js
+// ../../../node_modules/d3-quadtree/src/size.js
 function size_default2() {
   var size = 0;
   this.visit(function(node) {
@@ -12382,7 +12964,7 @@ function size_default2() {
   return size;
 }
 
-// node_modules/d3-quadtree/src/visit.js
+// ../../../node_modules/d3-quadtree/src/visit.js
 function visit_default(callback) {
   var quads = [], q, node = this._root, child, x0, y0, x1, y1;
   if (node) quads.push(new quad_default(node, this._x0, this._y0, this._x1, this._y1));
@@ -12398,7 +12980,7 @@ function visit_default(callback) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/visitAfter.js
+// ../../../node_modules/d3-quadtree/src/visitAfter.js
 function visitAfter_default(callback) {
   var quads = [], next = [], q;
   if (this._root) quads.push(new quad_default(this._root, this._x0, this._y0, this._x1, this._y1));
@@ -12419,7 +13001,7 @@ function visitAfter_default(callback) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/x.js
+// ../../../node_modules/d3-quadtree/src/x.js
 function defaultX(d) {
   return d[0];
 }
@@ -12427,7 +13009,7 @@ function x_default(_) {
   return arguments.length ? (this._x = _, this) : this._x;
 }
 
-// node_modules/d3-quadtree/src/y.js
+// ../../../node_modules/d3-quadtree/src/y.js
 function defaultY(d) {
   return d[1];
 }
@@ -12435,7 +13017,7 @@ function y_default(_) {
   return arguments.length ? (this._y = _, this) : this._y;
 }
 
-// node_modules/d3-quadtree/src/quadtree.js
+// ../../../node_modules/d3-quadtree/src/quadtree.js
 function quadtree(nodes, x3, y3) {
   var tree = new Quadtree(x3 == null ? defaultX : x3, y3 == null ? defaultY : y3, NaN, NaN, NaN, NaN);
   return nodes == null ? tree : tree.addAll(nodes);
@@ -12485,19 +13067,19 @@ treeProto.visitAfter = visitAfter_default;
 treeProto.x = x_default;
 treeProto.y = y_default;
 
-// node_modules/d3-force/src/constant.js
+// ../../../node_modules/d3-force/src/constant.js
 function constant_default3(x3) {
   return function() {
     return x3;
   };
 }
 
-// node_modules/d3-force/src/jiggle.js
+// ../../../node_modules/d3-force/src/jiggle.js
 function jiggle_default(random) {
   return (random() - 0.5) * 1e-6;
 }
 
-// node_modules/d3-force/src/collide.js
+// ../../../node_modules/d3-force/src/collide.js
 function x(d) {
   return d.x + d.vx;
 }
@@ -12570,7 +13152,7 @@ function collide_default(radius) {
   return force;
 }
 
-// node_modules/d3-force/src/link.js
+// ../../../node_modules/d3-force/src/link.js
 function index(d) {
   return d.index;
 }
@@ -12652,7 +13234,7 @@ function link_default(links) {
   return force;
 }
 
-// node_modules/d3-timer/src/timer.js
+// ../../../node_modules/d3-timer/src/timer.js
 var frame = 0;
 var timeout = 0;
 var interval = 0;
@@ -12754,7 +13336,7 @@ function sleep(time) {
   }
 }
 
-// node_modules/d3-timer/src/timeout.js
+// ../../../node_modules/d3-timer/src/timeout.js
 function timeout_default(callback, delay, time) {
   var t2 = new Timer();
   delay = delay == null ? 0 : +delay;
@@ -12765,7 +13347,7 @@ function timeout_default(callback, delay, time) {
   return t2;
 }
 
-// node_modules/d3-force/src/lcg.js
+// ../../../node_modules/d3-force/src/lcg.js
 var a = 1664525;
 var c = 1013904223;
 var m = 4294967296;
@@ -12774,7 +13356,7 @@ function lcg_default() {
   return () => (s2 = (a * s2 + c) % m) / m;
 }
 
-// node_modules/d3-force/src/simulation.js
+// ../../../node_modules/d3-force/src/simulation.js
 function x2(d) {
   return d.x;
 }
@@ -12883,7 +13465,7 @@ function simulation_default(nodes) {
   };
 }
 
-// node_modules/d3-force/src/manyBody.js
+// ../../../node_modules/d3-force/src/manyBody.js
 function manyBody_default() {
   var nodes, node, random, alpha, strength = constant_default3(-30), strengths, distanceMin2 = 1, distanceMax2 = Infinity, theta2 = 0.81;
   function force(_) {
@@ -12962,7 +13544,7 @@ function manyBody_default() {
   return force;
 }
 
-// node_modules/d3-force/src/x.js
+// ../../../node_modules/d3-force/src/x.js
 function x_default2(x3) {
   var strength = constant_default3(0.1), nodes, strengths, xz;
   if (typeof x3 !== "function") x3 = constant_default3(x3 == null ? 0 : +x3);
@@ -12993,7 +13575,7 @@ function x_default2(x3) {
   return force;
 }
 
-// node_modules/d3-force/src/y.js
+// ../../../node_modules/d3-force/src/y.js
 function y_default2(y3) {
   var strength = constant_default3(0.1), nodes, strengths, yz;
   if (typeof y3 !== "function") y3 = constant_default3(y3 == null ? 0 : +y3);
@@ -13024,7 +13606,7 @@ function y_default2(y3) {
   return force;
 }
 
-// node_modules/d3-transition/src/transition/schedule.js
+// ../../../node_modules/d3-transition/src/transition/schedule.js
 var emptyOn = dispatch_default("start", "end", "cancel", "interrupt");
 var emptyTween = [];
 var CREATED = 0;
@@ -13135,7 +13717,7 @@ function create(node, id2, self) {
   }
 }
 
-// node_modules/d3-transition/src/interrupt.js
+// ../../../node_modules/d3-transition/src/interrupt.js
 function interrupt_default(node, name) {
   var schedules = node.__transition, schedule, active2, empty2 = true, i;
   if (!schedules) return;
@@ -13154,25 +13736,25 @@ function interrupt_default(node, name) {
   if (empty2) delete node.__transition;
 }
 
-// node_modules/d3-transition/src/selection/interrupt.js
+// ../../../node_modules/d3-transition/src/selection/interrupt.js
 function interrupt_default2(name) {
   return this.each(function() {
     interrupt_default(this, name);
   });
 }
 
-// node_modules/d3-color/src/define.js
+// ../../../node_modules/d3-color/src/define.js
 function define_default(constructor, factory, prototype) {
   constructor.prototype = factory.prototype = prototype;
   prototype.constructor = constructor;
 }
 function extend(parent, definition) {
   var prototype = Object.create(parent.prototype);
-  for (var key6 in definition) prototype[key6] = definition[key6];
+  for (var key7 in definition) prototype[key7] = definition[key7];
   return prototype;
 }
 
-// node_modules/d3-color/src/color.js
+// ../../../node_modules/d3-color/src/color.js
 function Color() {
 }
 var darker = 0.7;
@@ -13509,7 +14091,7 @@ function hsl2rgb(h, m1, m2) {
   return (h < 60 ? m1 + (m2 - m1) * h / 60 : h < 180 ? m2 : h < 240 ? m1 + (m2 - m1) * (240 - h) / 60 : m1) * 255;
 }
 
-// node_modules/d3-interpolate/src/basis.js
+// ../../../node_modules/d3-interpolate/src/basis.js
 function basis(t1, v0, v1, v22, v32) {
   var t2 = t1 * t1, t3 = t2 * t1;
   return ((1 - 3 * t1 + 3 * t2 - t3) * v0 + (4 - 6 * t2 + 3 * t3) * v1 + (1 + 3 * t1 + 3 * t2 - 3 * t3) * v22 + t3 * v32) / 6;
@@ -13522,7 +14104,7 @@ function basis_default(values) {
   };
 }
 
-// node_modules/d3-interpolate/src/basisClosed.js
+// ../../../node_modules/d3-interpolate/src/basisClosed.js
 function basisClosed_default(values) {
   var n = values.length;
   return function(t2) {
@@ -13531,10 +14113,10 @@ function basisClosed_default(values) {
   };
 }
 
-// node_modules/d3-interpolate/src/constant.js
+// ../../../node_modules/d3-interpolate/src/constant.js
 var constant_default4 = (x3) => () => x3;
 
-// node_modules/d3-interpolate/src/color.js
+// ../../../node_modules/d3-interpolate/src/color.js
 function linear(a2, d) {
   return function(t2) {
     return a2 + t2 * d;
@@ -13555,7 +14137,7 @@ function nogamma(a2, b) {
   return d ? linear(a2, d) : constant_default4(isNaN(a2) ? b : a2);
 }
 
-// node_modules/d3-interpolate/src/rgb.js
+// ../../../node_modules/d3-interpolate/src/rgb.js
 var rgb_default = (function rgbGamma(y3) {
   var color2 = gamma(y3);
   function rgb2(start4, end) {
@@ -13595,14 +14177,14 @@ function rgbSpline(spline) {
 var rgbBasis = rgbSpline(basis_default);
 var rgbBasisClosed = rgbSpline(basisClosed_default);
 
-// node_modules/d3-interpolate/src/number.js
+// ../../../node_modules/d3-interpolate/src/number.js
 function number_default(a2, b) {
   return a2 = +a2, b = +b, function(t2) {
     return a2 * (1 - t2) + b * t2;
   };
 }
 
-// node_modules/d3-interpolate/src/string.js
+// ../../../node_modules/d3-interpolate/src/string.js
 var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
 var reB = new RegExp(reA.source, "g");
 function zero(b) {
@@ -13644,7 +14226,7 @@ function string_default(a2, b) {
   });
 }
 
-// node_modules/d3-interpolate/src/transform/decompose.js
+// ../../../node_modules/d3-interpolate/src/transform/decompose.js
 var degrees = 180 / Math.PI;
 var identity = {
   translateX: 0,
@@ -13670,7 +14252,7 @@ function decompose_default(a2, b, c4, d, e, f) {
   };
 }
 
-// node_modules/d3-interpolate/src/transform/parse.js
+// ../../../node_modules/d3-interpolate/src/transform/parse.js
 var svgNode;
 function parseCss(value) {
   const m2 = new (typeof DOMMatrix === "function" ? DOMMatrix : WebKitCSSMatrix)(value + "");
@@ -13685,7 +14267,7 @@ function parseSvg(value) {
   return decompose_default(value.a, value.b, value.c, value.d, value.e, value.f);
 }
 
-// node_modules/d3-interpolate/src/transform/index.js
+// ../../../node_modules/d3-interpolate/src/transform/index.js
 function interpolateTransform(parse12, pxComma, pxParen, degParen) {
   function pop(s2) {
     return s2.length ? s2.pop() + " " : "";
@@ -13740,7 +14322,7 @@ function interpolateTransform(parse12, pxComma, pxParen, degParen) {
 var interpolateTransformCss = interpolateTransform(parseCss, "px, ", "px)", "deg)");
 var interpolateTransformSvg = interpolateTransform(parseSvg, ", ", ")", ")");
 
-// node_modules/d3-interpolate/src/zoom.js
+// ../../../node_modules/d3-interpolate/src/zoom.js
 var epsilon2 = 1e-12;
 function cosh(x3) {
   return ((x3 = Math.exp(x3)) + 1 / x3) / 2;
@@ -13785,7 +14367,7 @@ var zoom_default = (function zoomRho(rho, rho2, rho4) {
   return zoom;
 })(Math.SQRT2, 2, 4);
 
-// node_modules/d3-transition/src/transition/tween.js
+// ../../../node_modules/d3-transition/src/transition/tween.js
 function tweenRemove(id2, name) {
   var tween0, tween1;
   return function() {
@@ -13846,13 +14428,13 @@ function tweenValue(transition2, name, value) {
   };
 }
 
-// node_modules/d3-transition/src/transition/interpolate.js
+// ../../../node_modules/d3-transition/src/transition/interpolate.js
 function interpolate_default(a2, b) {
   var c4;
   return (typeof b === "number" ? number_default : b instanceof color ? rgb_default : (c4 = color(b)) ? (b = c4, rgb_default) : string_default)(a2, b);
 }
 
-// node_modules/d3-transition/src/transition/attr.js
+// ../../../node_modules/d3-transition/src/transition/attr.js
 function attrRemove2(name) {
   return function() {
     this.removeAttribute(name);
@@ -13902,7 +14484,7 @@ function attr_default2(name, value) {
   return this.attrTween(name, typeof value === "function" ? (fullname.local ? attrFunctionNS2 : attrFunction2)(fullname, i, tweenValue(this, "attr." + name, value)) : value == null ? (fullname.local ? attrRemoveNS2 : attrRemove2)(fullname) : (fullname.local ? attrConstantNS2 : attrConstant2)(fullname, i, value));
 }
 
-// node_modules/d3-transition/src/transition/attrTween.js
+// ../../../node_modules/d3-transition/src/transition/attrTween.js
 function attrInterpolate(name, i) {
   return function(t2) {
     this.setAttribute(name, i.call(this, t2));
@@ -13934,15 +14516,15 @@ function attrTween(name, value) {
   return tween;
 }
 function attrTween_default(name, value) {
-  var key6 = "attr." + name;
-  if (arguments.length < 2) return (key6 = this.tween(key6)) && key6._value;
-  if (value == null) return this.tween(key6, null);
+  var key7 = "attr." + name;
+  if (arguments.length < 2) return (key7 = this.tween(key7)) && key7._value;
+  if (value == null) return this.tween(key7, null);
   if (typeof value !== "function") throw new Error();
   var fullname = namespace_default(name);
-  return this.tween(key6, (fullname.local ? attrTweenNS : attrTween)(fullname, value));
+  return this.tween(key7, (fullname.local ? attrTweenNS : attrTween)(fullname, value));
 }
 
-// node_modules/d3-transition/src/transition/delay.js
+// ../../../node_modules/d3-transition/src/transition/delay.js
 function delayFunction(id2, value) {
   return function() {
     init(this, id2).delay = +value.apply(this, arguments);
@@ -13958,7 +14540,7 @@ function delay_default(value) {
   return arguments.length ? this.each((typeof value === "function" ? delayFunction : delayConstant)(id2, value)) : get2(this.node(), id2).delay;
 }
 
-// node_modules/d3-transition/src/transition/duration.js
+// ../../../node_modules/d3-transition/src/transition/duration.js
 function durationFunction(id2, value) {
   return function() {
     set2(this, id2).duration = +value.apply(this, arguments);
@@ -13974,7 +14556,7 @@ function duration_default(value) {
   return arguments.length ? this.each((typeof value === "function" ? durationFunction : durationConstant)(id2, value)) : get2(this.node(), id2).duration;
 }
 
-// node_modules/d3-transition/src/transition/ease.js
+// ../../../node_modules/d3-transition/src/transition/ease.js
 function easeConstant(id2, value) {
   if (typeof value !== "function") throw new Error();
   return function() {
@@ -13986,7 +14568,7 @@ function ease_default(value) {
   return arguments.length ? this.each(easeConstant(id2, value)) : get2(this.node(), id2).ease;
 }
 
-// node_modules/d3-transition/src/transition/easeVarying.js
+// ../../../node_modules/d3-transition/src/transition/easeVarying.js
 function easeVarying(id2, value) {
   return function() {
     var v5 = value.apply(this, arguments);
@@ -13999,7 +14581,7 @@ function easeVarying_default(value) {
   return this.each(easeVarying(this._id, value));
 }
 
-// node_modules/d3-transition/src/transition/filter.js
+// ../../../node_modules/d3-transition/src/transition/filter.js
 function filter_default2(match) {
   if (typeof match !== "function") match = matcher_default(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -14012,7 +14594,7 @@ function filter_default2(match) {
   return new Transition(subgroups, this._parents, this._name, this._id);
 }
 
-// node_modules/d3-transition/src/transition/merge.js
+// ../../../node_modules/d3-transition/src/transition/merge.js
 function merge_default2(transition2) {
   if (transition2._id !== this._id) throw new Error();
   for (var groups0 = this._groups, groups1 = transition2._groups, m0 = groups0.length, m1 = groups1.length, m2 = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m2; ++j) {
@@ -14028,7 +14610,7 @@ function merge_default2(transition2) {
   return new Transition(merges, this._parents, this._name, this._id);
 }
 
-// node_modules/d3-transition/src/transition/on.js
+// ../../../node_modules/d3-transition/src/transition/on.js
 function start(name) {
   return (name + "").trim().split(/^|\s+/).every(function(t2) {
     var i = t2.indexOf(".");
@@ -14049,7 +14631,7 @@ function on_default2(name, listener) {
   return arguments.length < 2 ? get2(this.node(), id2).on.on(name) : this.each(onFunction(id2, name, listener));
 }
 
-// node_modules/d3-transition/src/transition/remove.js
+// ../../../node_modules/d3-transition/src/transition/remove.js
 function removeFunction(id2) {
   return function() {
     var parent = this.parentNode;
@@ -14061,7 +14643,7 @@ function remove_default3() {
   return this.on("end.remove", removeFunction(this._id));
 }
 
-// node_modules/d3-transition/src/transition/select.js
+// ../../../node_modules/d3-transition/src/transition/select.js
 function select_default3(select) {
   var name = this._name, id2 = this._id;
   if (typeof select !== "function") select = selector_default(select);
@@ -14077,7 +14659,7 @@ function select_default3(select) {
   return new Transition(subgroups, this._parents, name, id2);
 }
 
-// node_modules/d3-transition/src/transition/selectAll.js
+// ../../../node_modules/d3-transition/src/transition/selectAll.js
 function selectAll_default2(select) {
   var name = this._name, id2 = this._id;
   if (typeof select !== "function") select = selectorAll_default(select);
@@ -14097,13 +14679,13 @@ function selectAll_default2(select) {
   return new Transition(subgroups, parents, name, id2);
 }
 
-// node_modules/d3-transition/src/transition/selection.js
+// ../../../node_modules/d3-transition/src/transition/selection.js
 var Selection2 = selection_default.prototype.constructor;
 function selection_default2() {
   return new Selection2(this._groups, this._parents);
 }
 
-// node_modules/d3-transition/src/transition/style.js
+// ../../../node_modules/d3-transition/src/transition/style.js
 function styleNull(name, interpolate) {
   var string00, string10, interpolate0;
   return function() {
@@ -14132,9 +14714,9 @@ function styleFunction2(name, interpolate, value) {
   };
 }
 function styleMaybeRemove(id2, name) {
-  var on0, on1, listener0, key6 = "style." + name, event = "end." + key6, remove2;
+  var on0, on1, listener0, key7 = "style." + name, event = "end." + key7, remove2;
   return function() {
-    var schedule = set2(this, id2), on = schedule.on, listener = schedule.value[key6] == null ? remove2 || (remove2 = styleRemove2(name)) : void 0;
+    var schedule = set2(this, id2), on = schedule.on, listener = schedule.value[key7] == null ? remove2 || (remove2 = styleRemove2(name)) : void 0;
     if (on !== on0 || listener0 !== listener) (on1 = (on0 = on).copy()).on(event, listener0 = listener);
     schedule.on = on1;
   };
@@ -14144,7 +14726,7 @@ function style_default2(name, value, priority) {
   return value == null ? this.styleTween(name, styleNull(name, i)).on("end.style." + name, styleRemove2(name)) : typeof value === "function" ? this.styleTween(name, styleFunction2(name, i, tweenValue(this, "style." + name, value))).each(styleMaybeRemove(this._id, name)) : this.styleTween(name, styleConstant2(name, i, value), priority).on("end.style." + name, null);
 }
 
-// node_modules/d3-transition/src/transition/styleTween.js
+// ../../../node_modules/d3-transition/src/transition/styleTween.js
 function styleInterpolate(name, i, priority) {
   return function(t2) {
     this.style.setProperty(name, i.call(this, t2), priority);
@@ -14161,14 +14743,14 @@ function styleTween(name, value, priority) {
   return tween;
 }
 function styleTween_default(name, value, priority) {
-  var key6 = "style." + (name += "");
-  if (arguments.length < 2) return (key6 = this.tween(key6)) && key6._value;
-  if (value == null) return this.tween(key6, null);
+  var key7 = "style." + (name += "");
+  if (arguments.length < 2) return (key7 = this.tween(key7)) && key7._value;
+  if (value == null) return this.tween(key7, null);
   if (typeof value !== "function") throw new Error();
-  return this.tween(key6, styleTween(name, value, priority == null ? "" : priority));
+  return this.tween(key7, styleTween(name, value, priority == null ? "" : priority));
 }
 
-// node_modules/d3-transition/src/transition/text.js
+// ../../../node_modules/d3-transition/src/transition/text.js
 function textConstant2(value) {
   return function() {
     this.textContent = value;
@@ -14184,7 +14766,7 @@ function text_default2(value) {
   return this.tween("text", typeof value === "function" ? textFunction2(tweenValue(this, "text", value)) : textConstant2(value == null ? "" : value + ""));
 }
 
-// node_modules/d3-transition/src/transition/textTween.js
+// ../../../node_modules/d3-transition/src/transition/textTween.js
 function textInterpolate(i) {
   return function(t2) {
     this.textContent = i.call(this, t2);
@@ -14201,14 +14783,14 @@ function textTween(value) {
   return tween;
 }
 function textTween_default(value) {
-  var key6 = "text";
-  if (arguments.length < 1) return (key6 = this.tween(key6)) && key6._value;
-  if (value == null) return this.tween(key6, null);
+  var key7 = "text";
+  if (arguments.length < 1) return (key7 = this.tween(key7)) && key7._value;
+  if (value == null) return this.tween(key7, null);
   if (typeof value !== "function") throw new Error();
-  return this.tween(key6, textTween(value));
+  return this.tween(key7, textTween(value));
 }
 
-// node_modules/d3-transition/src/transition/transition.js
+// ../../../node_modules/d3-transition/src/transition/transition.js
 function transition_default() {
   var name = this._name, id0 = this._id, id1 = newId();
   for (var groups = this._groups, m2 = groups.length, j = 0; j < m2; ++j) {
@@ -14227,7 +14809,7 @@ function transition_default() {
   return new Transition(groups, this._parents, name, id1);
 }
 
-// node_modules/d3-transition/src/transition/end.js
+// ../../../node_modules/d3-transition/src/transition/end.js
 function end_default() {
   var on0, on1, that = this, id2 = that._id, size = that.size();
   return new Promise(function(resolve, reject) {
@@ -14248,7 +14830,7 @@ function end_default() {
   });
 }
 
-// node_modules/d3-transition/src/transition/index.js
+// ../../../node_modules/d3-transition/src/transition/index.js
 var id = 0;
 function Transition(groups, parents, name, id2) {
   this._groups = groups;
@@ -14296,12 +14878,12 @@ Transition.prototype = transition.prototype = {
   [Symbol.iterator]: selection_prototype[Symbol.iterator]
 };
 
-// node_modules/d3-ease/src/cubic.js
+// ../../../node_modules/d3-ease/src/cubic.js
 function cubicInOut(t2) {
   return ((t2 *= 2) <= 1 ? t2 * t2 * t2 : (t2 -= 2) * t2 * t2 + 2) / 2;
 }
 
-// node_modules/d3-transition/src/selection/transition.js
+// ../../../node_modules/d3-transition/src/selection/transition.js
 var defaultTiming = {
   time: null,
   // Set on use.
@@ -14335,14 +14917,14 @@ function transition_default2(name) {
   return new Transition(groups, this._parents, name, id2);
 }
 
-// node_modules/d3-transition/src/selection/index.js
+// ../../../node_modules/d3-transition/src/selection/index.js
 selection_default.prototype.interrupt = interrupt_default2;
 selection_default.prototype.transition = transition_default2;
 
-// node_modules/d3-zoom/src/constant.js
+// ../../../node_modules/d3-zoom/src/constant.js
 var constant_default5 = (x3) => () => x3;
 
-// node_modules/d3-zoom/src/event.js
+// ../../../node_modules/d3-zoom/src/event.js
 function ZoomEvent(type, {
   sourceEvent,
   target,
@@ -14358,7 +14940,7 @@ function ZoomEvent(type, {
   });
 }
 
-// node_modules/d3-zoom/src/transform.js
+// ../../../node_modules/d3-zoom/src/transform.js
 function Transform(k, x3, y3) {
   this.k = k;
   this.x = x3;
@@ -14407,7 +14989,7 @@ function transform(node) {
   return node.__zoom;
 }
 
-// node_modules/d3-zoom/src/noevent.js
+// ../../../node_modules/d3-zoom/src/noevent.js
 function nopropagation2(event) {
   event.stopImmediatePropagation();
 }
@@ -14416,7 +14998,7 @@ function noevent_default2(event) {
   event.stopImmediatePropagation();
 }
 
-// node_modules/d3-zoom/src/zoom.js
+// ../../../node_modules/d3-zoom/src/zoom.js
 function defaultFilter2(event) {
   return (!event.ctrlKey || event.type === "wheel") && !event.button;
 }
@@ -14544,10 +15126,10 @@ function zoom_default2() {
       }
       return this;
     },
-    zoom: function(key6, transform2) {
-      if (this.mouse && key6 !== "mouse") this.mouse[1] = transform2.invert(this.mouse[0]);
-      if (this.touch0 && key6 !== "touch") this.touch0[1] = transform2.invert(this.touch0[0]);
-      if (this.touch1 && key6 !== "touch") this.touch1[1] = transform2.invert(this.touch1[0]);
+    zoom: function(key7, transform2) {
+      if (this.mouse && key7 !== "mouse") this.mouse[1] = transform2.invert(this.mouse[0]);
+      if (this.touch0 && key7 !== "touch") this.touch0[1] = transform2.invert(this.touch0[0]);
+      if (this.touch1 && key7 !== "touch") this.touch1[1] = transform2.invert(this.touch1[0]);
       this.that.__zoom = transform2;
       this.emit("zoom");
       return this;
@@ -14872,15 +15454,15 @@ function measure(host) {
   const pageTop = hr.top - sr.top + scroller.scrollTop;
   return galaxyFillHeight(bottom - sr.top - MARGIN, pageTop);
 }
-function autoFitGalaxy(svg) {
+function autoFitGalaxy(svg2) {
   var _a;
   let last2 = -1;
   let watched = null;
-  const win = svg.ownerDocument.defaultView;
+  const win = svg2.ownerDocument.defaultView;
   const timers = [];
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => apply()) : null;
   const hostOf = () => {
-    const h = svg.parentElement;
+    const h = svg2.parentElement;
     return h && h.classList.contains("vt-gx-graph") ? h : null;
   };
   function watch(host) {
@@ -14891,7 +15473,7 @@ function autoFitGalaxy(svg) {
     watched = scroller;
     ro.observe(scroller);
     if (scroller.firstElementChild) ro.observe(scroller.firstElementChild);
-    ro.observe(svg);
+    ro.observe(svg2);
   }
   function apply() {
     const host = hostOf();
@@ -14910,7 +15492,7 @@ function autoFitGalaxy(svg) {
     timers.push(win.requestAnimationFrame(apply), win.setTimeout(apply, 300), win.setTimeout(apply, 1e3));
   };
   later2();
-  ro == null ? void 0 : ro.observe(svg);
+  ro == null ? void 0 : ro.observe(svg2);
   win == null ? void 0 : win.addEventListener("resize", apply);
   win == null ? void 0 : win.addEventListener("orientationchange", later2);
   (_a = win == null ? void 0 : win.visualViewport) == null ? void 0 : _a.addEventListener("resize", apply);
@@ -14940,7 +15522,7 @@ function asNode(x3) {
   return x3;
 }
 var GalaxyGraph = class {
-  constructor(svg, opts) {
+  constructor(svg2, opts) {
     this.sim = null;
     this.selected = null;
     this.width = 600;
@@ -14951,10 +15533,10 @@ var GalaxyGraph = class {
     this.lastModel = null;
     this.stopFit = null;
     var _a;
-    this.svgEl = svg;
+    this.svgEl = svg2;
     this.opts = opts;
     this.reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    this.svg = select_default2(svg);
+    this.svg = select_default2(svg2);
     this.root = this.svg.append("g").attr("class", "vt-gx-root");
     this.gLinks = this.root.append("g").attr("class", "vt-gx-links");
     this.gNodes = this.root.append("g").attr("class", "vt-gx-nodes");
@@ -14966,14 +15548,14 @@ var GalaxyGraph = class {
     ]).filter((ev2) => zoomFilter(ev2, { embedded: opts.embedded, mobile: opts.mobile })).on("zoom", (ev2) => this.root.attr("transform", ev2.transform.toString()));
     this.svg.call(this.zoomBehavior).on("dblclick.zoom", null);
     this.svg.on("click", (ev2) => {
-      if (ev2.target === svg) this.select(null);
+      if (ev2.target === svg2) this.select(null);
     });
     this.resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
-      const r = svg.getBoundingClientRect();
+      const r = svg2.getBoundingClientRect();
       if (Math.abs(r.width - this.width) > RESIZE_THRESHOLD || Math.abs(r.height - this.height) > RESIZE_THRESHOLD) this.recenter();
     }) : null;
-    (_a = this.resizeObserver) == null ? void 0 : _a.observe(svg);
-    this.stopFit = autoFitGalaxy(svg);
+    (_a = this.resizeObserver) == null ? void 0 : _a.observe(svg2);
+    this.stopFit = autoFitGalaxy(svg2);
   }
   measure() {
     const r = this.svgEl.getBoundingClientRect();
@@ -15795,9 +16377,9 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
       const family = this.plugin.families.families().find((f) => f.id === familyId);
       const word = family && resolveAddWord(nodeId, family);
       if (!word) return;
-      const key6 = `${familyId}\0${word.toLowerCase()}`;
-      if (this.adding.has(key6)) return;
-      this.adding.add(key6);
+      const key7 = `${familyId}\0${word.toLowerCase()}`;
+      if (this.adding.has(key7)) return;
+      this.adding.add(key7);
       try {
         const entry2 = await this.plugin.families.addSuggested(familyId, word);
         if (entry2) {
@@ -15811,7 +16393,7 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
         console.error("Vocab Tracker: adding a galaxy word failed", e);
         new import_obsidian23.Notice(learnErrorText(e));
       } finally {
-        this.adding.delete(key6);
+        this.adding.delete(key7);
         if (!this.disposed) this.render();
       }
       return;
@@ -15829,9 +16411,9 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
     btn.setAttr("aria-pressed", String(active2));
     btn.toggleClass("is-active", active2);
     btn.createSpan({ cls: "vt-gx-topic-em", text: topic.emoji });
-    const text = btn.createDiv({ cls: "vt-gx-topic-text" });
-    text.createSpan({ cls: "vt-gx-topic-name", text: topic.topic });
-    text.createSpan({ cls: "vt-gx-topic-zh", text: topic.label });
+    const text2 = btn.createDiv({ cls: "vt-gx-topic-text" });
+    text2.createSpan({ cls: "vt-gx-topic-name", text: topic.topic });
+    text2.createSpan({ cls: "vt-gx-topic-zh", text: topic.label });
     btn.addEventListener("click", () => {
       if (active2) return;
       this.selectedId = topic.id;
@@ -16057,8 +16639,8 @@ function reviewNoticeKey(result) {
       return "report.analyze.failed";
   }
 }
-function weekLabel(key6) {
-  return key6.replace(/^\d{4}-/, "");
+function weekLabel(key7) {
+  return key7.replace(/^\d{4}-/, "");
 }
 function analyzeAsk(pending) {
   if (!pending.length) return null;
@@ -16066,11 +16648,11 @@ function analyzeAsk(pending) {
 }
 
 // src/ui/blocks/reportAnalyze.ts
-function drawAnalyzeButtons(plugin, svc, host, key6, redraw) {
+function drawAnalyzeButtons(plugin, svc, host, key7, redraw) {
   var _a;
-  const file = plugin.app.vault.getAbstractFileByPath(svc.pathOf(key6));
+  const file = plugin.app.vault.getAbstractFileByPath(svc.pathOf(key7));
   const fm = file ? (_a = plugin.app.metadataCache.getCache(file.path)) == null ? void 0 : _a.frontmatter : void 0;
-  const analyzing = svc.isAnalyzing(key6);
+  const analyzing = svc.isAnalyzing(key7);
   const row = host.createDiv({ cls: "vt-report-analyze" });
   const run = row.createEl("button", { cls: "vt-dash-report-btn", text: t(analyzeButtonKey(analyzing, !!(fm == null ? void 0 : fm.analyzed))) });
   run.disabled = analyzing;
@@ -16079,14 +16661,14 @@ function drawAnalyzeButtons(plugin, svc, host, key6, redraw) {
     run.disabled = true;
     run.setText(t("report.analyze.running"));
     (_a2 = host.querySelector(".vt-report-analyze-ask")) == null ? void 0 : _a2.remove();
-    void svc.analyze(key6, opts).then((r) => {
-      new import_obsidian26.Notice(t(analyzeNoticeKey(r), { key: key6 }));
+    void svc.analyze(key7, opts).then((r) => {
+      new import_obsidian26.Notice(t(analyzeNoticeKey(r), { key: key7 }));
       redraw();
     });
   };
   run.onclick = () => {
     var _a2;
-    const ask = analyzeAsk(svc.pendingAnalysis(key6));
+    const ask = analyzeAsk(svc.pendingAnalysis(key7));
     if (!ask) return start4();
     (_a2 = host.querySelector(".vt-report-analyze-ask")) == null ? void 0 : _a2.remove();
     const box = host.createDiv({ cls: "vt-report-analyze-ask" });
@@ -16113,9 +16695,9 @@ function drawAnalyzeButtons(plugin, svc, host, key6, redraw) {
 function renderReportAnalyze(plugin, source, el2, ctx) {
   const svc = plugin.report;
   if (!svc) return;
-  const key6 = parseAnalyzeKey(source);
+  const key7 = parseAnalyzeKey(source);
   const box = el2.createDiv({ cls: "vt-report-analyze-block" });
-  if (!key6) {
+  if (!key7) {
     box.createDiv({ cls: "vt-dash-report-reason", text: t("report.analyze.badKey") });
     return;
   }
@@ -16126,11 +16708,11 @@ function renderReportAnalyze(plugin, source, el2, ctx) {
   const draw = () => {
     if (!alive) return;
     box.empty();
-    drawAnalyzeButtons(plugin, svc, box, key6, draw);
+    drawAnalyzeButtons(plugin, svc, box, key7, draw);
   };
   draw();
   child.register(svc.onChange(draw));
-  child.registerEvent(plugin.app.metadataCache.on("changed", (f) => f.path === svc.pathOf(key6) && draw()));
+  child.registerEvent(plugin.app.metadataCache.on("changed", (f) => f.path === svc.pathOf(key7) && draw()));
 }
 
 // src/core/learner/radar.ts
@@ -16179,14 +16761,14 @@ function radarLayout(axes, size = 300) {
   const cx = size / 2;
   const cy = size / 2;
   const radius = size * 0.32;
-  const ring = (f) => pts(axes.map((_, i) => radarPoint(i, n, radius * f, cx, cy)));
+  const ring2 = (f) => pts(axes.map((_, i) => radarPoint(i, n, radius * f, cx, cy)));
   const vertices = axes.map((a2, i) => ({ ...radarPoint(i, n, radius * clamp01(a2.value), cx, cy), clear: a2.clear }));
   return {
     size,
     cx,
     cy,
     radius,
-    rings: [ring(0.5), ring(1)],
+    rings: [ring2(0.5), ring2(1)],
     spokes: axes.map((a2, i) => ({ ...radarPoint(i, n, radius, cx, cy), clear: a2.clear })),
     vertices,
     polygon: pts(vertices),
@@ -16235,14 +16817,14 @@ function svgEl(parent, tag, attrs, cls) {
 function drawRadar(host, axes) {
   const box = host.createDiv({ cls: "vt-report-radar" });
   const L = radarLayout(axes);
-  const svg = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
-  for (const ring of L.rings) svgEl(svg, "polygon", { points: ring }, "vt-radar-ring");
-  L.spokes.forEach((s2, i) => svgEl(svg, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
-  svgEl(svg, "polygon", { points: L.polygon }, "vt-radar-area");
-  L.vertices.forEach((v5) => v5.clear && svgEl(svg, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
+  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
+  for (const ring2 of L.rings) svgEl(svg2, "polygon", { points: ring2 }, "vt-radar-ring");
+  L.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
+  svgEl(svg2, "polygon", { points: L.polygon }, "vt-radar-area");
+  L.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
   for (const l4 of L.labels) {
-    const text = svgEl(svg, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
-    text.textContent = l4.text;
+    const text2 = svgEl(svg2, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
+    text2.textContent = l4.text;
   }
   const hints = axes.filter((a2) => !a2.clear && a2.hint);
   if (hints.length) {
@@ -16332,9 +16914,9 @@ function basenameOf(path) {
   const name = path.slice(path.lastIndexOf("/") + 1);
   return name.replace(/\.md$/i, "");
 }
-function headingContext(text, line2, fallbackTitle = "") {
+function headingContext(text2, line2, fallbackTitle = "") {
   var _a;
-  const lines4 = text.split("\n");
+  const lines4 = text2.split("\n");
   let i = 0;
   if (((_a = lines4[0]) == null ? void 0 : _a.trim()) === "---") {
     let end = -1;
@@ -16360,12 +16942,12 @@ function headingContext(text, line2, fallbackTitle = "") {
     if (fence !== null) continue;
     const h = /^ {0,3}(#{1,3})\s+(.*?)\s*#*\s*$/.exec(l4);
     if (!h) continue;
-    const text2 = h[2].trim();
-    if (!text2) continue;
+    const text22 = h[2].trim();
+    if (!text22) continue;
     if (h[1].length === 1) {
-      if (title === void 0) title = text2;
+      if (title === void 0) title = text22;
     } else if (line2 !== null && line2 >= 0 && i <= line2) {
-      heading = text2;
+      heading = text22;
     }
     if (title !== void 0 && (line2 === null || line2 < 0 || i > line2)) {
       break;
@@ -16411,11 +16993,11 @@ function weakFocuses(events, opts) {
   }).sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at));
   const byFocus = /* @__PURE__ */ new Map();
   for (const e of inWindow) {
-    const key6 = `${e.focus.kind}:${e.focus.id}`;
-    let acc3 = byFocus.get(key6);
+    const key7 = `${e.focus.kind}:${e.focus.id}`;
+    let acc3 = byFocus.get(key7);
     if (!acc3) {
       acc3 = { focus: e.focus, track: e.track, score: 0, wrong: 0, lastWrongAt: "", correctSince: 0, given: /* @__PURE__ */ new Map() };
-      byFocus.set(key6, acc3);
+      byFocus.set(key7, acc3);
     }
     if (e.result === "wrong") {
       const days = Math.max(0, (nowMs - Date.parse(e.at)) / DAY_MS);
@@ -16493,7 +17075,7 @@ var atIn = (xs, p) => xs.filter((x3) => {
   return d !== null && inRange(d, p);
 });
 function ranked(m2, limit) {
-  const out = [...m2].map(([key6, count2]) => ({ key: key6, count: count2 }));
+  const out = [...m2].map(([key7, count2]) => ({ key: key7, count: count2 }));
   out.sort((a2, b) => b.count - a2.count || (a2.key < b.key ? -1 : a2.key > b.key ? 1 : 0));
   return limit === void 0 ? out : out.slice(0, limit);
 }
@@ -16531,10 +17113,10 @@ function aiOf(input, p, prev) {
   }
   const wordOf = new Map(input.vocab.map((v5) => [v5.id, v5.word]));
   const topWords = [];
-  for (const { key: key6, count: count2 } of ranked(byEntry)) {
-    const word = wordOf.get(key6);
+  for (const { key: key7, count: count2 } of ranked(byEntry)) {
+    const word = wordOf.get(key7);
     if (!word) continue;
-    topWords.push({ entryId: key6, word, count: count2 });
+    topWords.push({ entryId: key7, word, count: count2 });
     if (topWords.length === 5) break;
   }
   return {
@@ -16673,9 +17255,9 @@ function levelSignals(input, period) {
   const band = grammarOf(input, period).bands.find((b) => start4 >= b.min && start4 <= b.max);
   if (band && band.rate !== null && band.total >= GRAMMAR_MIN_N) {
     judged = true;
-    const text = `\u6587\u6CD5 ${band.label} \u7D1A\u7B54\u5C0D\u7387 ${pct(band.rate)}\uFF08${band.total} \u984C\uFF09`;
-    if (band.rate >= GRAMMAR_UP) signals.push({ kind: "grammar", direction: "up", reason: `${text}\uFF0C\u5DF2\u9054 ${pct(GRAMMAR_UP)} \u4EE5\u4E0A` });
-    else if (band.rate < GRAMMAR_DOWN) signals.push({ kind: "grammar", direction: "down", reason: `${text}\uFF0C\u4F4E\u65BC ${pct(GRAMMAR_DOWN)}` });
+    const text2 = `\u6587\u6CD5 ${band.label} \u7D1A\u7B54\u5C0D\u7387 ${pct(band.rate)}\uFF08${band.total} \u984C\uFF09`;
+    if (band.rate >= GRAMMAR_UP) signals.push({ kind: "grammar", direction: "up", reason: `${text2}\uFF0C\u5DF2\u9054 ${pct(GRAMMAR_UP)} \u4EE5\u4E0A` });
+    else if (band.rate < GRAMMAR_DOWN) signals.push({ kind: "grammar", direction: "down", reason: `${text2}\uFF0C\u4F4E\u65BC ${pct(GRAMMAR_DOWN)}` });
   }
   const para = atIn(input.asks, period).filter((a2) => a2.ok && a2.surface === "paragraph");
   if (para.length >= PARA_MIN_N) {
@@ -16946,11 +17528,11 @@ function bar(host, label, counts, tip) {
   row.createDiv({ cls: "vt-tiers-label", text: label });
   const track2 = row.createDiv({ cls: "vt-tiers-bar" });
   for (const s2 of segs) {
-    const text = t("report.tiers.tip", { tier: s2.tier === "?" ? t("report.tiers.unknown") : s2.tier, n: s2.count });
-    const seg = track2.createDiv({ cls: "vt-tiers-seg", attr: { title: text, "aria-label": text } });
+    const text2 = t("report.tiers.tip", { tier: s2.tier === "?" ? t("report.tiers.unknown") : s2.tier, n: s2.count });
+    const seg = track2.createDiv({ cls: "vt-tiers-seg", attr: { title: text2, "aria-label": text2 } });
     seg.style.width = `${s2.percent}%`;
     paint2(seg, s2.tier);
-    seg.addEventListener("click", () => tip.setText(text));
+    seg.addEventListener("click", () => tip.setText(text2));
   }
 }
 function renderReportTiers(_plugin, source, el2, _ctx) {
@@ -17051,9 +17633,9 @@ function isoWeekKey(day) {
   const week = Math.floor(yday / 7) + 1;
   return `${th.getFullYear()}-W${String(week).padStart(2, "0")}`;
 }
-function weekRange(key6) {
-  const m2 = /^(\d{4})-W(\d{1,2})$/.exec(key6);
-  if (!m2) throw new Error(`bad week key: ${key6}`);
+function weekRange(key7) {
+  const m2 = /^(\d{4})-W(\d{1,2})$/.exec(key7);
+  if (!m2) throw new Error(`bad week key: ${key7}`);
   const year = Number(m2[1]);
   const week = Number(m2[2]);
   const jan4 = new Date(year, 0, 4);
@@ -17065,8 +17647,8 @@ function weekRange(key6) {
 function previousWeek(day) {
   const { from } = weekRange(isoWeekKey(day));
   const prevDay = addDays(from, -7);
-  const key6 = isoWeekKey(prevDay);
-  return { key: key6, ...weekRange(key6) };
+  const key7 = isoWeekKey(prevDay);
+  return { key: key7, ...weekRange(key7) };
 }
 function shiftRange(r, days) {
   const n = days != null ? days : daysInRange(r);
@@ -17083,16 +17665,16 @@ function quarterKeyOf(day) {
 function lastDayOfMonth(y3, m2) {
   return `${y3}-${pad22(m2)}-${pad22(new Date(y3, m2, 0).getDate())}`;
 }
-function monthRange(key6) {
-  const m2 = /^(\d{4})-(\d{2})$/.exec(key6);
-  if (!m2 || Number(m2[2]) < 1 || Number(m2[2]) > 12) throw new Error(`bad month key: ${key6}`);
+function monthRange(key7) {
+  const m2 = /^(\d{4})-(\d{2})$/.exec(key7);
+  if (!m2 || Number(m2[2]) < 1 || Number(m2[2]) > 12) throw new Error(`bad month key: ${key7}`);
   const y3 = Number(m2[1]);
   const mo = Number(m2[2]);
   return { from: `${y3}-${pad22(mo)}-01`, to: lastDayOfMonth(y3, mo) };
 }
-function quarterRange(key6) {
-  const m2 = /^(\d{4})-Q([1-4])$/.exec(key6);
-  if (!m2) throw new Error(`bad quarter key: ${key6}`);
+function quarterRange(key7) {
+  const m2 = /^(\d{4})-Q([1-4])$/.exec(key7);
+  if (!m2) throw new Error(`bad quarter key: ${key7}`);
   const y3 = Number(m2[1]);
   const first = (Number(m2[2]) - 1) * 3 + 1;
   return { from: `${y3}-${pad22(first)}-01`, to: lastDayOfMonth(y3, first + 2) };
@@ -17125,13 +17707,13 @@ function renderReportCard(plugin, el2, ctx) {
     }
     const reason = reasonKey(status);
     if (reason) card2.createDiv({ cls: "vt-dash-report-reason", text: t(reason) });
-    const key6 = previousWeek(svc.today()).key;
-    const exists = plugin.app.vault.getAbstractFileByPath(svc.pathOf(key6)) !== null;
+    const key7 = previousWeek(svc.today()).key;
+    const exists = plugin.app.vault.getAbstractFileByPath(svc.pathOf(key7)) !== null;
     const btn = card2.createEl("button", { cls: "vt-dash-report-btn", text: t(writeButtonKey(status, exists)) });
     btn.disabled = status === "writing";
     btn.onclick = () => {
-      void svc.write(key6, { overwrite: exists }).then((r) => {
-        if (r === "written") new import_obsidian28.Notice(t("dashboard.report.written", { key: key6 }));
+      void svc.write(key7, { overwrite: exists }).then((r) => {
+        if (r === "written") new import_obsidian28.Notice(t("dashboard.report.written", { key: key7 }));
         else if (r === "empty") new import_obsidian28.Notice(t("dashboard.report.empty"));
       });
     };
@@ -17348,9 +17930,9 @@ function wiktionaryUrl(form) {
   const first = ((_a = form.split("/")[0]) != null ? _a : form).trim();
   return `https://en.wiktionary.org/wiki/${encodeURIComponent(normalizeForm(first))}`;
 }
-function parseTimeline(text) {
+function parseTimeline(text2) {
   const out = [];
-  for (const raw of text.split(/\r?\n/)) {
+  for (const raw of text2.split(/\r?\n/)) {
     const line2 = raw.trim();
     if (!line2) continue;
     const i = line2.search(/[:：]/);
@@ -17390,13 +17972,13 @@ var MorphemeEditModal = class extends import_obsidian30.Modal {
   render() {
     const el2 = this.contentEl;
     el2.empty();
-    new import_obsidian30.Setting(el2).setName(t("dna.edit.meaning")).addText((text) => text.setValue(this.meaningZh).onChange((v5) => this.meaningZh = v5));
-    new import_obsidian30.Setting(el2).setName(t("dna.edit.origin")).addText((text) => text.setValue(this.origin).onChange((v5) => this.origin = v5));
+    new import_obsidian30.Setting(el2).setName(t("dna.edit.meaning")).addText((text2) => text2.setValue(this.meaningZh).onChange((v5) => this.meaningZh = v5));
+    new import_obsidian30.Setting(el2).setName(t("dna.edit.origin")).addText((text2) => text2.setValue(this.origin).onChange((v5) => this.origin = v5));
     new import_obsidian30.Setting(el2).setName(t("dna.edit.timeline")).setDesc(t("dna.edit.timelineDesc")).addTextArea((ta) => {
       ta.setValue(this.timelineText).onChange((v5) => this.timelineText = v5);
       ta.inputEl.rows = 4;
     });
-    new import_obsidian30.Setting(el2).setName(t("dna.edit.factTitle")).addText((text) => text.setValue(this.factTitle).onChange((v5) => this.factTitle = v5));
+    new import_obsidian30.Setting(el2).setName(t("dna.edit.factTitle")).addText((text2) => text2.setValue(this.factTitle).onChange((v5) => this.factTitle = v5));
     new import_obsidian30.Setting(el2).setName(t("dna.edit.factBody")).addTextArea((ta) => ta.setValue(this.factBody).onChange((v5) => this.factBody = v5));
     new import_obsidian30.Setting(el2).addButton((b) => b.setButtonText(t("dna.edit.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("dna.edit.save")).setCta().onClick(() => {
@@ -17623,8 +18205,8 @@ var DnaBlock = class extends import_obsidian31.MarkdownRenderChild {
     return this.deps.vocab.entries.find((e) => e.id === id2);
   }
   findEntryByWord(word) {
-    const key6 = word.trim().toLowerCase();
-    return this.deps.vocab.entries.find((e) => e.word.trim().toLowerCase() === key6);
+    const key7 = word.trim().toLowerCase();
+    return this.deps.vocab.entries.find((e) => e.word.trim().toLowerCase() === key7);
   }
   // 1007-2 #14: 側欄點「本篇」裡的字 → 切分頁、選字素、換焦點字。
   selectWord(groupKey, w2) {
@@ -17892,13 +18474,13 @@ function clozeParts(sentence2, word) {
 var MIN = 60 * 1e3;
 var HOUR = 60 * MIN;
 var DAY = 24 * HOUR;
-function splitInterval(ms9) {
+function splitInterval(ms10) {
   const round = (n) => Math.max(1, Math.round(n));
-  if (ms9 < HOUR) return { value: round(ms9 / MIN), unit: "m" };
-  if (ms9 < DAY) return { value: round(ms9 / HOUR), unit: "h" };
-  if (ms9 < 30 * DAY) return { value: round(ms9 / DAY), unit: "d" };
-  if (ms9 < 365 * DAY) return { value: round(ms9 / (30 * DAY)), unit: "mo" };
-  return { value: Math.max(1, Math.round(ms9 / (365 * DAY) * 10) / 10), unit: "y" };
+  if (ms10 < HOUR) return { value: round(ms10 / MIN), unit: "m" };
+  if (ms10 < DAY) return { value: round(ms10 / HOUR), unit: "h" };
+  if (ms10 < 30 * DAY) return { value: round(ms10 / DAY), unit: "d" };
+  if (ms10 < 365 * DAY) return { value: round(ms10 / (30 * DAY)), unit: "mo" };
+  return { value: Math.max(1, Math.round(ms10 / (365 * DAY) * 10) / 10), unit: "y" };
 }
 
 // src/services/srs/queue.ts
@@ -17926,13 +18508,14 @@ function splitTags(raw) {
 function addedMs(entry) {
   var _a;
   const raw = (_a = entry.createdAt) != null ? _a : entry.added ? entry.added.replace(" ", "T") : "";
-  const ms9 = raw ? new Date(raw).getTime() : NaN;
-  return Number.isNaN(ms9) ? 0 : ms9;
+  const ms10 = raw ? new Date(raw).getTime() : NaN;
+  return Number.isNaN(ms10) ? 0 : ms10;
 }
 function matchesFilter(entry, filter2) {
   var _a, _b;
   if (entry.deletedAt) return false;
   if (filter2.requireLiked && entry.liked !== true) return false;
+  if (filter2.ids && !filter2.ids.includes(entry.id)) return false;
   if (filter2.source && !((_b = (_a = entry.source) == null ? void 0 : _a.path) != null ? _b : "").startsWith(filter2.source)) return false;
   if (filter2.mode === "cloze" && !clozeParts(entry.example, entry.word)) return false;
   if (filter2.levels && filter2.levels.length > 0) {
@@ -17983,8 +18566,8 @@ function countDueBetween(entries, filter2, from, to) {
   const b = to.getTime();
   return entries.filter((e) => {
     if (!matchesFilter(e, filter2) || isNewCard(e)) return false;
-    const ms9 = dueMs(e);
-    return ms9 >= a2 && ms9 < b;
+    const ms10 = dueMs(e);
+    return ms10 >= a2 && ms10 < b;
   }).length;
 }
 
@@ -18000,8 +18583,8 @@ function hiddenFields(mode) {
       return { word: true, zh: true };
   }
 }
-function briefMeaning(text) {
-  return (text != null ? text : "").split(/\r?\n/)[0].trim();
+function briefMeaning(text2) {
+  return (text2 != null ? text2 : "").split(/\r?\n/)[0].trim();
 }
 function buildBatchRows(state, lookup) {
   const ratings = /* @__PURE__ */ new Map();
@@ -18030,6 +18613,35 @@ function buildBatchRows(state, lookup) {
 
 // src/ui/blocks/wordHeader.ts
 var import_obsidian32 = require("obsidian");
+
+// src/core/goals/model.ts
+var GOAL_ORIGIN_PREFIX = "goal:";
+function goalOrigin(goalId) {
+  return `${GOAL_ORIGIN_PREFIX}${goalId}`;
+}
+function originGoalId(origin) {
+  return (origin == null ? void 0 : origin.startsWith(GOAL_ORIGIN_PREFIX)) ? origin.slice(GOAL_ORIGIN_PREFIX.length) || null : null;
+}
+function goalLane(goalId) {
+  return `goal:${goalId}`;
+}
+function grammarSkills(g) {
+  const out = [];
+  g.skills.forEach((skill2, index2) => {
+    if (skill2.kind === "grammar" && !skill2.excluded) out.push({ skill: skill2, index: index2 });
+  });
+  return out;
+}
+function vocabSkills(g) {
+  const out = [];
+  g.skills.forEach((skill2, index2) => {
+    if (skill2.kind === "vocab" && !skill2.excluded) out.push({ skill: skill2, index: index2 });
+  });
+  return out;
+}
+function liveGoals(goals) {
+  return goals.filter((g) => !g.deletedAt).sort((a2, b) => a2.createdAt < b.createdAt ? -1 : a2.createdAt > b.createdAt ? 1 : 0);
+}
 
 // src/core/text/slug.ts
 var FORBIDDEN = /[/\\:*?"<>|#^[\]]/g;
@@ -18128,11 +18740,11 @@ function headerVisibility(entry) {
 
 // src/ui/blocks/wordHeader.ts
 var WORD_BLOCK_LANG = "vocab-word";
-function l2(key6, vars) {
-  return t(`wordPage.${key6}`, vars);
+function l2(key7, vars) {
+  return t(`wordPage.${key7}`, vars);
 }
-function lo(key6, name) {
-  return name === void 0 ? t(`wordPage.${key6}`) : t(`wordPage.${key6}`, { name });
+function lo(key7, name) {
+  return name === void 0 ? t(`wordPage.${key7}`) : t(`wordPage.${key7}`, { name });
 }
 function breakdownDisplay(breakdown) {
   if (!breakdown) return "button";
@@ -18172,8 +18784,8 @@ function findTarget(entries, target) {
   return word ? live.find((e) => e.word.toLowerCase() === word) : void 0;
 }
 function shortDay(d) {
-  const pad6 = (n) => String(n).padStart(2, "0");
-  return `${pad6(d.getMonth() + 1)}/${pad6(d.getDate())}`;
+  const pad8 = (n) => String(n).padStart(2, "0");
+  return `${pad8(d.getMonth() + 1)}/${pad8(d.getDate())}`;
 }
 function dueLabel2(entry, now2 = /* @__PURE__ */ new Date()) {
   if (isNewCard(entry) || !entry.srs) return l2("dueNew");
@@ -18355,16 +18967,33 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
       this.render();
     });
   }
-  field(parent, entry, key6, placeholder, opts = {}) {
-    renderEntryField(parent, this.host.store, entry, key6, placeholder, opts, () => this.render());
+  field(parent, entry, key7, placeholder, opts = {}) {
+    renderEntryField(parent, this.host.store, entry, key7, placeholder, opts, () => this.render());
   }
   // 「來源：字族樹 clothing 服裝 › 舞台」 — a word added from a family; a
   // click opens 字族樹.md on that family with the word highlighted.
   renderOrigin(parent, entry) {
-    var _a;
+    var _a, _b, _c;
+    const goalId = originGoalId(entry.origin);
+    if (goalId) {
+      const title = (_b = (_a = this.host).goalTitle) == null ? void 0 : _b.call(_a, goalId);
+      const el3 = chip(parent, "git-fork", title ? t("wordPage.originGoal", { name: title }) : t("wordPage.originGoalGone"));
+      el3.addClass("vt-wh-origin");
+      const open2 = this.host.openGoal;
+      if (!title || !open2) return;
+      el3.addClass("is-link");
+      el3.setAttr("role", "link");
+      el3.tabIndex = 0;
+      const go2 = () => void open2.call(this.host, goalId);
+      el3.addEventListener("click", go2);
+      el3.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") go2();
+      });
+      return;
+    }
     const familyId = originFamilyId(entry.origin);
     if (!familyId) return;
-    const view = originView(entry, (_a = this.host.learn) == null ? void 0 : _a.family(familyId));
+    const view = originView(entry, (_c = this.host.learn) == null ? void 0 : _c.family(familyId));
     if (!view) return;
     const el2 = chip(parent, "git-fork", originLabel(view));
     el2.addClass("vt-wh-origin");
@@ -18384,9 +19013,9 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
     });
   }
   renderSource(parent, entry, path, line2) {
-    const key6 = `${path}
+    const key7 = `${path}
 ${line2}`;
-    const known2 = this.paragraphs.get(key6);
+    const known2 = this.paragraphs.get(key7);
     const el2 = chip(parent, "file-text", sourceLabel(path, known2 != null ? known2 : null));
     el2.addClass("is-link");
     el2.setAttr("title", l2("sourceTitle"));
@@ -18398,30 +19027,30 @@ ${line2}`;
     });
     const read = this.host.readNote;
     if (known2 !== void 0 || !read || line2 < 0) return;
-    this.paragraphs.set(key6, null);
-    void read.call(this.host, path).then((text) => {
+    this.paragraphs.set(key7, null);
+    void read.call(this.host, path).then((text2) => {
       var _a;
-      const n = text === null ? null : paragraphNumber(text, line2);
-      this.paragraphs.set(key6, n);
+      const n = text2 === null ? null : paragraphNumber(text2, line2);
+      this.paragraphs.set(key7, n);
       if (n !== null && !this.disposed) (_a = el2.querySelector(".vt-chip-text")) == null ? void 0 : _a.setText(sourceLabel(path, n));
     }).catch(() => void 0);
   }
 };
-function chip(parent, icon, text) {
+function chip(parent, icon, text2) {
   const el2 = parent.createSpan({ cls: "vt-wh-chip" });
   (0, import_obsidian32.setIcon)(el2.createSpan({ cls: "vt-chip-icon" }), icon);
-  el2.createSpan({ cls: "vt-chip-text", text });
+  el2.createSpan({ cls: "vt-chip-text", text: text2 });
   return el2;
 }
-function renderEntryField(parent, store, entry, key6, placeholder, opts = {}, after) {
+function renderEntryField(parent, store, entry, key7, placeholder, opts = {}, after) {
   var _a;
-  const value = (_a = entry[key6]) != null ? _a : "";
+  const value = (_a = entry[key7]) != null ? _a : "";
   const wrap = parent.createDiv({ cls: "vt-field" });
   if (value) wrap.addClass("is-filled");
   const cls = ["vt-input", "vt-field-box"];
   if (opts.multiline) cls.push("vt-textarea");
   const commit = (next) => {
-    void commitEntryField(store, entry, key6, next).then(after);
+    void commitEntryField(store, entry, key7, next).then(after);
   };
   if (opts.multiline) {
     const inp = wrap.createEl("textarea", { cls });
@@ -18488,17 +19117,17 @@ function timingText(timing) {
 var DAY_MS2 = 24 * 60 * 60 * 1e3;
 function nextReviewText(due, now2, interval2) {
   var _a;
-  const ms9 = due.getTime() - now2.getTime();
-  if (ms9 < DAY_MS2) return t("flashcards.single.nextSoon", { interval: interval2(ms9) });
-  return t("flashcards.single.next", { date: (_a = shortDate3(due.toISOString())) != null ? _a : "", interval: interval2(ms9) });
+  const ms10 = due.getTime() - now2.getTime();
+  if (ms10 < DAY_MS2) return t("flashcards.single.nextSoon", { interval: interval2(ms10) });
+  return t("flashcards.single.next", { date: (_a = shortDate3(due.toISOString())) != null ? _a : "", interval: interval2(ms10) });
 }
 
 // src/ui/blocks/flashcards.ts
 function renderFlashcards(plugin, source, el2, ctx) {
   ctx.addChild(new FlashcardsBlock(el2, plugin, parseFlashcardParams(source)));
 }
-function formatInterval(ms9) {
-  const { value, unit } = splitInterval(ms9);
+function formatInterval(ms10) {
+  const { value, unit } = splitInterval(ms10);
   return t(`srs.interval.${unit}`, { n: value });
 }
 var MODE_KEY = "vocab-tracker:flashcards.mode";
@@ -19023,17 +19652,17 @@ var FlashcardsBlock = class extends import_obsidian33.MarkdownRenderChild {
     var _a;
     const li = list2.createEl("li", { cls: ["vt-fc-batch-row", `is-${row.status}`] });
     if (row.status === "current") li.setAttr("aria-current", "step");
-    const text = li.createDiv({ cls: "vt-fc-batch-text" });
+    const text2 = li.createDiv({ cls: "vt-fc-batch-text" });
     if (row.word === null) {
-      text.createSpan({
+      text2.createSpan({
         cls: ["vt-fc-batch-word", "is-hidden"],
         text: "\u2022\u2022\u2022",
         attr: { "aria-label": t("flashcards.batch.hidden"), title: t("flashcards.batch.hidden") }
       });
     } else {
-      text.createSpan({ cls: "vt-fc-batch-word", text: row.word });
+      text2.createSpan({ cls: "vt-fc-batch-word", text: row.word });
     }
-    if (row.zh) text.createSpan({ cls: "vt-fc-batch-zh", text: row.zh });
+    if (row.zh) text2.createSpan({ cls: "vt-fc-batch-zh", text: row.zh });
     const meta = li.createDiv({ cls: "vt-fc-batch-meta" });
     meta.createSpan({
       cls: ["vt-fc-batch-kind", row.isNew ? "is-new" : "is-due"],
@@ -19087,7 +19716,169 @@ function tile(container, value, label) {
 }
 
 // src/ui/blocks/grammarMap.ts
-var import_obsidian34 = require("obsidian");
+var import_obsidian35 = require("obsidian");
+
+// src/core/learner/recentPractice.ts
+var SESSION_GAP_MS = 30 * 6e4;
+var RECENT_SESSIONS = 3;
+var ANSWER = /* @__PURE__ */ new Set(["correct", "wrong", "hinted"]);
+function topicOfEvent(e) {
+  return e.focus.id.split("/")[0];
+}
+function isGrammarAnswer(e) {
+  return e.track === "grammar" && e.focus.kind === "grammar-objective" && ANSWER.has(e.result);
+}
+function recentSessions(events, limit = RECENT_SESSIONS) {
+  const answers = events.filter(isGrammarAnswer).sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at));
+  const groups = [];
+  let lastMs = -Infinity;
+  for (const e of answers) {
+    const t2 = Date.parse(e.at);
+    if (t2 - lastMs > SESSION_GAP_MS || !groups.length) groups.push([]);
+    groups[groups.length - 1].push(e);
+    lastMs = t2;
+  }
+  return groups.reverse().slice(0, limit).map(toSession);
+}
+function toSession(list2) {
+  const byTopic = /* @__PURE__ */ new Map();
+  const wrong = [];
+  let correct = 0;
+  for (const e of list2) {
+    const topicId = topicOfEvent(e);
+    let row = byTopic.get(topicId);
+    if (!row) byTopic.set(topicId, row = { topicId, answered: 0, correct: 0 });
+    row.answered++;
+    if (e.result === "wrong") {
+      const w2 = { topicId };
+      if (e.questionId) w2.questionId = e.questionId;
+      if (e.given) w2.given = e.given;
+      if (e.errorTag) w2.errorTag = e.errorTag;
+      wrong.push(w2);
+    } else {
+      row.correct++;
+      correct++;
+    }
+  }
+  return { start: list2[0].at, end: list2[list2.length - 1].at, topics: [...byTopic.values()], answered: list2.length, correct, wrong };
+}
+function lastGrammarAnswerAt(events) {
+  let best;
+  for (const e of events) if (isGrammarAnswer(e) && (!best || Date.parse(e.at) > Date.parse(best))) best = e.at;
+  return best;
+}
+function sessionTotals(sessions) {
+  return sessions.reduce((a2, s2) => ({ answered: a2.answered + s2.answered, correct: a2.correct + s2.correct }), { answered: 0, correct: 0 });
+}
+
+// src/ui/blocks/grammarMapModel.ts
+function stageOfDifficulty2(difficulty) {
+  return difficulty >= 7 ? 3 : difficulty >= 4 ? 2 : 1;
+}
+function parseMapParams(source) {
+  var _a, _b, _c, _d;
+  const p = parseBlockParams(source);
+  const out = {};
+  const rawRoute = ((_a = p.route) != null ? _a : "").trim();
+  if (rawRoute) {
+    const r = (_b = routeById(rawRoute.toLowerCase())) != null ? _b : ROUTES.find((x3) => x3.title === rawRoute);
+    if (r) out.route = r.id;
+  }
+  const raw = ((_c = p.stage) != null ? _c : "").trim().toLowerCase();
+  if (raw) {
+    const byName = { \u57FA\u790E: 1, basic: 1, \u4E2D\u7D1A: 2, intermediate: 2, \u9032\u968E: 3, advanced: 3 };
+    const n = (_d = byName[raw]) != null ? _d : Number(raw);
+    if (n === 1 || n === 2 || n === 3) out.stage = n;
+  }
+  return out;
+}
+var MEMORY_PREFIX = "vt-gr-routes:";
+function memoryKey(notePath) {
+  return `${MEMORY_PREFIX}${notePath}`;
+}
+function parseRouteMemory(raw) {
+  if (!raw) return null;
+  let v5;
+  try {
+    v5 = JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+  if (typeof v5 !== "object" || v5 === null || Array.isArray(v5)) return null;
+  const o = v5;
+  const open = Array.isArray(o.open) ? [...new Set(o.open.filter((x3) => typeof x3 === "string" && !!routeById(x3)))] : [];
+  const stage = {};
+  if (typeof o.stage === "object" && o.stage !== null) {
+    for (const [id2, n] of Object.entries(o.stage)) {
+      const r = routeById(id2);
+      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage[id2] = n;
+    }
+  }
+  const m2 = { open, stage, recentOpen: o.recentOpen === true };
+  if (o.tab === "goals") m2.tab = "goals";
+  if (typeof o.goal === "string" && o.goal) m2.goal = o.goal;
+  return m2;
+}
+function initialMemory(params, difficultyOf) {
+  let open = [];
+  if (params.route) open = [params.route];
+  else if (params.stage) {
+    const band = params.stage;
+    open = ROUTES.filter((r) => routeTopicIds(r).some((id2) => stageOfDifficulty2(difficultyOf(id2)) === band)).map((r) => r.id);
+  }
+  return { open, stage: {}, recentOpen: false };
+}
+function stageState(stage, statusOf2) {
+  const st2 = stageTopics(stage).map((x3) => statusOf2(x3.id));
+  if (st2.length && st2.every((s2) => s2 === "mastered")) return "full";
+  return st2.some((s2) => s2 !== "new") ? "part" : "none";
+}
+function recommendedStage(route2, statusOf2, level) {
+  const start4 = startDifficulty(level);
+  const open = (s2, minD) => stageTopics(s2).some((x3) => x3.difficulty >= minD && (statusOf2(x3.id) === "new" || statusOf2(x3.id) === "learning"));
+  const i = route2.stages.findIndex((s2) => open(s2, start4));
+  if (i >= 0) return i;
+  const j = route2.stages.findIndex((s2) => open(s2, 0));
+  return j >= 0 ? j : void 0;
+}
+function routeCards(statusOf2, level) {
+  return ROUTES.map((route2) => {
+    const ids = routeTopicIds(route2);
+    const view = {
+      route: route2,
+      mastered: ids.filter((id2) => statusOf2(id2) === "mastered").length,
+      practised: ids.filter((id2) => statusOf2(id2) === "learning" || statusOf2(id2) === "due").length,
+      total: ids.length,
+      states: route2.stages.map((s2) => stageState(s2, statusOf2))
+    };
+    const rec = recommendedStage(route2, statusOf2, level);
+    if (rec !== void 0) view.recommended = rec;
+    return view;
+  });
+}
+function shownStage(card2, memory) {
+  var _a, _b;
+  return (_b = (_a = memory.stage[card2.route.id]) != null ? _a : card2.recommended) != null ? _b : 0;
+}
+function ringDash(m2, n, r = 15.5) {
+  const c4 = 2 * Math.PI * r;
+  const f = n > 0 ? Math.min(1, m2 / n) : 0;
+  return `${(c4 * f).toFixed(1)} ${c4.toFixed(1)}`;
+}
+function statusLabel(status) {
+  return t(`grammar.map.status.${status}`);
+}
+var pad3 = (n) => String(n).padStart(2, "0");
+var sameDay = (a2, b) => a2.getFullYear() === b.getFullYear() && a2.getMonth() === b.getMonth() && a2.getDate() === b.getDate();
+function sessionWhen(iso, now2) {
+  const d = new Date(iso);
+  const time = `${d.getHours()}:${pad3(d.getMinutes())}`;
+  if (sameDay(d, now2)) return t("grammar.map.when.today", { time });
+  const y3 = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate() - 1);
+  if (sameDay(d, y3)) return t("grammar.map.when.yesterday", { time });
+  const wd = t(`grammar.map.weekday.${d.getDay()}`);
+  return t("grammar.map.when.date", { m: d.getMonth() + 1, d: d.getDate(), wd });
+}
 
 // src/services/ai/transport/sse.ts
 var SseParser = class {
@@ -19098,12 +19889,12 @@ var SseParser = class {
     this.pendingCR = false;
   }
   push(chunk) {
-    let text = chunk;
+    let text2 = chunk;
     if (this.pendingCR) {
-      if (text.startsWith("\n")) text = text.slice(1);
+      if (text2.startsWith("\n")) text2 = text2.slice(1);
       this.pendingCR = false;
     }
-    this.buffer += text;
+    this.buffer += text2;
     const out = [];
     for (; ; ) {
       const m2 = /\r\n|\r|\n/.exec(this.buffer);
@@ -19183,8 +19974,8 @@ async function consumeBody(res, signal, onEvent, onJson) {
   const contentType = (_a = res.header("content-type")) != null ? _a : "";
   try {
     if (contentType.includes("application/json")) {
-      const text = await readAll(res.chunks);
-      onJson(parseJson(text));
+      const text2 = await readAll(res.chunks);
+      onJson(parseJson(text2));
       return;
     }
     for await (const ev2 of parseSse(res.chunks)) {
@@ -19197,16 +19988,16 @@ async function consumeBody(res, signal, onEvent, onJson) {
     throw new AiError("network", e instanceof Error ? e.message : String(e), { cause: e });
   }
 }
-function parseJson(text) {
+function parseJson(text2) {
   try {
-    return JSON.parse(text);
+    return JSON.parse(text2);
   } catch (e) {
     throw new AiError("bad_output", "Response body is not valid JSON", { cause: e });
   }
 }
-function extractJson(text) {
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
-  const candidate = (fenced ? fenced[1] : text).trim();
+function extractJson(text2) {
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text2);
+  const candidate = (fenced ? fenced[1] : text2).trim();
   const start4 = candidate.search(/[[{]/);
   if (start4 === -1) throw new AiError("bad_output", "No JSON found in model output");
   const open = candidate[start4];
@@ -19327,9 +20118,9 @@ function parseFamilies(json) {
       for (const m2 of g.members) {
         if (!isObj(m2)) throw new AiError("bad_output", "family.generate: malformed member");
         const word = str(m2.word);
-        const key6 = word.toLowerCase();
-        if (!word || seen.has(key6)) continue;
-        seen.add(key6);
+        const key7 = word.toLowerCase();
+        if (!word || seen.has(key7)) continue;
+        seen.add(key7);
         members.push({ word, zh: str(m2.zh), emoji: str(m2.emoji) });
       }
       if (members.length) groups.push({ label: str(g.label), members });
@@ -19421,9 +20212,9 @@ function parseFamilyExpandMembers(json) {
   for (const m2 of json.members) {
     if (!isObj(m2)) throw new AiError("bad_output", "family.expand: malformed member");
     const word = str(m2.word);
-    const key6 = word.toLowerCase();
-    if (!word || seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = word.toLowerCase();
+    if (!word || seen.has(key7)) continue;
+    seen.add(key7);
     out.push({ group: str(m2.group), word, zh: str(m2.zh), emoji: str(m2.emoji) });
   }
   return out;
@@ -19468,15 +20259,15 @@ var englishWords = (s2) => {
   return (_a = s2.match(WORD_RE3)) != null ? _a : [];
 };
 var hasCjk = (s2) => CJK_RE2.test(s2);
-function sentenceWordCount(text) {
-  return englishWords(text.replace(/\[\[|\]\]/g, "").replace(GAP_ANY, " ")).length;
+function sentenceWordCount(text2) {
+  return englishWords(text2.replace(/\[\[|\]\]/g, "").replace(GAP_ANY, " ")).length;
 }
-function isFullSentence(text) {
-  if (hasCjk(text)) return false;
-  if (sentenceWordCount(text) < MIN_SENTENCE_WORDS) return false;
-  const i = text.search(GAP_ANY);
+function isFullSentence(text2) {
+  if (hasCjk(text2)) return false;
+  if (sentenceWordCount(text2) < MIN_SENTENCE_WORDS) return false;
+  const i = text2.search(GAP_ANY);
   if (i >= 0) {
-    const after = text.slice(i).replace(GAP_ANY, " ");
+    const after = text2.slice(i).replace(GAP_ANY, " ");
     if (englishWords(after).length === 0) return false;
   }
   return true;
@@ -19511,9 +20302,9 @@ function isTargetForm(marked2, target) {
   if (a2.startsWith(b) || b.startsWith(a2)) return true;
   return Math.min(a2.length, b.length) >= 3 && a2[0] === b[0] && editDistance(a2, b) <= MAX_EDITS;
 }
-function isOptionSentence(text, target) {
-  if (hasCjk(text)) return false;
-  const words = englishWords(text);
+function isOptionSentence(text2, target) {
+  if (hasCjk(text2)) return false;
+  const words = englishWords(text2);
   if (words.length < MIN_OPTION_WORDS) return false;
   if (target && !words.some((w2) => isTargetForm(w2, target))) return false;
   return true;
@@ -19641,6 +20432,7 @@ var PREVIOUS_BLOCK_TEMPLATE = `\u3014\u4E0A\u4E00\u6BB5\u3015
 {{lines}}`;
 var SENTENCES_BLOCK_TEMPLATE = `\u3014\u8B80\u8005\u8B80\u904E\u7684\u53E5\u5B50\u3015
 {{sentences}}`;
+var SCENE_HINT_BLOCK_TEMPLATE = `\u3014\u60C5\u5883\u3015\u60C5\u5883\u8981\u548C\u300C{{hint}}\u300D\u6709\u95DC\u3002`;
 var KNOWN_BLOCK_TEMPLATE = `\u3014\u5DF2\u5B78\u904E\u7684\u6587\u6CD5\u3015{{titles}}`;
 var WORDS_BLOCK_TEMPLATE = `\u3014\u5DF2\u5B78\u55AE\u5B57\u3015{{words}}`;
 var AVOID_BLOCK_TEMPLATE = `\u3014\u907F\u514D\u91CD\u8907\u3015\u5DF2\u7D93\u51FA\u904E\u7684\u984C\u5E79\uFF1A
@@ -19809,16 +20601,16 @@ function parseGrammarScenario(json, opts = {}) {
     const speaker = str2(t2.speaker);
     const ask = askOf(t2);
     if (ask === void 0) {
-      const text = str2(t2.text);
-      if (text) lead.push(speaker ? { speaker, text } : { text });
+      const text2 = str2(t2.text);
+      if (text2) lead.push(speaker ? { speaker, text: text2 } : { text: text2 });
       continue;
     }
     asked++;
     const q = parseScenarioQuestion(ask, parseOpts);
     if (!q) continue;
-    const key6 = q.stem.toLowerCase();
-    if (seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = q.stem.toLowerCase();
+    if (seen.has(key7)) continue;
+    seen.add(key7);
     if (speaker) q.speaker = speaker;
     if (lead.length) q.lead = lead.slice(-MAX_LEAD);
     lead = [];
@@ -19839,7 +20631,7 @@ var grammarQuestions = {
   maxTokens: 8192,
   answerChars: () => 0,
   build(input, ctx) {
-    var _a, _b;
+    var _a, _b, _c;
     const refs = targetRefs(input.targets);
     const count2 = Math.max(1, Math.min(MAX_QUESTION_COUNT, Math.floor((_a = input.count) != null ? _a : DEFAULT_QUESTION_COUNT)));
     const known2 = clean(input.knownTopicTitles, 60);
@@ -19861,6 +20653,7 @@ var grammarQuestions = {
       known2.length ? renderTemplate(KNOWN_BLOCK_TEMPLATE, { titles: known2.join("\u3001") }) : "",
       words.length ? renderTemplate(WORDS_BLOCK_TEMPLATE, { words: words.join(", ") }) : "",
       avoid.length ? renderTemplate(AVOID_BLOCK_TEMPLATE, { stems: avoid.map((s2) => `- ${s2}`).join("\n") }) : "",
+      ((_c = input.sceneHint) == null ? void 0 : _c.trim()) ? renderTemplate(SCENE_HINT_BLOCK_TEMPLATE, { hint: input.sceneHint.trim().slice(0, 80) }) : "",
       sentences.length ? renderTemplate(SENTENCES_BLOCK_TEMPLATE, { sentences: sentences.map((x3, i) => `${i + 1}. ${x3.sentence}`).join("\n") }) : ""
     ];
     return composeRequest({
@@ -20064,18 +20857,18 @@ function parseOptions(v5) {
       if (t2) out.push({ id: t2, text: t2 });
     } else if (isObj3(o)) {
       const id2 = str3(o.id);
-      const text = str3(o.text);
-      if (!id2 || !text) return null;
-      out.push({ id: id2, text });
+      const text2 = str3(o.text);
+      if (!id2 || !text2) return null;
+      out.push({ id: id2, text: text2 });
     }
   }
   return out;
 }
 function parseNotes(v5, options, answerId) {
   const out = {};
-  const put = (key6, note) => {
+  const put = (key7, note) => {
     var _a;
-    const opt = (_a = options.find((o) => o.id === key6)) != null ? _a : options.find((o) => o.text === key6);
+    const opt = (_a = options.find((o) => o.id === key7)) != null ? _a : options.find((o) => o.text === key7);
     if (opt && opt.id !== answerId && note) out[opt.id] = note;
   };
   if (Array.isArray(v5)) {
@@ -20094,9 +20887,9 @@ function parsePracticeQuestion(raw, refs) {
   if (!info) return null;
   const kind = str3(raw.kind);
   if (!KINDS_BY_CATEGORY[info.category].includes(kind)) return null;
-  let text = str3(raw.text);
+  let text2 = str3(raw.text);
   const explanation = str3(raw.explanation);
-  if (!text || !explanation) return null;
+  if (!text2 || !explanation) return null;
   const options = parseOptions(raw.options);
   if (!options || options.length < 3 || options.length > 4) return null;
   if (new Set(options.map((o) => o.id)).size !== options.length) return null;
@@ -20104,21 +20897,21 @@ function parsePracticeQuestion(raw, refs) {
   const answerId = str3(raw.answerId);
   if (!options.some((o) => o.id === answerId)) return null;
   if (kind === "which-sense" || kind === "same-sense") {
-    if (((_a = text.match(MARK_RE)) != null ? _a : []).length !== 1) return null;
-    if (/\[\[|\]\]/.test(text.replace(MARK_RE, ""))) return null;
-    if (!isFullSentence(text)) return null;
+    if (((_a = text2.match(MARK_RE)) != null ? _a : []).length !== 1) return null;
+    if (/\[\[|\]\]/.test(text2.replace(MARK_RE, ""))) return null;
+    if (!isFullSentence(text2)) return null;
     const target = info.category === "poly" ? (_b = refs == null ? void 0 : refs.senseWord.get(focusId)) != null ? _b : focusId.split(".")[0] : (_c = refs == null ? void 0 : refs.vocabWord) == null ? void 0 : _c.get(focusId);
-    const marked2 = (_e = (_d = /\[\[([^[\]]+)\]\]/.exec(text)) == null ? void 0 : _d[1]) != null ? _e : "";
+    const marked2 = (_e = (_d = /\[\[([^[\]]+)\]\]/.exec(text2)) == null ? void 0 : _d[1]) != null ? _e : "";
     if (target && !isTargetForm(marked2, target)) return null;
     if (kind === "same-sense" && !options.every((o) => isOptionSentence(o.text, target))) return null;
   } else if (kind === "pick-word" || kind === "choice") {
-    if (((_f = text.match(GAP_RE2)) != null ? _f : []).length !== 1) return null;
-    text = text.replace(GAP_RE2, "____");
-    if (!isFullSentence(text)) return null;
+    if (((_f = text2.match(GAP_RE2)) != null ? _f : []).length !== 1) return null;
+    text2 = text2.replace(GAP_RE2, "____");
+    if (!isFullSentence(text2)) return null;
   } else {
-    if (/_{3,}/.test(text)) return null;
-    if (!options.every((o) => text.includes(o.text))) return null;
-    if (!isFullSentence(text)) return null;
+    if (/_{3,}/.test(text2)) return null;
+    if (!options.every((o) => text2.includes(o.text))) return null;
+    if (!isFullSentence(text2)) return null;
   }
   if (info.category === "poly" && kind === "which-sense") {
     const word = (_g = refs == null ? void 0 : refs.senseWord.get(focusId)) != null ? _g : focusId.split(".")[0];
@@ -20131,7 +20924,7 @@ function parsePracticeQuestion(raw, refs) {
   const q = {
     focus: { kind: info.kind, id: focusId },
     kind,
-    text,
+    text: text2,
     options,
     answerId,
     explanation
@@ -20168,16 +20961,16 @@ function parsePracticeScenario(json, refs) {
     const speaker = str3(t2.speaker);
     const ask = askOf2(t2);
     if (ask === void 0) {
-      const text = str3(t2.text);
-      if (text) lead.push(speaker ? { speaker, text } : { text });
+      const text2 = str3(t2.text);
+      if (text2) lead.push(speaker ? { speaker, text: text2 } : { text: text2 });
       continue;
     }
     asked++;
     const q = parsePracticeQuestion(ask, refs);
     if (!q) continue;
-    const key6 = q.text.toLowerCase();
-    if (seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = q.text.toLowerCase();
+    if (seen.has(key7)) continue;
+    seen.add(key7);
     if (speaker) q.speaker = speaker;
     if (lead.length) q.lead = lead.slice(-MAX_LEAD);
     lead = [];
@@ -20370,7 +21163,7 @@ function parseParaphraseQuestion(raw, p) {
   if (!isObj4(raw)) return null;
   const n = typeof raw.sourceIndex === "number" ? raw.sourceIndex : Number(str4(raw.sourceIndex));
   if (!Number.isInteger(n) || n < 1 || n > p.sentences.length) return null;
-  const text = p.sentences[n - 1];
+  const text2 = p.sentences[n - 1];
   const explanation = str4(raw.explanation);
   if (!explanation) return null;
   const options = parseOptions(raw.options);
@@ -20378,7 +21171,7 @@ function parseParaphraseQuestion(raw, p) {
   if (new Set(options.map((o) => o.id)).size !== options.length) return null;
   if (new Set(options.map((o) => key2(o.text))).size !== options.length) return null;
   if (!options.every((o) => isOptionSentence2(o.text))) return null;
-  if (options.some((o) => key2(o.text) === key2(text))) return null;
+  if (options.some((o) => key2(o.text) === key2(text2))) return null;
   const answerId = str4(raw.answerId);
   if (!options.some((o) => o.id === answerId)) return null;
   options.sort((a2, b) => hash(a2.text) - hash(b.text));
@@ -20386,7 +21179,7 @@ function parseParaphraseQuestion(raw, p) {
     sourceIndex: n,
     focus: { kind: "paragraph", id: p.threadId },
     kind: "paraphrase",
-    text,
+    text: text2,
     options,
     answerId,
     explanation
@@ -20418,7 +21211,7 @@ function parseParaphrase(json, p) {
     const q = { ...byIndex.get(n) };
     delete q.sourceIndex;
     const lead = p.sentences.slice(prev, n - 1).slice(-MAX_LEAD);
-    if (lead.length) q.lead = lead.map((text) => ({ text }));
+    if (lead.length) q.lead = lead.map((text2) => ({ text: text2 }));
     questions2.push(q);
     prev = n;
   }
@@ -20484,30 +21277,73 @@ var KIND_LABEL = {
 var POLY_TAGS = [
   .../* @__PURE__ */ new Set([...POLY_ERROR_TAGS, ...VOCAB_ERROR_TAGS, ...PARAPHRASE_ERROR_TAGS])
 ];
-function mistakeLabel(key6) {
+function mistakeLabel(key7) {
   var _a;
-  if (key6.startsWith("kind:")) return t((_a = KIND_LABEL[key6.slice(5)]) != null ? _a : "practice.mistakes.kind.other");
-  if (POLY_TAGS.includes(key6)) return t(`practice.mistakes.tag.${key6}`);
-  if (ERROR_TAGS.includes(key6)) return errorTagLabel(key6);
-  return key6;
+  if (key7.startsWith("kind:")) return t((_a = KIND_LABEL[key7.slice(5)]) != null ? _a : "practice.mistakes.kind.other");
+  if (POLY_TAGS.includes(key7)) return t(`practice.mistakes.tag.${key7}`);
+  if (ERROR_TAGS.includes(key7)) return errorTagLabel(key7);
+  return key7;
 }
 function groupPracticeMistakes(questions2) {
   const groups = /* @__PURE__ */ new Map();
   for (const q of questions2) {
-    const key6 = mistakeKey(q);
-    const l4 = groups.get(key6);
+    const key7 = mistakeKey(q);
+    const l4 = groups.get(key7);
     if (l4) l4.push(q);
-    else groups.set(key6, [q]);
+    else groups.set(key7, [q]);
   }
-  return [...groups.entries()].map(([key6, qs]) => ({ key: key6, label: mistakeLabel(key6), questions: qs })).sort((a2, b) => b.questions.length - a2.questions.length);
+  return [...groups.entries()].map(([key7, qs]) => ({ key: key7, label: mistakeLabel(key7), questions: qs })).sort((a2, b) => b.questions.length - a2.questions.length);
 }
 function practiceMistakeCount(groups) {
   return groups.reduce((n, g) => n + g.questions.length, 0);
 }
 var MISTAKE_LINE_MAX = 60;
-function mistakeLine(text, max = MISTAKE_LINE_MAX) {
-  const flat3 = text.replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
+function mistakeLine(text2, max = MISTAKE_LINE_MAX) {
+  const flat3 = text2.replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
   return flat3.length > max ? `${flat3.slice(0, max - 1).trimEnd()}\u2026` : flat3;
+}
+
+// src/ui/blocks/practice/filterBarModel.ts
+function selectedIds(value, groupId) {
+  var _a;
+  return (_a = value[groupId]) != null ? _a : [];
+}
+function toggleOption(value, group, optionId) {
+  const cur = selectedIds(value, group.id);
+  let next;
+  if (group.multi) next = cur.includes(optionId) ? cur.filter((x3) => x3 !== optionId) : [...cur, optionId];
+  else next = cur.includes(optionId) ? [] : [optionId];
+  const out = { ...value };
+  if (next.length > 0) out[group.id] = next;
+  else delete out[group.id];
+  return out;
+}
+function selectedLabels(value, group) {
+  const sel = selectedIds(value, group.id);
+  return group.options.filter((o) => sel.includes(o.id)).map((o) => o.label);
+}
+function parseFilterValue(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [k, v5] of Object.entries(raw)) {
+    if (!Array.isArray(v5)) continue;
+    const ids = v5.filter((x3) => typeof x3 === "string" && x3 !== "");
+    if (ids.length > 0) out[k] = [...new Set(ids)];
+  }
+  return out;
+}
+function pruneValue(value, groups) {
+  const out = {};
+  for (const g of groups) {
+    const ok = new Set(g.options.map((o) => o.id));
+    const kept = selectedIds(value, g.id).filter((id2) => ok.has(id2));
+    if (kept.length > 0) out[g.id] = g.multi ? kept : kept.slice(0, 1);
+  }
+  return out;
+}
+function sameFilter(a2, b) {
+  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
+  return norm(a2) === norm(b);
 }
 
 // src/ui/blocks/practice/filterBar.ts
@@ -20678,36 +21514,62 @@ function grammarTab(deps) {
       el2.addClass("vt-pr-grammar");
       let alive = true;
       ctx.component.register(() => alive = false);
-      void deps.ready().then(() => {
-        if (alive) new GrammarTabView(el2, deps, ctx.filters, ctx.component).start();
-      });
+      const mountView = () => {
+        if (!alive) return;
+        el2.empty();
+        new GrammarTabView(el2, deps, ctx.filters, ctx.component, mountView).start();
+      };
+      void deps.ready().then(mountView);
     }
   };
 }
 var GrammarTabView = class {
-  constructor(el2, deps, filters, owner) {
+  constructor(el2, deps, filters, owner, remount) {
     this.el = el2;
     this.deps = deps;
     this.filters = filters;
     this.owner = owner;
+    this.remount = remount;
     this.sweeping = false;
     this.alive = true;
     this.byId = /* @__PURE__ */ new Map();
+    // Goal mode (規劃書 17 §2.12): the goal being practised, this round's
+    // answers and the statuses when the round started.
+    this.goal = null;
+    this.round = [];
+    this.roundStart = /* @__PURE__ */ new Map();
+    this.summaryEl = null;
+    // A view for the tab's whole content; dropped when the goal ends.
+    this.disposers = [];
+    var _a, _b;
     this.filter = parseGrammarFilter(filters.get("grammar"));
+    if (this.filter.goal) this.goal = (_b = (_a = deps.goalPractice) == null ? void 0 : _a.call(deps, this.filter.goal)) != null ? _b : null;
+  }
+  get api() {
+    var _a, _b;
+    return (_b = (_a = this.goal) == null ? void 0 : _a.api) != null ? _b : this.api;
+  }
+  // What the pool is filled for: the goal's missing topics in goal mode.
+  effectiveFilter() {
+    if (!this.goal) return this.filter;
+    const missing = this.goal.missing();
+    return { stages: [], topics: missing.length ? missing : this.goal.all() };
   }
   start() {
-    const { api } = this.deps;
+    const api = this.api;
     this.ctl = new RefillController({
       poolSize: () => api.poolQuestions().length,
       threshold: REFILL_THRESHOLD,
       run: (signal) => this.refill(signal)
     });
-    this.owner.register(() => {
-      this.alive = false;
-      this.ctl.dispose();
-    });
+    this.owner.register(() => this.dispose());
     const barEl = this.el.createDiv();
-    this.renderBar(barEl);
+    if (this.goal) {
+      const goal = this.goal;
+      this.renderGoalBar(barEl, goal);
+      this.disposers.push(api.events.on("pool:change", () => this.renderGoalBar(barEl, goal)));
+    } else this.renderBar(barEl);
+    this.summaryEl = this.el.createDiv({ cls: "vt-pr-goal-summary" });
     this.noteEl = this.el.createDiv({ cls: "vt-pr-grammar-note" });
     const playerEl = this.el.createDiv({ cls: "vt-pr-grammar-player" });
     this.player = this.deps.mountPlayer(
@@ -20719,8 +21581,12 @@ var GrammarTabView = class {
         callbacks: {
           onAnswer: (a2) => {
             const q = this.byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q && this.goal) this.noteRoundAnswer(this.goal, q.topicId, a2.correct);
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
             this.ctl.afterAction();
+          },
+          onEmpty: () => {
+            if (this.goal && this.round.length) this.showRoundSummary(this.goal);
           },
           onSkip: (pq) => {
             const q = this.byId.get(pq.id);
@@ -20732,21 +21598,19 @@ var GrammarTabView = class {
       this.owner
     );
     this.renderMistakes(this.el.createDiv({ cls: "vt-pr-mistakes" }));
-    this.owner.register(
+    this.disposers.push(
       api.events.on("pool:change", () => {
         this.sweep();
         this.player.refresh();
         this.updateMistakeCount();
-      })
-    );
-    this.owner.register(api.events.on("refill:start", () => this.player.refresh()));
-    this.owner.register(
+      }),
+      api.events.on("refill:start", () => this.player.refresh()),
       api.events.on("refill:end", ({ error }) => {
         this.showError(error);
         this.player.refresh();
       })
     );
-    api.applyFilter(this.filter);
+    api.applyFilter(this.effectiveFilter());
     this.sweep();
     this.player.refresh();
     this.ctl.mount();
@@ -20778,18 +21642,113 @@ var GrammarTabView = class {
         groups.splice(0, groups.length, ...grammarGroups(this.filter, level));
         bar2.update(filterToValue(this.filter));
         this.clearError();
-        deps.api.applyFilter(this.filter);
+        this.api.applyFilter(this.filter);
         this.sweep();
         this.player.refresh();
         this.ctl.filterChanged();
       }
     });
   }
+  dispose() {
+    var _a, _b;
+    this.alive = false;
+    (_a = this.ctl) == null ? void 0 : _a.dispose();
+    for (const off of this.disposers.splice(0)) off();
+    (_b = this.player) == null ? void 0 : _b.unload();
+  }
+  // ── Goal mode (規劃書 17 §2.12) ────────────────────────────────
+  // 「‹ 回到目標 目標：寫過去的工作經歷 · 只出還沒掌握的 3 個主題」 and the
+  // topics' status chips; 「一般練習」 drops the goal and remounts the tab.
+  renderGoalBar(el2, goal) {
+    el2.empty();
+    el2.addClass("vt-pr-goal-bar");
+    const row = el2.createDiv({ cls: "vt-pr-goal-row" });
+    const back = row.createEl("button", { cls: "vt-pr-goal-back", text: t("goal.practice.back"), attr: { type: "button" } });
+    back.addEventListener("click", () => this.leaveGoal(true));
+    const missing = goal.missing();
+    row.createSpan({
+      cls: "vt-pr-goal-text",
+      text: t("goal.practice.bar", { title: goal.title, n: missing.length })
+    });
+    const normal = row.createEl("button", { cls: "vt-pr-goal-normal", text: t("goal.practice.normal"), attr: { type: "button" } });
+    normal.addEventListener("click", () => this.leaveGoal(false));
+    const chips2 = el2.createDiv({ cls: "vt-pr-goal-chips" });
+    for (const id2 of goal.all()) {
+      const topic = topicById(id2);
+      if (!topic) continue;
+      const st2 = goal.status(id2);
+      const c4 = chips2.createSpan({ cls: ["vt-pr-goal-chip", `is-${st2}`] });
+      c4.createSpan({ cls: ["vt-gr-dot", `is-${st2}`], attr: { "aria-hidden": "true" } });
+      c4.createSpan({ text: topic.title });
+    }
+  }
+  leaveGoal(back) {
+    const goal = this.goal;
+    const { goal: _g, ...rest } = this.filter;
+    void _g;
+    this.filters.set("grammar", rest);
+    if (back && goal) goal.back();
+    this.dispose();
+    this.remount();
+  }
+  noteRoundAnswer(goal, topicId, correct) {
+    var _a;
+    if (!this.round.length) {
+      this.roundStart = new Map(goal.all().map((id2) => [id2, goal.status(id2)]));
+      (_a = this.summaryEl) == null ? void 0 : _a.empty();
+    }
+    this.round.push({ topicId, correct });
+  }
+  // 一輪做完 (§2.12 #4): per topic — right this round, 重點 x/y 已穩 and the
+  // status change; the mastery bar; 回到目標 / 再來一輪.
+  showRoundSummary(goal) {
+    var _a;
+    const box = this.summaryEl;
+    if (!box) return;
+    box.empty();
+    const right = this.round.filter((r) => r.correct).length;
+    box.createDiv({ cls: "vt-pr-goal-sum-title", text: t("goal.practice.roundDone", { right, total: this.round.length }) });
+    const list2 = box.createDiv({ cls: "vt-pr-goal-sum-list" });
+    const order = [...new Set(this.round.map((r) => r.topicId))];
+    for (const id2 of order) {
+      const topic = topicById(id2);
+      if (!topic) continue;
+      const mine = this.round.filter((r) => r.topicId === id2);
+      const before = (_a = this.roundStart.get(id2)) != null ? _a : "new";
+      const after = goal.status(id2);
+      const obj3 = goal.objectives(id2);
+      const row = list2.createDiv({ cls: "vt-pr-goal-sum-row" });
+      row.createSpan({ cls: ["vt-gr-dot", `is-${after}`], attr: { "aria-hidden": "true" } });
+      row.createSpan({ cls: "vt-pr-goal-sum-name", text: topic.title });
+      row.createSpan({ cls: "vt-pr-goal-sum-n", text: t("goal.practice.topicRight", { right: mine.filter((r) => r.correct).length, total: mine.length }) });
+      row.createSpan({ cls: "vt-pr-goal-sum-n", text: t("goal.practice.objectives", { stable: obj3.stable, total: obj3.total }) });
+      const change = before === after ? t(`goal.status.${after}`) : `${t(`goal.status.${before}`)} \u2192 ${after === "mastered" ? "\u2713 " : ""}${t(`goal.status.${after}`)}`;
+      row.createSpan({ cls: ["vt-pr-goal-sum-change", before !== after ? "is-changed" : "is-same"], text: change });
+    }
+    box.createDiv({ cls: "vt-pr-goal-sum-note", text: t("goal.practice.bar.rule") });
+    const btns = box.createDiv({ cls: "vt-pr-goal-sum-btns" });
+    const all = goal.all();
+    const have = all.length - goal.missing().length;
+    learnButton(btns, { label: t("goal.practice.backWith", { n: have, m: all.length }), icon: "arrow-left", onClick: () => this.leaveGoal(true) });
+    if (goal.missing().length) {
+      learnButton(btns, {
+        label: t("goal.practice.again"),
+        icon: "rotate-ccw",
+        cta: true,
+        onClick: () => {
+          this.round = [];
+          box.empty();
+          this.api.applyFilter(this.effectiveFilter());
+          this.ctl.manual();
+        }
+      });
+    }
+  }
   // ── Pool ───────────────────────────────────────────────────────
   questions() {
     const out = [];
     this.byId.clear();
-    for (const q of this.deps.api.poolQuestions()) {
+    for (const q of this.api.poolQuestions()) {
       const pq = toPlayerQuestion(q);
       if (!pq) continue;
       this.byId.set(q.id, q);
@@ -20803,25 +21762,25 @@ var GrammarTabView = class {
     if (this.sweeping) return;
     this.sweeping = true;
     try {
-      const bad = this.deps.api.poolQuestions().filter((q) => !toPlayerQuestion(q));
-      for (const q of bad) this.deps.api.skip(q);
+      const bad = this.api.poolQuestions().filter((q) => !toPlayerQuestion(q));
+      for (const q of bad) this.api.skip(q);
     } finally {
       this.sweeping = false;
     }
   }
   refill(signal) {
-    const { api } = this.deps;
+    const api = this.api;
     if (!this.alive || api.isRefilling()) return;
-    api.refill(this.filter, { signal }).catch((e) => this.showError(e));
+    api.refill(this.effectiveFilter(), { signal }).catch((e) => this.showError(e));
   }
   canStart() {
-    return this.alive && !this.ctl.paused && !this.deps.api.isRefilling() && this.deps.aiStatus() === "ready" && this.deps.api.poolQuestions().length === 0;
+    return this.alive && !this.ctl.paused && !this.api.isRefilling() && this.deps.aiStatus() === "ready" && this.api.poolQuestions().length === 0;
   }
   emptyAction() {
     return this.canStart() ? { label: t("practice.start"), run: () => this.ctl.manual() } : null;
   }
   emptyText() {
-    if (this.deps.api.isRefilling()) return t("practice.grammar.preparing");
+    if (this.api.isRefilling()) return t("practice.grammar.preparing");
     if (this.canStart()) return t("practice.startHint");
     const s2 = this.deps.aiStatus();
     if (s2 === "disabled") return t("practice.grammar.aiOff");
@@ -20842,7 +21801,7 @@ var GrammarTabView = class {
   }
   // ── 錯題區 ─────────────────────────────────────────────────────
   groups() {
-    return groupMistakes(this.deps.api.mistakeQuestions());
+    return groupMistakes(this.api.mistakeQuestions());
   }
   updateMistakeCount() {
     this.mistakeCountEl.setText(`${t("practice.grammar.mistakes")}\uFF08${mistakeCount(this.groups())}\uFF09`);
@@ -20885,7 +21844,7 @@ var GrammarTabView = class {
         });
         if (isOpen2) {
           redoHandle = mountMistakeRedo(group.createDiv({ cls: "vt-pr-redo" }), {
-            api: this.deps.api,
+            api: this.api,
             mountPlayer: this.deps.mountPlayer,
             owner: this.owner,
             errorTag: g.errorTag,
@@ -20926,7 +21885,7 @@ function mountMistakeRedo(host, o) {
           var _a;
           done.add(a2.question.id);
           const q = byId.get(a2.question.id);
-          if (q) o.api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true });
+          if (q) o.api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true, ms: a2.ms, qtype: a2.question.kind });
           (_a = o.onChange) == null ? void 0 : _a.call(o);
         },
         onSkip: (pq) => {
@@ -20942,19 +21901,517 @@ function mountMistakeRedo(host, o) {
   );
 }
 
+// src/ui/goals/GoalPage.ts
+var import_obsidian34 = require("obsidian");
+
+// src/core/goals/progress.ts
+var ROUND_SIZE = 6;
+function roundsOf(q) {
+  return { lo: Math.ceil(q.lo / ROUND_SIZE), hi: Math.ceil(q.hi / ROUND_SIZE) };
+}
+function goalSummary(goal, p) {
+  const gs = grammarSkills(goal);
+  const missing = [];
+  const mastered = [];
+  let lo2 = 0;
+  let hi = 0;
+  for (const { skill: skill2, index: index2 } of gs) {
+    if (p.grammar.status(skill2) === "mastered") {
+      mastered.push(index2);
+      continue;
+    }
+    missing.push(index2);
+    const e = p.grammar.estimate(skill2);
+    lo2 += e.lo;
+    hi += e.hi;
+  }
+  const vs = vocabSkills(goal);
+  let inList = 0;
+  let mature = 0;
+  for (const { skill: skill2 } of vs) {
+    const st2 = p.vocab.state(skill2);
+    if (st2 !== "none") inList++;
+    if (st2 === "mature") mature++;
+  }
+  const questions2 = { lo: lo2, hi };
+  return {
+    grammar: { total: gs.length, have: mastered.length, missing, mastered },
+    vocab: { total: vs.length, inList, mature },
+    rounds: missing.length ? roundsOf(questions2) : null,
+    questions: questions2
+  };
+}
+function missingTopicIds(goal, p) {
+  return goalSummary(goal, p).grammar.missing.map((i) => goal.skills[i].topicId);
+}
+function rangeText(e) {
+  return e.lo === e.hi ? String(e.lo) : `${e.lo}\u2013${e.hi}`;
+}
+var GOAL_COLORS = ["blue", "orange", "green", "purple", "pink", "cyan"];
+function skillColor(goal, skillIndex) {
+  const order = goal.skills.map((s2, i) => s2.kind === "grammar" ? i : -1).filter((i) => i >= 0);
+  const k = order.indexOf(skillIndex);
+  return GOAL_COLORS[(k < 0 ? 0 : k) % GOAL_COLORS.length];
+}
+
+// src/ui/goals/goalPageModel.ts
+var GOAL_MODULES = ["sample", "grammar", "vocab"];
+function goalUiKey(goalId) {
+  return `vt-goal-ui:${goalId}`;
+}
+var DEFAULT_GOAL_UI = { open: ["sample"], masteredOpen: false };
+function parseGoalUi(raw) {
+  if (!raw) return { ...DEFAULT_GOAL_UI, open: [...DEFAULT_GOAL_UI.open] };
+  try {
+    const v5 = JSON.parse(raw);
+    const open = Array.isArray(v5.open) ? GOAL_MODULES.filter((k) => v5.open.includes(k)) : [...DEFAULT_GOAL_UI.open];
+    return { open, masteredOpen: v5.masteredOpen === true };
+  } catch (e) {
+    return { ...DEFAULT_GOAL_UI, open: [...DEFAULT_GOAL_UI.open] };
+  }
+}
+function pickGoal(ids, remembered) {
+  if (remembered && ids.includes(remembered)) return remembered;
+  return ids[ids.length - 1];
+}
+function sampleSegments(s2) {
+  const out = [];
+  let at = 0;
+  const marks = s2.marks.map((m2) => ({ m: m2, i: s2.en.indexOf(m2.text) })).filter((x3) => x3.i >= 0).sort((a2, b) => a2.i - b.i);
+  for (const { m: m2 } of marks) {
+    const i = s2.en.indexOf(m2.text, at);
+    if (i < 0) continue;
+    if (i > at) out.push({ text: s2.en.slice(at, i) });
+    out.push({ text: m2.text, skill: m2.skill });
+    at = i + m2.text.length;
+  }
+  if (at < s2.en.length) out.push({ text: s2.en.slice(at) });
+  return out;
+}
+function grammarRows(goal, p) {
+  const strengthen = [];
+  const have = [];
+  for (const { skill: skill2, index: index2 } of grammarSkills(goal)) {
+    const status = p.grammar.status(skill2);
+    const row = {
+      index: index2,
+      topicId: skill2.topicId,
+      title: p.grammar.label(skill2),
+      level: skill2.level,
+      why: skill2.why,
+      status,
+      objectives: p.grammar.objectives(skill2),
+      estimate: p.grammar.estimate(skill2)
+    };
+    if (skill2.before) row.before = skill2.before;
+    if (skill2.after) row.after = skill2.after;
+    (status === "mastered" ? have : strengthen).push(row);
+  }
+  return { strengthen, have };
+}
+function vocabRows(goal, p, originOf) {
+  return vocabSkills(goal).map(({ skill: skill2, index: index2 }) => {
+    const entryId = p.vocab.entryId(skill2);
+    const row = {
+      index: index2,
+      text: skill2.text,
+      zh: skill2.zh,
+      example: skill2.example,
+      state: p.vocab.state(skill2),
+      fromGoal: !!entryId && originOf(entryId) === `goal:${goal.id}`
+    };
+    if (entryId) row.entryId = entryId;
+    return row;
+  });
+}
+function sameRouteTopics(goal, routeTopicsOf) {
+  const have = new Set(goal.skills.flatMap((s2) => s2.kind === "grammar" ? [s2.topicId] : []));
+  const out = [];
+  for (const id2 of have) for (const t2 of routeTopicsOf(id2)) if (!have.has(t2) && !out.includes(t2)) out.push(t2);
+  return out;
+}
+
+// src/ui/goals/GoalPage.ts
+var SVG_NS2 = "http://www.w3.org/2000/svg";
+function ring(parent, m2, n, label) {
+  const el2 = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
+  const svg2 = document.createElementNS(SVG_NS2, "svg");
+  svg2.setAttribute("viewBox", "0 0 36 36");
+  svg2.setAttribute("aria-hidden", "true");
+  el2.appendChild(svg2);
+  const c4 = 2 * Math.PI * 15.5;
+  const circle = (cls, f) => {
+    const x3 = document.createElementNS(SVG_NS2, "circle");
+    for (const [k, v5] of Object.entries({ cx: "18", cy: "18", r: "15.5", class: cls })) x3.setAttribute(k, v5);
+    if (f >= 0) x3.setAttribute("stroke-dasharray", `${(c4 * f).toFixed(1)} ${c4.toFixed(1)}`);
+    svg2.appendChild(x3);
+  };
+  circle("vt-gr-ring-track", -1);
+  if (n > 0 && m2 > 0) circle("vt-gr-ring-fill", Math.min(1, m2 / n));
+  el2.createSpan({ cls: "vt-gr-ring-text", text: `${m2}/${n}`, attr: { "aria-hidden": "true" } });
+}
+var statusKey = (s2) => `goal.status.${s2}`;
+var GoalPage = class {
+  constructor(deps) {
+    this.deps = deps;
+    // Rows opened this time the page is up (not remembered, §2.9).
+    this.openRows = /* @__PURE__ */ new Set();
+    this.replanning = false;
+  }
+  // `selected`: the goal the tab remembers; `onSelect` stores a new pick.
+  render(root2, selected, onSelect, rerender) {
+    const goals = this.deps.goals.list();
+    const id2 = pickGoal(
+      goals.map((g) => g.id),
+      selected
+    );
+    const goal = id2 ? this.deps.goals.get(id2) : void 0;
+    const page = root2.createDiv({ cls: "vt-goal-page" });
+    if (goal) this.renderBuddy(page, goal);
+    this.renderBar(page, goals, goal == null ? void 0 : goal.id, onSelect);
+    if (!goal) {
+      page.createDiv({ cls: "vt-gr-note", text: t("goal.none") });
+      return;
+    }
+    const providers = this.deps.providers();
+    const sum = goalSummary(goal, providers);
+    const mem = parseGoalUi(this.deps.memory.load(goalUiKey(goal.id)));
+    const saveMem = (m2) => {
+      this.deps.memory.save(goalUiKey(goal.id), JSON.stringify(m2));
+      rerender();
+    };
+    this.renderTitle(page, goal, sum, rerender);
+    this.renderSample(page, goal, mem, saveMem);
+    this.renderGrammar(page, goal, sum, providers, mem, saveMem, rerender);
+    this.renderVocab(page, goal, sum, providers, mem, saveMem, rerender);
+    this.renderActions(page, goal, sum);
+  }
+  // ── Buddy ─────────────────────────────────────────────────────
+  renderBuddy(page, goal) {
+    var _a, _b;
+    const busy = this.deps.goals.isPersonalizing(goal.id);
+    if (!goal.buddy && !busy) {
+      if (goal.source === "ai" && !this.deps.goals.aiReady()) page.createDiv({ cls: "vt-gr-note", text: t("goal.buddy.aiOff") });
+      return;
+    }
+    const box = page.createDiv({ cls: "vt-gr-buddy" });
+    box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+    const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
+    tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+    tx.createEl("p", { text: (_a = goal.buddy) != null ? _a : t("goal.buddy.writing") });
+    const foot = [t("goal.buddy.about", { title: goal.title.zh || goal.text })];
+    if ((_b = goal.basis) == null ? void 0 : _b.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("\u3001") }));
+    if (busy) foot.push(t("goal.buddy.rewriting"));
+    tx.createDiv({ cls: "vt-gr-small", text: foot.join(" \xB7 ") });
+  }
+  // ── Goal bar ──────────────────────────────────────────────────
+  renderBar(page, goals, selected, onSelect) {
+    const bar2 = page.createDiv({ cls: "vt-goal-bar", attr: { role: "group", "aria-label": t("goal.bar") } });
+    for (const g of goals) {
+      const b = bar2.createEl("button", {
+        cls: "vt-goal-pill",
+        text: g.title.zh || g.text,
+        attr: { type: "button", "aria-pressed": String(g.id === selected) }
+      });
+      b.addEventListener("click", () => onSelect(g.id));
+    }
+    const add4 = bar2.createEl("button", { cls: "vt-goal-pill is-add", text: t("goal.add"), attr: { type: "button" } });
+    add4.addEventListener("click", () => this.deps.openNewGoal(onSelect));
+  }
+  // ── Title row ─────────────────────────────────────────────────
+  renderTitle(page, goal, sum, rerender) {
+    const row = page.createDiv({ cls: "vt-goal-title" });
+    const tt = row.createDiv({ cls: "vt-goal-title-text" });
+    tt.createEl("b", { text: goal.title.zh || goal.text });
+    const src = goal.source === "ai" ? t("goal.source.ai") : t("goal.source.preset");
+    tt.createSpan({ cls: "vt-gr-small", text: goal.title.en ? `${goal.title.en} \xB7 ${src}` : src });
+    const pills = tt.createDiv({ cls: "vt-goal-sum" });
+    pills.createSpan({ text: t("goal.sum.grammar", { m: sum.grammar.have, n: sum.grammar.total }) });
+    if (sum.vocab.total) pills.createSpan({ text: t("goal.sum.vocab", { m: sum.vocab.inList, n: sum.vocab.total }) });
+    if (this.replanning) pills.createSpan({ text: t("goal.replanning") });
+    const more = row.createEl("button", { cls: "vt-goal-more", text: "\u22EF", attr: { type: "button", "aria-label": t("goal.menu") } });
+    more.addEventListener("click", (e) => {
+      const menu = new import_obsidian34.Menu();
+      if (goal.source === "ai") {
+        menu.addItem(
+          (i) => i.setTitle(t("goal.menu.replan")).setIcon("refresh-cw").setDisabled(!this.deps.goals.aiReady() || this.replanning).onClick(() => {
+            this.replanning = true;
+            rerender();
+            void this.deps.goals.replan(goal.id).catch((err) => console.error("Vocab Tracker: couldn't replan the goal", err)).finally(() => {
+              this.replanning = false;
+              rerender();
+            });
+          })
+        );
+      }
+      menu.addItem((i) => i.setTitle(t("goal.menu.adjust")).setIcon("list-checks").onClick(() => this.deps.openAdjust(goal)));
+      menu.addItem(
+        (i) => i.setTitle(t("goal.menu.delete")).setIcon("trash").onClick(() => this.deps.confirmDelete(goal, () => this.deps.goals.delete(goal.id)))
+      );
+      menu.showAtMouseEvent(e);
+    });
+  }
+  // ── Module shell ──────────────────────────────────────────────
+  shell(page, key7, o, mem, saveMem) {
+    const open = mem.open.includes(key7);
+    const box = page.createDiv({ cls: ["vt-goal-mod", `is-${key7}`, open ? "is-open" : "is-folded"] });
+    const h = box.createEl("button", { cls: "vt-goal-mod-head", attr: { type: "button", "aria-expanded": String(open) } });
+    h.createSpan({ cls: "vt-goal-mod-ic", text: o.icon, attr: { "aria-hidden": "true" } });
+    const tx = h.createSpan({ cls: "vt-goal-mod-tx" });
+    tx.createEl("b", { text: o.title });
+    o.summary(tx);
+    if (o.ring) ring(h, o.ring[0], o.ring[1], o.ring[2]);
+    h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    h.addEventListener("click", () => saveMem({ ...mem, open: open ? mem.open.filter((k) => k !== key7) : [...mem.open, key7] }));
+    return open ? box.createDiv({ cls: "vt-goal-mod-body" }) : null;
+  }
+  // ── 範例成品 ──────────────────────────────────────────────────
+  renderSample(page, goal, mem, saveMem) {
+    const body = this.shell(
+      page,
+      "sample",
+      { icon: "\xB6", title: t("goal.mod.sample"), summary: (el2) => el2.createSpan({ cls: "vt-gr-small", text: t("goal.mod.sample.sum") }) },
+      mem,
+      saveMem
+    );
+    if (!body) return;
+    const text2 = body.createDiv({ cls: "vt-goal-sample" });
+    for (const s2 of goal.sample) {
+      for (const seg of sampleSegments(s2)) {
+        if (seg.skill === void 0) {
+          text2.createSpan({ text: seg.text });
+          continue;
+        }
+        const color2 = skillColor(goal, seg.skill);
+        const skill2 = goal.skills[seg.skill];
+        const hl = text2.createSpan({
+          cls: "vt-goal-hl",
+          text: seg.text,
+          attr: { "data-skill": String(seg.skill), style: `--vt-goal-c: var(--color-${color2})` }
+        });
+        if ((skill2 == null ? void 0 : skill2.kind) === "grammar") hl.setAttr("title", this.deps.providers().grammar.label(skill2));
+        this.linkHover(page, hl, seg.skill);
+      }
+      text2.createSpan({ text: " " });
+    }
+    body.createDiv({ cls: "vt-gr-small", text: t("goal.mod.sample.hint") });
+  }
+  // Hovering a highlighted piece lights its grammar row, and back.
+  linkHover(page, el2, skill2) {
+    const set4 = (on) => {
+      for (const x3 of Array.from(page.querySelectorAll(`[data-skill="${skill2}"]`))) x3.toggleClass("is-focus", on);
+    };
+    el2.addEventListener("mouseenter", () => set4(true));
+    el2.addEventListener("mouseleave", () => set4(false));
+  }
+  // ── 文法 ──────────────────────────────────────────────────────
+  renderGrammar(page, goal, sum, providers, mem, saveMem, rerender) {
+    const rows = grammarRows(goal, providers);
+    const body = this.shell(
+      page,
+      "grammar",
+      {
+        icon: "\u6587",
+        title: t("goal.mod.grammar"),
+        summary: (el2) => {
+          const text2 = rows.strengthen.length ? t("goal.mod.grammar.sum", {
+            m: sum.grammar.have,
+            n: sum.grammar.total,
+            k: rows.strengthen.length,
+            r: sum.rounds ? rangeText(sum.rounds) : "0"
+          }) : t("goal.mod.grammar.all");
+          el2.createSpan({ cls: "vt-gr-small", text: text2 });
+          const dots = el2.createSpan({ cls: "vt-goal-dots" });
+          for (const r of [...rows.strengthen, ...rows.have].sort((a2, b) => a2.index - b.index)) {
+            dots.createEl("i", {
+              cls: r.status === "mastered" ? "is-ok" : "",
+              attr: { style: `--vt-goal-c: var(--color-${skillColor(goal, r.index)})`, title: r.title, "data-skill": String(r.index) }
+            });
+          }
+        },
+        ring: [sum.grammar.have, sum.grammar.total, t("goal.mod.grammar.ring", { m: sum.grammar.have, n: sum.grammar.total })]
+      },
+      mem,
+      saveMem
+    );
+    if (!body) return;
+    if (rows.strengthen.length) {
+      body.createDiv({ cls: "vt-goal-grp", text: t("goal.mod.grammar.strengthen", { n: rows.strengthen.length }) });
+      for (const r of rows.strengthen) this.grammarRow(page, body, goal, r, rerender);
+    }
+    if (rows.have.length) {
+      const tg = body.createEl("button", { cls: "vt-goal-grp-toggle", attr: { type: "button", "aria-expanded": String(mem.masteredOpen) } });
+      tg.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+      const label = tg.createSpan({ text: t("goal.mod.grammar.have", { n: rows.have.length }) });
+      if (!mem.masteredOpen) label.createSpan({ cls: "vt-goal-grp-names", text: `\uFF1A${rows.have.map((r) => r.title).join("\u3001")}` });
+      tg.addEventListener("click", () => saveMem({ ...mem, masteredOpen: !mem.masteredOpen }));
+      if (mem.masteredOpen) for (const r of rows.have) this.grammarRow(page, body, goal, r, rerender);
+    }
+  }
+  grammarRow(page, body, goal, r, rerender) {
+    const key7 = `${goal.id}#${r.index}`;
+    const open = this.openRows.has(key7);
+    const row = body.createDiv({ cls: ["vt-goal-row", open ? "is-open" : ""], attr: { "data-skill": String(r.index) } });
+    const h = row.createEl("button", { cls: "vt-goal-row-head", attr: { type: "button", "aria-expanded": String(open) } });
+    h.createSpan({ cls: "vt-goal-sw", attr: { style: `--vt-goal-c: var(--color-${skillColor(goal, r.index)})`, "aria-hidden": "true" } });
+    const nm = h.createSpan({ cls: "vt-goal-row-name", text: r.title });
+    if (r.level !== "base" && r.status !== "mastered") {
+      nm.createSpan({ cls: ["vt-goal-kind", `is-${r.level}`], text: t(r.level === "rich" ? "goal.kind.rich" : "goal.kind.precise") });
+    }
+    h.createSpan({ cls: ["vt-goal-row-status", `is-${r.status}`], text: `${r.status === "mastered" ? "\u2713 " : ""}${t(statusKey(r.status))}` });
+    h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    h.addEventListener("click", () => {
+      if (open) this.openRows.delete(key7);
+      else this.openRows.add(key7);
+      rerender();
+    });
+    this.linkHover(page, h, r.index);
+    if (!open) return;
+    const det = row.createDiv({ cls: "vt-goal-det" });
+    if (r.why) det.createSpan({ text: r.why });
+    if (r.before && r.after && r.status !== "mastered") {
+      const ba = det.createSpan({ cls: "vt-goal-ba" });
+      ba.createEl("s", { text: r.before });
+      ba.createSpan({ text: `\u2192 ${r.after}` });
+    }
+    const note = r.status === "mastered" ? t("goal.row.mastered") : r.status === "due" ? t("goal.row.due", { r: rangeText(r.estimate) }) : t("goal.row.progress", { m: r.objectives.stable, n: r.objectives.total, r: rangeText(r.estimate) });
+    det.createSpan({ cls: "vt-gr-small", text: note });
+    const btns = det.createDiv({ cls: "vt-gr-btn-row" });
+    learnButton(btns, { label: t("goal.row.openTopic"), icon: "book-open", ghost: true, onClick: () => this.deps.openTopic(r.topicId) });
+  }
+  // ── 單字與搭配 ────────────────────────────────────────────────
+  renderVocab(page, goal, sum, providers, mem, saveMem, rerender) {
+    const rows = vocabRows(goal, providers, (id2) => this.deps.originOf(id2));
+    if (!rows.length) return;
+    const body = this.shell(
+      page,
+      "vocab",
+      {
+        icon: "Aa",
+        title: t("goal.mod.vocab"),
+        summary: (el2) => el2.createSpan({ cls: "vt-gr-small", text: t("goal.mod.vocab.sum", { m: sum.vocab.inList, n: sum.vocab.total, k: sum.vocab.mature }) }),
+        ring: [sum.vocab.inList, sum.vocab.total, t("goal.mod.vocab.ring", { m: sum.vocab.inList, n: sum.vocab.total })]
+      },
+      mem,
+      saveMem
+    );
+    if (!body) return;
+    const todo = rows.filter((r) => r.state === "none");
+    const head = body.createDiv({ cls: "vt-goal-vhead" });
+    head.createSpan({ cls: "vt-gr-small", text: todo.length ? t("goal.mod.vocab.hint") : t("goal.mod.vocab.allIn") });
+    if (todo.length) {
+      learnButton(head, {
+        label: t("goal.mod.vocab.addAll", { n: todo.length }),
+        icon: "plus",
+        ghost: true,
+        onClick: () => {
+          for (const r of todo) this.openRows.add(`${goal.id}#${r.index}`);
+          void this.deps.goals.addAllVocab(goal.id).finally(rerender);
+          rerender();
+        }
+      });
+    }
+    for (const r of rows) this.vocabRow(body, goal, r, rerender);
+  }
+  vocabRow(body, goal, r, rerender) {
+    const key7 = `${goal.id}#${r.index}`;
+    const open = this.openRows.has(key7);
+    const busy = this.deps.goals.isAdding(goal.id, r.index);
+    const row = body.createDiv({ cls: ["vt-goal-row", open ? "is-open" : ""] });
+    const h = row.createDiv({ cls: "vt-goal-row-head is-vocab" });
+    const name = h.createEl("button", { cls: "vt-goal-vname", attr: { type: "button", "aria-expanded": String(open) } });
+    name.createSpan({ cls: "vt-goal-vtext", text: r.text });
+    name.createSpan({ cls: "vt-gr-small", text: r.zh });
+    name.addEventListener("click", () => {
+      if (open) this.openRows.delete(key7);
+      else this.openRows.add(key7);
+      rerender();
+    });
+    if (busy) h.createSpan({ cls: "vt-goal-row-status", text: t("goal.vocab.adding") });
+    else if (r.state === "none") {
+      const add4 = h.createEl("button", { cls: "vt-goal-add", text: t("goal.vocab.add"), attr: { type: "button", "aria-label": t("goal.vocab.addLabel", { word: r.text }) } });
+      add4.addEventListener("click", () => {
+        this.openRows.add(key7);
+        void this.deps.goals.addVocab(goal.id, r.index).finally(rerender);
+        rerender();
+      });
+    } else {
+      h.createSpan({ cls: ["vt-goal-row-status", r.state === "mature" ? "is-mastered" : "is-learning"], text: r.state === "mature" ? `\u2713 ${t("goal.vocab.mature")}` : t("goal.vocab.learning") });
+    }
+    if (!open) return;
+    const det = row.createDiv({ cls: "vt-goal-det" });
+    if (r.example) det.createSpan({ cls: "vt-goal-ex", text: r.example });
+    if (r.state === "none") {
+      det.createSpan({ cls: "vt-gr-small", text: t("goal.vocab.notIn", { title: goal.title.zh || goal.text }) });
+      return;
+    }
+    const meta = det.createSpan({ cls: "vt-goal-meta" });
+    meta.createSpan({ cls: "vt-goal-wchip", text: r.fromGoal ? t("goal.vocab.fromGoal", { title: goal.title.zh || goal.text }) : t("goal.vocab.fromList") });
+    if (r.entryId) {
+      const id2 = r.entryId;
+      const btns = det.createDiv({ cls: "vt-gr-btn-row" });
+      learnButton(btns, { label: t("goal.vocab.openWord"), icon: "file-text", ghost: true, onClick: () => this.deps.openWord(id2) });
+    }
+  }
+  // ── Action row ────────────────────────────────────────────────
+  renderActions(page, goal, sum) {
+    const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions" });
+    const k = sum.grammar.missing.length;
+    if (k) {
+      learnButton(row, { label: t("goal.practice.cta", { n: k }), icon: "play", cta: true, onClick: () => this.deps.practice(goal.id) });
+      row.createSpan({ cls: "vt-gr-small", text: t("goal.practice.hint", { n: ROUND_SIZE, r: sum.rounds ? rangeText(sum.rounds) : "1" }) });
+    } else if (sum.grammar.total) {
+      const done = learnButton(row, { label: t("goal.practice.allDone"), icon: "check", onClick: () => {
+      } });
+      done.disabled = true;
+    }
+    if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
+  }
+};
+
 // src/ui/blocks/grammarMap.ts
-var pickedStage = /* @__PURE__ */ new Map();
+var SVG_NS3 = "http://www.w3.org/2000/svg";
+function svg(parent, tag, attrs) {
+  const el2 = document.createElementNS(SVG_NS3, tag);
+  for (const [k, v5] of Object.entries(attrs)) el2.setAttribute(k, v5);
+  parent.appendChild(el2);
+  return el2;
+}
+function progressRing(parent, m2, p, n) {
+  const label = p ? t("grammar.map.ringPractised", { m: m2, n, p }) : t("grammar.map.ring", { m: m2, n });
+  const ring2 = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
+  const s2 = svg(ring2, "svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
+  svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-track" });
+  if (m2 + p > 0) svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-practised", "stroke-dasharray": ringDash(m2 + p, n) });
+  if (m2 > 0) svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m2, n) });
+  ring2.createSpan({ cls: "vt-gr-ring-text", text: `${m2}/${n}`, attr: { "aria-hidden": "true" } });
+}
+var localMemory = {
+  load(key7) {
+    try {
+      return window.localStorage.getItem(key7);
+    } catch (e) {
+      return null;
+    }
+  },
+  save(key7, value) {
+    try {
+      window.localStorage.setItem(key7, value);
+    } catch (e) {
+    }
+  }
+};
 function renderGrammarMap(deps, source, el2, ctx) {
   ctx.addChild(new GrammarMapBlock(el2, deps, source, ctx.sourcePath));
 }
-var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
+var GrammarMapBlock = class extends import_obsidian35.MarkdownRenderChild {
   constructor(containerEl, deps, source, sourcePath) {
-    var _a, _b;
     super(containerEl);
     this.deps = deps;
     this.sourcePath = sourcePath;
     this.ready = false;
     this.disposed = false;
+    this.memory = null;
     this.mistakesOpen = false;
     // The error tag whose redo is open under its group (one at a time) and
     // the mounted practice. The host element is kept across re-renders so a
@@ -20962,7 +22419,26 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     this.redoTag = null;
     this.redo = null;
     this.redoHost = null;
-    this.stage = (_b = (_a = pickedStage.get(sourcePath)) != null ? _a : parseMapParams(source).stage) != null ? _b : defaultStage(deps.level());
+    this.goalPage = null;
+    this.source = source;
+  }
+  get store() {
+    var _a;
+    return (_a = this.deps.memory) != null ? _a : localMemory;
+  }
+  // Read on every render, so a second vocab-grammar block in the same note
+  // (or a re-render) shares the same memory.
+  loadMemory() {
+    var _a, _b;
+    return (_b = (_a = parseRouteMemory(this.store.load(memoryKey(this.sourcePath)))) != null ? _a : this.memory) != null ? _b : initialMemory(parseMapParams(this.source), (id2) => {
+      var _a2, _b2;
+      return (_b2 = (_a2 = topicById(id2)) == null ? void 0 : _a2.difficulty) != null ? _b2 : 1;
+    });
+  }
+  saveMemory(m2) {
+    this.memory = m2;
+    this.store.save(memoryKey(this.sourcePath), JSON.stringify(m2));
+    this.render();
   }
   onload() {
     this.containerEl.empty();
@@ -20978,82 +22454,242 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     this.register(events.on("question:upsert", refresh));
     this.register(events.on("grammar:reloaded", refresh));
     if (this.deps.api) this.register(this.deps.api.events.on("pool:change", refresh));
+    if (this.deps.recent) this.register(this.deps.recent.onChange(refresh));
+    if (this.deps.goals) {
+      this.goalPage = new GoalPage(this.deps.goals.page);
+      this.register(this.deps.goals.onChange(refresh));
+    }
     this.register(() => {
       this.disposed = true;
       this.closeRedo();
     });
-    void this.deps.grammar.ensureLoaded().then(() => {
+    const recent = this.deps.recent;
+    void Promise.all([this.deps.grammar.ensureLoaded(), recent == null ? void 0 : recent.ensureLoaded()]).then(() => {
       this.ready = true;
       this.render();
+      if (recent) void recent.note.refresh().finally(refresh);
     });
   }
   open(topicId) {
     Promise.resolve(this.deps.openTopic(topicId)).catch((e) => {
-      new import_obsidian34.Notice(t("grammar.map.openFailed", { msg: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian35.Notice(t("grammar.map.openFailed", { msg: e instanceof Error ? e.message : String(e) }));
     });
   }
-  // The topic's practice in the hub, or (not wired) its page.
-  practice(topicId) {
-    if (!routeToPractice(this.deps, topicId)) this.open(topicId);
+  // Practice `f` in the hub; not wired: the first topic's page.
+  practiceFilter(f, fallbackTopic) {
+    const { setGrammarFilter, openPractice } = this.deps;
+    if (setGrammarFilter && openPractice) {
+      setGrammarFilter(f);
+      openPractice("grammar");
+    } else if (fallbackTopic) this.open(fallbackTopic);
   }
   render() {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e;
     if (this.disposed || !this.ready) return;
     const { grammar } = this.deps;
     const now2 = (_c = (_b = (_a = this.deps).now) == null ? void 0 : _b.call(_a)) != null ? _c : /* @__PURE__ */ new Date();
-    const attempts = grammar.attempts();
-    const statuses = topicStatuses(GRAMMAR_TOPICS, attempts, (id2) => grammar.progress(id2), now2);
+    const statuses = topicStatuses(GRAMMAR_TOPICS, grammar.attempts(), (id2) => grammar.progress(id2), now2);
     const statusOf2 = (id2) => {
       var _a2;
       return (_a2 = statuses.get(id2)) != null ? _a2 : "new";
     };
-    (_d = this.redoHost) == null ? void 0 : _d.detach();
+    let memory = this.loadMemory();
+    const focus = (_d = this.deps.goals) == null ? void 0 : _d.takeFocus();
+    if (focus) {
+      memory = { ...memory, tab: "goals", goal: focus };
+      this.memory = memory;
+      this.store.save(memoryKey(this.sourcePath), JSON.stringify(memory));
+    }
+    (_e = this.redoHost) == null ? void 0 : _e.detach();
     this.root.empty();
     const head = this.root.createDiv({ cls: "vt-gr-head" });
     head.createDiv({ cls: "vt-gr-title", text: t("grammar.map.title") });
-    segmented(head, {
-      options: STAGES2.map((s2) => ({ value: String(s2), label: stageLabel(s2) })),
-      value: String(this.stage),
-      ariaLabel: t("grammar.map.stage"),
-      onChange: (v5) => {
-        this.stage = Number(v5);
-        pickedStage.set(this.sourcePath, this.stage);
-        this.render();
-      }
-    });
-    const next = recommendNext(GRAMMAR_TOPICS, statusOf2, this.deps.level());
-    if (next) {
-      const bar2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-next" });
-      bar2.createSpan({ cls: "vt-gr-bar-label", text: `${t("grammar.map.next")}\uFF1A` });
-      bar2.createSpan({ cls: "vt-gr-bar-main", text: next.title });
-      bar2.createSpan({ cls: "vt-gr-bar-sub", text: next.pattern });
-      learnButton(bar2, { label: t("grammar.map.start"), icon: "play", cta: true, onClick: () => this.practice(next.id) });
+    const onGoals = !!this.goalPage && memory.tab === "goals";
+    if (this.goalPage) {
+      const tabs = head.createDiv({ cls: "vt-gr-tabs", attr: { role: "tablist" } });
+      const tab = (key7, label) => {
+        const on = key7 === "goals" === onGoals;
+        const b = tabs.createEl("button", { cls: "vt-gr-tab", text: label, attr: { type: "button", role: "tab", "aria-selected": String(on) } });
+        b.addEventListener("click", () => {
+          if (!on) this.saveMemory({ ...memory, tab: key7 });
+        });
+      };
+      tab("skills", t("grammar.map.tab.skills"));
+      tab("goals", t("grammar.map.tab.goals"));
     }
-    const due = dueTopics(GRAMMAR_TOPICS, (id2) => grammar.progress(id2), now2);
-    if (due.length) {
-      const bar2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-due" });
-      bar2.createSpan({ cls: "vt-gr-bar-main", text: t("grammar.map.due", { n: due.length }) });
-      learnButton(bar2, { label: t("grammar.map.review"), icon: "repeat", onClick: () => this.practice(due[0].id) });
+    if (onGoals && this.goalPage) {
+      this.goalPage.render(
+        this.root,
+        memory.goal,
+        (id2) => this.saveMemory({ ...this.loadMemory(), tab: "goals", goal: id2 }),
+        () => this.render()
+      );
+      return;
     }
-    const rows = mapRows(this.stage, GRAMMAR_TOPICS, statusOf2, attempts);
-    const list2 = this.root.createDiv({ cls: "vt-gr-list" });
-    if (!rows.length) list2.createDiv({ cls: "vt-gr-empty", text: t("grammar.map.empty") });
-    for (const row of rows) this.renderRow(list2, row);
+    if (this.deps.recent) {
+      const sessions = recentSessions(this.deps.recent.events());
+      this.renderBuddy(sessions);
+      this.renderRecent(sessions, memory, statusOf2, now2);
+    }
+    this.renderRoutes(memory, statusOf2);
     this.renderMistakes();
   }
-  renderRow(list2, row) {
-    const btn = list2.createEl("button", { cls: ["vt-gr-row", `is-${row.status}`], attr: { type: "button" } });
-    btn.createSpan({ cls: ["vt-gr-dot", `is-${row.status}`], attr: { "aria-hidden": "true" } });
-    const text = btn.createSpan({ cls: "vt-gr-row-text" });
-    text.createSpan({ cls: "vt-gr-row-title", text: row.topic.title });
-    text.createSpan({ cls: "vt-gr-row-pattern", text: row.topic.pattern });
-    if (row.lockedBy.length) {
-      const tip = lockedTooltip(row.lockedBy);
-      const lock = btn.createSpan({ cls: "vt-gr-lock", text: "\u{1F512}", attr: { title: tip, "aria-label": tip } });
-      lock.setAttr("role", "img");
+  // ── Buddy 的話 ──────────────────────────────────────────────
+  renderBuddy(sessions) {
+    var _a;
+    const recent = this.deps.recent;
+    if (!sessions.length) return;
+    const note = recent.note.note();
+    if (!recent.aiReady() && !note) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.aiOff") });
+      return;
     }
-    btn.createSpan({ cls: "vt-gr-row-status", text: row.statusText });
-    btn.addEventListener("click", () => this.open(row.topic.id));
+    const busy = recent.note.isBusy();
+    const failed = recent.note.failed();
+    if (!note && !busy) {
+      if (failed) this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.failed") });
+      return;
+    }
+    const box = this.root.createDiv({ cls: "vt-gr-buddy" });
+    box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+    const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
+    tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+    tx.createEl("p", { text: (_a = note == null ? void 0 : note.text) != null ? _a : t("grammar.map.buddy.writing") });
+    const foot = [t("grammar.map.buddy.foot")];
+    if (busy && note) foot.push(t("grammar.map.buddy.rewriting"));
+    else if (failed) foot.push(t("grammar.map.buddy.failed"));
+    tx.createDiv({ cls: "vt-gr-small", text: foot.join(" \xB7 ") });
+  }
+  // ── 最近練習 ────────────────────────────────────────────────
+  renderRecent(sessions, memory, statusOf2, now2) {
+    if (!sessions.length) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.recent.none") });
+      return;
+    }
+    const open = memory.recentOpen;
+    const tot = sessionTotals(sessions);
+    const box = this.root.createDiv({ cls: ["vt-gr-recent", open ? "is-open" : "is-folded"] });
+    const h = box.createEl("button", { cls: "vt-gr-recent-head", attr: { type: "button", "aria-expanded": String(open) } });
+    h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    h.createEl("b", { text: t("grammar.map.recent.title") });
+    h.createSpan({
+      cls: "vt-gr-small",
+      text: t("grammar.map.recent.summary", { n: sessions.length, q: tot.answered, c: tot.correct })
+    });
+    h.addEventListener("click", () => this.saveMemory({ ...memory, recentOpen: !open }));
+    if (!open) return;
+    const list2 = box.createDiv({ cls: "vt-gr-recent-list" });
+    for (const s2 of sessions) {
+      const row = list2.createDiv({ cls: "vt-gr-recent-row" });
+      row.createSpan({ cls: "vt-gr-recent-when", text: sessionWhen(s2.end, now2) });
+      const items = row.createSpan({ cls: "vt-gr-recent-items" });
+      for (const it of s2.topics) {
+        const topic = topicById(it.topicId);
+        if (!topic) continue;
+        const b = items.createEl("button", { cls: "vt-gr-recent-item", attr: { type: "button" } });
+        b.createSpan({ cls: ["vt-gr-dot", `is-${statusOf2(topic.id)}`], attr: { "aria-hidden": "true" } });
+        b.createSpan({ text: topic.title });
+        b.createSpan({ cls: "vt-gr-small", text: `${it.correct}/${it.answered}` });
+        b.addEventListener("click", () => this.open(topic.id));
+      }
+      row.createSpan({ cls: "vt-gr-recent-n", text: t("grammar.map.recent.count", { n: s2.answered }) });
+    }
+    const btns = box.createDiv({ cls: "vt-gr-btn-row" });
+    const lastIds = sessions[0].topics.map((x3) => x3.topicId);
+    learnButton(btns, {
+      label: t("grammar.map.recent.continue"),
+      icon: "play",
+      cta: true,
+      onClick: () => this.practiceFilter(filterForTopics(lastIds), lastIds[0])
+    });
+    const { grammar } = this.deps;
+    const due = dueTopics(GRAMMAR_TOPICS, (id2) => grammar.progress(id2), now2);
+    if (due.length) {
+      learnButton(btns, {
+        label: t("grammar.map.recent.review", { n: due.length }),
+        icon: "repeat",
+        onClick: () => this.practiceFilter(filterForTopics(due.map((x3) => x3.id)), due[0].id)
+      });
+    }
+  }
+  // ── 11 條能力路線 ────────────────────────────────────────────
+  renderRoutes(memory, statusOf2) {
+    const cards = routeCards(statusOf2, this.deps.level());
+    const gh = this.root.createDiv({ cls: "vt-gr-routes-head" });
+    gh.createSpan({ text: t("grammar.map.routes", { n: cards.length }) });
+    const links = gh.createSpan();
+    const link2 = (label, onClick) => {
+      const b = links.createEl("button", { cls: "vt-gr-link", text: label, attr: { type: "button" } });
+      b.addEventListener("click", onClick);
+    };
+    link2(t("grammar.map.expandAll"), () => this.saveMemory({ ...memory, open: cards.map((c4) => c4.route.id) }));
+    links.createSpan({ text: " \xB7 " });
+    link2(t("grammar.map.collapseAll"), () => this.saveMemory({ ...memory, open: [] }));
+    const grid = this.root.createDiv({ cls: "vt-gr-routes" });
+    for (const card2 of cards) this.renderCard(grid, card2, memory, statusOf2);
+    this.root.createDiv({ cls: "vt-gr-small", text: t("grammar.map.remembered") });
+  }
+  renderCard(grid, card2, memory, statusOf2) {
+    const { route: route2 } = card2;
+    const isOpen2 = memory.open.includes(route2.id);
+    const el2 = grid.createDiv({ cls: ["vt-gr-route", isOpen2 ? "is-open" : "is-folded"] });
+    const h = el2.createEl("button", { cls: "vt-gr-route-head", attr: { type: "button", "aria-expanded": String(isOpen2) } });
+    const top = h.createSpan({ cls: "vt-gr-route-top" });
+    top.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    top.createSpan({ cls: "vt-gr-route-name", text: route2.title });
+    progressRing(top, card2.mastered, card2.practised, card2.total);
+    h.createSpan({ cls: "vt-gr-route-can", text: route2.canDo });
+    h.addEventListener("click", () => {
+      const open = isOpen2 ? memory.open.filter((id2) => id2 !== route2.id) : [...memory.open, route2.id];
+      this.saveMemory({ ...memory, open });
+    });
+    if (!isOpen2) return;
+    const body = el2.createDiv({ cls: "vt-gr-route-body" });
+    const si = shownStage(card2, memory);
+    const steps = body.createDiv({ cls: "vt-gr-steps", attr: { role: "group", "aria-label": t("grammar.map.steps") } });
+    route2.stages.forEach((stage2, i) => {
+      const st2 = card2.states[i];
+      const b = steps.createEl("button", {
+        cls: ["vt-gr-step", st2 === "full" ? "is-done" : st2 === "part" ? "is-part" : "is-none"],
+        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage2.title}` }
+      });
+      b.createSpan({ cls: "vt-gr-step-c", text: st2 === "full" ? "\u2713" : String(i + 1) });
+      b.createSpan({ cls: "vt-gr-step-l", text: stage2.title });
+      b.addEventListener("click", () => this.saveMemory({ ...memory, stage: { ...memory.stage, [route2.id]: i } }));
+    });
+    const stage = route2.stages[si];
+    const panel = body.createDiv({ cls: "vt-gr-stage-panel" });
+    const name = panel.createDiv({ cls: "vt-gr-small" });
+    name.createSpan({ text: `${stageMark(si)} ${stage.title}` });
+    if (si === card2.recommended) name.createSpan({ cls: "vt-gr-badge", text: t("grammar.map.recommended") });
+    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage.canDo }) });
+    for (const ex2 of stage.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
+    if (stage.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage.tryIt }) });
+    const chips2 = panel.createDiv({ cls: "vt-gr-topic-chips" });
+    const topics = stageTopics(stage);
+    for (const topic of topics) {
+      const status = statusOf2(topic.id);
+      const c4 = chips2.createEl("button", {
+        cls: "vt-gr-topic-chip",
+        attr: { type: "button", title: `${topic.pattern} \xB7 ${statusLabel(status)}` }
+      });
+      c4.createSpan({ cls: ["vt-gr-dot", `is-${status}`], attr: { "aria-hidden": "true" } });
+      c4.createSpan({ text: topic.title });
+      const diff = t("grammar.topic.difficulty", { n: topic.difficulty });
+      c4.createSpan({ cls: "vt-gr-diff", text: difficultyDots(topic.difficulty), attr: { "aria-label": diff } });
+      c4.addEventListener("click", () => this.open(topic.id));
+    }
+    const row = panel.createDiv({ cls: "vt-gr-btn-row" });
+    learnButton(row, {
+      label: t("grammar.map.practiceStage"),
+      icon: "play",
+      cta: true,
+      onClick: () => {
+        var _a;
+        return this.practiceFilter(stageFilter(route2.id, si), (_a = topics[0]) == null ? void 0 : _a.id);
+      }
+    });
+    row.createSpan({ cls: "vt-gr-small", text: t("grammar.map.practiceStageHint") });
   }
   renderMistakes() {
     const { api } = this.deps;
@@ -21080,11 +22716,11 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     for (const e of entries) {
       const group = body.createDiv({ cls: "vt-gr-mistake-group" });
       const row = group.createDiv({ cls: "vt-gr-mistake" });
-      const text = row.createDiv({ cls: "vt-gr-mistake-text" });
-      text.createSpan({ cls: "vt-gr-mistake-tag", text: e.label });
-      text.createSpan({ cls: "vt-gr-mistake-count", text: t("grammar.map.mistakes.count", { n: e.questions.length }) });
+      const text2 = row.createDiv({ cls: "vt-gr-mistake-text" });
+      text2.createSpan({ cls: "vt-gr-mistake-tag", text: e.label });
+      text2.createSpan({ cls: "vt-gr-mistake-count", text: t("grammar.map.mistakes.count", { n: e.questions.length }) });
       const topic = topicById(e.topicId);
-      if (topic) text.createSpan({ cls: "vt-gr-mistake-topic", text: topic.title });
+      if (topic) text2.createSpan({ cls: "vt-gr-mistake-topic", text: topic.title });
       const isOpen2 = this.redoTag === e.errorTag;
       row.toggleClass("is-open", isOpen2);
       learnButton(row, {
@@ -21118,13 +22754,13 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
 };
 
 // src/ui/blocks/grammarPractice.ts
-var import_obsidian35 = require("obsidian");
+var import_obsidian36 = require("obsidian");
 function renderGrammarPractice(deps, source, el2, ctx) {
   var _a;
   const topic = ((_a = parseBlockParams(source).topic) != null ? _a : "").trim().replace(/^["']|["']$/g, "").trim();
   ctx.addChild(new GrammarPracticeCard(el2, deps, topic));
 }
-var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
+var GrammarPracticeCard = class extends import_obsidian36.MarkdownRenderChild {
   constructor(containerEl, deps, topicId) {
     super(containerEl);
     this.deps = deps;
@@ -21133,6 +22769,7 @@ var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
     this.alive = true;
   }
   onload() {
+    var _a, _b;
     this.containerEl.empty();
     this.root = this.containerEl.createDiv({ cls: ["vt", "vt-learn", "vt-gr", "vt-gr-practice-card"] });
     guardReadingClicks(this, this.root);
@@ -21142,14 +22779,14 @@ var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
       this.root.createDiv({ cls: "vt-gr-empty", text: t("grammar.practiceCard.noTopic") });
       return;
     }
-    this.renderHubCard(topic.id, `${stageLabel(topic.stage)} \xB7 ${topic.title}`);
+    this.renderHubCard(topic.id, `${(_b = (_a = routeOf(topic.id)) == null ? void 0 : _a.route.title) != null ? _b : ""} \xB7 ${topic.title}`);
   }
   renderHubCard(topicId, sub) {
     const card2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-practice-bar" });
-    const text = card2.createDiv({ cls: "vt-gr-practice-text" });
-    text.createDiv({ cls: "vt-gr-bar-main", text: t("grammar.practiceCard.title") });
-    text.createDiv({ cls: "vt-gr-bar-sub", text: sub });
-    this.countEl = text.createDiv({ cls: "vt-gr-practice-count" });
+    const text2 = card2.createDiv({ cls: "vt-gr-practice-text" });
+    text2.createDiv({ cls: "vt-gr-bar-main", text: t("grammar.practiceCard.title") });
+    text2.createDiv({ cls: "vt-gr-bar-sub", text: sub });
+    this.countEl = text2.createDiv({ cls: "vt-gr-practice-count" });
     const { setGrammarFilter, openPractice } = this.deps;
     if (setGrammarFilter && openPractice) {
       learnButton(card2, {
@@ -21171,7 +22808,7 @@ var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
 };
 
 // src/ui/blocks/grammarTopic.ts
-var import_obsidian36 = require("obsidian");
+var import_obsidian37 = require("obsidian");
 
 // src/core/grammar/explanations/stage1.ts
 var STAGE1_EXPLANATIONS = {
@@ -23229,11 +24866,11 @@ function topicBlock(topic) {
   ].join("\n");
 }
 function parseGrammarExplanation(r) {
-  let text = r.text.trim();
-  const fenced = /^```(?:markdown|md)?[ \t]*\n([\s\S]*?)\n```$/.exec(text);
-  if (fenced) text = fenced[1].trim();
-  if (!text) throw new AiError("bad_output", "empty explanation");
-  return text;
+  let text2 = r.text.trim();
+  const fenced = /^```(?:markdown|md)?[ \t]*\n([\s\S]*?)\n```$/.exec(text2);
+  if (fenced) text2 = fenced[1].trim();
+  if (!text2) throw new AiError("bad_output", "empty explanation");
+  return text2;
 }
 var grammarExplain = {
   id: "grammar.explain",
@@ -23265,7 +24902,7 @@ var grammarExplain = {
 var GRAMMAR_TASKS2 = [grammarExplain];
 
 // src/services/export/renderers/common.ts
-function roundsOf(turns) {
+function roundsOf2(turns) {
   const out = [];
   let pending = null;
   for (const turn of turns) {
@@ -23282,7 +24919,7 @@ function roundsOf(turns) {
   return out;
 }
 function threadRounds(thread) {
-  return thread && !thread.deletedAt ? roundsOf(liveTurns(thread)) : [];
+  return thread && !thread.deletedAt ? roundsOf2(liveTurns(thread)) : [];
 }
 var FENCE = /^[ \t]*(`{3,}|~{3,})/;
 function balanceFences(markdown) {
@@ -23297,21 +24934,21 @@ function balanceFences(markdown) {
   return open === null ? markdown : `${markdown.replace(/\n*$/, "")}
 ${open}`;
 }
-function normalizeNewlines(text) {
-  return text.replace(/\r\n?/g, "\n");
+function normalizeNewlines(text2) {
+  return text2.replace(/\r\n?/g, "\n");
 }
-function blockquote(text) {
-  return normalizeNewlines(text.trim()).split("\n").map((l4) => l4.trim() ? `> ${l4}` : ">").join("\n");
+function blockquote(text2) {
+  return normalizeNewlines(text2.trim()).split("\n").map((l4) => l4.trim() ? `> ${l4}` : ">").join("\n");
 }
-function oneLine(text) {
-  return normalizeNewlines(text).replace(/\s*\n\s*/g, " ").trim();
+function oneLine(text2) {
+  return normalizeNewlines(text2).replace(/\s*\n\s*/g, " ").trim();
 }
-function inlineCode(text) {
-  const s2 = oneLine(text);
+function inlineCode(text2) {
+  const s2 = oneLine(text2);
   return s2.includes("`") ? `\`\` ${s2} \`\`` : `\`${s2}\``;
 }
-function italic(text) {
-  return `*${text}*`;
+function italic(text2) {
+  return `*${text2}*`;
 }
 function wordRef(ctx, word, entryId) {
   const target = ctx.pageLink(word, entryId);
@@ -23407,8 +25044,8 @@ function walk(lines4, visit) {
     visit(line2, i, false);
   });
 }
-function findExplanationSection(text) {
-  const lines4 = text.replace(/\r\n?/g, "\n").split("\n");
+function findExplanationSection(text2) {
+  const lines4 = text2.replace(/\r\n?/g, "\n").split("\n");
   let heading = -1;
   let end = lines4.length;
   walk(lines4, (line2, i, inFence) => {
@@ -23436,15 +25073,15 @@ function sanitizeExplanation(markdown) {
   });
   return lines4.join("\n").trim();
 }
-function insertExplanation(text, markdown) {
+function insertExplanation(text2, markdown) {
   const body = sanitizeExplanation(markdown);
   if (!body) throw new GrammarPageError("empty-text");
-  const sec = findExplanationSection(text);
-  if (!sec) throw new GrammarPageError("no-section");
-  if (!sec.empty) throw new GrammarPageError("not-empty");
-  const lines4 = text.replace(/\r\n?/g, "\n").split("\n");
-  const head = lines4.slice(0, sec.heading + 1);
-  let rest = lines4.slice(sec.heading + 1);
+  const sec2 = findExplanationSection(text2);
+  if (!sec2) throw new GrammarPageError("no-section");
+  if (!sec2.empty) throw new GrammarPageError("not-empty");
+  const lines4 = text2.replace(/\r\n?/g, "\n").split("\n");
+  const head = lines4.slice(0, sec2.heading + 1);
+  let rest = lines4.slice(sec2.heading + 1);
   while (rest.length && rest[0].trim() === "") rest = rest.slice(1);
   return [...head, "", body, ...rest.length ? ["", ...rest] : [""]].join("\n");
 }
@@ -23457,7 +25094,12 @@ function parseTopicParams(source) {
   return id2 ? { id: id2 } : {};
 }
 function topicMeta(topic) {
-  return { stage: stageLabel(topic.stage), difficulty: t("grammar.topic.difficulty", { n: topic.difficulty }) };
+  const w2 = routeOf(topic.id);
+  return {
+    route: w2 ? `${w2.route.title} \u203A ${stageMark(w2.index)} ${w2.stage.title}` : "",
+    difficulty: difficultyDots(topic.difficulty),
+    difficultyLabel: t("grammar.topic.difficulty", { n: topic.difficulty })
+  };
 }
 function objectiveRows(topic, attempts) {
   const stats = objectiveStats(topic, attempts);
@@ -23471,8 +25113,8 @@ function objectiveRows(topic, attempts) {
 }
 var SIGHTING_LIMIT = 5;
 var SNAPSHOT_CHARS = 120;
-function clipSnapshot(text, max = SNAPSHOT_CHARS) {
-  const flat3 = text.replace(/\s+/g, " ").replace(/\s*\^[\w-]+$/, "").trim();
+function clipSnapshot(text2, max = SNAPSHOT_CHARS) {
+  const flat3 = text2.replace(/\s+/g, " ").replace(/\s*\^[\w-]+$/, "").trim();
   const chars = [...flat3];
   return chars.length > max ? `${chars.slice(0, max).join("").trimEnd()}\u2026` : flat3;
 }
@@ -23560,8 +25202,8 @@ var SHORT_MAX = 60;
 function marked(raw) {
   const o = obj(raw);
   if (!o) return null;
-  const text = str5(o.text, SENTENCE_MAX);
-  if (text === null) return null;
+  const text2 = str5(o.text, SENTENCE_MAX);
+  if (text2 === null) return null;
   const marks = arrSome(o.marks, 0, 6, (m2) => {
     const mo = obj(m2);
     if (!mo) return null;
@@ -23569,7 +25211,7 @@ function marked(raw) {
     const tone = oneOf(mo.tone, MARK_TONES);
     return t2 !== null && tone !== null ? { text: t2, tone } : null;
   });
-  return marks === null ? null : { text, marks };
+  return marks === null ? null : { text: text2, marks };
 }
 function base(raw, kind) {
   const o = obj(raw);
@@ -23624,16 +25266,16 @@ function baseSchema(kind) {
 }
 
 // src/grammar-visual/kit/dom.ts
-function el(ctx, tag, cls, text) {
+function el(ctx, tag, cls, text2) {
   const e = ctx.doc.createElement(tag);
   if (cls) {
     for (const c4 of (Array.isArray(cls) ? cls : [cls]).flatMap((x3) => x3.split(/\s+/))) if (c4) e.classList.add(c4);
   }
-  if (text !== void 0) e.textContent = text;
+  if (text2 !== void 0) e.textContent = text2;
   return e;
 }
-function add2(parent, ctx, tag, cls, text) {
-  return parent.appendChild(el(ctx, tag, cls, text));
+function add2(parent, ctx, tag, cls, text2) {
+  return parent.appendChild(el(ctx, tag, cls, text2));
 }
 function sentencePieces(s2) {
   const out = [];
@@ -23656,23 +25298,23 @@ function sentence(ctx, s2, cls) {
   }
   return box;
 }
-function explain(ctx, text) {
-  return el(ctx, "div", "gv-explain", text);
+function explain(ctx, text2) {
+  return el(ctx, "div", "gv-explain", text2);
 }
 function card(ctx, tone = "plain", title) {
   const c4 = el(ctx, "div", ["gv-card", `is-${tone}`]);
   if (title) add2(c4, ctx, "div", "gv-card-title", title);
   return c4;
 }
-function badge(ctx, text, tone = "accent") {
-  return el(ctx, "span", ["gv-badge", `is-${tone}`], text);
+function badge(ctx, text2, tone = "accent") {
+  return el(ctx, "span", ["gv-badge", `is-${tone}`], text2);
 }
 function chips(ctx, opts) {
   const g = el(ctx, "div", "gv-chips");
   g.setAttribute("role", "group");
   g.setAttribute("aria-label", opts.label);
-  opts.options.forEach((text, i) => {
-    const b = add2(g, ctx, "button", ["gv-chip", i === opts.selected ? "is-on" : ""], text);
+  opts.options.forEach((text2, i) => {
+    const b = add2(g, ctx, "button", ["gv-chip", i === opts.selected ? "is-on" : ""], text2);
     b.setAttribute("type", "button");
     b.setAttribute("aria-pressed", String(i === opts.selected));
     b.addEventListener("click", () => {
@@ -23698,10 +25340,10 @@ function stateful(host, initial, draw) {
 function ev(label, shape, at, to, focus) {
   return { label, shape, at, to, focus };
 }
-function tl(text, marks, explain2, events, ref = { at: 0, label: "\u73FE\u5728" }) {
-  return { kind: "timeline", sentence: { text, marks }, explain: explain2, events, ref };
+function tl(text2, marks, explain2, events, ref = { at: 0, label: "\u73FE\u5728" }) {
+  return { kind: "timeline", sentence: { text: text2, marks }, explain: explain2, events, ref };
 }
-var acc = (text) => ({ text, tone: "accent" });
+var acc = (text2) => ({ text: text2, tone: "accent" });
 var timelineBuiltin = {
   "present-simple": tl(
     "She works at a bank every day.",
@@ -23912,9 +25554,9 @@ var timelineKind = {
 // src/grammar-visual/kinds/scale/builtin.ts
 var st = (word, gloss) => ({ word, gloss });
 var set3 = (scale, pick, steps) => ({ scale, steps, pick });
-var acc2 = (text) => ({ text, tone: "accent" });
-function sc(text, marks, explain2, main, evidence = "", alt = []) {
-  return { kind: "scale", sentence: { text, marks }, explain: explain2, ...main, evidence, alt };
+var acc2 = (text2) => ({ text: text2, tone: "accent" });
+function sc(text2, marks, explain2, main, evidence = "", alt = []) {
+  return { kind: "scale", sentence: { text: text2, marks }, explain: explain2, ...main, evidence, alt };
 }
 var CERTAINTY = (pick) => set3("certainty", pick, [st("must", "\u5E7E\u4E4E\u78BA\u5B9A"), st("should", "\u61C9\u8A72"), st("might / could", "\u4E5F\u8A31"), st("can't", "\u4E0D\u53EF\u80FD")]);
 var OBLIGATION = (pick) => set3("obligation", pick, [st("must", "\u975E\u505A\u4E0D\u53EF"), st("have to", "\u5FC5\u9808\uFF08\u5916\u5728\u898F\u5B9A\uFF09"), st("should", "\u61C9\u8A72\uFF08\u5EFA\u8B70\uFF09"), st("don't have to", "\u4E0D\u5FC5")]);
@@ -24189,10 +25831,10 @@ var kase = (label, time, real, hypo, shifts = []) => ({
   hypo,
   shifts: shifts.map(([from, to]) => ({ from, to }))
 });
-function un(text, marks, explain2, current, others) {
-  return { kind: "unreal", sentence: { text, marks }, explain: explain2, current, others };
+function un(text2, marks, explain2, current, others) {
+  return { kind: "unreal", sentence: { text: text2, marks }, explain: explain2, current, others };
 }
-var amb = (text) => ({ text, tone: "amber" });
+var amb = (text2) => ({ text: text2, tone: "amber" });
 var SECOND = kase("\u8DDF\u73FE\u5728\u76F8\u53CD\uFF08\u7B2C\u4E8C\u578B\uFF09", "present", "I don't have time.", "If I had time, I would help you.", [
   ["have", "had"],
   ["will", "would"]
@@ -24378,10 +26020,10 @@ var unrealKind = {
 function fold(s2) {
   return s2.toLowerCase().replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d]/g, '"');
 }
-function locate(text, word) {
+function locate(text2, word) {
   var _a;
   if (word === "") return -1;
-  const t2 = fold(text);
+  const t2 = fold(text2);
   const w2 = fold(word.trim());
   if (w2 === "") return -1;
   const isWordChar = (c4) => /[a-z]/.test(c4);
@@ -24397,14 +26039,14 @@ function locate(text, word) {
   }
   return t2.indexOf(w2);
 }
-function located(text, word) {
-  const i = locate(text, word);
-  return i < 0 ? null : text.slice(i, i + fold(word.trim()).length);
+function located(text2, word) {
+  const i = locate(text2, word);
+  return i < 0 ? null : text2.slice(i, i + fold(word.trim()).length);
 }
-function markWords(text, words, tone) {
+function markWords(text2, words, tone) {
   const hits = words.map((w2) => {
     var _a;
-    return { i: locate(text, w2), w: (_a = located(text, w2)) != null ? _a : "" };
+    return { i: locate(text2, w2), w: (_a = located(text2, w2)) != null ? _a : "" };
   }).filter((h) => h.i >= 0 && h.w !== "").sort((a2, b) => a2.i - b.i);
   const marks = [];
   let end = 0;
@@ -24413,7 +26055,7 @@ function markWords(text, words, tone) {
     marks.push({ text: h.w, tone });
     end = h.i + h.w.length;
   }
-  return { text, marks };
+  return { text: text2, marks };
 }
 
 // src/grammar-visual/kinds/backshift/builtin.ts
@@ -24509,16 +26151,16 @@ var backshiftKind = {
 };
 
 // src/grammar-visual/kinds/focus/builtin.ts
-var c2 = (label, text, roles, focus, current = false) => ({
+var c2 = (label, text2, roles, focus, current = false) => ({
   label,
-  text,
+  text: text2,
   roles: roles.map(([t2, role]) => ({ text: t2, role })),
   focus,
   current
 });
-var v = (text, marks, explainText, cards) => ({
+var v = (text2, marks, explainText, cards) => ({
   kind: "focus",
-  sentence: { text, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
+  sentence: { text: text2, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
   explain: explainText,
   cards
 });
@@ -24583,7 +26225,7 @@ function parseCard(x3) {
   const o = obj(x3);
   if (!o) return null;
   const label = str5(o.label, SHORT_MAX);
-  const text = str5(o.text, SHORT_MAX);
+  const text2 = str5(o.text, SHORT_MAX);
   const focus = oneOf(o.focus, FOCUS_ROLES);
   const current = bool(o.current);
   const roles = arr(o.roles, 2, 5, (r) => {
@@ -24593,8 +26235,8 @@ function parseCard(x3) {
     const role = oneOf(ro.role, FOCUS_ROLES);
     return t2 !== null && role !== null ? { text: t2, role } : null;
   });
-  if (label === null || text === null || focus === null || current === null || roles === null) return null;
-  return { label, text, roles, focus, current };
+  if (label === null || text2 === null || focus === null || current === null || roles === null) return null;
+  return { label, text: text2, roles, focus, current };
 }
 function parse5(raw) {
   const b = base(raw, "focus");
@@ -24663,12 +26305,12 @@ var focusKind = {
 var c3 = (pattern, meaning, picture, current = false) => ({
   pattern,
   meaning,
-  picture: picture.map(([text, tone]) => ({ text, tone })),
+  picture: picture.map(([text2, tone]) => ({ text: text2, tone })),
   current
 });
-var v2 = (text, marks, explainText, verb, cards, family) => ({
+var v2 = (text2, marks, explainText, verb, cards, family) => ({
   kind: "verbslot",
-  sentence: { text, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
+  sentence: { text: text2, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
   explain: explainText,
   verb,
   cards,
@@ -24834,9 +26476,9 @@ var verbslotKind = {
 
 // src/grammar-visual/kinds/path/builtin.ts
 var s = (q, note, result) => ({ q, note, result });
-var v3 = (text, marks, explainText, steps, stopAt) => ({
+var v3 = (text2, marks, explainText, steps, stopAt) => ({
   kind: "path",
-  sentence: { text, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
+  sentence: { text: text2, marks: marks.map(([t2, tone]) => ({ text: t2, tone })) },
   explain: explainText,
   steps,
   stopAt
@@ -24988,9 +26630,9 @@ var pathKind = {
 };
 
 // src/grammar-visual/kinds/connector/builtin.ts
-var v4 = (text, link2, relation, explainText, left, right, compare) => ({
+var v4 = (text2, link2, relation, explainText, left, right, compare) => ({
   kind: "connector",
-  sentence: { text, marks: [{ text: link2, tone: "accent" }] },
+  sentence: { text: text2, marks: [{ text: link2, tone: "accent" }] },
   explain: explainText,
   relation,
   link: link2.toLowerCase(),
@@ -25163,9 +26805,9 @@ var RELATION_EXAMPLES = {
 function side(x3) {
   const o = obj(x3);
   if (!o) return null;
-  const text = str5(o.text, SHORT_MAX);
+  const text2 = str5(o.text, SHORT_MAX);
   const note = str5(o.note, SHORT_MAX, true);
-  return text !== null && note !== null ? { text, note } : null;
+  return text2 !== null && note !== null ? { text: text2, note } : null;
 }
 function parse8(raw) {
   const b = base(raw, "connector");
@@ -25257,9 +26899,9 @@ var connectorKind = {
 };
 
 // src/grammar-visual/kinds/order/builtin.ts
-var P = (text) => ({ text, role: "plain", step: 0 });
-var M = (text, step) => ({ text, role: "moved", step });
-var A = (text, step) => ({ text, role: "aux", step });
+var P = (text2) => ({ text: text2, role: "plain", step: 0 });
+var M = (text2, step) => ({ text: text2, role: "moved", step });
+var A = (text2, step) => ({ text: text2, role: "aux", step });
 var ORDER_BUILTIN = {
   "do-does-did-questions": {
     kind: "order",
@@ -25386,12 +27028,12 @@ function parseTokens(raw, steps) {
   return arr(raw, 2, 12, (x3) => {
     if (x3 === null || typeof x3 !== "object" || Array.isArray(x3)) return null;
     const o = x3;
-    const text = str5(o.text, SHORT_MAX);
+    const text2 = str5(o.text, SHORT_MAX);
     const role = oneOf(o.role, ROLES);
     const step = int(o.step, 0, steps);
-    if (text === null || role === null || step === null) return null;
-    if (step === 0) return { text, role: "plain", step };
-    return { text, role: role === "plain" ? "moved" : role, step };
+    if (text2 === null || role === null || step === null) return null;
+    if (step === 0) return { text: text2, role: "plain", step };
+    return { text: text2, role: role === "plain" ? "moved" : role, step };
   });
 }
 var tokenSchema = sObj({
@@ -25672,15 +27314,15 @@ var clauseKind = {
     const clauses = arr(b.o.clauses, 1, 4, (x3) => {
       const o = obj(x3);
       if (!o) return null;
-      const text = str5(o.text, SENTENCE_MAX);
+      const text2 = str5(o.text, SENTENCE_MAX);
       const type = str5(o.type, SHORT_MAX);
       const attachTo = str5(o.attachTo, SHORT_MAX);
       const gloss = str5(o.gloss, SENTENCE_MAX);
       const raw2 = int(o.depth, 1, 3);
-      if (text === null || type === null || attachTo === null || gloss === null || raw2 === null) return null;
+      if (text2 === null || type === null || attachTo === null || gloss === null || raw2 === null) return null;
       const depth = Math.min(raw2, prev + 1);
       prev = depth;
-      return { text, type, attachTo, gloss, depth };
+      return { text: text2, type, attachTo, gloss, depth };
     });
     if (core === null || clauses === null) return null;
     return { kind: "clause", sentence: b.sentence, explain: b.explain, core, clauses };
@@ -26089,9 +27731,9 @@ function parse11(raw) {
     return example !== null && note !== null ? { example, note } : null;
   });
   if (head === null || !number || skip === null || verb === null || !steps || !traps) return null;
-  const text = b.sentence.text.toLowerCase();
-  if (!text.includes(head.toLowerCase()) || !text.includes(verb.toLowerCase())) return null;
-  const skipped = skip !== "" && text.includes(skip.toLowerCase()) ? skip : "";
+  const text2 = b.sentence.text.toLowerCase();
+  if (!text2.includes(head.toLowerCase()) || !text2.includes(verb.toLowerCase())) return null;
+  const skipped = skip !== "" && text2.includes(skip.toLowerCase()) ? skip : "";
   return { kind: "agreement", sentence: b.sentence, explain: b.explain, head, number, skip: skipped, verb, steps, traps };
 }
 var agreementKind = {
@@ -26433,9 +28075,9 @@ var PracticeDock = class {
     this.player = null;
     el2.empty();
     const head = el2.createDiv({ cls: "vt-gr-dock-head" });
-    const text = head.createDiv({ cls: "vt-gr-dock-text" });
-    text.createDiv({ cls: "vt-gr-bar-main", text: t("grammar.dock.title") });
-    text.createDiv({ cls: "vt-gr-bar-sub", text: t("grammar.dock.sub") });
+    const text2 = head.createDiv({ cls: "vt-gr-dock-text" });
+    text2.createDiv({ cls: "vt-gr-bar-main", text: t("grammar.dock.title") });
+    text2.createDiv({ cls: "vt-gr-bar-sub", text: t("grammar.dock.sub") });
     const started = this.batch.length > 0;
     if (!this.canAsk()) {
       el2.createDiv({ cls: "vt-gr-empty", text: t("grammar.dock.noAi") });
@@ -26468,7 +28110,7 @@ var PracticeDock = class {
             this.done.add(a2.question.id);
             this.answers.push({ id: a2.question.id, correct: a2.correct });
             const q = byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
           },
           onSkip: (pq) => {
             this.done.add(pq.id);
@@ -26519,8 +28161,8 @@ var PracticeDock = class {
 function renderGrammarTopic(deps, source, el2, ctx) {
   const explainEmpty = () => {
     var _a, _b, _c;
-    const text = (_a = ctx.getSectionInfo(el2)) == null ? void 0 : _a.text;
-    return text === void 0 ? void 0 : (_c = (_b = findExplanationSection(text)) == null ? void 0 : _b.empty) != null ? _c : false;
+    const text2 = (_a = ctx.getSectionInfo(el2)) == null ? void 0 : _a.text;
+    return text2 === void 0 ? void 0 : (_c = (_b = findExplanationSection(text2)) == null ? void 0 : _b.empty) != null ? _c : false;
   };
   ctx.addChild(new GrammarTopicBlock(el2, deps, parseTopicParams(source).id, explainEmpty));
 }
@@ -26540,7 +28182,7 @@ function renderAiGate3(parent, status, onOpenSettings) {
   );
   return true;
 }
-var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
+var GrammarTopicBlock = class extends import_obsidian37.MarkdownRenderChild {
   constructor(containerEl, deps, id2, explainEmpty) {
     super(containerEl);
     this.deps = deps;
@@ -26591,7 +28233,7 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
   }
   open(topicId) {
     Promise.resolve(this.deps.openTopic(topicId)).catch((e) => {
-      new import_obsidian36.Notice(t("grammar.map.openFailed", { msg: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian37.Notice(t("grammar.map.openFailed", { msg: e instanceof Error ? e.message : String(e) }));
     });
   }
   render() {
@@ -26601,8 +28243,8 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
     const meta = topicMeta(topic);
     const head = this.root.createDiv({ cls: "vt-gr-topic-head" });
     const tags = head.createDiv({ cls: "vt-gr-topic-tags" });
-    tags.createSpan({ cls: ["vt-gr-stage", `is-stage-${topic.stage}`], text: meta.stage });
-    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty });
+    if (meta.route) tags.createSpan({ cls: "vt-gr-route-tag", text: meta.route });
+    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty, attr: { title: meta.difficultyLabel, "aria-label": meta.difficultyLabel } });
     head.createDiv({ cls: "vt-gr-topic-title", text: topic.title });
     head.createEl("code", { cls: "vt-gr-topic-pattern", text: topic.pattern });
     head.createDiv({ cls: "vt-gr-topic-summary", text: topic.summary });
@@ -26617,7 +28259,7 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
     const box = this.root.createDiv({ cls: "vt-gr-explain" });
     if (this.ctrl) {
       const line2 = box.createDiv({ cls: "vt-learn-busy-text" });
-      (0, import_obsidian36.setIcon)(line2.createSpan({ cls: "vt-learn-busy-icon" }), "sparkles");
+      (0, import_obsidian37.setIcon)(line2.createSpan({ cls: "vt-learn-busy-icon" }), "sparkles");
       line2.createSpan({ text: t("grammar.topic.generating") });
       const ctrl = this.ctrl;
       learnButton(box, { label: t("grammar.topic.stop"), icon: "square", onClick: () => ctrl.abort() });
@@ -26682,9 +28324,9 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
   }
   // ── Objectives / sightings / related ──────────────────────────
   renderObjectives(topic) {
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.objectives") });
-    const list2 = sec.createDiv({ cls: "vt-gr-objectives" });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.objectives") });
+    const list2 = sec2.createDiv({ cls: "vt-gr-objectives" });
     for (const o of objectiveRows(topic, this.deps.grammar.attempts(topic.id))) {
       const row = list2.createDiv({ cls: ["vt-gr-objective", `is-${o.state}`] });
       row.createSpan({ cls: ["vt-gr-dot", `is-${o.state === "done" ? "mastered" : o.state === "partial" ? "learning" : "new"}`], attr: { "aria-hidden": "true" } });
@@ -26693,21 +28335,21 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
     }
   }
   renderSightings(topic) {
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.sightings") });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.sightings") });
     const all = grammarSightings(this.deps.threads.paragraphThreads());
     const rows = sightingRows(all, topic.id);
     if (!rows.length) {
-      sec.createDiv({ cls: "vt-gr-empty", text: t("grammar.topic.sightings.empty") });
+      sec2.createDiv({ cls: "vt-gr-empty", text: t("grammar.topic.sightings.empty") });
       return;
     }
     for (const r of rows) {
-      const btn = sec.createEl("button", { cls: "vt-gr-sighting", attr: { type: "button" } });
+      const btn = sec2.createEl("button", { cls: "vt-gr-sighting", attr: { type: "button" } });
       btn.createSpan({ cls: "vt-gr-sighting-text", text: `\u201C${r.snapshot}\u201D` });
       btn.createSpan({ cls: "vt-gr-sighting-note", text: `\u2014 ${r.note}` });
       btn.addEventListener("click", () => {
         Promise.resolve(this.deps.openNote(r.path)).catch((e) => {
-          new import_obsidian36.Notice(learnErrorText(e));
+          new import_obsidian37.Notice(learnErrorText(e));
         });
       });
     }
@@ -26715,9 +28357,9 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
   renderRelated(topic) {
     const chips2 = topicChips(topic);
     if (!chips2.length) return;
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.related") });
-    const row = sec.createDiv({ cls: "vt-gr-chips" });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.related") });
+    const row = sec2.createDiv({ cls: "vt-gr-chips" });
     for (const c4 of chips2) {
       const chip2 = row.createEl("button", { cls: ["vt-gr-chip", `is-${c4.kind}`], attr: { type: "button" } });
       chip2.createSpan({ cls: ["vt-gr-stage", `is-stage-${c4.topic.stage}`, "is-dot"], attr: { "aria-hidden": "true" } });
@@ -26729,7 +28371,7 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
 };
 
 // src/ui/blocks/practice.ts
-var import_obsidian38 = require("obsidian");
+var import_obsidian39 = require("obsidian");
 
 // src/ui/blocks/practice/practiceModel.ts
 var TAB_KEY2 = "vocab-tracker:practice.tab";
@@ -26758,7 +28400,7 @@ function rememberedTab(tabs, raw) {
 }
 
 // src/ui/blocks/practice/vocabTab.ts
-var import_obsidian37 = require("obsidian");
+var import_obsidian38 = require("obsidian");
 
 // src/core/poly/data.ts
 function w(word, category, senses, phrases = []) {
@@ -27708,7 +29350,7 @@ function mountScenarioPane(el2, o) {
         onAnswer: (a2) => {
           var _a2;
           (_a2 = o.onAnswer) == null ? void 0 : _a2.call(o, a2);
-          act(a2.question, (q) => api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false }));
+          act(a2.question, (q) => api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind }));
         },
         onSkip: (pq) => act(pq, (q) => api.skip(q))
       }
@@ -27752,6 +29394,10 @@ function mountScenarioPane(el2, o) {
 
 // src/ui/blocks/practice/vocabFilterModel.ts
 var RECENT_DAYS = 7;
+var goalSource = null;
+function setVocabGoalSource(s2) {
+  goalSource = s2;
+}
 function firstFolder(path) {
   const i = (path != null ? path : "").indexOf("/");
   return i > 0 ? path.slice(0, i + 1) : void 0;
@@ -27778,6 +29424,7 @@ function collectVocabOptions(entries) {
   return { levels: ranked2(levels), pos: ranked2(pos), folders: ranked2(folders) };
 }
 function vocabGroups(opts) {
+  var _a;
   const mk = (id2, label, ids, multi) => ({
     id: id2,
     label: t(label),
@@ -27800,6 +29447,8 @@ function vocabGroups(opts) {
   if (opts.levels.length > 0) groups.push(mk("level", "practice.vocab.level", opts.levels, true));
   if (opts.pos.length > 0) groups.push(mk("pos", "practice.vocab.pos", opts.pos, true));
   if (opts.folders.length > 0) groups.push(mk("folder", "practice.vocab.folder", opts.folders, false));
+  const goals = (_a = goalSource == null ? void 0 : goalSource.options()) != null ? _a : [];
+  if (goals.length > 0) groups.push({ id: "goal", label: t("practice.vocab.goal"), multi: false, options: goals });
   return groups;
 }
 function vocabQuickPicks() {
@@ -27832,6 +29481,8 @@ function toQueueFilter(value, now2) {
   if (pos.length > 0) out.pos = pos;
   const folder = selectedIds(value, "folder")[0];
   if (folder) out.source = folder;
+  const goal = selectedIds(value, "goal")[0];
+  if (goal && goalSource) out.ids = goalSource.wordIds(goal);
   if (selectedIds(value, "added")[0] === "recent") {
     out.addedSince = new Date(now2.getTime() - RECENT_DAYS * 24 * 60 * 60 * 1e3).toISOString();
   }
@@ -27854,14 +29505,20 @@ function pickScenarioEntries(entries, value, now2, max = SCENARIO_MAX_WORDS) {
   const onlyNew = filter2.status === "new";
   const nowMs = now2.getTime();
   const ok = entries.filter(
-    (e) => matchesFilter(e, { ...filter2, requireLiked: true }) && e.definitionZh.trim() !== "" && (!onlyNew || isNewCard(e))
+    (e) => {
+      var _a;
+      return matchesFilter(e, { ...filter2, requireLiked: true }) && ((_a = e.definitionZh) != null ? _a : "").trim() !== "" && (!onlyNew || isNewCard(e));
+    }
   );
   const due = ok.filter((e) => isDue(e, nowMs)).sort((a2, b) => new Date(a2.srs.due).getTime() - new Date(b.srs.due).getTime());
   const rest = ok.filter((e) => !isDue(e, nowMs)).sort((a2, b) => addedStamp(a2) < addedStamp(b) ? 1 : addedStamp(a2) > addedStamp(b) ? -1 : 0);
   return [...due, ...rest].slice(0, max);
 }
 function toVocabRefs(entries) {
-  return entries.map((e) => ({ id: e.id, word: e.word, zh: e.definitionZh.trim(), pos: e.partOfSpeech }));
+  return entries.map((e) => {
+    var _a;
+    return { id: e.id, word: e.word, zh: ((_a = e.definitionZh) != null ? _a : "").trim(), pos: e.partOfSpeech };
+  });
 }
 function pickVocabRefs(entries, value, now2, max = SCENARIO_MAX_WORDS) {
   return toVocabRefs(pickScenarioEntries(entries, value, now2, max));
@@ -27951,7 +29608,7 @@ function vocabTab(host, scenario) {
           view = null;
         }
         bodyEl.empty();
-        const comp = new import_obsidian37.Component();
+        const comp = new import_obsidian38.Component();
         view = comp;
         ctx.component.addChild(comp);
         if (mode === "scenario" && scenario) mountScenario(bodyEl, comp, scenario);
@@ -28001,7 +29658,7 @@ function vocabTab(host, scenario) {
 function renderPractice(host, source, el2, ctx) {
   ctx.addChild(new PracticeBlock(el2, host, source));
 }
-var PracticeBlock = class extends import_obsidian38.MarkdownRenderChild {
+var PracticeBlock = class extends import_obsidian39.MarkdownRenderChild {
   constructor(containerEl, host, source) {
     super(containerEl);
     this.host = host;
@@ -28053,7 +29710,7 @@ var PracticeBlock = class extends import_obsidian38.MarkdownRenderChild {
     }
     this.renderTabs();
     this.bodyEl.empty();
-    const component = new import_obsidian38.Component();
+    const component = new import_obsidian39.Component();
     this.mounted = this.addChild(component);
     tab.mount(this.bodyEl, { app: this.host.app, filters: this.host.filters, component });
   }
@@ -28071,6 +29728,588 @@ var PracticeBlock = class extends import_obsidian38.MarkdownRenderChild {
     }
   }
 };
+
+// src/ui/goals/GoalModal.ts
+var import_obsidian40 = require("obsidian");
+
+// src/core/goals/presets.ts
+var PRESETS = [
+  {
+    id: "intro",
+    zh: "\u81EA\u6211\u4ECB\u7D39",
+    en: "Introduce myself.",
+    topics: [
+      ["be-verb", "\u8AAA\u81EA\u5DF1\u662F\u8AB0\u3001\u505A\u4EC0\u9EBC", "base"],
+      ["present-simple", "\u8AAA\u5E73\u5E38\u7684\u751F\u6D3B\u548C\u5DE5\u4F5C", "base"],
+      ["frequency-adverbs", "\u8AAA\u591A\u5E38\u505A\u4E00\u4EF6\u4E8B", "base"],
+      ["can-cant", "\u8AAA\u81EA\u5DF1\u6703\u4EC0\u9EBC", "base"],
+      ["basic-conjunctions", "\u628A\u5E7E\u4EF6\u4E8B\u63A5\u6210\u4E00\u53E5", "rich", "I live in Taichung. I work from home.", "I live in Taichung, and I sometimes work from home."]
+    ],
+    sample: [
+      [["Hi, "], ["I'm", "be-verb"], [" Lin. I "], ["am", "be-verb"], [" a product designer, "], ["and", "basic-conjunctions"], [" I "], ["live", "present-simple"], [" in Taichung with my two cats. "]],
+      [["I "], ["usually", "frequency-adverbs"], [" "], ["start", "present-simple"], [" work at nine, "], ["but", "basic-conjunctions"], [" I "], ["sometimes", "frequency-adverbs"], [" work from home on Fridays. "]],
+      [["I "], ["can speak", "can-cant"], [" English and a little Japanese, "], ["so", "basic-conjunctions"], [" I "], ["often", "frequency-adverbs"], [" help our team with overseas clients. "]],
+      [["In my free time, I "], ["go", "present-simple"], [" hiking "], ["because", "basic-conjunctions"], [" it helps me clear my head."]]
+    ],
+    phrases: [
+      ["product designer", "\u7522\u54C1\u8A2D\u8A08\u5E2B", "I am a product designer, and I live in Taichung with my two cats."],
+      ["work from home", "\u5728\u5BB6\u5DE5\u4F5C", "I sometimes work from home on Fridays."],
+      ["overseas client", "\u6D77\u5916\u5BA2\u6236", "I often help our team with overseas clients."],
+      ["in my free time", "\u7A7A\u9592\u6642", "In my free time, I go hiking because it helps me clear my head."],
+      ["clear my head", "\u8B93\u8166\u888B\u653E\u7A7A", "In my free time, I go hiking because it helps me clear my head."]
+    ],
+    buddy: "\u81EA\u6211\u4ECB\u7D39\u7528\u5230\u7684\u5927\u591A\u662F\u6700\u5E38\u7528\u7684\u53E5\u578B\uFF0C\u9AA8\u67B6\u5F88\u5BB9\u6613\u642D\u8D77\u4F86\u3002\u9019\u6B21\u591A\u7559\u610F\u9023\u63A5\u8A5E\uFF1A\u628A\u77ED\u53E5\u7528 and\u3001but\u3001so\u3001because \u63A5\u8D77\u4F86\uFF0C\u4ECB\u7D39\u807D\u8D77\u4F86\u5C31\u4E0D\u6703\u50CF\u5728\u586B\u8868\u683C\u3002\u5BEB\u5B8C\u53EF\u4EE5\u8A66\u8457\u591A\u52A0\u4E00\u53E5\u300C\u70BA\u4EC0\u9EBC\u300D\uFF0C\u4F8B\u5982\u4F60\u70BA\u4EC0\u9EBC\u559C\u6B61\u73FE\u5728\u7684\u5DE5\u4F5C\u3002"
+  },
+  {
+    id: "work",
+    zh: "\u5BEB\u904E\u53BB\u7684\u5DE5\u4F5C\u7D93\u6B77",
+    en: "Write about my past work experience.",
+    topics: [
+      ["past-simple", "\u4EA4\u4EE3\u4EE5\u524D\u5728\u54EA\u88E1\u3001\u505A\u4E86\u4EC0\u9EBC", "base"],
+      ["prepositions-time-place", "\u5BEB\u51FA\u4EFB\u8077\u7684\u6642\u9593\u548C\u5730\u9EDE", "base"],
+      ["present-perfect-vs-past", "\u8AAA\u5230\u73FE\u5728\u7D2F\u7A4D\u7684\u7D93\u9A57\u548C\u6210\u679C", "precise", "I led several projects.", "Since then, I have led several projects."],
+      ["relative-clauses-basic", "\u88DC\u5145\u8AAA\u660E\u5C08\u6848\u5728\u505A\u4EC0\u9EBC", "rich", "I led projects. They helped clients grow.", "I led projects that helped clients grow."],
+      ["basic-conjunctions", "\u628A\u539F\u56E0\u3001\u8F49\u6298\u4E32\u8D77\u4F86", "rich", "The work was hard. I learned a lot.", "The work was hard, but I learned a lot."]
+    ],
+    sample: [
+      [["I "], ["worked", "past-simple"], [" at a small design studio "], ["in Taipei", "prepositions-time-place"], [" "], ["from 2019 to 2023", "prepositions-time-place"], [". "]],
+      [["I "], ["was", "past-simple"], [" responsible for the company website and two mobile apps. "]],
+      [["I "], ["worked", "past-simple"], [" closely with our engineers, "], ["and", "basic-conjunctions"], [" our redesign resulted in 30% more sign-ups. "]],
+      [["Since then, I "], ["have led", "present-perfect-vs-past"], [" several projects "], ["that helped", "relative-clauses-basic"], [" clients grow their sales. "]],
+      [["The work was hard, "], ["but", "basic-conjunctions"], [" I "], ["learned", "past-simple"], [" a lot "], ["because", "basic-conjunctions"], [" my team always shared ideas."]]
+    ],
+    phrases: [
+      ["be responsible for", "\u8CA0\u8CAC\u2026", "I was responsible for the company website and two mobile apps."],
+      ["work closely with", "\u548C\u2026\u5BC6\u5207\u5408\u4F5C", "I worked closely with our engineers, and our redesign resulted in 30% more sign-ups."],
+      ["result in", "\u5E36\u4F86\u3001\u9020\u6210", "Our redesign resulted in 30% more sign-ups."],
+      ["lead a project", "\u4E3B\u5C0E\u5C08\u6848", "Since then, I have led several projects that helped clients grow their sales."],
+      ["share ideas", "\u5206\u4EAB\u60F3\u6CD5", "I learned a lot because my team always shared ideas."]
+    ],
+    buddy: "\u5DE5\u4F5C\u7D93\u6B77\u7684\u9AA8\u67B6\u662F\u904E\u53BB\u5F0F\u548C\u6642\u9593\u3001\u5730\u9EDE\u4ECB\u7CFB\u8A5E\uFF0C\u5148\u628A\u300C\u5728\u54EA\u88E1\u3001\u4EC0\u9EBC\u6642\u5019\u3001\u505A\u4E86\u4EC0\u9EBC\u300D\u4EA4\u4EE3\u6E05\u695A\u3002\u60F3\u8B93\u5B83\u66F4\u6709\u4EFD\u91CF\uFF0C\u5C31\u7528\u73FE\u5728\u5B8C\u6210\u5F0F\u628A\u300C\u4E00\u8DEF\u505A\u5230\u73FE\u5728\u7684\u6210\u679C\u300D\u8AAA\u51FA\u4F86\uFF0C\u518D\u7528\u95DC\u4FC2\u5B50\u53E5\u88DC\u4E00\u53E5\u5C08\u6848\u5728\u505A\u4EC0\u9EBC\uFF0C\u8B80\u8D77\u4F86\u6703\u5F9E\u6D41\u6C34\u5E33\u8B8A\u6210\u6709\u91CD\u9EDE\u7684\u7D93\u6B77\u3002"
+  },
+  {
+    id: "trip",
+    zh: "\u5BEB\u4E00\u6B21\u65C5\u884C",
+    en: "Write about a trip.",
+    topics: [
+      ["past-simple", "\u8AAA\u65C5\u9014\u4E2D\u767C\u751F\u7684\u4E8B", "base"],
+      ["adjectives-adverbs", "\u5F62\u5BB9\u770B\u5230\u7684\u6771\u897F", "base"],
+      ["comparatives-superlatives", "\u548C\u9810\u671F\u3001\u548C\u5225\u7684\u5730\u65B9\u6BD4\u8F03", "base"],
+      ["prepositions-time-place", "\u4EA4\u4EE3\u6642\u9593\u548C\u5730\u9EDE", "base"],
+      ["past-perfect", "\u8AAA\u300C\u5728\u90A3\u4E4B\u524D\u5F9E\u6C92\u2026\u300D", "precise", "We never saw so many temples.", "We had never seen so many temples before."]
+    ],
+    sample: [
+      [["Last spring, I "], ["went", "past-simple"], [" to Kyoto with my sister. We "], ["had never seen", "past-perfect"], [" so many temples before. "]],
+      [["The streets were "], ["quiet", "adjectives-adverbs"], [" and the food was "], ["amazing", "adjectives-adverbs"], [". "]],
+      [["The trains were "], ["much cleaner than", "comparatives-superlatives"], [" I expected, and it was "], ["the most relaxing", "comparatives-superlatives"], [" trip of the year. "]],
+      [["We "], ["arrived", "past-simple"], [" "], ["at the hotel", "prepositions-time-place"], [" "], ["on Friday night", "prepositions-time-place"], [" and "], ["walked", "past-simple"], [" "], ["slowly", "adjectives-adverbs"], [" along the river. "]],
+      [["By the time we left, I "], ["had already planned", "past-perfect"], [" my next visit."]]
+    ],
+    phrases: [
+      ["go sightseeing", "\u89C0\u5149", "We went sightseeing all day and walked slowly along the river."],
+      ["be impressed by", "\u5C0D\u2026\u5370\u8C61\u6DF1\u523B", "I was impressed by how quiet the streets were."],
+      ["local food", "\u5728\u5730\u7F8E\u98DF", "The local food was amazing."],
+      ["than I expected", "\u6BD4\u6211\u9810\u671F\u7684\u2026", "The trains were much cleaner than I expected."],
+      ["plan my next visit", "\u8A08\u756B\u4E0B\u6B21\u518D\u53BB", "By the time we left, I had already planned my next visit."]
+    ],
+    buddy: "\u65C5\u884C\u6587\u7684\u9AA8\u67B6\u662F\u904E\u53BB\u5F0F\u3001\u5F62\u5BB9\u8A5E\u548C\u6BD4\u8F03\u7D1A\uFF1A\u53BB\u4E86\u54EA\u88E1\u3001\u770B\u5230\u4EC0\u9EBC\u3001\u8DDF\u60F3\u50CF\u7684\u5DEE\u591A\u5C11\u3002\u9019\u6B21\u8A66\u8A66\u904E\u53BB\u5B8C\u6210\u5F0F\uFF0C\u300C\u5728\u90A3\u4E4B\u524D\u5F9E\u6C92\u770B\u904E\u300D\u9019\u7A2E\u611F\u89BA\uFF0C\u6B63\u662F\u65C5\u884C\u6587\u6700\u52D5\u4EBA\u7684\u5730\u65B9\u3002\u5148\u7DF4\u5E7E\u984C\uFF0C\u518D\u56DE\u4F86\u628A\u4F60\u6700\u96E3\u5FD8\u7684\u4E00\u523B\u5BEB\u6210\u4E00\u53E5\u3002"
+  },
+  {
+    id: "leave",
+    zh: "\u5BEB\u8ACB\u5047\uFF0F\u9053\u6B49\u7684 email",
+    en: "Write an email to ask for a day off or say sorry.",
+    topics: [
+      ["can-cant", "\u8AAA\u660E\u6C92\u8FA6\u6CD5\u5230", "base"],
+      ["future-will-going-to", "\u4EA4\u4EE3\u4E4B\u5F8C\u7684\u5B89\u6392", "base"],
+      ["basic-conjunctions", "\u8AAA\u539F\u56E0\u548C\u7D50\u679C", "rich", "I have an appointment. I can't come.", "I have an appointment, so I can't come."],
+      ["modals-nuance", "\u5BA2\u6C23\u5730\u63D0\u51FA\u8ACB\u6C42", "precise", "Tell me if it's OK.", "Could you let me know if this is all right?"],
+      ["register-choice", "\u7528 email \u7684\u6B63\u5F0F\u8A9E\u6C23", "precise", "I want a day off.", "I am writing to ask for a day off."]
+    ],
+    sample: [
+      [["Dear Ms. Chen, "], ["I am writing to ask", "register-choice"], [" for a day off on Friday. "]],
+      [["I have a doctor's appointment in the morning, "], ["so", "basic-conjunctions"], [" I "], ["can't come", "can-cant"], [" to the office. "]],
+      [["I "], ["will finish", "future-will-going-to"], [" the report on Thursday, "], ["and", "basic-conjunctions"], [" Ben "], ["is going to cover", "future-will-going-to"], [" my meetings. "]],
+      [["I am sorry for the short notice. "], ["Could you", "modals-nuance"], [" let me know if this is all right? "]],
+      [["Thank you for your understanding.", "register-choice"]]
+    ],
+    phrases: [
+      ["ask for a day off", "\u8ACB\u4E00\u5929\u5047", "I am writing to ask for a day off on Friday."],
+      ["doctor's appointment", "\u770B\u91AB\u751F\u7684\u9810\u7D04", "I have a doctor's appointment in the morning, so I can't come to the office."],
+      ["cover my meetings", "\u4EE3\u6211\u958B\u6703", "Ben is going to cover my meetings."],
+      ["short notice", "\u81E8\u6642\u901A\u77E5", "I am sorry for the short notice."],
+      ["Thank you for your understanding.", "\u611F\u8B1D\u9AD4\u8AD2", "Thank you for your understanding."]
+    ],
+    buddy: "\u8ACB\u5047\u4FE1\u6700\u6015\u7684\u4E0D\u662F\u6587\u6CD5\u932F\uFF0C\u800C\u662F\u8A9E\u6C23\u592A\u76F4\u63A5\u3002can't \u548C will \u4EA4\u4EE3\u4E8B\u60C5\u5C31\u5920\u4E86\uFF0C\u9019\u6B21\u628A\u529B\u6C23\u653E\u5728\u300C\u5BA2\u6C23\u300D\u4E0A\uFF1A\u7528 Could you \u63D0\u51FA\u8ACB\u6C42\u3001\u7528 I am writing to \u958B\u982D\uFF0C\u518D\u7528 so \u628A\u539F\u56E0\u548C\u7D50\u679C\u63A5\u8D77\u4F86\uFF0C\u4E3B\u7BA1\u8B80\u8D77\u4F86\u6703\u8212\u670D\u5F88\u591A\u3002"
+  },
+  {
+    id: "advice",
+    zh: "\u7D66\u5225\u4EBA\u5EFA\u8B70",
+    en: "Give someone advice.",
+    topics: [
+      ["imperatives", "\u76F4\u63A5\u8AAA\u300C\u8A66\u8A66\u9019\u6A23\u505A\u300D", "base"],
+      ["must-vs-have-to", "\u5206\u6E05\u300C\u4E00\u5B9A\u8981\u300D\u548C\u300C\u4E0D\u5F97\u4E0D\u300D", "precise", "You must to sleep more.", "You have to get enough sleep before the exam."],
+      ["would-rather-had-better", "\u8AAA\u300C\u6700\u597D\u2026\u300D\u7684\u63D0\u9192", "precise", "You should not stay up late, it is bad.", "You'd better not stay up late."],
+      ["conditionals-real", "\u8AAA\u300C\u5982\u679C\u2026\u5C31\u6703\u2026\u300D", "rich", "Study every day. You will pass.", "If you study a little every day, you'll pass."],
+      ["modals-nuance", "\u8B93\u5EFA\u8B70\u807D\u8D77\u4F86\u4E0D\u5F37\u8FEB", "precise", "Do it this way.", "You might want to try it this way."]
+    ],
+    sample: [
+      [["You've got a big exam next month, so here are a few ideas. "]],
+      [["First, "], ["make", "imperatives"], [" a simple plan and "], ["keep", "imperatives"], [" it on your desk. "]],
+      [["If you study a little every day, you'll", "conditionals-real"], [" remember much more than if you cram. "]],
+      [["You "], ["don't have to", "must-vs-have-to"], [" study all night, but you "], ["have to", "must-vs-have-to"], [" get enough sleep. "]],
+      [["You'd better not", "would-rather-had-better"], [" leave everything to the last week. "]],
+      [["You "], ["might want to", "modals-nuance"], [" find a study partner, too. "], ["Don't", "imperatives"], [" forget to take breaks!"]]
+    ],
+    phrases: [
+      ["make a plan", "\u8A02\u8A08\u756B", "First, make a simple plan and keep it on your desk."],
+      ["cram", "\u81E8\u6642\u62B1\u4F5B\u8173", "You'll remember much more than if you cram."],
+      ["get enough sleep", "\u7761\u98FD", "You don't have to study all night, but you have to get enough sleep."],
+      ["leave something to the last minute", "\u62D6\u5230\u6700\u5F8C\u4E00\u523B", "You'd better not leave everything to the last week."],
+      ["study partner", "\u8B80\u66F8\u5925\u4F34", "You might want to find a study partner, too."],
+      ["take a break", "\u4F11\u606F\u4E00\u4E0B", "Don't forget to take breaks!"]
+    ],
+    buddy: "\u7D66\u5EFA\u8B70\u6642\uFF0C\u547D\u4EE4\u53E5\u6700\u76F4\u63A5\uFF0C\u4F46\u5168\u7BC7\u90FD\u7528\u547D\u4EE4\u53E5\u6703\u50CF\u5728\u4E0B\u6307\u4EE4\u3002\u9019\u6B21\u7684\u91CD\u9EDE\u662F\u8A9E\u6C23\u7684\u5C64\u6B21\uFF1Ahave to \u548C don't have to \u5206\u6E05\u300C\u4E00\u5B9A\u8981\u300D\u548C\u300C\u4E0D\u7528\u300D\uFF0Chad better \u7528\u4F86\u63D0\u9192\uFF0Cmight want to \u8B93\u5EFA\u8B70\u807D\u8D77\u4F86\u662F\u5728\u5E6B\u5FD9\uFF0C\u4E0D\u662F\u5728\u8981\u6C42\u3002"
+  },
+  {
+    id: "plan",
+    zh: "\u8AAA\u660E\u8A08\u756B\u8207\u76EE\u6A19",
+    en: "Explain my plans and goals.",
+    topics: [
+      ["future-will-going-to", "\u8AAA\u63A5\u4E0B\u4F86\u8981\u505A\u4EC0\u9EBC", "base"],
+      ["purpose-to-infinitive", "\u8AAA\u505A\u9019\u4EF6\u4E8B\u662F\u70BA\u4E86\u4EC0\u9EBC", "rich", "I take a class. I want to improve my English.", "I'm taking a class to improve my English."],
+      ["future-time-clauses", "\u8AAA\u300C\u7B49\u2026\u4E4B\u5F8C\u5C31\u2026\u300D", "precise", "When I will finish, I will apply.", "When I finish the course, I'll apply for the job."],
+      ["future-continuous-perfect", "\u8AAA\u672A\u4F86\u67D0\u500B\u6642\u9593\u9EDE\u7684\u72C0\u614B", "precise", "Next year I work in Tokyo.", "This time next year, I'll be working in Tokyo."],
+      ["conditionals-real", "\u8AAA\u53EF\u80FD\u7684\u60C5\u6CC1\u548C\u6253\u7B97", "rich", "Maybe I don't get the job. I try again.", "If I don't get the job, I'll try again."]
+    ],
+    sample: [
+      [["This year, I'm "], ["going to", "future-will-going-to"], [" focus on my career. "]],
+      [["I'm taking an online course "], ["to improve", "purpose-to-infinitive"], [" my English, and I practise every evening "], ["to keep", "purpose-to-infinitive"], [" the habit. "]],
+      [["When I finish", "future-time-clauses"], [" the course in June, I "], ["will apply", "future-will-going-to"], [" for a job at an international company. "]],
+      [["If I don't get", "conditionals-real"], [" an offer, I'll keep improving and try again. "]],
+      [["By the end of next year, I "], ["will have saved", "future-continuous-perfect"], [" enough money, and I hope I "], ["will be working", "future-continuous-perfect"], [" in Tokyo."]]
+    ],
+    phrases: [
+      ["focus on", "\u5C08\u6CE8\u5728\u2026", "This year, I'm going to focus on my career."],
+      ["online course", "\u7DDA\u4E0A\u8AB2\u7A0B", "I'm taking an online course to improve my English."],
+      ["keep the habit", "\u7DAD\u6301\u7FD2\u6163", "I practise every evening to keep the habit."],
+      ["apply for a job", "\u61C9\u5FB5\u5DE5\u4F5C", "When I finish the course in June, I will apply for a job at an international company."],
+      ["save money", "\u5B58\u9322", "By the end of next year, I will have saved enough money."]
+    ],
+    buddy: "\u8AAA\u8A08\u756B\u6642\uFF0Cwill \u548C be going to \u662F\u9AA8\u67B6\u3002\u60F3\u8B93\u8A08\u756B\u807D\u8D77\u4F86\u6709\u689D\u7406\uFF0C\u5C31\u7528 to \u8AAA\u51FA\u76EE\u7684\uFF0C\u7528 When I finish \u8AAA\u51FA\u5148\u5F8C\uFF1B\u6700\u5F8C\u8A66\u8A66 will be working\u3001will have saved\uFF0C\u628A\u300C\u4E00\u5E74\u5F8C\u7684\u6211\u300D\u63CF\u8FF0\u51FA\u4F86\uFF0C\u6574\u6BB5\u6703\u5F88\u6709\u756B\u9762\u3002"
+  },
+  {
+    id: "chart",
+    zh: "\u63CF\u8FF0\u5716\u8868\u8207\u6578\u64DA\u8B8A\u5316",
+    en: "Describe a chart and how the numbers changed.",
+    topics: [
+      ["comparatives-superlatives", "\u6BD4\u8F03\u9AD8\u4F4E\u3001\u627E\u51FA\u6700\u591A\u6700\u5C11", "base"],
+      ["present-perfect-intro", "\u8AAA\u5230\u76EE\u524D\u70BA\u6B62\u7684\u8B8A\u5316", "precise", "The price rose since 2020.", "The price has risen since 2020."],
+      ["comparison-advanced", "\u8AAA\u300C\u8D8A\u4F86\u8D8A\u2026\u300D\u300C\u662F\u2026\u7684\u5169\u500D\u300D", "rich", "Sales went up. Sales went up again.", "Sales grew faster and faster, reaching twice the 2020 level."],
+      ["passive-basic", "\u628A\u7126\u9EDE\u653E\u5728\u6578\u64DA\u672C\u8EAB", "precise", "People sold 500 units.", "500 units were sold."],
+      ["concession-contrast", "\u8AAA\u300C\u96D6\u7136\u2026\u4F46\u2026\u300D\u7684\u5C0D\u6BD4", "rich", "Online sales rose. Store sales fell.", "While online sales rose, store sales fell."]
+    ],
+    sample: [
+      [["The chart shows how many bikes "], ["were sold", "passive-basic"], [" in our city from 2020 to 2024. "]],
+      [["Sales "], ["have grown", "present-perfect-intro"], [" every year, and they grew "], ["faster and faster", "comparison-advanced"], [" after 2022. "]],
+      [["In 2024, about 12,000 bikes "], ["were sold", "passive-basic"], [", which is "], ["twice as many as", "comparison-advanced"], [" in 2020. "]],
+      [["Electric bikes became "], ["the most popular", "comparatives-superlatives"], [" type, and they are now "], ["more expensive than", "comparatives-superlatives"], [" regular bikes. "]],
+      [["While", "concession-contrast"], [" online sales rose sharply, sales in small shops "], ["have stayed", "present-perfect-intro"], [" almost the same."]]
+    ],
+    phrases: [
+      ["the chart shows", "\u5716\u8868\u986F\u793A", "The chart shows how many bikes were sold in our city from 2020 to 2024."],
+      ["rise sharply", "\u6025\u907D\u4E0A\u5347", "While online sales rose sharply, sales in small shops have stayed almost the same."],
+      ["twice as many as", "\u662F\u2026\u7684\u5169\u500D", "In 2024, about 12,000 bikes were sold, which is twice as many as in 2020."],
+      ["stay almost the same", "\u5E7E\u4E4E\u6C92\u8B8A", "Sales in small shops have stayed almost the same."],
+      ["compared with", "\u548C\u2026\u76F8\u6BD4", "Compared with regular bikes, electric bikes are more expensive."]
+    ],
+    buddy: "\u63CF\u8FF0\u5716\u8868\u7684\u9AA8\u67B6\u662F\u6BD4\u8F03\u7D1A\uFF1A\u8AB0\u9AD8\u3001\u8AB0\u4F4E\u3001\u54EA\u500B\u6700\u591A\u3002\u8981\u5BEB\u5F97\u50CF\u5831\u544A\uFF0C\u5C31\u9760\u4E09\u500B\u5BEB\u6CD5\uFF1A\u73FE\u5728\u5B8C\u6210\u5F0F\u8AAA\u300C\u5230\u76EE\u524D\u70BA\u6B62\u7684\u8B8A\u5316\u300D\u3001\u88AB\u52D5\u8A9E\u614B\u628A\u7126\u9EDE\u653E\u5728\u6578\u5B57\u4E0A\u3001while \u628A\u5169\u500B\u76F8\u53CD\u7684\u8DA8\u52E2\u653E\u5728\u540C\u4E00\u53E5\u3002\u5148\u6293\u4E00\u5F35\u4F60\u719F\u6089\u7684\u5716\u4F86\u8A66\u5BEB\u770B\u770B\u3002"
+  },
+  {
+    id: "opinion",
+    zh: "\u8868\u9054\u610F\u898B\u3001\u6B63\u53CD\u8AD6\u8B49",
+    en: "Give my opinion with reasons for and against.",
+    topics: [
+      ["noun-clauses", "\u8AAA\u300C\u6211\u8A8D\u70BA\u2026\u300D\u300C\u91CD\u9EDE\u662F\u2026\u300D", "rich", "I think. Homework is useful.", "I believe that homework is useful when it is short."],
+      ["concession-contrast", "\u5148\u8B93\u6B65\u3001\u518D\u8AAA\u81EA\u5DF1\u7684\u770B\u6CD5", "rich", "Some people disagree. I think it helps.", "Although some people disagree, I think it helps."],
+      ["conditionals-unreal", "\u60F3\u50CF\u53E6\u4E00\u7A2E\u60C5\u6CC1", "rich", "There is no homework. Students forget.", "If there were no homework, many students would forget what they learned."],
+      ["stance-adverbs", "\u8868\u660E\u81EA\u5DF1\u7684\u7ACB\u5834\u548C\u628A\u63E1", "precise", "It is true that it helps.", "Clearly, it helps."],
+      ["discourse-connectors", "\u8B93\u6BB5\u843D\u4E4B\u9593\u6709\u908F\u8F2F", "precise", "Also it is good. And it is cheap.", "Moreover, it is cheap. As a result, more schools use it."]
+    ],
+    sample: [
+      [["Many people ask "], ["whether homework is really useful", "noun-clauses"], [". "]],
+      [["Although", "concession-contrast"], [" too much homework can make students tired, I believe "], ["that short daily practice helps", "noun-clauses"], [". "]],
+      [["If there were no homework, many students would forget", "conditionals-unreal"], [" what they learned in class. "]],
+      [["Clearly", "stance-adverbs"], [", the problem is not homework itself but the amount. "]],
+      [["Moreover", "discourse-connectors"], [", teachers can use it to see who needs help. "]],
+      [["As a result", "discourse-connectors"], [", I think schools should give less homework, not none."]]
+    ],
+    phrases: [
+      ["I believe that", "\u6211\u76F8\u4FE1\u2026", "I believe that short daily practice helps."],
+      ["the problem is not \u2026 but \u2026", "\u554F\u984C\u4E0D\u5728\u2026\u800C\u5728\u2026", "The problem is not homework itself but the amount."],
+      ["make someone tired", "\u8B93\u4EBA\u75B2\u7D2F", "Although too much homework can make students tired, I believe that short daily practice helps."],
+      ["need help", "\u9700\u8981\u5E6B\u52A9", "Teachers can use it to see who needs help."],
+      ["less, not none", "\u5C11\u4E00\u9EDE\uFF0C\u800C\u4E0D\u662F\u5B8C\u5168\u6C92\u6709", "Schools should give less homework, not none."]
+    ],
+    buddy: "\u5BEB\u610F\u898B\u6587\uFF0C\u6700\u91CD\u8981\u7684\u662F\u8B93\u4EBA\u770B\u51FA\u4F60\u60F3\u904E\u53E6\u4E00\u908A\u3002\u9019\u500B\u76EE\u6A19\u7684\u5BEB\u6CD5\u90FD\u5728\u5E6B\u4F60\u505A\u9019\u4EF6\u4E8B\uFF1Aalthough \u5148\u8B93\u6B65\u3001\u540D\u8A5E\u5B50\u53E5\u8AAA\u51FA\u4F60\u7684\u770B\u6CD5\u3001If there were\u2026 \u60F3\u50CF\u53E6\u4E00\u7A2E\u60C5\u6CC1\uFF0C\u6700\u5F8C\u7528 Moreover\u3001As a result \u628A\u7406\u7531\u4E32\u8D77\u4F86\u3002\u5148\u6311\u4E00\u500B\u4F60\u771F\u7684\u6709\u610F\u898B\u7684\u984C\u76EE\u3002"
+  },
+  {
+    id: "story",
+    zh: "\u5BEB\u4E00\u6BB5\u5C0F\u6545\u4E8B",
+    en: "Write a short story.",
+    topics: [
+      ["past-simple", "\u4F9D\u5E8F\u8AAA\u767C\u751F\u4E86\u4EC0\u9EBC", "base"],
+      ["past-perfect", "\u4EA4\u4EE3\u300C\u5728\u90A3\u4E4B\u524D\u5DF2\u7D93\u2026\u300D", "precise", "When I arrived, the bus left.", "When I arrived, the bus had already left."],
+      ["reported-speech", "\u8F49\u8FF0\u89D2\u8272\u8AAA\u7684\u8A71", "rich", 'She said: "I am lost."', "She said that she was lost."],
+      ["relative-clauses-basic", "\u88DC\u5145\u4ECB\u7D39\u4EBA\u7269\u548C\u6771\u897F", "rich", "I met a girl. She had a red umbrella.", "I met a girl who had a red umbrella."],
+      ["participle-clauses-intro", "\u8B93\u52D5\u4F5C\u63A5\u5F97\u66F4\u7DCA\u6E4A", "rich", "I opened the door. I saw a cat.", "Opening the door, I saw a cat."]
+    ],
+    sample: [
+      [["Last winter, I "], ["missed", "past-simple"], [" the last train home. "]],
+      [["When I "], ["got", "past-simple"], [" to the station, the gates "], ["had already closed", "past-perfect"], [". "]],
+      [["I "], ["met", "past-simple"], [" an old man "], ["who was selling", "relative-clauses-basic"], [" hot tea outside. "]],
+      [["He told me that he had worked", "reported-speech"], [" there for thirty years. "]],
+      [["Holding", "participle-clauses-intro"], [" a warm cup, I listened to his stories until morning. "]],
+      [["I "], ["had never enjoyed", "past-perfect"], [" a cold night so much."]]
+    ],
+    phrases: [
+      ["miss the last train", "\u932F\u904E\u672B\u73ED\u8ECA", "Last winter, I missed the last train home."],
+      ["sell something outside", "\u5728\u5916\u9762\u8CE3\u2026", "I met an old man who was selling hot tea outside."],
+      ["for thirty years", "\u4E09\u5341\u5E74\u4F86", "He told me that he had worked there for thirty years."],
+      ["until morning", "\u76F4\u5230\u65E9\u4E0A", "Holding a warm cup, I listened to his stories until morning."],
+      ["a cold night", "\u5BD2\u51B7\u7684\u591C\u665A", "I had never enjoyed a cold night so much."]
+    ],
+    buddy: "\u6545\u4E8B\u7684\u9AA8\u67B6\u662F\u904E\u53BB\u5F0F\uFF0C\u7167\u9806\u5E8F\u8AAA\u5C31\u80FD\u8B1B\u5B8C\u3002\u60F3\u8B93\u6545\u4E8B\u6709\u8D77\u4F0F\uFF0C\u5C31\u7528\u904E\u53BB\u5B8C\u6210\u5F0F\u4EA4\u4EE3\u300C\u5728\u90A3\u4E4B\u524D\u5DF2\u7D93\u767C\u751F\u7684\u4E8B\u300D\uFF0C\u7528\u95DC\u4FC2\u5B50\u53E5\u4ECB\u7D39\u4EBA\u7269\uFF0C\u518D\u7528\u8F49\u8FF0\u628A\u89D2\u8272\u7684\u8A71\u5E36\u9032\u4F86\u3002\u5206\u8A5E\u69CB\u53E5\u53EF\u4EE5\u7559\u5230\u6700\u5F8C\uFF0C\u8B93\u52D5\u4F5C\u63A5\u5F97\u66F4\u7DCA\u6E4A\u3002"
+  }
+];
+function presetById(id2) {
+  return PRESETS.find((p) => p.id === id2);
+}
+function presetGoalId(presetId) {
+  return `preset:${presetId}`;
+}
+function presetGoal(def, now2) {
+  const skills = def.topics.map(([topicId, why, level, before, after]) => ({
+    kind: "grammar",
+    topicId,
+    why,
+    level,
+    ...before ? { before } : {},
+    ...after ? { after } : {}
+  }));
+  const topicSkill = new Map(def.topics.map(([id2], i) => [id2, i]));
+  for (const [text2, zh, example] of def.phrases) skills.push({ kind: "vocab", text: text2, zh, example });
+  const sample = def.sample.map((pieces) => {
+    const marks = pieces.filter(([, id2]) => id2 !== void 0 && topicSkill.has(id2)).map(([text2, id2]) => ({ text: text2, skill: topicSkill.get(id2) }));
+    return { en: pieces.map(([text2]) => text2).join("").trim(), marks };
+  });
+  const at = now2.toISOString();
+  return {
+    id: presetGoalId(def.id),
+    source: "preset",
+    text: def.zh,
+    title: { en: def.en, zh: def.zh },
+    sample,
+    skills,
+    buddy: def.buddy,
+    createdAt: at,
+    updatedAt: at
+  };
+}
+
+// src/ui/goals/GoalModal.ts
+var IDEAS = ["goal.new.idea1", "goal.new.idea2", "goal.new.idea3"];
+var PLAN_STEPS = ["goal.new.step1", "goal.new.step2", "goal.new.step3", "goal.new.step4"];
+var STEP_MS = 2200;
+var NewGoalModal = class extends import_obsidian40.Modal {
+  constructor(app, deps, onCreated) {
+    super(app);
+    this.deps = deps;
+    this.onCreated = onCreated;
+    this.step = { kind: "pick" };
+    this.text = "";
+    this.timer = null;
+    this.abort = null;
+  }
+  onOpen() {
+    this.modalEl.addClass("vt-goal-modal");
+    this.titleEl.setText(t("goal.new.title"));
+    this.draw();
+  }
+  onClose() {
+    this.stopTimer();
+    if (this.abort) {
+      this.abort.abort();
+      this.deps.goals.cancelPlan();
+    }
+    this.contentEl.empty();
+  }
+  stopTimer() {
+    if (this.timer !== null) window.clearInterval(this.timer);
+    this.timer = null;
+  }
+  go(step) {
+    this.step = step;
+    this.draw();
+  }
+  draw() {
+    const el2 = this.contentEl;
+    el2.empty();
+    el2.addClass("vt", "vt-goal-new");
+    const s2 = this.step;
+    if (s2.kind === "pick") this.drawPick(el2);
+    else if (s2.kind === "planning") this.drawPlanning(el2, s2.n);
+    else if (s2.kind === "preview") this.drawPreview(el2, s2.draft, s2.excluded);
+    else if (s2.kind === "reject") this.drawReject(el2, s2.reason);
+    else this.drawError(el2, s2.message);
+  }
+  // ── Pick: free text + presets ─────────────────────────────────
+  drawPick(el2) {
+    const ai = this.deps.goals.aiReady();
+    el2.createEl("label", { cls: "vt-goal-new-label", text: t("goal.new.ask"), attr: { for: "vt-goal-input" } });
+    const input = el2.createEl("textarea", {
+      cls: "vt-goal-new-input",
+      attr: { id: "vt-goal-input", placeholder: t("goal.new.placeholder"), rows: "2" }
+    });
+    input.value = this.text;
+    input.disabled = !ai;
+    input.addEventListener("input", () => this.text = input.value);
+    if (ai) {
+      const ideas = el2.createDiv({ cls: "vt-goal-new-ideas" });
+      ideas.createSpan({ text: t("goal.new.try") });
+      for (const k of IDEAS) {
+        const b = ideas.createEl("button", { cls: "vt-goal-idea", text: t(k), attr: { type: "button" } });
+        b.addEventListener("click", () => {
+          this.text = t(k);
+          input.value = this.text;
+          input.focus();
+        });
+      }
+      const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+      const go = row.createEl("button", { cls: "mod-cta", text: t("goal.new.plan"), attr: { type: "button" } });
+      go.addEventListener("click", () => void this.plan());
+      row.createSpan({ cls: "vt-gr-small", text: t("goal.new.planHint") });
+    } else {
+      el2.createDiv({ cls: "vt-gr-note", text: t("goal.new.aiOff") });
+    }
+    el2.createDiv({ cls: "vt-goal-new-or", text: t("goal.new.presets") });
+    const grid = el2.createDiv({ cls: "vt-goal-presets" });
+    const have = new Set(this.deps.goals.list().map((g) => g.id));
+    for (const p of PRESETS) {
+      const added2 = have.has(presetGoalId(p.id));
+      const m2 = p.topics.filter(([id2]) => this.deps.topicStatus(id2) === "mastered").length;
+      const b = grid.createEl("button", { cls: ["vt-goal-preset", added2 ? "is-added" : ""], attr: { type: "button" } });
+      b.createSpan({ cls: "vt-goal-preset-title", text: p.zh });
+      b.createEl("small", { text: added2 ? t("goal.new.added") : t("goal.new.have", { m: m2, n: p.topics.length }) });
+      b.addEventListener("click", () => {
+        const g = this.deps.goals.createPreset(p.id);
+        if (!g) return;
+        this.close();
+        this.onCreated(g.id);
+      });
+    }
+  }
+  // ── Planning ──────────────────────────────────────────────────
+  async plan() {
+    var _a, _b;
+    const text2 = this.text.trim();
+    if (!text2) return;
+    this.abort = new AbortController();
+    this.go({ kind: "planning", n: 0 });
+    this.timer = window.setInterval(() => {
+      if (this.step.kind === "planning" && this.step.n < PLAN_STEPS.length - 1) this.go({ kind: "planning", n: this.step.n + 1 });
+    }, STEP_MS);
+    try {
+      const r = await this.deps.goals.plan(text2, this.abort.signal);
+      this.stopTimer();
+      if ((_a = this.abort) == null ? void 0 : _a.signal.aborted) return;
+      if ("reject" in r) this.go({ kind: "reject", reason: r.reject });
+      else this.go({ kind: "preview", draft: r.ok, excluded: /* @__PURE__ */ new Set() });
+    } catch (e) {
+      this.stopTimer();
+      if ((_b = this.abort) == null ? void 0 : _b.signal.aborted) return;
+      this.go({ kind: "error", message: e instanceof Error ? e.message : String(e) });
+    } finally {
+      this.abort = null;
+    }
+  }
+  drawPlanning(el2, n) {
+    el2.createDiv({ cls: "vt-gr-small", text: `\u300C${this.text.trim()}\u300D` });
+    const list2 = el2.createDiv({ cls: "vt-goal-steps" });
+    PLAN_STEPS.forEach((k, i) => {
+      const row2 = list2.createDiv({ cls: i < n ? "is-done" : i === n ? "is-now" : "" });
+      row2.createSpan({ cls: "vt-goal-step-ic", text: i < n ? "\u2713" : i === n ? "\u2026" : "\xB7" });
+      row2.createSpan({ text: t(k) });
+    });
+    const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+    const cancel = row.createEl("button", { text: t("goal.new.cancel"), attr: { type: "button" } });
+    cancel.addEventListener("click", () => {
+      var _a;
+      (_a = this.abort) == null ? void 0 : _a.abort();
+      this.deps.goals.cancelPlan();
+      this.stopTimer();
+      this.go({ kind: "pick" });
+    });
+  }
+  // ── Preview ───────────────────────────────────────────────────
+  drawPreview(el2, draft, excluded) {
+    const head = el2.createDiv({ cls: "vt-goal-prev-title" });
+    head.createEl("b", { text: draft.title.zh || this.text });
+    if (draft.title.en) head.createSpan({ cls: "vt-gr-small", text: draft.title.en });
+    if (draft.buddy) {
+      const box = el2.createDiv({ cls: "vt-gr-buddy" });
+      box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+      const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
+      tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+      tx.createEl("p", { text: draft.buddy });
+      if (draft.basis.length) tx.createDiv({ cls: "vt-gr-small", text: t("goal.buddy.basis", { list: draft.basis.join("\u3001") }) });
+    }
+    const strengthen = draft.skills.map((s2, i) => ({ s: s2, i })).filter((x3) => x3.s.kind === "grammar" && x3.s.level !== "base");
+    const base2 = draft.skills.filter((s2) => s2.kind === "grammar" && s2.level === "base");
+    el2.createDiv({ cls: "vt-goal-grp", text: t("goal.mod.grammar.strengthen", { n: strengthen.length }) });
+    for (const { s: s2, i } of strengthen) {
+      const row2 = el2.createEl("label", { cls: "vt-goal-prev-row" });
+      const cb = row2.createEl("input", { attr: { type: "checkbox" } });
+      cb.checked = !excluded.has(i);
+      cb.addEventListener("change", () => {
+        if (cb.checked) excluded.delete(i);
+        else excluded.add(i);
+        this.draw();
+      });
+      const tx = row2.createDiv({ cls: "vt-goal-prev-tx" });
+      const nm = tx.createDiv();
+      nm.createSpan({ cls: "vt-goal-row-name", text: this.deps.topicTitle(s2.topicId) });
+      nm.createSpan({ cls: ["vt-goal-kind", `is-${s2.level}`], text: t(s2.level === "rich" ? "goal.kind.rich" : "goal.kind.precise") });
+      nm.createSpan({ cls: "vt-gr-small", text: ` \xB7 ${t(`goal.status.${this.deps.topicStatus(s2.topicId)}`)}` });
+      if (s2.why) tx.createDiv({ cls: "vt-gr-small", text: s2.why });
+      if (s2.before && s2.after) {
+        const ba = tx.createDiv({ cls: "vt-goal-ba" });
+        ba.createEl("s", { text: s2.before });
+        ba.createSpan({ text: `\u2192 ${s2.after}` });
+      }
+    }
+    if (base2.length) {
+      el2.createDiv({ cls: "vt-goal-grp", text: t("goal.new.base", { n: base2.length }) });
+      el2.createDiv({ cls: "vt-gr-small", text: base2.map((s2) => this.deps.topicTitle(s2.topicId)).join("\u3001") });
+    }
+    const first = draft.sample.slice(0, 2).map((s2) => s2.en).join(" ");
+    if (first) el2.createDiv({ cls: "vt-goal-prev-sample", text: `${first} \u2026` });
+    const nVocab = draft.skills.filter((s2) => s2.kind === "vocab").length;
+    if (nVocab) el2.createDiv({ cls: "vt-gr-small", text: t("goal.new.vocabCount", { n: nVocab }) });
+    const kept = strengthen.filter(({ i }) => !excluded.has(i)).length;
+    const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+    const ok = row.createEl("button", { cls: "mod-cta", text: t("goal.new.create"), attr: { type: "button" } });
+    ok.disabled = kept < 1;
+    ok.addEventListener("click", () => {
+      const g = this.deps.goals.createFromDraft(this.text.trim(), draft, excluded);
+      this.close();
+      this.onCreated(g.id);
+    });
+    const again = row.createEl("button", { text: t("goal.new.replan"), attr: { type: "button" } });
+    again.addEventListener("click", () => void this.plan());
+    const edit = row.createEl("button", { text: t("goal.new.edit"), attr: { type: "button" } });
+    edit.addEventListener("click", () => this.go({ kind: "pick" }));
+  }
+  drawReject(el2, reason) {
+    el2.createDiv({ cls: "vt-gr-small", text: `\u300C${this.text.trim()}\u300D` });
+    const box = el2.createDiv({ cls: "vt-goal-reject" });
+    box.createEl("b", { text: t("goal.new.rejectTitle") });
+    box.createSpan({ text: reason });
+    box.createSpan({ cls: "vt-gr-small", text: t("goal.new.rejectHint") });
+    const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+    const edit = row.createEl("button", { cls: "mod-cta", text: t("goal.new.edit"), attr: { type: "button" } });
+    edit.addEventListener("click", () => this.go({ kind: "pick" }));
+  }
+  drawError(el2, message) {
+    el2.createDiv({ cls: "vt-gr-note", text: t("goal.new.failed", { msg: message }) });
+    const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+    const again = row.createEl("button", { cls: "mod-cta", text: t("goal.new.retry"), attr: { type: "button" } });
+    again.addEventListener("click", () => void this.plan());
+    const edit = row.createEl("button", { text: t("goal.new.edit"), attr: { type: "button" } });
+    edit.addEventListener("click", () => this.go({ kind: "pick" }));
+  }
+};
+var AdjustGoalModal = class extends import_obsidian40.Modal {
+  constructor(app, deps, goal) {
+    super(app);
+    this.deps = deps;
+    this.goal = goal;
+    this.added = /* @__PURE__ */ new Set();
+    this.excluded = new Set(goal.skills.flatMap((s2, i) => s2.excluded ? [i] : []));
+  }
+  onOpen() {
+    this.modalEl.addClass("vt-goal-modal");
+    this.titleEl.setText(t("goal.adjust.title", { title: this.goal.title.zh || this.goal.text }));
+    const el2 = this.contentEl;
+    el2.addClass("vt", "vt-goal-adjust");
+    const check = (parent, label, on, toggle2) => {
+      const row2 = parent.createEl("label", { cls: "vt-goal-adj-row" });
+      const cb = row2.createEl("input", { attr: { type: "checkbox" } });
+      cb.checked = on;
+      cb.addEventListener("change", () => toggle2(cb.checked));
+      row2.createSpan({ text: label });
+    };
+    el2.createDiv({ cls: "vt-goal-grp", text: t("goal.mod.grammar") });
+    this.goal.skills.forEach((s2, i) => {
+      if (s2.kind !== "grammar") return;
+      check(el2, this.deps.topicTitle(s2.topicId), !this.excluded.has(i), (v5) => v5 ? this.excluded.delete(i) : this.excluded.add(i));
+    });
+    const extra = sameRouteTopics(this.goal, (id2) => this.deps.routeTopics(id2));
+    if (extra.length) {
+      el2.createDiv({ cls: "vt-goal-grp", text: t("goal.adjust.sameRoute") });
+      const box = el2.createDiv({ cls: "vt-goal-adj-extra" });
+      for (const id2 of extra) check(box, this.deps.topicTitle(id2), false, (v5) => v5 ? this.added.add(id2) : this.added.delete(id2));
+    }
+    if (this.goal.skills.some((s2) => s2.kind === "vocab")) {
+      el2.createDiv({ cls: "vt-goal-grp", text: t("goal.mod.vocab") });
+      this.goal.skills.forEach((s2, i) => {
+        if (s2.kind !== "vocab") return;
+        check(el2, `${s2.text} \xB7 ${s2.zh}`, !this.excluded.has(i), (v5) => v5 ? this.excluded.delete(i) : this.excluded.add(i));
+      });
+    }
+    const row = el2.createDiv({ cls: "vt-gr-btn-row" });
+    const save = row.createEl("button", { cls: "mod-cta", text: t("goal.adjust.save"), attr: { type: "button" } });
+    save.addEventListener("click", () => {
+      const keep = grammarSkills({ skills: this.goal.skills.map((s2, i) => this.excluded.has(i) ? { ...s2, excluded: true } : s2) }).length;
+      if (keep + this.added.size === 0) {
+        new import_obsidian40.Notice(t("goal.adjust.needOne"));
+        return;
+      }
+      this.deps.goals.adjust(this.goal.id, this.excluded, [...this.added]);
+      this.close();
+    });
+    const cancel = row.createEl("button", { text: t("goal.new.cancel"), attr: { type: "button" } });
+    cancel.addEventListener("click", () => this.close());
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+var ConfirmGoalDeleteModal = class extends import_obsidian40.Modal {
+  constructor(app, goal, onYes) {
+    super(app);
+    this.goal = goal;
+    this.onYes = onYes;
+  }
+  onOpen() {
+    this.modalEl.addClass("vt-goal-modal");
+    this.titleEl.setText(t("goal.delete.title", { title: this.goal.title.zh || this.goal.text }));
+    this.contentEl.createEl("p", { text: t("goal.delete.body") });
+    const row = this.contentEl.createDiv({ cls: "vt-gr-btn-row" });
+    const yes = row.createEl("button", { cls: "mod-warning", text: t("goal.delete.yes"), attr: { type: "button" } });
+    yes.addEventListener("click", () => {
+      this.onYes();
+      this.close();
+    });
+    const no = row.createEl("button", { text: t("goal.new.cancel"), attr: { type: "button" } });
+    no.addEventListener("click", () => this.close());
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+function openGoalModal(host) {
+  new NewGoalModal(host.app, host.goalModalDeps(), (id2) => void host.openGoal(id2)).open();
+}
 
 // src/ui/blocks/practice/mixTabModel.ts
 var MIX_CATEGORIES = ["vocab", "grammar", "poly"];
@@ -28217,12 +30456,12 @@ var DEFAULT_MAX_SENTENCES = 3;
 var WORD_RE4 = /[A-Za-z][A-Za-z'’-]*/g;
 var CJK_RE3 = /[぀-ヿ㐀-鿿가-힯]/g;
 var PLACEHOLDERS = /* @__PURE__ */ new Set(["do", "doing", "done", "ing", "pp", "vs", "or", "and", "ed", "en", "v"]);
-function plain(text) {
-  return text.replace(/```[\s\S]*?```/g, "\n\n").replace(/`([^`]*)`/g, "$1").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "").replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, "").replace(/^[ \t]*>+[ \t]?/gm, "").replace(/(\*\*|__|\*|~~|==)/g, "").replace(/[ \t]+/g, " ");
+function plain(text2) {
+  return text2.replace(/```[\s\S]*?```/g, "\n\n").replace(/`([^`]*)`/g, "$1").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "").replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, "").replace(/^[ \t]*>+[ \t]?/gm, "").replace(/(\*\*|__|\*|~~|==)/g, "").replace(/[ \t]+/g, " ");
 }
-function splitSentences(text) {
+function splitSentences(text2) {
   const out = [];
-  for (const block of plain(text).split(/\n\s*\n/)) {
+  for (const block of plain(text2).split(/\n\s*\n/)) {
     const flat3 = block.replace(/\s*\n\s*/g, " ").trim();
     if (!flat3) continue;
     for (const part of flat3.split(/(?<=[.!?…]["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/)) {
@@ -28388,8 +30627,8 @@ function nextParagraph(refs, asked) {
   }
   return best;
 }
-function excerpt(text, max = 40) {
-  const s2 = flat(text);
+function excerpt(text2, max = 40) {
+  const s2 = flat(text2);
   return s2.length > max ? `${s2.slice(0, max - 1).trimEnd()}\u2026` : s2;
 }
 
@@ -28423,17 +30662,17 @@ function start3(el2, deps, filters, owner) {
     choices.clear();
     const threads = deps.threads();
     const { all, notes } = paraScopeOptions(threads);
-    const add4 = (f, text) => {
-      const key6 = filterKey(f);
-      choices.set(key6, f);
-      select.createEl("option", { text, attr: { value: key6 } });
+    const add4 = (f, text2) => {
+      const key7 = filterKey(f);
+      choices.set(key7, f);
+      select.createEl("option", { text: text2, attr: { value: key7 } });
     };
     add4({ scope: "all" }, t("practice.para.scopeAll", { n: all }));
     const cur = effective();
     if (cur.scope === "thread") {
       const th = threads.find((x3) => x3.id === cur.threadId);
-      const text = (th == null ? void 0 : th.anchor.kind) === "paragraph" ? excerpt(th.anchor.snapshot) : cur.threadId;
-      add4(cur, t("practice.para.scopeThread", { text }));
+      const text2 = (th == null ? void 0 : th.anchor.kind) === "paragraph" ? excerpt(th.anchor.snapshot) : cur.threadId;
+      add4(cur, t("practice.para.scopeThread", { text: text2 }));
     }
     for (const n of notes) add4(n.filter, t("practice.para.scopeNote", { title: n.title, n: n.count }));
     select.value = filterKey(cur);
@@ -28527,7 +30766,7 @@ function renderMistakesPanel(el2, deps, owner) {
       if (isOpen2) redoHandle = mountRedo(group.createDiv({ cls: "vt-pr-redo" }), g.key);
     }
   };
-  const mountRedo = (host, key6) => {
+  const mountRedo = (host, key7) => {
     const done = /* @__PURE__ */ new Set();
     const byId = /* @__PURE__ */ new Map();
     return deps.mountPlayer(
@@ -28537,7 +30776,7 @@ function renderMistakesPanel(el2, deps, owner) {
           byId.clear();
           const out = [];
           for (const q of api.mistakeQuestions(deps.track)) {
-            if (mistakeKey(q) !== key6 || done.has(q.id)) continue;
+            if (mistakeKey(q) !== key7 || done.has(q.id)) continue;
             byId.set(q.id, q);
             out.push(deps.toPlayer(q));
           }
@@ -28548,7 +30787,7 @@ function renderMistakesPanel(el2, deps, owner) {
           onAnswer: (a2) => {
             done.add(a2.question.id);
             const q = byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true, ms: a2.ms, qtype: a2.question.kind });
             updateCount();
           },
           onSkip: (pq) => {
@@ -28707,8 +30946,8 @@ function wordCollapsed(word, wordCount2, overrides) {
   var _a;
   return (_a = overrides.get(word)) != null ? _a : wordCount2 > 1;
 }
-function wordCheckedSummary(sec) {
-  return { checked: sec.rows.filter((r) => r.checked && !r.outOfLevel).length, total: sec.rows.length };
+function wordCheckedSummary(sec2) {
+  return { checked: sec2.rows.filter((r) => r.checked && !r.outOfLevel).length, total: sec2.rows.length };
 }
 
 // src/ui/blocks/practice/polyTab.ts
@@ -28767,7 +31006,7 @@ var PolyTabView = class {
         callbacks: {
           onAnswer: (a2) => {
             const q = this.byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
             this.afterAnswer();
           },
           onSkip: (pq) => {
@@ -28866,26 +31105,26 @@ var PolyTabView = class {
     });
     if (!this.mapOpen) return;
     const body = el2.createDiv({ cls: "vt-pr-poly-map-body" });
-    for (const sec of sections) {
+    for (const sec2 of sections) {
       const box = body.createDiv({ cls: "vt-pr-poly-word" });
-      const folded = wordCollapsed(sec.word, sections.length, this.wordFold);
+      const folded = wordCollapsed(sec2.word, sections.length, this.wordFold);
       const title = box.createDiv({ cls: "vt-pr-poly-word-title" });
       const fold2 = title.createEl("button", {
         cls: "vt-pr-poly-fold",
         text: folded ? "\u25B8" : "\u25BE",
-        attr: { type: "button", "aria-expanded": String(!folded), "aria-label": sec.word }
+        attr: { type: "button", "aria-expanded": String(!folded), "aria-label": sec2.word }
       });
       fold2.addEventListener("click", () => {
-        this.wordFold.set(sec.word, !folded);
+        this.wordFold.set(sec2.word, !folded);
         this.renderMap();
       });
-      title.createSpan({ text: sec.word });
+      title.createSpan({ text: sec2.word });
       if (folded) {
-        const sum = wordCheckedSummary(sec);
+        const sum = wordCheckedSummary(sec2);
         title.createSpan({ cls: "vt-pr-poly-fold-sum", text: t("practice.poly.wordChecked", { x: sum.checked, y: sum.total }) });
         continue;
       }
-      for (const r of sec.rows) {
+      for (const r of sec2.rows) {
         const row = box.createEl("label", { cls: "vt-pr-poly-sense" });
         row.toggleClass("is-off", !r.checked || r.outOfLevel);
         const cb = row.createEl("input", { attr: { type: "checkbox" } });
@@ -28962,7 +31201,7 @@ var PolyTabView = class {
 };
 
 // src/ui/blocks/polysemyMap.ts
-var import_obsidian39 = require("obsidian");
+var import_obsidian41 = require("obsidian");
 
 // src/ui/blocks/polysemyMapModel.ts
 var HAS_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -28989,7 +31228,7 @@ var picked = /* @__PURE__ */ new Map();
 function renderPolysemyMap(deps, _source, el2, ctx) {
   ctx.addChild(new PolysemyMapBlock(el2, deps, ctx.sourcePath));
 }
-var PolysemyMapBlock = class extends import_obsidian39.MarkdownRenderChild {
+var PolysemyMapBlock = class extends import_obsidian41.MarkdownRenderChild {
   constructor(containerEl, deps, sourcePath) {
     var _a, _b;
     super(containerEl);
@@ -29108,36 +31347,115 @@ var PolysemyMapBlock = class extends import_obsidian39.MarkdownRenderChild {
   }
 };
 
-// src/ui/blocks/practice/scenarioPlayerModel.ts
-function segmentBlanks(text) {
+// src/core/learner/answerPace.ts
+var PACE_WINDOW = 15;
+var MAX_ANSWER_MS = 3 * 6e4;
+var OUTLIER_FACTOR = 5;
+var AnswerTimer = class {
+  constructor() {
+    this.id = null;
+    this.startedAt = 0;
+    this.spoiled = false;
+  }
+  start(id2, now2) {
+    if (this.id === id2) return;
+    this.id = id2;
+    this.startedAt = now2;
+    this.spoiled = false;
+  }
+  interrupt() {
+    if (this.id) this.spoiled = true;
+  }
+  stop(id2, now2) {
+    if (this.id !== id2) return void 0;
+    const ms10 = now2 - this.startedAt;
+    const ok = !this.spoiled && ms10 > 0 && ms10 <= MAX_ANSWER_MS;
+    this.id = null;
+    return ok ? Math.round(ms10) : void 0;
+  }
+};
+function timed(events, qtype) {
   const out = [];
-  const parts = text.split(/_{3,}/);
+  for (const e of events) if (e.qtype === qtype && typeof e.ms === "number" && e.ms > 0) out.push(e.ms);
+  return out;
+}
+var mean = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+function acceptAnswerMs(ms10, qtype, events) {
+  if (ms10 === void 0 || !qtype || !Number.isFinite(ms10) || ms10 <= 0 || ms10 > MAX_ANSWER_MS) return void 0;
+  const past = timed(events, qtype);
+  if (past.length >= PACE_WINDOW && ms10 > OUTLIER_FACTOR * mean(past.slice(-PACE_WINDOW))) return void 0;
+  return Math.round(ms10);
+}
+function answerPace(events) {
+  const types = [...new Set(events.filter((e) => e.qtype && typeof e.ms === "number").map((e) => e.qtype))];
+  const out = [];
+  for (const qtype of types) {
+    const all = timed(events, qtype);
+    if (!all.length) continue;
+    const last2 = all.slice(-PACE_WINDOW);
+    const p = { qtype, avgMs: mean(last2), n: last2.length };
+    const prev = all.slice(-2 * PACE_WINDOW, -PACE_WINDOW);
+    if (prev.length === PACE_WINDOW) p.prevAvgMs = mean(prev);
+    out.push(p);
+  }
+  return out.sort((a2, b) => b.n - a2.n || (a2.qtype < b.qtype ? -1 : 1));
+}
+var QTYPE_NAMES = {
+  choice: "\u9078\u586B\u7A7A",
+  "find-error": "\u627E\u932F",
+  paraphrase: "\u63DB\u53E5\u8A71\u8AAA",
+  "which-sense": "\u54EA\u500B\u610F\u601D",
+  "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
+  "pick-word": "\u9078\u55AE\u5B57"
+};
+function qtypeName(qtype) {
+  var _a;
+  return (_a = QTYPE_NAMES[qtype]) != null ? _a : qtype;
+}
+var sec = (ms10) => Math.max(1, Math.round(ms10 / 1e3));
+function paceLines(pace) {
+  return pace.map((p) => {
+    const prev = p.prevAvgMs !== void 0 ? `\uFF08\u4E0A\u4E00\u7D44 ${sec(p.prevAvgMs)} \u79D2\uFF09` : "";
+    return `${qtypeName(p.qtype)}\uFF1A\u6700\u8FD1 ${p.n} \u984C\u5E73\u5747 ${sec(p.avgMs)} \u79D2${prev}`;
+  });
+}
+function stampPace(e, opts, events) {
+  if (!opts.qtype) return;
+  e.qtype = opts.qtype;
+  const ms10 = acceptAnswerMs(opts.ms, opts.qtype, events);
+  if (ms10 !== void 0) e.ms = ms10;
+}
+
+// src/ui/blocks/practice/scenarioPlayerModel.ts
+function segmentBlanks(text2) {
+  const out = [];
+  const parts = text2.split(/_{3,}/);
   parts.forEach((p, i) => {
     if (p) out.push({ t: "text", text: p });
     if (i < parts.length - 1) out.push({ t: "blank" });
   });
   return out;
 }
-function segmentTargets(text) {
+function segmentTargets(text2) {
   const out = [];
   const re = /\[\[(.+?)\]\]/g;
   let last2 = 0;
   let m2;
-  while (m2 = re.exec(text)) {
-    if (m2.index > last2) out.push({ t: "text", text: text.slice(last2, m2.index) });
+  while (m2 = re.exec(text2)) {
+    if (m2.index > last2) out.push({ t: "text", text: text2.slice(last2, m2.index) });
     out.push({ t: "target", text: m2[1] });
     last2 = m2.index + m2[0].length;
   }
-  if (last2 < text.length) out.push({ t: "text", text: text.slice(last2) });
+  if (last2 < text2.length) out.push({ t: "text", text: text2.slice(last2) });
   return out;
 }
-function segmentFragments(text, options) {
+function segmentFragments(text2, options) {
   const claimed = [];
   for (const o of options) {
     if (!o.text) continue;
     let from = 0;
     for (; ; ) {
-      const i = text.indexOf(o.text, from);
+      const i = text2.indexOf(o.text, from);
       if (i < 0) break;
       const end = i + o.text.length;
       if (!claimed.some((c4) => i < c4.end && end > c4.start)) {
@@ -29151,11 +31469,11 @@ function segmentFragments(text, options) {
   const out = [];
   let pos = 0;
   for (const c4 of claimed) {
-    if (c4.start > pos) out.push({ t: "text", text: text.slice(pos, c4.start) });
-    out.push({ t: "frag", text: text.slice(c4.start, c4.end), optionId: c4.optionId });
+    if (c4.start > pos) out.push({ t: "text", text: text2.slice(pos, c4.start) });
+    out.push({ t: "frag", text: text2.slice(c4.start, c4.end), optionId: c4.optionId });
     pos = c4.end;
   }
-  if (pos < text.length) out.push({ t: "text", text: text.slice(pos) });
+  if (pos < text2.length) out.push({ t: "text", text: text2.slice(pos) });
   return out;
 }
 function questionSegments(q) {
@@ -29350,10 +31668,10 @@ function optionDiffParts(options) {
     return parts;
   });
 }
-function push(parts, text, diff) {
+function push(parts, text2, diff) {
   const last2 = parts[parts.length - 1];
-  if (last2 && last2.diff === diff) last2.text += text;
-  else parts.push({ text, diff });
+  if (last2 && last2.diff === diff) last2.text += text2;
+  else parts.push({ text: text2, diff });
 }
 function askLine(q) {
   switch (q.kind) {
@@ -29378,14 +31696,14 @@ function optionColumns(kind, mobile) {
   if (kind === "same-sense" || kind === "paraphrase" || mobile) return 1;
   return 2;
 }
-function keyAction(key6, s2) {
+function keyAction(key7, s2) {
   if (!s2.current || s2.phase === "empty") return null;
-  if (/^[1-9]$/.test(key6)) {
-    const index2 = Number(key6) - 1;
+  if (/^[1-9]$/.test(key7)) {
+    const index2 = Number(key7) - 1;
     return s2.phase === "asking" && index2 < Math.min(4, s2.current.options.length) ? { type: "pick", index: index2 } : null;
   }
-  if (key6 === "Enter") return s2.phase === "feedback" ? { type: "next" } : null;
-  const k = key6.toLowerCase();
+  if (key7 === "Enter") return s2.phase === "feedback" ? { type: "next" } : null;
+  const k = key7.toLowerCase();
   if (k === "s") return { type: "skip" };
   if (k === "h") return canHint(s2) ? { type: "hint" } : null;
   return null;
@@ -29400,6 +31718,11 @@ function mountScenarioPlayer(el2, opts, owner) {
   let expanded = false;
   let emptyNotified = false;
   let dead = false;
+  const timer2 = new AnswerTimer();
+  owner.registerDomEvent(document, "visibilitychange", () => {
+    if (document.visibilityState === "hidden") timer2.interrupt();
+  });
+  owner.registerDomEvent(window, "blur", () => timer2.interrupt());
   const questions2 = () => opts.questions();
   function sync(next2) {
     var _a, _b;
@@ -29417,7 +31740,8 @@ function mountScenarioPlayer(el2, opts, owner) {
     if (!r || !state.current) return;
     const q = state.current;
     state = r.state;
-    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted });
+    const ms10 = timer2.stop(q.id, Date.now());
+    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted, ...ms10 !== void 0 ? { ms: ms10 } : {} });
     render5();
   }
   function next() {
@@ -29567,6 +31891,7 @@ function mountScenarioPlayer(el2, opts, owner) {
     const hadFocus = root2.contains(document.activeElement);
     root2.empty();
     renderHistory(root2);
+    if (state.current && state.phase === "asking") timer2.start(state.current.id, Date.now());
     if (state.current && state.phase !== "empty") renderCurrent(root2, state.current);
     else {
       root2.createDiv({ cls: "vt-pr-empty", text: (_b = (_a = opts.emptyText) == null ? void 0 : _a.call(opts)) != null ? _b : t("practice.player.empty") });
@@ -29589,11 +31914,11 @@ function mountScenarioPlayer(el2, opts, owner) {
 }
 
 // src/ui/blocks/buddy.ts
-var import_obsidian41 = require("obsidian");
+var import_obsidian43 = require("obsidian");
 
 // src/core/learner/buddyGroups.ts
-var pad3 = (n) => String(n).padStart(2, "0");
-var localDay = (d) => `${d.getFullYear()}-${pad3(d.getMonth() + 1)}-${pad3(d.getDate())}`;
+var pad4 = (n) => String(n).padStart(2, "0");
+var localDay = (d) => `${d.getFullYear()}-${pad4(d.getMonth() + 1)}-${pad4(d.getDate())}`;
 function dayStart(d) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 }
@@ -29605,12 +31930,12 @@ function groupByDay(items, now2) {
   for (const item of items) {
     const d = new Date(item.at);
     if (Number.isNaN(d.getTime())) continue;
-    const key6 = localDay(d);
-    let g = byKey.get(key6);
+    const key7 = localDay(d);
+    let g = byKey.get(key7);
     if (!g) {
-      const label = key6 === today ? { kind: "today" } : key6 === yesterday ? { kind: "yesterday" } : { kind: "date", md: `${d.getMonth() + 1}/${d.getDate()}` };
-      g = { key: key6, label, ids: [] };
-      byKey.set(key6, g);
+      const label = key7 === today ? { kind: "today" } : key7 === yesterday ? { kind: "yesterday" } : { kind: "date", md: `${d.getMonth() + 1}/${d.getDate()}` };
+      g = { key: key7, label, ids: [] };
+      byKey.set(key7, g);
       groups.push(g);
     }
     g.ids.push(item.id);
@@ -29622,9 +31947,9 @@ function defaultExpandedKeys(groups, activeId, now2) {
   for (const g of groups) if (g.ids.includes(activeId)) keys.add(g.key);
   return keys;
 }
-function isGroupCollapsed(key6, overrides, defaults) {
+function isGroupCollapsed(key7, overrides, defaults) {
   var _a;
-  return (_a = overrides.get(key6)) != null ? _a : !defaults.has(key6);
+  return (_a = overrides.get(key7)) != null ? _a : !defaults.has(key7);
 }
 function todayCount(items, now2) {
   const today = localDay(now2);
@@ -29814,8 +32139,8 @@ ${input.conversation}`,
 };
 
 // src/ui/blocks/BuddyNearFullModal.ts
-var import_obsidian40 = require("obsidian");
-var BuddyNearFullModal = class extends import_obsidian40.Modal {
+var import_obsidian42 = require("obsidian");
+var BuddyNearFullModal = class extends import_obsidian42.Modal {
   constructor(app) {
     super(app);
   }
@@ -30004,7 +32329,7 @@ function numbers(data) {
 }
 var RADAR_LANG = "vocab-report-radar";
 var TIERS_LANG = "vocab-report-tiers";
-var GREY = (text) => `<span style="color: gray">${text}</span>`;
+var GREY = (text2) => `<span style="color: gray">${text2}</span>`;
 function calloutLines(kind, fold2, title, body) {
   const trimmed = [...body];
   while (trimmed.length && trimmed[trimmed.length - 1] === "") trimmed.pop();
@@ -30061,43 +32386,43 @@ function renderReportFile(data, meta) {
 }
 var ANALYZE_LANG = "vocab-report-analyze";
 var ANALYSIS_HEADING = "## \u8A73\u7D30\u5206\u6790";
-function analyzeFence(key6) {
-  return ["```" + ANALYZE_LANG, `key: ${key6}`, "```"].join("\n");
+function analyzeFence(key7) {
+  return ["```" + ANALYZE_LANG, `key: ${key7}`, "```"].join("\n");
 }
-function removeFrontmatterField(text, key6) {
-  const m2 = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
-  if (!m2) return text;
-  const re = new RegExp(`^${key6}:.*(?:\\r?\\n|$)`, "m");
-  if (!re.test(m2[1])) return text;
+function removeFrontmatterField(text2, key7) {
+  const m2 = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text2);
+  if (!m2) return text2;
+  const re = new RegExp(`^${key7}:.*(?:\\r?\\n|$)`, "m");
+  if (!re.test(m2[1])) return text2;
   const fm = m2[1].replace(re, "").replace(/\r?\n$/, "");
-  return text.slice(0, m2.index) + `---
+  return text2.slice(0, m2.index) + `---
 ${fm}
----` + text.slice(m2.index + m2[0].length);
+---` + text2.slice(m2.index + m2[0].length);
 }
-function setFrontmatterField(text, key6, value) {
-  const m2 = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/.exec(text);
+function setFrontmatterField(text2, key7, value) {
+  const m2 = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/.exec(text2);
   if (!m2) return `---
-${key6}: ${value}
+${key7}: ${value}
 ---
 
-${text}`;
-  const re = new RegExp(`^${key6}:.*$`, "m");
-  const fm = re.test(m2[1]) ? m2[1].replace(re, `${key6}: ${value}`) : `${m2[1]}
-${key6}: ${value}`;
-  return text.slice(0, m2.index) + `---
+${text2}`;
+  const re = new RegExp(`^${key7}:.*$`, "m");
+  const fm = re.test(m2[1]) ? m2[1].replace(re, `${key7}: ${value}`) : `${m2[1]}
+${key7}: ${value}`;
+  return text2.slice(0, m2.index) + `---
 ${fm}
----` + m2[2] + text.slice(m2.index + m2[0].length);
+---` + m2[2] + text2.slice(m2.index + m2[0].length);
 }
-function renderReviewFile(key6, period, body) {
-  const label = key6.includes("Q") ? "\u5B63" : "\u6708";
+function renderReviewFile(key7, period, body) {
+  const label = key7.includes("Q") ? "\u5B63" : "\u6708";
   return [
     "---",
     "vocab-tracker: report",
-    `vocab-tracker-id: review-${key6}`,
+    `vocab-tracker-id: review-${key7}`,
     `period: ${period.from}~${period.to}`,
     "---",
     "",
-    `# \u5B78\u7FD2\u56DE\u9867 ${key6}\uFF08${period.from} \uFF5E ${period.to}\uFF0C\u9019${label}\uFF09`,
+    `# \u5B78\u7FD2\u56DE\u9867 ${key7}\uFF08${period.from} \uFF5E ${period.to}\uFF0C\u9019${label}\uFF09`,
     "",
     body.trim(),
     ""
@@ -30194,9 +32519,9 @@ function collectShareItems(src) {
     if (th.deletedAt || th.anchor.kind !== "paragraph") continue;
     const asked = liveTurns(th).some((turn) => turn.role === "user" && Date.parse(turn.at) >= since);
     if (!asked) continue;
-    const text = clip(plainParagraph2(th.anchor.snapshot), PARAGRAPH_TEXT_MAX);
-    if ([...text].length < MIN_PARAGRAPH_CHARS) continue;
-    items.push({ kind: "paragraph", key: `p:${th.id}`, title: noteTitle2(th.anchor.path), text });
+    const text2 = clip(plainParagraph2(th.anchor.snapshot), PARAGRAPH_TEXT_MAX);
+    if ([...text2].length < MIN_PARAGRAPH_CHARS) continue;
+    items.push({ kind: "paragraph", key: `p:${th.id}`, title: noteTitle2(th.anchor.path), text: text2 });
   }
   const meaningOf = /* @__PURE__ */ new Map();
   for (const e of src.entries) {
@@ -30270,8 +32595,8 @@ function shareSubject(item) {
   if (!item) return void 0;
   return item.kind === "word" ? item.word : `\u3008${item.title}\u3009`;
 }
-function rememberShare(recentKeys, key6) {
-  return [...recentKeys.filter((k) => k !== key6), key6].slice(-SHARE_AVOID_RECENT);
+function rememberShare(recentKeys, key7) {
+  return [...recentKeys.filter((k) => k !== key7), key7].slice(-SHARE_AVOID_RECENT);
 }
 function shareBrief(item) {
   if (!item) return "";
@@ -30291,34 +32616,34 @@ function shareSourceOf(item) {
   };
 }
 var escapeRe2 = (s2) => s2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function highlightWord(text, word) {
+function highlightWord(text2, word) {
   var _a;
   const w2 = word.trim();
-  if (!w2) return [{ text, hit: false }];
+  if (!w2) return [{ text: text2, hit: false }];
   const stem = w2.length > 4 ? w2.replace(/(?:e|y)$/i, "") : w2;
   const re = new RegExp(`(?<![A-Za-z])${escapeRe2(stem)}[A-Za-z]{0,4}(?![A-Za-z])`, "gi");
   const out = [];
   let last2 = 0;
-  for (const m2 of text.matchAll(re)) {
+  for (const m2 of text2.matchAll(re)) {
     const at = (_a = m2.index) != null ? _a : 0;
-    if (at > last2) out.push({ text: text.slice(last2, at), hit: false });
+    if (at > last2) out.push({ text: text2.slice(last2, at), hit: false });
     out.push({ text: m2[0], hit: true });
     last2 = at + m2[0].length;
   }
-  if (last2 < text.length) out.push({ text: text.slice(last2), hit: false });
-  return out.length ? out : [{ text, hit: false }];
+  if (last2 < text2.length) out.push({ text: text2.slice(last2), hit: false });
+  return out.length ? out : [{ text: text2, hit: false }];
 }
 function quoteCard(src) {
   var _a, _b, _c;
   if (!src) return null;
   const title = (_a = src.title) == null ? void 0 : _a.trim();
   const heading = title ? `\u51FA\u81EA\u3008${title}\u3009` : null;
-  const text = (_b = src.text) == null ? void 0 : _b.trim();
-  if (src.kind === "paragraph") return text ? { heading, body: [{ text, hit: false }] } : null;
+  const text2 = (_b = src.text) == null ? void 0 : _b.trim();
+  if (src.kind === "paragraph") return text2 ? { heading, body: [{ text: text2, hit: false }] } : null;
   const word = (_c = src.word) == null ? void 0 : _c.trim();
   if (!word) return null;
-  if (!text) return { heading: null, body: [], wordLine: { word, ...src.meaning ? { meaning: src.meaning } : {} } };
-  return { heading, body: highlightWord(text, word) };
+  if (!text2) return { heading: null, body: [], wordLine: { word, ...src.meaning ? { meaning: src.meaning } : {} } };
+  return { heading, body: highlightWord(text2, word) };
 }
 
 // src/ui/blocks/buddy.ts
@@ -30327,15 +32652,15 @@ var WARN_KEY = "buddy-nearfull-day";
 function buddyThreadTitle(thread) {
   var _a;
   const first = liveTurns(thread).find((turn) => turn.role === "user");
-  const text = (((_a = first == null ? void 0 : first.question) == null ? void 0 : _a.trim()) || (first == null ? void 0 : first.content.trim()) || "").replace(/\s+/g, " ");
-  const chars = [...text];
+  const text2 = (((_a = first == null ? void 0 : first.question) == null ? void 0 : _a.trim()) || (first == null ? void 0 : first.content.trim()) || "").replace(/\s+/g, " ");
+  const chars = [...text2];
   if (!chars.length) return t("buddy.untitled");
-  return chars.length > TITLE_CHARS ? `${chars.slice(0, TITLE_CHARS).join("")}\u2026` : text;
+  return chars.length > TITLE_CHARS ? `${chars.slice(0, TITLE_CHARS).join("")}\u2026` : text2;
 }
 function renderBuddy(plugin, _source, el2, ctx) {
   ctx.addChild(new BuddyBlock(el2, plugin, ctx.sourcePath));
 }
-var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
+var BuddyBlock = class extends import_obsidian43.MarkdownRenderChild {
   constructor(containerEl, plugin, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -30364,7 +32689,7 @@ var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
     this.register(() => this.disposed = true);
     const head = this.root.createDiv({ cls: "vt-buddy-head" });
     const title = head.createSpan({ cls: "vt-buddy-title" });
-    (0, import_obsidian41.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
+    (0, import_obsidian43.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
     title.createSpan({ text: t("buddy.title") });
     const listBtn = this.listBtn = head.createEl("button", { cls: "vt-chip vt-buddy-list-toggle", text: t("buddy.list"), attr: { type: "button" } });
     listBtn.addEventListener("click", () => this.root.toggleClass("is-list-open", !this.root.hasClass("is-list-open")));
@@ -30440,7 +32765,7 @@ var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
     for (const g of groups) {
       const collapsed = isGroupCollapsed(g.key, this.groupOverrides, defaults);
       const heading = el2.createDiv({ cls: "vt-buddy-group-head" });
-      (0, import_obsidian41.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
+      (0, import_obsidian43.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
       heading.createSpan({ cls: "vt-buddy-group-title", text: this.groupLabel(g) });
       heading.createSpan({ cls: "vt-buddy-group-count", text: String(g.ids.length) });
       heading.addEventListener("click", () => {
@@ -30478,7 +32803,7 @@ var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
     if (!pool.length) return [buddyShare.id, ...rotationWindow(this.rotationPool(), this.round)];
     const sig = pool.join("|");
     if (sig !== this.pickedFrom) this.repick(pool);
-    return [buddyShare.id, ...this.picked.map((text) => ({ text, taskId: buddyCustom.id, question: text }))];
+    return [buddyShare.id, ...this.picked.map((text2) => ({ text: text2, taskId: buddyCustom.id, question: text2 }))];
   }
   repick(pool) {
     this.pickedFrom = pool.join("|");
@@ -30571,7 +32896,7 @@ var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
       cls: "vt vt-buddy-sink clickable-icon",
       attr: { type: "button", "aria-label": t("buddy.sink") }
     });
-    (0, import_obsidian41.setIcon)(btn, "arrow-down");
+    (0, import_obsidian43.setIcon)(btn, "arrow-down");
     btn.hide();
     btn.addEventListener("click", () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" }));
     const update = () => {
@@ -30665,7 +32990,7 @@ var BuddyBlock = class extends import_obsidian41.MarkdownRenderChild {
 };
 
 // src/ui/blocks/trivia.ts
-var import_obsidian42 = require("obsidian");
+var import_obsidian44 = require("obsidian");
 
 // src/core/model/trivia.ts
 var TRIVIA_THREAD_ID = "trivia-session";
@@ -30695,9 +33020,9 @@ function knownWordList(entries, max = MAX_KNOWN_WORDS) {
   const out = [];
   const sorted = entries.filter((e) => !e.deletedAt).sort((a2, b) => entryAddedMs2(b) - entryAddedMs2(a2));
   for (const e of sorted) {
-    const key6 = e.word.trim().toLowerCase();
-    if (!key6 || seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = e.word.trim().toLowerCase();
+    if (!key7 || seen.has(key7)) continue;
+    seen.add(key7);
     out.push(e.word.trim());
     if (out.length >= max) break;
   }
@@ -30766,9 +33091,9 @@ var LABEL_LINE_RE = /^\s*(?:標題|title)\s*[:：]\s*(.+)$/i;
 function clip2(s2, max) {
   return s2.length > max ? `${s2.slice(0, max - 1)}\u2026` : s2;
 }
-function splitTrivia(text) {
+function splitTrivia(text2) {
   var _a, _b, _c;
-  const trimmed = text.trim();
+  const trimmed = text2.trim();
   const nl = trimmed.indexOf("\n");
   const first = nl === -1 ? trimmed : trimmed.slice(0, nl);
   const rest = nl === -1 ? "" : trimmed.slice(nl + 1).trim();
@@ -30933,9 +33258,9 @@ function triviaTurnHeader(turn, subjectWord, labelOf) {
   const kind = triviaKindOf(turn.taskId);
   return kind ? `${labelOf(kind)} \xB7 ${subjectWord}` : void 0;
 }
-function splitAround(text, marker) {
-  const i = text.indexOf(marker);
-  return i < 0 ? [text, ""] : [text.slice(0, i), text.slice(i + marker.length)];
+function splitAround(text2, marker) {
+  const i = text2.indexOf(marker);
+  return i < 0 ? [text2, ""] : [text2.slice(0, i), text2.slice(i + marker.length)];
 }
 function favoriteViews(items, wordOf, dateOf) {
   return items.map((it) => {
@@ -30960,7 +33285,7 @@ function favoriteViews(items, wordOf, dateOf) {
 function renderTrivia(plugin, source, el2, ctx) {
   ctx.addChild(new TriviaBlock(el2, plugin, parseTriviaParams(source), ctx.sourcePath));
 }
-var WordPickModal = class extends import_obsidian42.FuzzySuggestModal {
+var WordPickModal = class extends import_obsidian44.FuzzySuggestModal {
   constructor(app, entries, onPick) {
     super(app);
     this.entries = entries;
@@ -30977,7 +33302,7 @@ var WordPickModal = class extends import_obsidian42.FuzzySuggestModal {
     this.onPick(e);
   }
 };
-var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
+var TriviaBlock = class extends import_obsidian44.MarkdownRenderChild {
   constructor(containerEl, plugin, params, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -31055,7 +33380,7 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
       const card2 = root2.createDiv({ cls: "vt-trivia-card" });
       const head = card2.createDiv({ cls: "vt-trivia-head" });
       const title = head.createSpan({ cls: "vt-trivia-title" });
-      (0, import_obsidian42.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
+      (0, import_obsidian44.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
       title.createSpan({ text: t("learn.trivia.title") });
       this.chipEl = head.createEl("button", { cls: "vt-trivia-subject" });
       this.chipEl.addEventListener("click", () => this.pickWord());
@@ -31078,7 +33403,7 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
     chip2.createSpan({
       text: pinned ? t("learn.trivia.subject", { word: pinned.word }) : t("learn.trivia.random", { n: this.likedCount })
     });
-    if (!pinned) (0, import_obsidian42.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
+    if (!pinned) (0, import_obsidian44.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
     chip2.disabled = !!pinned || this.plugin.ai.status() !== "ready";
     chip2.title = pinned ? "" : t("learn.trivia.pick");
   }
@@ -31118,12 +33443,12 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
   async call(c4) {
     if (c4.type === "followup") return this.plugin.trivia.followup(c4.question, c4.selection);
     const result = await this.plugin.trivia.ask(c4.kind, c4.entryId ? { entryId: c4.entryId } : {});
-    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian42.Notice(t("learn.trivia.noWords"));
+    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian44.Notice(t("learn.trivia.noWords"));
   }
   run(c4) {
     this.call(c4).catch((e) => {
       console.error("Vocab Tracker: trivia request failed", e);
-      new import_obsidian42.Notice(learnErrorText(e));
+      new import_obsidian44.Notice(learnErrorText(e));
     });
   }
   async send(req) {
@@ -31139,12 +33464,12 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
     return (_a = this.entryById(subjectOf2(this.plugin.trivia.thread(), turn))) == null ? void 0 : _a.word;
   }
   turnHeader(turn) {
-    const text = triviaTurnHeader(
+    const text2 = triviaTurnHeader(
       turn,
       this.subjectWord(turn),
       (kind) => kind === "next" ? t("learn.trivia.turn.next") : t(`ai.task.trivia.${kind}`)
     );
-    return text ? { text, icon: "lightbulb" } : void 0;
+    return text2 ? { text: text2, icon: "lightbulb" } : void 0;
   }
   turnActions(turn) {
     const { threads, trivia } = this.plugin;
@@ -31167,11 +33492,11 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
             ...base2,
             onClick: () => {
               const item = this.plugin.trivia.favorite(turn.id);
-              if (!item) return void new import_obsidian42.Notice(t("learn.trivia.noWords"));
+              if (!item) return void new import_obsidian44.Notice(t("learn.trivia.noWords"));
               const entry = this.entryById(item.entryId);
               if (!entry) return;
               const page = this.plugin.exporter.wordPagePath(entry.id, entry.word);
-              new import_obsidian42.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
+              new import_obsidian44.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
             }
           };
         case "unfavorite":
@@ -31185,7 +33510,7 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
     if (!el2) return;
     el2.empty();
     if (this.favScope) this.removeChild(this.favScope);
-    const scope = this.favScope = this.addChild(new import_obsidian42.Component());
+    const scope = this.favScope = this.addChild(new import_obsidian44.Component());
     el2.createDiv({ cls: "vt-trivia-favs-title", text: t("learn.trivia.favorites") });
     const pinned = this.pinned();
     const items = this.plugin.trivia.favorites(pinned == null ? void 0 : pinned.id);
@@ -31203,11 +33528,11 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
       const head = card2.createDiv({ cls: "vt-trivia-fav-head" });
       head.createSpan({ cls: "vt-trivia-fav-title", text: v5.heading });
       const remove2 = head.createEl("button", { cls: "vt-trivia-fav-remove clickable-icon" });
-      (0, import_obsidian42.setIcon)(remove2, "bookmark-minus");
+      (0, import_obsidian44.setIcon)(remove2, "bookmark-minus");
       remove2.setAttr("aria-label", t("learn.trivia.unfavorite"));
       remove2.addEventListener("click", () => this.plugin.trivia.unfavorite(v5.id));
       const body = card2.createDiv({ cls: "vt-trivia-fav-body" });
-      void import_obsidian42.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
+      void import_obsidian44.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
       if (v5.date || v5.mentions.length) this.renderFavoriteMeta(card2.createDiv({ cls: "vt-trivia-fav-meta" }), v5);
     }
   }
@@ -31230,10 +33555,10 @@ var TriviaBlock = class extends import_obsidian42.MarkdownRenderChild {
 };
 
 // src/ui/blocks/wordSections.ts
-var import_obsidian44 = require("obsidian");
+var import_obsidian46 = require("obsidian");
 
 // src/ui/reading/WordPageDecorator.ts
-var import_obsidian43 = require("obsidian");
+var import_obsidian45 = require("obsidian");
 
 // src/ui/reading/wordPageFolds.ts
 var FOLD_SECTIONS = ["info", "dna", "families", "usage", "trivia", "discussion"];
@@ -31292,9 +33617,9 @@ function isOpenStored(app, entryId, section4) {
 }
 var emptySections = /* @__PURE__ */ new Set();
 function setSectionEmpty(entryId, section4, empty2) {
-  const key6 = `${entryId}:${section4}`;
-  if (empty2) emptySections.add(key6);
-  else emptySections.delete(key6);
+  const key7 = `${entryId}:${section4}`;
+  if (empty2) emptySections.add(key7);
+  else emptySections.delete(key7);
 }
 function isSectionEmpty(entryId, section4) {
   return emptySections.has(`${entryId}:${section4}`);
@@ -31304,8 +33629,8 @@ function countLabel(count2) {
 }
 
 // src/ui/reading/WordPageDecorator.ts
-function l3(key6, vars) {
-  return t(`wordPage.${key6}`, vars);
+function l3(key7, vars) {
+  return t(`wordPage.${key7}`, vars);
 }
 var SECTIONS = ["info", "dna", "families", "usage", "trivia", "discussion"];
 function wordPageEntryId(frontmatter3) {
@@ -31316,8 +33641,8 @@ function wordPageEntryId(frontmatter3) {
   return null;
 }
 var BEGIN = /^[ \t]*%%[ \t]*vt:begin[ \t]+([a-z0-9][a-z0-9-]*)[ \t]*%%[ \t]*$/;
-function sectionAtHeading(text, line2) {
-  const lines4 = text.split(/\r?\n/);
+function sectionAtHeading(text2, line2) {
+  const lines4 = text2.split(/\r?\n/);
   for (let i = line2 - 1; i >= 0; i--) {
     if (lines4[i].trim() === "") continue;
     const m2 = BEGIN.exec(lines4[i]);
@@ -31329,8 +33654,8 @@ function sectionAtHeading(text, line2) {
 function sectionByTitle(title) {
   var _a;
   const labels = exportLabels();
-  const text = title.trim();
-  return (_a = SECTIONS.find((s2) => labels[s2] === text)) != null ? _a : null;
+  const text2 = title.trim();
+  return (_a = SECTIONS.find((s2) => labels[s2] === text2)) != null ? _a : null;
 }
 var running = /* @__PURE__ */ new Set();
 var pendingTrivia = /* @__PURE__ */ new Map();
@@ -31345,7 +33670,7 @@ function syncTriviaCard(h, entry, deps, ctx) {
   const head = card2.createDiv({ cls: "vt-wp-trivia-pending-head" });
   head.createSpan({ cls: "vt-wp-trivia-pending-badge", text: t("wordPage.trivia.pending.badge") });
   const save = head.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian43.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
+  (0, import_obsidian45.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
   save.createSpan({ text: t("learn.trivia.favorite") });
   save.addEventListener("click", (e) => {
     e.preventDefault();
@@ -31356,16 +33681,16 @@ function syncTriviaCard(h, entry, deps, ctx) {
   });
   if (pending.title) card2.createDiv({ cls: "vt-wp-trivia-pending-title", text: pending.title });
   const body = card2.createDiv({ cls: "vt-wp-trivia-pending-body" });
-  const scope = new import_obsidian43.MarkdownRenderChild(body);
+  const scope = new import_obsidian45.MarkdownRenderChild(body);
   ctx.addChild(scope);
-  void import_obsidian43.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
+  void import_obsidian45.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
   card2.createDiv({ cls: "vt-wp-trivia-pending-hint", text: t("wordPage.trivia.pending.hint") });
   h.insertAdjacentElement("afterend", card2);
 }
 var END = /^[ \t]*%%[ \t]*vt:end\b/;
-function sectionContaining(text, lineStart) {
+function sectionContaining(text2, lineStart) {
   var _a;
-  const lines4 = text.split(/\r?\n/);
+  const lines4 = text2.split(/\r?\n/);
   let sawContent = false;
   for (let i = lineStart; i >= 0; i--) {
     const line2 = (_a = lines4[i]) != null ? _a : "";
@@ -31413,7 +33738,7 @@ function foldHeading(h, section4, entry, deps) {
   h.tabIndex = 0;
   const open = isOpenStored(deps.app, entryId, FOLD_OF[section4]);
   const chev = createSpan({ cls: ["vt", "vt-wp-fold-chev"] });
-  (0, import_obsidian43.setIcon)(chev, "chevron-right");
+  (0, import_obsidian45.setIcon)(chev, "chevron-right");
   h.insertBefore(chev, h.firstChild);
   const n = countLabel((_b = (_a = deps.counts) == null ? void 0 : _a.call(deps, entry)) == null ? void 0 : _b[section4]);
   if (n) h.createSpan({ cls: "vt-wp-fold-count", text: n });
@@ -31521,22 +33846,22 @@ function actionFor(section4, entry, deps, h, ctx) {
       return { icon: "panel-right", label: l3("openSidebar"), run: () => deps.openInSidebar(entry, "ai") };
   }
 }
-function attachButton(h, key6, action, deps) {
+function attachButton(h, key7, action, deps) {
   h.addClass("vt-wp-heading");
   const box = h.createSpan({ cls: ["vt", "vt-wp-actions"] });
   const btn = box.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian43.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
+  (0, import_obsidian45.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
   btn.createSpan({ text: action.label });
   const setBusy = (busy) => {
     btn.toggleClass("is-busy", busy);
     btn.disabled = busy;
   };
-  setBusy(running.has(key6));
+  setBusy(running.has(key7));
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (running.has(key6)) return;
-    running.add(key6);
+    if (running.has(key7)) return;
+    running.add(key7);
     setBusy(true);
     void Promise.resolve().then(action.run).catch((err) => {
       const message = isAiError(err) ? aiErrorText(err) : err instanceof Error ? err.message : String(err);
@@ -31546,7 +33871,7 @@ function attachButton(h, key6, action, deps) {
 ${debugReportText(debug)}`);
       deps.notify(l3("failed", { error: message }));
     }).finally(() => {
-      running.delete(key6);
+      running.delete(key7);
       if (btn.isConnected) setBusy(false);
     });
   });
@@ -31587,7 +33912,7 @@ function addBlock(host, source, el2, ctx, kind) {
   const target = wordTarget(parseBlockParams(source), frontmatter3, ctx.sourcePath);
   ctx.addChild(new WordSectionBlock(el2, host, target, kind));
 }
-var WordSectionBlock = class extends import_obsidian44.MarkdownRenderChild {
+var WordSectionBlock = class extends import_obsidian46.MarkdownRenderChild {
   constructor(containerEl, host, target, kind) {
     super(containerEl);
     this.host = host;
@@ -31657,11 +33982,11 @@ var WordSectionBlock = class extends import_obsidian44.MarkdownRenderChild {
       const lines4 = row.createDiv({ cls: "vt-wh-senses" });
       for (const line2 of vis.senses) lines4.createDiv({ cls: "vt-wh-sense", text: line2 });
     }
-    for (const key6 of vis.infoRows) {
-      const label = t(`row.field.${key6}`);
+    for (const key7 of vis.infoRows) {
+      const label = t(`row.field.${key7}`);
       const row = root2.createDiv({ cls: "vt-wh-inforow" });
       row.createSpan({ cls: "vt-wh-inforow-label", text: label });
-      renderEntryField(row, this.host.store, entry, key6, label, { multiline: true }, () => this.render());
+      renderEntryField(row, this.host.store, entry, key7, label, { multiline: true }, () => this.render());
     }
     return true;
   }
@@ -31709,7 +34034,98 @@ function grammarMapDeps(plugin) {
     openTopic: (id2) => plugin.grammarPages.open(id2),
     api: plugin.grammarQuestions,
     mountPlayer: mountScenarioPlayer,
-    ...grammarRouting(plugin)
+    ...grammarRouting(plugin),
+    recent: {
+      ensureLoaded: () => plugin.grammarNote.ensureLoaded(),
+      events: () => plugin.learner.learnEvents({ track: "grammar" }),
+      note: plugin.grammarNote,
+      aiReady: () => plugin.ai.status() === "ready",
+      onChange: (fn) => {
+        const offs = [
+          plugin.learner.events.on("note:change", fn),
+          plugin.learner.events.on("learner:reloaded", fn),
+          plugin.grammarNote.events.on("note:state", fn)
+        ];
+        return () => offs.forEach((off) => off());
+      }
+    },
+    goals: {
+      page: goalPageDeps(plugin),
+      takeFocus: () => plugin.goals.takeFocus(),
+      onChange: (fn) => {
+        const offs = [
+          plugin.learner.events.on("goal:change", fn),
+          plugin.goals.events.on("goal:focus", fn),
+          plugin.goals.events.on("goal:personalizing", fn),
+          plugin.store.events.on("data:changed", fn)
+        ];
+        return () => offs.forEach((off) => off());
+      }
+    }
+  };
+}
+function goalPageDeps(plugin) {
+  return {
+    goals: plugin.goals,
+    providers: () => plugin.goalProviders(),
+    originOf: (id2) => {
+      var _a;
+      return (_a = plugin.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a.origin;
+    },
+    openTopic: (id2) => void plugin.grammarPages.open(id2),
+    openWord: (id2) => void plugin.openWordPage(id2),
+    practice: (goalId) => {
+      const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
+      plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
+      void plugin.openPracticeTab("grammar");
+    },
+    reviewVocab: (goalId) => {
+      plugin.learner.setFilter("vocab", { status: ["all"], goal: [goalId] });
+      void plugin.openPracticeTab("vocab");
+    },
+    openNewGoal: (onCreated) => new NewGoalModal(plugin.app, plugin.goalModalDeps(), onCreated).open(),
+    openAdjust: (goal) => new AdjustGoalModal(plugin.app, plugin.goalModalDeps(), goal).open(),
+    confirmDelete: (goal, onYes) => new ConfirmGoalDeleteModal(plugin.app, goal, onYes).open(),
+    memory: {
+      load: (key7) => {
+        try {
+          return window.localStorage.getItem(key7);
+        } catch (e) {
+          return null;
+        }
+      },
+      save: (key7, value) => {
+        try {
+          window.localStorage.setItem(key7, value);
+        } catch (e) {
+        }
+      }
+    }
+  };
+}
+function goalPractice(plugin, goalId) {
+  const goal = plugin.goals.get(goalId);
+  if (!goal) return void 0;
+  const providers = () => plugin.goalProviders();
+  const topicIds = () => {
+    const g = plugin.goals.get(goalId);
+    return g ? grammarSkills(g).map((x3) => x3.skill.topicId) : [];
+  };
+  return {
+    goalId,
+    title: goal.title.zh || goal.text,
+    api: plugin.goalQuestions(goalId),
+    all: topicIds,
+    missing: () => {
+      const g = plugin.goals.get(goalId);
+      return g ? missingTopicIds(g, providers()) : [];
+    },
+    status: (id2) => {
+      var _a;
+      return (_a = plugin.topicStatusMap().get(id2)) != null ? _a : "new";
+    },
+    objectives: (id2) => providers().grammar.objectives({ kind: "grammar", topicId: id2, why: "", level: "precise" }),
+    back: () => void plugin.openGoal(goalId)
   };
 }
 function grammarTopicDeps(plugin) {
@@ -31818,7 +34234,8 @@ function practiceHost(plugin) {
             )
           )
         ],
-        aiStatus: () => plugin.ai.status()
+        aiStatus: () => plugin.ai.status(),
+        goalPractice: (goalId) => goalPractice(plugin, goalId)
       }),
       polyTab({
         api: plugin.scenario,
@@ -31908,7 +34325,7 @@ function registerBlocks(plugin) {
   }
 }
 
-// node_modules/ts-fsrs/dist/index.mjs
+// ../../../node_modules/ts-fsrs/dist/index.mjs
 var FSRSError = class _FSRSError extends Error {
   constructor(message = "FSRS Error") {
     var _a;
@@ -32648,8 +35065,8 @@ var FSRSAlgorithm = class {
   }
   update_parameters(params) {
     const _params = this.prepare_parameters(params);
-    for (const key6 in _params) {
-      const paramKey = key6;
+    for (const key7 in _params) {
+      const paramKey = key7;
       this.param[paramKey] = _params[paramKey];
     }
   }
@@ -33990,7 +36407,7 @@ var SrsService = class {
 };
 
 // src/ui/reading/locateWord.ts
-var import_obsidian45 = require("obsidian");
+var import_obsidian47 = require("obsidian");
 
 // src/core/text/occurrences.ts
 var WORD_RE6 = /[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]/g;
@@ -34080,10 +36497,10 @@ var SKIP2 = [
   `.${FLASH_CLS}`
 ].join(", ");
 function activeMarkdownView(app) {
-  const active2 = app.workspace.getActiveViewOfType(import_obsidian45.MarkdownView);
+  const active2 = app.workspace.getActiveViewOfType(import_obsidian47.MarkdownView);
   if (active2) return active2;
   const leaf = app.workspace.getMostRecentLeaf();
-  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian45.MarkdownView ? leaf.view : null;
+  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian47.MarkdownView ? leaf.view : null;
 }
 function isSourceMode(view) {
   return view.getMode() === "source";
@@ -34107,8 +36524,8 @@ function findNthMatch(root2, target, inflections, k) {
   });
   let seen = 0;
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const text = (_a = n.nodeValue) != null ? _a : "";
-    for (const m2 of text.matchAll(WORD_RE7)) {
+    const text2 = (_a = n.nodeValue) != null ? _a : "";
+    for (const m2 of text2.matchAll(WORD_RE7)) {
       if (!matchesWord(m2[0], target, inflections)) continue;
       if (seen === k) return { node: n, start: m2.index, length: m2[0].length };
       seen++;
@@ -34118,10 +36535,10 @@ function findNthMatch(root2, target, inflections, k) {
 }
 function wrapRange(node, start4, length) {
   var _a;
-  const text = (_a = node.nodeValue) != null ? _a : "";
-  const before = text.slice(0, start4);
-  const hit = text.slice(start4, start4 + length);
-  const after = text.slice(start4 + length);
+  const text2 = (_a = node.nodeValue) != null ? _a : "";
+  const before = text2.slice(0, start4);
+  const hit = text2.slice(start4, start4 + length);
+  const after = text2.slice(start4 + length);
   const parent = node.parentNode;
   if (!parent) throw new Error("text node has no parent");
   const span = document.createElement("span");
@@ -34219,7 +36636,7 @@ function createWordLocator(app, opts) {
     const markdown = view.getViewData();
     const occurrences = findOccurrences(markdown, entry.word, opts.inflections());
     if (occurrences.length === 0) {
-      new import_obsidian45.Notice(t("locate.notInNote"));
+      new import_obsidian47.Notice(t("locate.notInNote"));
       return null;
     }
     return { view, path, occurrences };
@@ -34247,14 +36664,14 @@ function createWordLocator(app, opts) {
 }
 
 // src/ui/reading/returnNav.ts
-var import_obsidian46 = require("obsidian");
+var import_obsidian48 = require("obsidian");
 function createReturnNav(app, locator) {
   let pending = null;
   let left = false;
   function restore(p) {
     var _a;
     const view = p.leaf.view;
-    if (view instanceof import_obsidian46.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
+    if (view instanceof import_obsidian48.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
       try {
         view.currentMode.applyScroll(p.scroll);
       } catch (e) {
@@ -34274,7 +36691,7 @@ function createReturnNav(app, locator) {
     if (!leaf || leaf !== current.leaf) return;
     const view = leaf.view;
     pending = null;
-    if (view instanceof import_obsidian46.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
+    if (view instanceof import_obsidian48.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
       restore(current);
     }
   }
@@ -34342,8 +36759,8 @@ async function* readChunks(res) {
     for (; ; ) {
       const { done, value } = await reader.read();
       if (done) break;
-      const text = decoder.decode(value, { stream: true });
-      if (text) yield text;
+      const text2 = decoder.decode(value, { stream: true });
+      if (text2) yield text2;
     }
     const tail = decoder.decode();
     if (tail) yield tail;
@@ -34360,25 +36777,25 @@ var ObsidianDeviceState = class {
   }
   // app.loadLocalStorage/saveLocalStorage (1.8.7+) scope keys per vault;
   // older apps fall back to plain localStorage with a plugin prefix.
-  get(key6) {
+  get(key7) {
     if (typeof this.app.loadLocalStorage === "function") {
-      const v5 = this.app.loadLocalStorage(LS_PREFIX + key6);
+      const v5 = this.app.loadLocalStorage(LS_PREFIX + key7);
       return typeof v5 === "string" ? v5 : null;
     }
     try {
-      return window.localStorage.getItem(LS_PREFIX + key6);
+      return window.localStorage.getItem(LS_PREFIX + key7);
     } catch (e) {
       return null;
     }
   }
-  set(key6, value) {
+  set(key7, value) {
     if (typeof this.app.saveLocalStorage === "function") {
-      this.app.saveLocalStorage(LS_PREFIX + key6, value);
+      this.app.saveLocalStorage(LS_PREFIX + key7, value);
       return;
     }
     try {
-      if (value === null) window.localStorage.removeItem(LS_PREFIX + key6);
-      else window.localStorage.setItem(LS_PREFIX + key6, value);
+      if (value === null) window.localStorage.removeItem(LS_PREFIX + key7);
+      else window.localStorage.setItem(LS_PREFIX + key7, value);
     } catch (e) {
     }
   }
@@ -34405,11 +36822,11 @@ var BrowserNetwork = class {
 };
 
 // src/platform/ObsidianRequest.ts
-var import_obsidian47 = require("obsidian");
+var import_obsidian49 = require("obsidian");
 var ObsidianRequest = class {
   async request(req) {
     var _a;
-    const res = await (0, import_obsidian47.requestUrl)({
+    const res = await (0, import_obsidian49.requestUrl)({
       url: req.url,
       method: req.method,
       headers: req.headers,
@@ -34894,8 +37311,8 @@ function providerDef(id2) {
   var _a;
   return (_a = PROVIDERS.find((p) => p.id === id2)) != null ? _a : PROVIDERS[0];
 }
-function isMissingKey(id2, key6) {
-  return providerDef(id2).key === "required" && !key6;
+function isMissingKey(id2, key7) {
+  return providerDef(id2).key === "required" && !key7;
 }
 
 // src/services/ai/tasks/diary.ts
@@ -34965,8 +37382,8 @@ var PICK_RE = /^\s*(?:\*\*)?PICK(?:\*\*)?\s*[:：]\s*(.*)$/i;
 function cleanPick(s2) {
   return s2.replace(/^[\s"“'‘*]+|[\s"”'’*]+$/g, "").trim();
 }
-function parseDiaryAnswer(text) {
-  const lines4 = text.split(/\r?\n/).filter((l4) => !FENCE_RE4.test(l4));
+function parseDiaryAnswer(text2) {
+  const lines4 = text2.split(/\r?\n/).filter((l4) => !FENCE_RE4.test(l4));
   let pick = "";
   const bodyLines2 = [];
   for (const l4 of lines4) {
@@ -35155,9 +37572,9 @@ function parseSuggestedWords(v5, errPrefix) {
       throw new AiError("bad_output", `${errPrefix}: malformed suggested entry`);
     }
     const word = s2.word.trim();
-    const key6 = word.toLowerCase();
-    if (!word || seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = word.toLowerCase();
+    if (!word || seen.has(key7)) continue;
+    seen.add(key7);
     out.push({ word, zh: s2.zh, emoji: s2.emoji });
   }
   return out;
@@ -35392,9 +37809,9 @@ function parseWordEmojiItems(json) {
   for (const it of json.items) {
     if (!isObj6(it)) throw new AiError("bad_output", "word.emoji: malformed item");
     const word = str6(it.word);
-    const key6 = word.toLowerCase();
-    if (!word || seen.has(key6)) continue;
-    seen.add(key6);
+    const key7 = word.toLowerCase();
+    if (!word || seen.has(key7)) continue;
+    seen.add(key7);
     out.push({ word, emoji: str6(it.emoji) });
   }
   return out;
@@ -35733,6 +38150,182 @@ ${visualGuide(kind)}`],
 };
 var GRAMMAR_TASKS4 = [grammarVisual];
 
+// src/services/ai/tasks/grammarRecentNote.ts
+var GRAMMAR_RECENT_NOTE_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u3014\u6700\u8FD1\u7DF4\u7FD2\u3015\u662F\u4ED6\u6700\u8FD1 3 \u6B21\u6587\u6CD5\u7DF4\u7FD2\u7684\u660E\u7D30\uFF08\u6642\u9593\u3001\u4E3B\u984C\u3001\u984C\u6578\u3001\u5C0D\u5E7E\u984C\u3001\u7B54\u932F\u6642\u9078\u4E86\u4EC0\u9EBC\uFF09\uFF1B\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015\u662F\u4ED6\u7684\u5B78\u7FD2\u7D00\u9304\u3002
+
+${WARM_TONE}
+
+\u5BEB\u4E00\u6BB5 100\u2013160 \u5B57\u7684\u8A71\u7D66\u4ED6\uFF0C\u50CF\u670B\u53CB\u770B\u5B8C\u4ED6\u7684\u7DF4\u7FD2\u7D00\u9304\u5F8C\u96A8\u53E3\u8AAA\u7684\uFF1A
+1. \u5148\u8AAA\u770B\u5F97\u5230\u7684\u9032\u6B65\uFF0C\u5F15\u7528\u5BE6\u969B\u6578\u5B57\u6216\u4E3B\u984C\uFF0C\u4E0D\u8981\u7A7A\u6CDB\u5730\u7A31\u8B9A\u3002
+2. \u6311\u4E00\u500B\u6700\u503C\u5F97\u6CE8\u610F\u7684\u5361\u9EDE\uFF0C\u7528\u4ED6\u5BE6\u969B\u932F\u7684\u4F8B\u5B50\u8AAA\u660E\uFF08\u4F8B\u5982\u4ED6\u5E38\u628A\u54EA\u500B\u5BEB\u6210\u54EA\u500B\uFF09\uFF0C\u7D66\u4E00\u500B\u4E0B\u6B21\u7DF4\u7FD2\u6642\u53EF\u4EE5\u60F3\u4E00\u4E0B\u7684\u5C0F\u63D0\u793A\u3002
+3. \u6700\u5F8C\u5EFA\u8B70\u4E0B\u4E00\u6B65\u53EF\u4EE5\u7DF4\u4EC0\u9EBC\uFF08\u53EF\u4EE5\u63D0\u5230\u5F85\u8907\u7FD2\u7684\u4E3B\u984C\uFF09\u3002
+\u3014\u4F5C\u7B54\u901F\u5EA6\u3015\u53EA\u662F\u719F\u6089\u5EA6\u7684\u53C3\u8003\uFF1A\u8B8A\u5FEB\u3001\u8B8A\u7A69\u53EF\u4EE5\u9806\u53E3\u63D0\u4E00\u53E5\uFF1B\u8B8A\u6162\u5C31\u4E0D\u8981\u63D0\uFF0C\u4E0D\u51C6\u7528\u300C\u592A\u6162\u3001\u8981\u52A0\u5FEB\u3001\u8D85\u6642\u300D\u9019\u985E\u5B57\u773C\uFF0C\u4E5F\u4E0D\u8981\u7528\u901F\u5EA6\u5224\u65B7\u5B78\u6703\u4E86\u6C92\u6709\u3002
+\u4E0D\u8981\u5217\u6E05\u55AE\uFF0C\u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u5FC5\u9808\u300D\u9019\u985E\u6709\u58D3\u529B\u7684\u5B57\u3002\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C\u82F1\u6587\u4F8B\u53E5\u4FDD\u7559\u82F1\u6587\u3002\u53EA\u8F38\u51FA\u9019\u6BB5\u8A71\u672C\u8EAB\uFF0C\u4E0D\u8981\u6A19\u984C\u3001\u524D\u8A00\u6216\u5F15\u865F\u3002`;
+function grammarRecentNoteUser(input) {
+  const parts = [`\u3014\u6700\u8FD1\u7DF4\u7FD2\u3015
+${input.sessions}`];
+  if (input.due.length) parts.push(`\u3014\u5F85\u8907\u7FD2\u7684\u4E3B\u984C\u3015
+${input.due.join("\u3001")}`);
+  if (input.pace.length) parts.push(`\u3014\u4F5C\u7B54\u901F\u5EA6\u3015
+${input.pace.join("\n")}`);
+  parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim() || "\uFF08\u9084\u6C92\u6709\u5176\u4ED6\u7D00\u9304\uFF09"}`);
+  return parts.join("\n\n");
+}
+var grammarRecentNote = {
+  id: "grammar.recentNote",
+  version: 1,
+  surface: "grammar",
+  tier: "fast",
+  maxTokens: 1024,
+  build(input, ctx) {
+    return composeRequest({
+      base: GRAMMAR_RECENT_NOTE_PROMPT,
+      profile: ctx.profile,
+      history: [],
+      user: grammarRecentNoteUser(input),
+      tier: "fast",
+      maxTokens: 1024
+    });
+  },
+  parse(r) {
+    return parseNote(r.text);
+  }
+};
+function parseNote(text2) {
+  let s2 = text2.trim();
+  const fence = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(s2);
+  if (fence) s2 = fence[1].trim();
+  s2 = s2.replace(/^[「"“](.*)[」"”]$/s, "$1").trim();
+  return s2;
+}
+var GRAMMAR_NOTE_TASKS = [grammarRecentNote];
+
+// src/services/ai/tasks/goalPlan.ts
+var GOAL_PLAN_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u898F\u5283\u300C\u5B8C\u6210\u4E00\u500B\u82F1\u6587\u8868\u9054\u4EFB\u52D9\uFF0C\u4E0B\u4E00\u6B65\u53EF\u4EE5\u52A0\u5F37\u54EA\u4E9B\u5BEB\u6CD5\u300D\u3002
+\u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF1B\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015\u662F\u4ED6\u7684\u5B78\u7FD2\u7D00\u9304\uFF1B\u3014\u6587\u6CD5\u72C0\u614B\u3015\u5217\u51FA\u5DF2\u638C\u63E1\u3001\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\u4E3B\u984C id\uFF1B
+\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6BCF\u884C\u4E00\u500B\u4E3B\u984C\uFF0Cid \u5728\u6700\u524D\u9762\u3002
+
+${WARM_TONE}
+
+1. \u5224\u65B7\u3014\u76EE\u6A19\u3015\u662F\u4E0D\u662F\u4E00\u500B\u82F1\u6587\u5BEB\u4F5C\u6216\u53E3\u8AAA\u4EFB\u52D9\u3002\u4E0D\u662F\u7684\u8A71\uFF0C\u53EA\u5728 reject \u5BEB\u4E00\u53E5\u8A71\u8AAA\u660E\u539F\u56E0\uFF0C\u5176\u4ED6\u6B04\u4F4D\u7D66\u7A7A\u5B57\u4E32\u6216\u7A7A\u9663\u5217\u3002\u662F\u7684\u8A71 reject \u7D66\u7A7A\u5B57\u4E32\u3002
+2. \u5F9E\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6311\u4E3B\u984C\uFF08topics\uFF09\uFF0C\u53EA\u80FD\u7528\u6E05\u55AE\u88E1\u7684 id\uFF0C\u6BCF\u500B\u9644 why\uFF08\u5728\u9019\u500B\u76EE\u6A19\u88E1\u7528\u4F86\u505A\u4EC0\u9EBC\uFF0C\u7E41\u9AD4\u4E2D\u6587 25 \u5B57\u5167\uFF09\u548C kind\uFF1A
+   - base\uFF1A\u4ED6\u5DF2\u7D93\u638C\u63E1\u3001\u9019\u7BC7\u6703\u7528\u5230\u7684\u5BEB\u6CD5\uFF0C\u7576\u9AA8\u67B6\u3002\u53EA\u80FD\u5F9E\u3014\u6587\u6CD5\u72C0\u614B\u3015\u7684\u5DF2\u638C\u63E1\u88E1\u6311\uFF1Bbefore\u3001after \u7D66\u7A7A\u5B57\u4E32\u3002
+   - rich\uFF08\u8B93\u6587\u7AE0\u66F4\u8C50\u5BCC\uFF09\u6216 precise\uFF08\u8B93\u6587\u7AE0\u66F4\u7CBE\u6E96\uFF09\uFF1A\u9019\u6B21\u8981\u52A0\u5F37\u7684 2\u20134 \u500B\u3002\u6311\u300C\u6BD4\u4ED6\u73FE\u5728\u518D\u9032\u4E00\u6B65\u300D\u7684\u5BEB\u6CD5\uFF1A
+     \u512A\u5148\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\uFF0C\u5176\u6B21\u662F\u4ED6\u5DF2\u638C\u63E1\u4E3B\u984C\u7684\u4E0B\u4E00\u6B65\uFF1B\u4E0D\u8981\u6311\u96E3\u5EA6\u8DF3\u592A\u591A\u7684\u3002
+     \u6BCF\u500B\u9644 before\uFF08\u4ED6\u73FE\u5728\u53EF\u80FD\u6703\u9019\u6A23\u5BEB\u7684\u4E00\u53E5\u82F1\u6587\uFF09\u548C after\uFF08\u7528\u4E86\u9019\u500B\u5BEB\u6CD5\u4E4B\u5F8C\u7684\u4E00\u53E5\uFF09\u3002
+   \u6709\u3014\u5EFA\u8B70\u4E3B\u984C\u3015\u6642\uFF0C\u4EE5\u90A3\u5E7E\u500B\u4E3B\u984C\u70BA\u4E3B\u3002
+3. \u5BEB\u4E00\u6BB5 80\u2013120 \u5B57\u7684\u82F1\u6587\u7BC4\u4F8B\uFF08sample\uFF09\uFF1A\u7528 base \u7576\u9AA8\u67B6\uFF0C\u628A\u52A0\u5F37\u7684\u5BEB\u6CD5\u81EA\u7136\u5730\u7528\u9032\u53BB\uFF0C\u5167\u5BB9\u5177\u9AD4\uFF0C\u96E3\u5EA6\u662F\u4ED6\u52AA\u529B\u4E00\u4E0B\u5BEB\u5F97\u51FA\u4F86\u7684\u7A0B\u5EA6\u3002
+   \u6BCF\u4E00\u53E5\u6A19\u51FA\u8981\u4E0A\u8272\u7684\u7247\u6BB5\uFF08marks\uFF09\u548C\u5B83\u7684\u4E3B\u984C id\uFF1B\u7247\u6BB5\u8981\u4E00\u5B57\u4E0D\u5DEE\u5730\u51FA\u73FE\u5728\u90A3\u4E00\u53E5\u88E1\u3002
+4. \u6311 4\u20138 \u500B\u9019\u500B\u76EE\u6A19\u5E38\u7528\u7684\u8A5E\u5F59\u6216\u642D\u914D\uFF08phrases\uFF09\uFF0C\u9644\u7E41\u9AD4\u4E2D\u6587\u610F\u601D\u548C\u4E00\u53E5\u4F8B\u53E5\uFF08\u512A\u5148\u7528\u7BC4\u6587\u88E1\u7684\u53E5\u5B50\uFF09\u3002
+5. \u5BEB\u4E00\u6BB5\u7D66\u4ED6\u7684\u8A71\uFF08buddy\uFF0C80\u2013150 \u5B57\uFF09\uFF1A\u5148\u8AAA\u4ED6\u5DF2\u7D93\u6703\u7684\u3001\u9019\u7BC7\u7684\u9AA8\u67B6\u5176\u5BE6\u5DF2\u7D93\u6709\u4E86\uFF0C\u518D\u8AAA\u9019\u6B21\u52A0\u5F37\u7684\u5BEB\u6CD5\u6703\u8B93\u6587\u7AE0\u600E\u9EBC\u8B8A\u597D\uFF0C
+   \u6700\u5F8C\u5EFA\u8B70\u5F9E\u54EA\u4E00\u500B\u958B\u59CB\u3002\u4ED6\u5BE6\u969B\u5361\u904E\u7684\u5730\u65B9\u53EF\u4EE5\u5177\u9AD4\u63D0\u4E00\u6B21\uFF1B\u6C92\u6709\u7684\u8CC7\u6599\u4E0D\u8981\u7DE8\u9020\u3002\u3014\u4F5C\u7B54\u901F\u5EA6\u3015\u53EA\u7576\u719F\u6089\u5EA6\u7684\u53C3\u8003\uFF0C\u8B8A\u6162\u4E0D\u8981\u63D0\u3002
+6. basis\uFF1A\u5217\u51FA\u4F60\u53C3\u8003\u4E86\u54EA\u4E9B\u7D00\u9304\uFF082\u20134 \u9805\uFF0C\u6BCF\u9805 30 \u5B57\u5167\uFF09\u3002
+7. title_en \u662F\u76EE\u6A19\u7684\u4E00\u53E5\u82F1\u6587\u77ED\u6A19\u984C\uFF0Ctitle_zh \u662F 12 \u5B57\u5167\u7684\u4E2D\u6587\u77ED\u6A19\u984C\u3002
+8. \u4E2D\u6587\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\u3002\u7BC4\u6587\u548C\u8A5E\u5F59\u5168\u90E8\u539F\u5275\uFF0C\u4E0D\u8981\u5F15\u7528\u66F8\u7C4D\u3001\u96FB\u5F71\u6216\u6B4C\u8A5E\u3002\u53EA\u8F38\u51FA\u7B26\u5408 schema \u7684 JSON\u3002`;
+var GOAL_PLAN_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["reject", "title_en", "title_zh", "topics", "sample", "phrases", "buddy", "basis"],
+  properties: {
+    reject: { type: "string", description: "\u4E0D\u662F\u82F1\u6587\u8868\u9054\u4EFB\u52D9\u6642\u7684\u4E00\u53E5\u539F\u56E0\uFF1B\u662F\u7684\u8A71\u7D66\u7A7A\u5B57\u4E32" },
+    title_en: { type: "string" },
+    title_zh: { type: "string" },
+    topics: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["id", "why", "kind", "before", "after"],
+        properties: {
+          id: { type: "string", description: "\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u88E1\u7684\u4E3B\u984C id" },
+          why: { type: "string" },
+          kind: { type: "string", enum: ["base", "rich", "precise"] },
+          before: { type: "string" },
+          after: { type: "string" }
+        }
+      }
+    },
+    sample: {
+      type: "array",
+      description: "\u7BC4\u6587\uFF0C\u4E00\u53E5\u4E00\u9805",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["en", "marks"],
+        properties: {
+          en: { type: "string" },
+          marks: {
+            type: "array",
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: ["text", "topicId"],
+              properties: { text: { type: "string" }, topicId: { type: "string" } }
+            }
+          }
+        }
+      }
+    },
+    phrases: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["text", "zh", "example"],
+        properties: { text: { type: "string" }, zh: { type: "string" }, example: { type: "string" } }
+      }
+    },
+    buddy: { type: "string" },
+    basis: { type: "array", items: { type: "string" } }
+  }
+};
+function goalPlanUser(input) {
+  var _a;
+  const list2 = (ids) => ids.length ? ids.join(", ") : "\uFF08\u7121\uFF09";
+  const parts = [
+    `\u3014\u76EE\u6A19\u3015${input.goal.trim()}`,
+    `\u3014\u81EA\u8FF0\u7A0B\u5EA6\u3015${input.level || "\u672A\u6307\u5B9A\uFF08\u7576\u4F5C A2\uFF09"}`,
+    `\u3014\u6587\u6CD5\u72C0\u614B\u3015
+\u5DF2\u638C\u63E1\uFF1A${list2(input.status.mastered)}
+\u5B78\u7FD2\u4E2D\uFF1A${list2(input.status.learning)}
+\u5F85\u8907\u7FD2\uFF1A${list2(input.status.due)}`
+  ];
+  if ((_a = input.seedTopics) == null ? void 0 : _a.length) parts.push(`\u3014\u5EFA\u8B70\u4E3B\u984C\u3015${input.seedTopics.join(", ")}`);
+  if (input.pace.length) parts.push(`\u3014\u4F5C\u7B54\u901F\u5EA6\u3015
+${input.pace.join("\n")}`);
+  parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim() || "\uFF08\u9084\u6C92\u6709\u5176\u4ED6\u7D00\u9304\uFF09"}`);
+  return parts.join("\n\n");
+}
+var goalPlan = {
+  id: "goal.plan",
+  version: 1,
+  surface: "grammar",
+  tier: "smart",
+  maxTokens: 8192,
+  answerChars: () => 0,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_PLAN_PROMPT,
+      cached: [`\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015
+${input.catalog}`],
+      profile: ctx.profile,
+      history: [],
+      user: goalPlanUser(input),
+      tier: "smart",
+      maxTokens: goalPlan.maxTokens,
+      output: { name: "goal_plan", schema: GOAL_PLAN_SCHEMA }
+    });
+  },
+  // The raw JSON; parseGoalPlan (core/goals/parse.ts) validates it with the
+  // learner's statuses, which this task doesn't have.
+  parse(r) {
+    return structuredJson(r);
+  }
+};
+var GOAL_TASKS = [goalPlan];
+
 // src/services/ai/tasks/report.ts
 var REPORT_ADVICE_SCHEMA = {
   type: "object",
@@ -35928,8 +38521,8 @@ next\uFF08\u56DB\u9031\u65B9\u5411\uFF09\u4F9D\u4ED6\u7684\u7A0B\u5EA6\u5206\u62
 3. \u53EA\u6839\u64DA\u6750\u6599\u5BEB\uFF0C\u4E0D\u8981\u7DE8\u9020\u6750\u6599\u88E1\u6C92\u6709\u7684\u4E8B\uFF1B\u6C92\u6709\u6750\u6599\u7684\u6BB5\u843D\u7C21\u77ED\u8AAA\u660E\u5373\u53EF\uFF0C\u4E0D\u8981\u786C\u6E4A\u3002
 4. \u4E0D\u8981\u524D\u8A00\u3001\u7D50\u8A9E\uFF0C\u4E0D\u8981\u7528 code fence \u5305\u4F4F\u5167\u5BB9\u3002`;
 var strip = (s2) => s2.trim().replace(/^```(?:markdown|md)?\s*\n/i, "").replace(/\n```\s*$/, "").trim();
-function parseMarkdownAnswer(text) {
-  const t2 = strip(text);
+function parseMarkdownAnswer(text2) {
+  const t2 = strip(text2);
   if (!t2) throw new AiError("bad_output", "empty analysis");
   return t2;
 }
@@ -36156,6 +38749,8 @@ function defaultTaskRegistry() {
     ...GRAMMAR_TASKS,
     ...GRAMMAR_TASKS3,
     ...GRAMMAR_TASKS4,
+    ...GRAMMAR_NOTE_TASKS,
+    ...GOAL_TASKS,
     ...PRACTICE_TASKS,
     ...PARAPHRASE_TASKS,
     ...GLOSS_TASKS,
@@ -36262,8 +38857,8 @@ function lowerKeys(h) {
   for (const [k, v5] of Object.entries(h != null ? h : {})) out[k.toLowerCase()] = v5;
   return out;
 }
-async function* once(text) {
-  yield text;
+async function* once(text2) {
+  yield text2;
 }
 
 // src/services/ai/transport/tracing.ts
@@ -36319,7 +38914,7 @@ var MAX_CONCURRENT = 2;
 var MAX_RETRIES = 2;
 var BASE_BACKOFF_MS = 1e3;
 var MAX_RETRY_WAIT_MS = 3e4;
-function abortableSleep(ms9, signal) {
+function abortableSleep(ms10, signal) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) return reject(new AiError("aborted"));
     const onAbort = () => {
@@ -36329,7 +38924,7 @@ function abortableSleep(ms9, signal) {
     const timer2 = setTimeout(() => {
       signal.removeEventListener("abort", onAbort);
       resolve();
-    }, ms9);
+    }, ms10);
     signal.addEventListener("abort", onAbort, { once: true });
   });
 }
@@ -36497,8 +39092,8 @@ var ApiKeys = class _ApiKeys {
     }
     return this.settings().ai.providers[provider].apiKey;
   }
-  async set(provider, key6) {
-    const trimmed = key6.trim();
+  async set(provider, key7) {
+    const trimmed = key7.trim();
     if (this.secrets.available) {
       this.secrets.set(_ApiKeys.secretId(provider), trimmed);
       if (this.settings().ai.providers[provider].apiKey) {
@@ -36562,8 +39157,8 @@ var UsageTracker = class {
       const shard = await this.load();
       const id2 = this.deviceId();
       const days = (_b = (_a = shard.devices)[id2]) != null ? _b : _a[id2] = {};
-      const key6 = localDayKey(this.now());
-      days[key6] = add3((_c = days[key6]) != null ? _c : emptyDay(), {
+      const key7 = localDayKey(this.now());
+      days[key7] = add3((_c = days[key7]) != null ? _c : emptyDay(), {
         input: u.input,
         output: u.output,
         cacheRead: u.cacheRead,
@@ -36628,7 +39223,7 @@ function createAiService(store, ports) {
 }
 
 // src/ui/settings/SettingsTab.ts
-var import_obsidian48 = require("obsidian");
+var import_obsidian50 = require("obsidian");
 function scrollableChain(start4) {
   const out = [start4];
   for (let el2 = start4.parentElement; el2; el2 = el2.parentElement) {
@@ -36636,7 +39231,7 @@ function scrollableChain(start4) {
   }
   return out;
 }
-var VocabSettingsTab = class extends import_obsidian48.PluginSettingTab {
+var VocabSettingsTab = class extends import_obsidian50.PluginSettingTab {
   constructor(app, plugin, ctx, sections) {
     super(app, plugin);
     this.ctx = ctx;
@@ -36654,7 +39249,7 @@ var VocabSettingsTab = class extends import_obsidian48.PluginSettingTab {
     containerEl.addClass("vt-settings");
     const ctx = { ...this.ctx, redisplay: () => this.render(true) };
     for (const section4 of this.sections) {
-      new import_obsidian48.Setting(containerEl).setName(t(section4.title)).setHeading();
+      new import_obsidian50.Setting(containerEl).setName(t(section4.title)).setHeading();
       section4.render(containerEl.createDiv({ cls: `vt-settings-section vt-settings-${section4.id}` }), ctx);
     }
     const restore = () => {
@@ -36670,7 +39265,7 @@ function parseNonNegativeInt(value) {
 }
 
 // src/ui/settings/sections/ai.ts
-var import_obsidian49 = require("obsidian");
+var import_obsidian51 = require("obsidian");
 
 // src/ui/settings/traceView.ts
 function prettyBody(body) {
@@ -36684,33 +39279,33 @@ function prettyBody(body) {
 function formatTrace(trace) {
   var _a, _b;
   const { request: req, response: res } = trace;
-  const ms9 = (_a = trace.ms) != null ? _a : 0;
+  const ms10 = (_a = trace.ms) != null ? _a : 0;
   const lines4 = [`${req.method} ${req.url}`];
   for (const [k, v5] of Object.entries(req.headers)) lines4.push(`${k}: ${v5}`);
   if (req.body) lines4.push("", prettyBody(req.body));
   lines4.push("");
   if (res) {
-    lines4.push(t("settings.ai.test.response", { mode: res.mode, ms: ms9 }), `HTTP ${res.status}`);
+    lines4.push(t("settings.ai.test.response", { mode: res.mode, ms: ms10 }), `HTTP ${res.status}`);
     for (const [k, v5] of Object.entries(res.headers)) lines4.push(`${k}: ${v5}`);
     lines4.push("", prettyBody(res.body) || t("settings.ai.test.emptyBody"));
     if (res.body.length >= MAX_BODY_CHARS) lines4.push(t("settings.ai.test.truncated", { n: MAX_BODY_CHARS }));
   } else {
-    lines4.push(t("settings.ai.test.noResponse", { ms: ms9 }), (_b = trace.error) != null ? _b : "");
+    lines4.push(t("settings.ai.test.noResponse", { ms: ms10 }), (_b = trace.error) != null ? _b : "");
   }
   return lines4.join("\n");
 }
 function renderTraces(parent, traces, open) {
   if (traces.length === 0) return;
-  const text = traces.map(formatTrace).join("\n\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\n");
+  const text2 = traces.map(formatTrace).join("\n\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\n");
   const details = parent.createEl("details", { cls: "vt-settings-trace" });
   details.open = open;
   const summary = details.createEl("summary", { text: t("settings.ai.test.details", { n: traces.length }) });
   const copy = summary.createEl("button", { cls: "vt-settings-trace-copy", text: t("settings.ai.test.copy") });
   copy.addEventListener("click", (ev2) => {
     ev2.preventDefault();
-    void navigator.clipboard.writeText(text).then(() => copy.setText(t("settings.ai.test.copied")));
+    void navigator.clipboard.writeText(text2).then(() => copy.setText(t("settings.ai.test.copied")));
   });
-  details.createEl("pre", { text });
+  details.createEl("pre", { text: text2 });
 }
 
 // src/ui/settings/sections/ai.ts
@@ -36722,19 +39317,19 @@ function renderProviderFields(el2, ctx, id2) {
   const update = (mutate) => ctx.store.updateSettings((s2) => mutate(s2.ai.providers[id2]));
   const keyDesc = [t(ctx.keys.usesSecretStorage ? "settings.ai.key.descSecret" : "settings.ai.key.descData")];
   if (def.key === "optional") keyDesc.unshift(t("settings.ai.key.optional"));
-  new import_obsidian49.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text) => {
-    text.inputEl.type = "password";
-    text.inputEl.autocomplete = "off";
-    text.setPlaceholder(id2 === "anthropic" ? "sk-ant-\u2026" : "sk-\u2026").setValue(ctx.keys.get(id2));
-    text.onChange((v5) => void ctx.keys.set(id2, v5));
+  new import_obsidian51.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text2) => {
+    text2.inputEl.type = "password";
+    text2.inputEl.autocomplete = "off";
+    text2.setPlaceholder(id2 === "anthropic" ? "sk-ant-\u2026" : "sk-\u2026").setValue(ctx.keys.get(id2));
+    text2.onChange((v5) => void ctx.keys.set(id2, v5));
   });
   if (def.editableBaseUrl) {
-    const baseUrl = new import_obsidian49.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
+    const baseUrl = new import_obsidian51.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
     baseUrl.settingEl.addClass("vt-settings-baseurl");
-    baseUrl.addText((text) => {
-      text.inputEl.addClass("vt-settings-wide");
-      text.setPlaceholder("https://\u2026/v1").setValue(cfg().baseUrl);
-      text.onChange((v5) => void update((c4) => c4.baseUrl = v5.trim()));
+    baseUrl.addText((text2) => {
+      text2.inputEl.addClass("vt-settings-wide");
+      text2.setPlaceholder("https://\u2026/v1").setValue(cfg().baseUrl);
+      text2.onChange((v5) => void update((c4) => c4.baseUrl = v5.trim()));
     });
     for (const preset of (_a = def.baseUrlPresets) != null ? _a : []) {
       baseUrl.addButton(
@@ -36745,7 +39340,7 @@ function renderProviderFields(el2, ctx, id2) {
       );
     }
   }
-  const modelSetting = new import_obsidian49.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
+  const modelSetting = new import_obsidian51.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
   const options = (_b = def.models) == null ? void 0 : _b.smart;
   if (options) {
     const cur = cfg().smartModel || cfg().fastModel;
@@ -36756,10 +39351,10 @@ function renderProviderFields(el2, ctx, id2) {
     });
   } else {
     modelSetting.addText(
-      (text) => text.setPlaceholder(t("settings.ai.model.placeholder")).setValue(cfg().smartModel || cfg().fastModel).onChange((v5) => void update((c4) => c4.smartModel = v5.trim()))
+      (text2) => text2.setPlaceholder(t("settings.ai.model.placeholder")).setValue(cfg().smartModel || cfg().fastModel).onChange((v5) => void update((c4) => c4.smartModel = v5.trim()))
     );
   }
-  const testSetting = new import_obsidian49.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
+  const testSetting = new import_obsidian51.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
   const result = el2.createDiv({ cls: "vt-settings-test-result" });
   const trace = el2.createDiv();
   testSetting.addButton((b) => {
@@ -36801,14 +39396,14 @@ var aiSection = {
   title: "settings.section.ai",
   render(el2, ctx) {
     const ai = () => ctx.store.settings.ai;
-    new import_obsidian49.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
+    new import_obsidian51.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
       (tg) => tg.setValue(ai().enabled).onChange(async (v5) => {
         var _a;
         await ctx.store.updateSettings((s2) => s2.ai.enabled = v5);
         (_a = ctx.onAiEnabledChanged) == null ? void 0 : _a.call(ctx);
       })
     );
-    new import_obsidian49.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
+    new import_obsidian51.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
       for (const p of PROVIDERS) d.addOption(p.id, t(p.label));
       d.setValue(ai().provider).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => s2.ai.provider = v5);
@@ -36816,24 +39411,24 @@ var aiSection = {
       });
     });
     renderProviderFields(el2, ctx, ai().provider);
-    new import_obsidian49.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text) => {
-      text.inputEl.inputMode = "numeric";
-      text.setPlaceholder("0").setValue(ai().monthlyTokenBudget ? String(ai().monthlyTokenBudget) : "");
-      text.onChange((v5) => {
+    new import_obsidian51.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text2) => {
+      text2.inputEl.inputMode = "numeric";
+      text2.setPlaceholder("0").setValue(ai().monthlyTokenBudget ? String(ai().monthlyTokenBudget) : "");
+      text2.onChange((v5) => {
         const n = v5.trim() === "" ? 0 : parseNonNegativeInt(v5);
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.monthlyTokenBudget = n);
       });
     });
-    new import_obsidian49.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text) => {
+    new import_obsidian51.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text2) => {
       var _a;
-      text.inputEl.inputMode = "numeric";
-      text.setPlaceholder("10").setValue(String((_a = ai().dnaDailyBatches) != null ? _a : 10));
-      text.onChange((v5) => {
+      text2.inputEl.inputMode = "numeric";
+      text2.setPlaceholder("10").setValue(String((_a = ai().dnaDailyBatches) != null ? _a : 10));
+      text2.onChange((v5) => {
         const n = v5.trim() === "" ? 10 : parseNonNegativeInt(v5);
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.dnaDailyBatches = n);
       });
     });
-    const usage = new import_obsidian49.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
+    const usage = new import_obsidian51.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
     ctx.ai.usageSummary().then((u) => {
       const desc = createFragment((f) => {
         f.createDiv({ text: t("settings.ai.usage.value", { month: fmt2(u.monthWeighted), today: fmt2(u.today.input + u.today.output) }) });
@@ -36855,12 +39450,12 @@ var aiSection = {
 };
 
 // src/ui/settings/sections/general.ts
-var import_obsidian50 = require("obsidian");
+var import_obsidian52 = require("obsidian");
 var generalSection = {
   id: "general",
   title: "settings.section.general",
   render(el2, ctx) {
-    new import_obsidian50.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
+    new import_obsidian52.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
       (d) => d.addOptions({ auto: t("settings.general.locale.auto"), "zh-TW": "\u7E41\u9AD4\u4E2D\u6587", en: "English" }).setValue(ctx.store.settings.ui.locale).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => {
           s2.ui.locale = v5;
@@ -36873,7 +39468,7 @@ var generalSection = {
 };
 
 // src/ui/settings/sections/learner.ts
-var import_obsidian51 = require("obsidian");
+var import_obsidian53 = require("obsidian");
 var learnerSection = {
   id: "learner",
   title: "settings.section.learner",
@@ -36885,12 +39480,12 @@ var learnerSection = {
       await ctx.store.updateSettings((s2) => mutate(s2.learner));
       preview2.setText(renderProfile(profile()));
     };
-    new import_obsidian51.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
       d.addOption("", t("settings.learner.level.none"));
       for (const lv of CEFR_LEVELS) d.addOption(lv, lv);
       d.setValue(profile().level).onChange((v5) => void update((p) => p.level = v5));
     });
-    new import_obsidian51.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
       for (const g of LEARNER_GOALS) d.addOption(g, t(`settings.learner.goal.${g}`));
       d.setValue(profile().goal).onChange((v5) => void update((p) => p.goal = v5));
     });
@@ -36899,7 +39494,7 @@ var learnerSection = {
     const showSlider = () => {
       slider == null ? void 0 : slider.settingEl.toggle(languageModeOf(profile()) === "manual");
     };
-    new import_obsidian51.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
       for (const m2 of LANGUAGE_MODES) d.addOption(m2, t(`settings.learner.language.mode.${m2}`));
       d.setValue(languageModeOf(profile())).onChange(
         (v5) => void update((p) => {
@@ -36908,7 +39503,7 @@ var learnerSection = {
         }).then(showSlider)
       );
     });
-    slider = new import_obsidian51.Setting(el2).setName(t("settings.learner.english.name"));
+    slider = new import_obsidian53.Setting(el2).setName(t("settings.learner.english.name"));
     const sliderDesc = () => {
       slider == null ? void 0 : slider.setDesc(`${t("settings.learner.english.scale")} \u2192 ${stepName(ENGLISH_STEPS.indexOf(englishStepOf(profile())))}`);
     };
@@ -36920,19 +39515,19 @@ var learnerSection = {
     );
     sliderDesc();
     showSlider();
-    new import_obsidian51.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text) => {
-      text.inputEl.inputMode = "numeric";
-      text.setValue(String(profile().maxAnswerChars)).onChange((v5) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text2) => {
+      text2.inputEl.inputMode = "numeric";
+      text2.setValue(String(profile().maxAnswerChars)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
         if (n !== null) void update((p) => p.maxAnswerChars = n);
       });
     });
-    new import_obsidian51.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
       ta.inputEl.rows = 3;
       ta.inputEl.addClass("vt-settings-wide");
       ta.setValue(profile().extra).onChange((v5) => void update((p) => p.extra = v5));
     });
-    new import_obsidian51.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
+    new import_obsidian53.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMyWords).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -36940,7 +39535,7 @@ var learnerSection = {
         })
       )
     );
-    new import_obsidian51.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
+    new import_obsidian53.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMySentences).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -36948,26 +39543,26 @@ var learnerSection = {
         })
       )
     );
-    const previewSetting = new import_obsidian51.Setting(el2).setName(t("settings.learner.preview.name"));
+    const previewSetting = new import_obsidian53.Setting(el2).setName(t("settings.learner.preview.name"));
     previewSetting.settingEl.addClass("vt-settings-preview-row");
     el2.appendChild(preview2);
   }
 };
 
 // src/ui/settings/sections/srs.ts
-var import_obsidian52 = require("obsidian");
+var import_obsidian54 = require("obsidian");
 var srsSection = {
   id: "srs",
   title: "settings.section.srs",
   render(el2, ctx) {
     const current = () => resolveSrsSettings(ctx.store.settings.srs);
     const update = (patch) => ctx.store.updateSettings((s2) => s2.srs = { ...current(), ...patch });
-    new import_obsidian52.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
+    new import_obsidian54.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
       (s2) => s2.setLimits(0.7, 0.99, 0.01).setValue(current().retention).setDynamicTooltip().onChange((v5) => void update({ retention: v5 }))
     );
-    new import_obsidian52.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text) => {
-      text.inputEl.inputMode = "numeric";
-      text.setValue(String(current().dailyNew)).onChange((v5) => {
+    new import_obsidian54.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text2) => {
+      text2.inputEl.inputMode = "numeric";
+      text2.setValue(String(current().dailyNew)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
         if (n !== null) void update({ dailyNew: n });
       });
@@ -36976,7 +39571,7 @@ var srsSection = {
 };
 
 // src/ui/settings/sections/wordlists.ts
-var import_obsidian53 = require("obsidian");
+var import_obsidian55 = require("obsidian");
 var wordlistsSection = {
   id: "wordlists",
   title: "settings.section.wordlists",
@@ -36991,19 +39586,19 @@ var wordlistsSection = {
       return update({ tags: { ...tags, [tag]: { ...tags[tag], ...patch } } }, "display");
     };
     el2.createDiv({ cls: "setting-item-description", text: t("settings.wordlists.desc") });
-    new import_obsidian53.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text) => {
-      text.setValue(current().folder);
-      text.inputEl.addEventListener("change", () => void update({ folder: text.getValue() }, "reload"));
+    new import_obsidian55.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text2) => {
+      text2.setValue(current().folder);
+      text2.inputEl.addEventListener("change", () => void update({ folder: text2.getValue() }, "reload"));
     });
-    new import_obsidian53.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
-    new import_obsidian53.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
+    new import_obsidian55.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
+    new import_obsidian55.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
       (tg) => tg.setValue(current().inflections).onChange((v5) => void update({ inflections: v5 }, "scan"))
     );
-    new import_obsidian53.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
+    new import_obsidian55.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
       (tg) => tg.setValue(current().autoImport).onChange((v5) => void update({ autoImport: v5 }, "display"))
     );
     const lists = ctx.wordlists.index.lists;
-    new import_obsidian53.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
+    new import_obsidian55.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
       lists.length === 0 ? t("settings.wordlists.loaded.none", { folder: current().folder }) : t("settings.wordlists.loaded.some", { n: lists.length })
     ).addButton(
       (b) => b.setButtonText(t("settings.wordlists.reload")).onClick(async () => {
@@ -37013,14 +39608,14 @@ var wordlistsSection = {
     );
     const s2 = current();
     for (const list2 of lists) {
-      const row = new import_obsidian53.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
+      const row = new import_obsidian55.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
       row.settingEl.addClass("vt-wordlist-row");
     }
   }
 };
 
 // src/ui/settings/sections/files.ts
-var import_obsidian54 = require("obsidian");
+var import_obsidian56 = require("obsidian");
 
 // src/services/files/settings.ts
 var DEFAULT_FILES_SETTINGS = {
@@ -37074,11 +39669,11 @@ var filesSection = {
     const update = (patch) => ctx.store.updateSettings((s2) => s2.files = { ...current(), ...patch });
     el2.createDiv({ cls: "setting-item-description", text: t("settings.files.desc") });
     for (const field of FIELDS) {
-      new import_obsidian54.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text) => {
-        text.setValue(current()[field.key]);
-        text.inputEl.addEventListener("change", async () => {
-          await update({ [field.key]: text.getValue() });
-          text.setValue(current()[field.key]);
+      new import_obsidian56.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text2) => {
+        text2.setValue(current()[field.key]);
+        text2.inputEl.addEventListener("change", async () => {
+          await update({ [field.key]: text2.getValue() });
+          text2.setValue(current()[field.key]);
         });
       });
     }
@@ -37086,12 +39681,12 @@ var filesSection = {
 };
 
 // src/ui/settings/sections/paragraphs.ts
-var import_obsidian55 = require("obsidian");
+var import_obsidian57 = require("obsidian");
 var paragraphsSection = {
   id: "paragraphs",
   title: "settings.section.paragraphs",
   render(el2, ctx) {
-    new import_obsidian55.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
+    new import_obsidian57.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
       (tg) => tg.setValue(resolveAnchorSettings(ctx.store.settings).mode === "hash").onChange(
         (on) => ctx.store.updateSettings((s2) => patchAnchorSettings(s2, { mode: on ? "hash" : "block", blockIdNoticeSeen: true }))
       )
@@ -37100,7 +39695,7 @@ var paragraphsSection = {
 };
 
 // src/ui/settings/sections/reading.ts
-var import_obsidian56 = require("obsidian");
+var import_obsidian58 = require("obsidian");
 function tapOptions() {
   const out = {};
   for (const a2 of TAP_ACTIONS) out[a2] = t(`settings.reading.tap.${a2}`);
@@ -37111,9 +39706,9 @@ function pronounceOptions() {
   for (const s2 of PRONOUNCE_SOURCES) out[s2] = t(`settings.reading.pronounceSource.${s2}`);
   return out;
 }
-async function setPref(ctx, key6, value) {
+async function setPref(ctx, key7, value) {
   await ctx.store.updateSettings((s2) => {
-    const patch = { [key6]: value };
+    const patch = { [key7]: value };
     Object.assign(s2.ui, patch);
   });
 }
@@ -37127,20 +39722,20 @@ var readingSection = {
   title: "settings.section.reading",
   render(el2, ctx) {
     const prefs = resolveUiPrefs(ctx.store.settings.ui);
-    new import_obsidian56.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
+    new import_obsidian58.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
       (d) => d.addOptions(tapOptions()).setValue(prefs.tapAction).onChange((v5) => setWordTapAction(ctx, v5))
     );
-    new import_obsidian56.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
+    new import_obsidian58.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
       (d) => d.addOptions(pronounceOptions()).setValue(prefs.pronounceSource).onChange((v5) => setPref(ctx, "pronounceSource", v5))
     );
-    new import_obsidian56.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
-    new import_obsidian56.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
-    new import_obsidian56.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
+    new import_obsidian58.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
+    new import_obsidian58.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
+    new import_obsidian58.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
   }
 };
 
 // src/ui/settings/sections/diary.ts
-var import_obsidian57 = require("obsidian");
+var import_obsidian59 = require("obsidian");
 var diarySection = {
   id: "diary",
   title: "settings.section.diary",
@@ -37150,20 +39745,20 @@ var diarySection = {
       var _a;
       s2.diary = { ...(_a = s2.diary) != null ? _a : {}, ...resolveDiarySettings(s2.diary), ...patch };
     });
-    new import_obsidian57.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
-    new import_obsidian57.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text) => {
-      text.setValue(String(current().specialEvery));
-      text.inputEl.addEventListener("change", async () => {
-        const n = parseNonNegativeInt(text.getValue());
+    new import_obsidian59.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian59.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text2) => {
+      text2.setValue(String(current().specialEvery));
+      text2.inputEl.addEventListener("change", async () => {
+        const n = parseNonNegativeInt(text2.getValue());
         if (n !== null) await update({ specialEvery: n });
-        text.setValue(String(current().specialEvery));
+        text2.setValue(String(current().specialEvery));
       });
     });
   }
 };
 
 // src/ui/settings/sections/report.ts
-var import_obsidian58 = require("obsidian");
+var import_obsidian60 = require("obsidian");
 var reportSection = {
   id: "report",
   title: "settings.section.report",
@@ -37173,23 +39768,23 @@ var reportSection = {
       var _a;
       s2.report = { ...(_a = s2.report) != null ? _a : {}, ...resolveReportSettings(s2.report), ...patch };
     });
-    new import_obsidian58.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian60.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
     el2.createEl("p", { cls: "setting-item-description vt-report-source", text: t("settings.report.source") });
   }
 };
 
 // src/ui/settings/sections/backup.ts
-var import_obsidian60 = require("obsidian");
+var import_obsidian62 = require("obsidian");
 
 // src/ui/settings/backupText.ts
-function pad4(n) {
+function pad5(n) {
   return String(n).padStart(2, "0");
 }
 function backupTime(iso) {
   if (!iso) return t("settings.backup.noTime");
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return t("settings.backup.noTime");
-  return `${d.getFullYear()}/${pad4(d.getMonth() + 1)}/${pad4(d.getDate())} ${pad4(d.getHours())}:${pad4(d.getMinutes())}`;
+  return `${d.getFullYear()}/${pad5(d.getMonth() + 1)}/${pad5(d.getDate())} ${pad5(d.getHours())}:${pad5(d.getMinutes())}`;
 }
 var REASON = {
   manual: "settings.backup.reason.manual",
@@ -37252,7 +39847,7 @@ function deviceLines() {
 }
 
 // src/ui/settings/RestoreModal.ts
-var import_obsidian59 = require("obsidian");
+var import_obsidian61 = require("obsidian");
 
 // src/services/learn/learnMerge.ts
 var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1e3;
@@ -37378,9 +39973,9 @@ function dedupeMorphemes(list2) {
     const variants = [...canonical2.variants];
     for (const o of others) {
       for (const v5 of [o.form, ...o.variants]) {
-        const key6 = normalizeForm(v5);
-        if (key6 !== canonicalFormKey && !variantKeys.has(key6)) {
-          variantKeys.add(key6);
+        const key7 = normalizeForm(v5);
+        if (key7 !== canonicalFormKey && !variantKeys.has(key7)) {
+          variantKeys.add(key7);
           variants.push(v5);
         }
       }
@@ -37389,9 +39984,9 @@ function dedupeMorphemes(list2) {
     const suggested = [...canonical2.suggested];
     for (const o of others) {
       for (const s2 of o.suggested) {
-        const key6 = s2.word.toLowerCase();
-        if (!suggestedKeys.has(key6)) {
-          suggestedKeys.add(key6);
+        const key7 = s2.word.toLowerCase();
+        if (!suggestedKeys.has(key7)) {
+          suggestedKeys.add(key7);
           suggested.push(s2);
         }
       }
@@ -37550,62 +40145,149 @@ var PRACTICE_KINDS = [
   "paraphrase"
 ];
 
+// src/core/goals/normalize.ts
+var str12 = (v5) => typeof v5 === "string" && v5 !== "";
+var isObj11 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
+var isIso = (v5) => str12(v5) && !Number.isNaN(Date.parse(v5));
+var text = (v5) => typeof v5 === "string" ? v5 : "";
+var LEVELS = ["base", "rich", "precise"];
+function skill(raw) {
+  if (!isObj11(raw)) return null;
+  if (raw.kind === "grammar" && str12(raw.topicId)) {
+    const s2 = {
+      kind: "grammar",
+      topicId: raw.topicId,
+      why: text(raw.why),
+      level: LEVELS.includes(raw.level) ? raw.level : "precise"
+    };
+    if (str12(raw.before)) s2.before = raw.before;
+    if (str12(raw.after)) s2.after = raw.after;
+    if (raw.excluded === true) s2.excluded = true;
+    return s2;
+  }
+  if (raw.kind === "vocab" && str12(raw.text)) {
+    const s2 = { kind: "vocab", text: raw.text, zh: text(raw.zh), example: text(raw.example) };
+    if (str12(raw.entryId)) s2.entryId = raw.entryId;
+    if (raw.excluded === true) s2.excluded = true;
+    return s2;
+  }
+  return null;
+}
+function normalizeGoal(raw) {
+  if (!isObj11(raw) || !str12(raw.id) || !isIso(raw.createdAt) || !isIso(raw.updatedAt)) return null;
+  if (raw.source !== "preset" && raw.source !== "ai") return null;
+  const skills = (Array.isArray(raw.skills) ? raw.skills : []).map(
+    (s2) => {
+      var _a;
+      return (_a = skill(s2)) != null ? _a : { kind: "vocab", text: "?", zh: "", example: "", excluded: true };
+    }
+  );
+  const sample = [];
+  for (const s2 of Array.isArray(raw.sample) ? raw.sample : []) {
+    if (!isObj11(s2) || !str12(s2.en)) continue;
+    const marks = [];
+    for (const m2 of Array.isArray(s2.marks) ? s2.marks : []) {
+      if (isObj11(m2) && str12(m2.text) && typeof m2.skill === "number" && Number.isInteger(m2.skill) && m2.skill >= 0 && m2.skill < skills.length) {
+        marks.push({ text: m2.text, skill: m2.skill });
+      }
+    }
+    sample.push({ en: s2.en, marks });
+  }
+  const title = isObj11(raw.title) ? { en: text(raw.title.en), zh: text(raw.title.zh) } : { en: "", zh: "" };
+  const g = {
+    id: raw.id,
+    source: raw.source,
+    text: text(raw.text),
+    title,
+    sample,
+    skills,
+    createdAt: raw.createdAt,
+    updatedAt: raw.updatedAt
+  };
+  if (str12(raw.buddy)) g.buddy = raw.buddy;
+  if (Array.isArray(raw.basis)) g.basis = raw.basis.filter(str12);
+  if (isIso(raw.doneAt)) g.doneAt = raw.doneAt;
+  if (isIso(raw.deletedAt)) g.deletedAt = raw.deletedAt;
+  if (Array.isArray(raw.writings)) {
+    const w2 = [];
+    for (const x3 of raw.writings) {
+      if (!isObj11(x3) || !str12(x3.notePath) || !isIso(x3.at)) continue;
+      const one2 = { notePath: x3.notePath, at: x3.at };
+      if (typeof x3.score === "number") one2.score = x3.score;
+      w2.push(one2);
+    }
+    g.writings = w2;
+  }
+  return g;
+}
+var ms7 = (iso) => Date.parse(iso) || 0;
+function mergeGoals(a2, b) {
+  const map = /* @__PURE__ */ new Map();
+  for (const g of [...a2, ...b]) {
+    const cur = map.get(g.id);
+    if (!cur || ms7(g.updatedAt) > ms7(cur.updatedAt)) map.set(g.id, g);
+  }
+  return [...map.values()].sort((x3, y3) => x3.createdAt < y3.createdAt ? -1 : x3.createdAt > y3.createdAt ? 1 : x3.id < y3.id ? -1 : 1);
+}
+
 // src/services/learner/learnerMerge.ts
 var DAY_MS6 = 864e5;
 var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS6;
 var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS6;
 var EVENT_TTL_MS = 365 * DAY_MS6;
 var QUESTION_TTL_MS = 30 * DAY_MS6;
-function ms7(iso) {
+function ms8(iso) {
   const t2 = iso ? Date.parse(iso) : 0;
   return Number.isNaN(t2) ? 0 : t2;
 }
 function emptyLearnerShard() {
   return { events: [], pool: [], mistakes: [], filters: [], questions: [], meta: {}, reading: [], diaryPicks: [], asks: [], wordTouches: [], wordCefr: [], glosses: [] };
 }
-var str12 = (v5) => typeof v5 === "string" && v5 !== "";
-var isObj11 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
-var isIso = (v5) => str12(v5) && !Number.isNaN(Date.parse(v5));
+var str13 = (v5) => typeof v5 === "string" && v5 !== "";
+var isObj12 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
+var isIso2 = (v5) => str13(v5) && !Number.isNaN(Date.parse(v5));
 var isTrack = (v5) => TRACKS.includes(v5);
 var REASONS = ["answered", "skipped", "retired", "filtered"];
 function focusOf(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !FOCUS_KINDS.includes(raw.kind)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !FOCUS_KINDS.includes(raw.kind)) return null;
   return { kind: raw.kind, id: raw.id };
 }
 function normalizeEvent(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !isIso(raw.at) || !isTrack(raw.track)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !isIso2(raw.at) || !isTrack(raw.track)) return null;
   const focus = focusOf(raw.focus);
   if (!focus || !LEARN_RESULTS.includes(raw.result)) return null;
   const e = { id: raw.id, at: raw.at, track: raw.track, focus, result: raw.result };
   if (typeof raw.given === "string") e.given = raw.given;
-  if (str12(raw.errorTag)) e.errorTag = raw.errorTag;
-  if (str12(raw.questionId)) e.questionId = raw.questionId;
+  if (str13(raw.errorTag)) e.errorTag = raw.errorTag;
+  if (str13(raw.questionId)) e.questionId = raw.questionId;
+  if (typeof raw.ms === "number" && Number.isFinite(raw.ms) && raw.ms > 0) e.ms = raw.ms;
+  if (str13(raw.qtype)) e.qtype = raw.qtype;
   return e;
 }
 function normalizePool(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !isTrack(raw.track) || !str12(raw.questionId)) return null;
-  if (!isIso(raw.addedAt)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !isTrack(raw.track) || !str13(raw.questionId)) return null;
+  if (!isIso2(raw.addedAt)) return null;
   const p = {
     id: raw.id,
     track: raw.track,
     questionId: raw.questionId,
     seq: typeof raw.seq === "number" && Number.isFinite(raw.seq) ? raw.seq : 0,
     addedAt: raw.addedAt,
-    updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : raw.addedAt
+    updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : raw.addedAt
   };
-  if (str12(raw.scenarioId)) p.scenarioId = raw.scenarioId;
-  if (str12(raw.lane)) p.lane = raw.lane;
-  if (isIso(raw.removedAt)) {
+  if (str13(raw.scenarioId)) p.scenarioId = raw.scenarioId;
+  if (str13(raw.lane)) p.lane = raw.lane;
+  if (isIso2(raw.removedAt)) {
     p.removedAt = raw.removedAt;
     p.removeReason = REASONS.includes(raw.removeReason) ? raw.removeReason : "answered";
   }
   return p;
 }
 function normalizeMistake(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !isTrack(raw.track) || !str12(raw.questionId)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !isTrack(raw.track) || !str13(raw.questionId)) return null;
   const focus = focusOf(raw.focus);
-  if (!focus || !isIso(raw.lastWrongAt)) return null;
-  const addedAt = isIso(raw.addedAt) ? raw.addedAt : raw.lastWrongAt;
+  if (!focus || !isIso2(raw.lastWrongAt)) return null;
+  const addedAt = isIso2(raw.addedAt) ? raw.addedAt : raw.lastWrongAt;
   const m2 = {
     id: raw.id,
     track: raw.track,
@@ -37613,26 +40295,26 @@ function normalizeMistake(raw) {
     focus,
     addedAt,
     lastWrongAt: raw.lastWrongAt,
-    updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : raw.lastWrongAt
+    updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : raw.lastWrongAt
   };
-  if (isIso(raw.resolvedAt)) m2.resolvedAt = raw.resolvedAt;
+  if (isIso2(raw.resolvedAt)) m2.resolvedAt = raw.resolvedAt;
   return m2;
 }
 function normalizeFilter(raw) {
-  if (!isObj11(raw) || !isTrack(raw.id)) return null;
-  return { id: raw.id, value: raw.value, updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : "" };
+  if (!isObj12(raw) || !isTrack(raw.id)) return null;
+  return { id: raw.id, value: raw.value, updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : "" };
 }
 var SCENARIO_TRACKS = ["poly", "vocab", "mix", "para"];
 function normalizeQuestion2(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !SCENARIO_TRACKS.includes(raw.track)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !SCENARIO_TRACKS.includes(raw.track)) return null;
   if (!PRACTICE_KINDS.includes(raw.kind)) return null;
-  if (!str12(raw.text) || !str12(raw.answerId) || !str12(raw.explanation)) return null;
+  if (!str13(raw.text) || !str13(raw.answerId) || !str13(raw.explanation)) return null;
   const focus = focusOf(raw.focus);
-  if (!focus || !isObj11(raw.scenario) || !str12(raw.scenario.id) || !str12(raw.scenario.scene)) return null;
+  if (!focus || !isObj12(raw.scenario) || !str13(raw.scenario.id) || !str13(raw.scenario.scene)) return null;
   if (!Array.isArray(raw.options)) return null;
   const options = [];
   for (const o of raw.options) {
-    if (isObj11(o) && str12(o.id) && typeof o.text === "string" && o.text !== "") options.push({ id: o.id, text: o.text });
+    if (isObj12(o) && str13(o.id) && typeof o.text === "string" && o.text !== "") options.push({ id: o.id, text: o.text });
   }
   if (options.length < 2 || !options.some((o) => o.id === raw.answerId)) return null;
   const sc2 = raw.scenario;
@@ -37641,16 +40323,16 @@ function normalizeQuestion2(raw) {
     scene: sc2.scene,
     seq: typeof sc2.seq === "number" && Number.isFinite(sc2.seq) ? sc2.seq : 0
   };
-  if (str12(sc2.speaker)) scenario.speaker = sc2.speaker;
+  if (str13(sc2.speaker)) scenario.speaker = sc2.speaker;
   if (Array.isArray(sc2.lead)) {
     const lead = [];
     for (const l4 of sc2.lead) {
-      if (!isObj11(l4) || !str12(l4.text)) continue;
-      lead.push(str12(l4.speaker) ? { speaker: l4.speaker, text: l4.text } : { text: l4.text });
+      if (!isObj12(l4) || !str13(l4.text)) continue;
+      lead.push(str13(l4.speaker) ? { speaker: l4.speaker, text: l4.text } : { text: l4.text });
     }
     if (lead.length) scenario.lead = lead;
   }
-  const createdAt = isIso(raw.createdAt) ? raw.createdAt : isIso(raw.updatedAt) ? raw.updatedAt : "1970-01-01T00:00:00.000Z";
+  const createdAt = isIso2(raw.createdAt) ? raw.createdAt : isIso2(raw.updatedAt) ? raw.updatedAt : "1970-01-01T00:00:00.000Z";
   const q = {
     id: raw.id,
     track: raw.track,
@@ -37662,37 +40344,37 @@ function normalizeQuestion2(raw) {
     explanation: raw.explanation,
     focus,
     createdAt,
-    updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : createdAt
+    updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : createdAt
   };
-  if (isObj11(raw.optionNotes)) {
+  if (isObj12(raw.optionNotes)) {
     const notes = {};
-    for (const [k, v5] of Object.entries(raw.optionNotes)) if (str12(v5)) notes[k] = v5;
+    for (const [k, v5] of Object.entries(raw.optionNotes)) if (str13(v5)) notes[k] = v5;
     if (Object.keys(notes).length) q.optionNotes = notes;
   }
-  if (str12(raw.sentenceZh)) q.sentenceZh = raw.sentenceZh;
-  if (str12(raw.errorTag)) q.errorTag = raw.errorTag;
-  if (isIso(raw.retiredAt)) q.retiredAt = raw.retiredAt;
+  if (str13(raw.sentenceZh)) q.sentenceZh = raw.sentenceZh;
+  if (str13(raw.errorTag)) q.errorTag = raw.errorTag;
+  if (isIso2(raw.retiredAt)) q.retiredAt = raw.retiredAt;
   return q;
 }
 var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 function normalizeVisit(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !str12(raw.path) || !str12(raw.day) || !DAY_RE.test(raw.day) || !isIso(raw.at)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !str13(raw.path) || !str13(raw.day) || !DAY_RE.test(raw.day) || !isIso2(raw.at)) return null;
   const kinds = Array.isArray(raw.kinds) ? sortKinds(raw.kinds.filter((k) => READING_KINDS.includes(k))) : [];
   if (kinds.length === 0) return null;
   const v5 = {
     id: raw.id,
     day: raw.day,
     at: raw.at,
-    updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : raw.at,
+    updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : raw.at,
     path: raw.path,
     title: typeof raw.title === "string" ? raw.title : "",
     kinds
   };
-  if (str12(raw.heading)) v5.heading = raw.heading;
+  if (str13(raw.heading)) v5.heading = raw.heading;
   return v5;
 }
 function normalizePick(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !str12(raw.key) || !str12(raw.day) || !isIso(raw.at)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !str13(raw.key) || !str13(raw.day) || !isIso2(raw.at)) return null;
   if (!DIARY_PICK_KINDS.includes(raw.kind)) return null;
   return { id: raw.id, kind: raw.kind, key: raw.key, day: raw.day, at: raw.at };
 }
@@ -37700,12 +40382,12 @@ function mergePicks(a2, b) {
   const map = /* @__PURE__ */ new Map();
   for (const p of [...a2, ...b]) {
     const cur = map.get(p.id);
-    if (!cur || ms7(p.at) < ms7(cur.at)) map.set(p.id, p);
+    if (!cur || ms8(p.at) < ms8(cur.at)) map.set(p.id, p);
   }
   return [...map.values()];
 }
 function normalizeAsk(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !isIso(raw.at) || typeof raw.taskId !== "string") return null;
+  if (!isObj12(raw) || !str13(raw.id) || !isIso2(raw.at) || typeof raw.taskId !== "string") return null;
   const e = {
     id: raw.id,
     at: raw.at,
@@ -37714,24 +40396,24 @@ function normalizeAsk(raw) {
     custom: raw.custom === true,
     ok: raw.ok === true
   };
-  if (str12(raw.entryId)) e.entryId = raw.entryId;
-  if (str12(raw.path)) e.path = raw.path;
-  if (str12(raw.selection)) e.selection = raw.selection;
-  if (str12(raw.question)) e.question = raw.question;
+  if (str13(raw.entryId)) e.entryId = raw.entryId;
+  if (str13(raw.path)) e.path = raw.path;
+  if (str13(raw.selection)) e.selection = raw.selection;
+  if (str13(raw.question)) e.question = raw.question;
   return e;
 }
 var count = (v5) => typeof v5 === "number" && Number.isFinite(v5) && v5 > 0 ? Math.floor(v5) : 0;
 function normalizeTouch(raw) {
-  if (!isObj11(raw) || !str12(raw.word) || !str12(raw.day) || !DAY_RE.test(raw.day)) return null;
+  if (!isObj12(raw) || !str13(raw.word) || !str13(raw.day) || !DAY_RE.test(raw.day)) return null;
   const lookup = count(raw.lookup);
   const pronounce2 = count(raw.pronounce);
   if (lookup + pronounce2 === 0) return null;
   const word = raw.word.toLowerCase();
   const id2 = `${raw.day}|${word}`;
-  return { id: id2, day: raw.day, word, lookup, pronounce: pronounce2, saved: raw.saved === true, updatedAt: isIso(raw.updatedAt) ? raw.updatedAt : `${raw.day}T00:00:00.000Z` };
+  return { id: id2, day: raw.day, word, lookup, pronounce: pronounce2, saved: raw.saved === true, updatedAt: isIso2(raw.updatedAt) ? raw.updatedAt : `${raw.day}T00:00:00.000Z` };
 }
 function normalizeWordCefr(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || !isCefrTier(raw.level) || !isIso(raw.at)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || !isCefrTier(raw.level) || !isIso2(raw.at)) return null;
   const id2 = raw.id.trim().toLowerCase();
   return id2 ? { id: id2, level: raw.level, at: raw.at } : null;
 }
@@ -37739,17 +40421,17 @@ function mergeWordCefr(a2, b) {
   const map = /* @__PURE__ */ new Map();
   for (const w2 of [...a2, ...b]) {
     const cur = map.get(w2.id);
-    if (!cur || ms7(w2.at) > ms7(cur.at)) map.set(w2.id, w2);
+    if (!cur || ms8(w2.at) > ms8(cur.at)) map.set(w2.id, w2);
   }
   return [...map.values()].sort((x3, y3) => x3.id < y3.id ? -1 : x3.id > y3.id ? 1 : 0);
 }
 function normalizeGloss(raw) {
-  if (!isObj11(raw) || !str12(raw.id) || typeof raw.path !== "string" || !isIso(raw.at) || !Array.isArray(raw.words)) return null;
+  if (!isObj12(raw) || !str13(raw.id) || typeof raw.path !== "string" || !isIso2(raw.at) || !Array.isArray(raw.words)) return null;
   const words = [];
   for (const w2 of raw.words) {
-    if (!isObj11(w2) || !str12(w2.w) || typeof w2.zh !== "string" || typeof w2.en !== "string") continue;
+    if (!isObj12(w2) || !str13(w2.w) || typeof w2.zh !== "string" || typeof w2.en !== "string") continue;
     const g = { w: w2.w.toLowerCase(), zh: w2.zh, en: w2.en };
-    if (str12(w2.pos)) g.pos = w2.pos;
+    if (str13(w2.pos)) g.pos = w2.pos;
     words.push(g);
   }
   return { id: raw.id, path: raw.path, words, at: raw.at };
@@ -37758,7 +40440,7 @@ function mergeGlosses(a2, b) {
   const map = /* @__PURE__ */ new Map();
   for (const g of [...a2, ...b]) {
     const cur = map.get(g.id);
-    if (!cur || ms7(g.at) > ms7(cur.at)) map.set(g.id, g);
+    if (!cur || ms8(g.at) > ms8(cur.at)) map.set(g.id, g);
   }
   return [...map.values()].sort((x3, y3) => x3.id < y3.id ? -1 : x3.id > y3.id ? 1 : 0);
 }
@@ -37766,9 +40448,9 @@ function mergeAsks(a2, b) {
   const map = /* @__PURE__ */ new Map();
   for (const e of [...a2, ...b]) {
     const cur = map.get(e.id);
-    if (!cur || ms7(e.at) > ms7(cur.at)) map.set(e.id, e);
+    if (!cur || ms8(e.at) > ms8(cur.at)) map.set(e.id, e);
   }
-  return [...map.values()].sort((x3, y3) => ms7(x3.at) - ms7(y3.at) || (x3.id < y3.id ? -1 : 1));
+  return [...map.values()].sort((x3, y3) => ms8(x3.at) - ms8(y3.at) || (x3.id < y3.id ? -1 : 1));
 }
 function mergeTouches(a2, b) {
   const map = /* @__PURE__ */ new Map();
@@ -37783,10 +40465,25 @@ function mergeTouches(a2, b) {
       lookup: Math.max(cur.lookup, t2.lookup),
       pronounce: Math.max(cur.pronounce, t2.pronounce),
       saved: cur.saved || t2.saved,
-      updatedAt: ms7(t2.updatedAt) > ms7(cur.updatedAt) ? t2.updatedAt : cur.updatedAt
+      updatedAt: ms8(t2.updatedAt) > ms8(cur.updatedAt) ? t2.updatedAt : cur.updatedAt
     });
   }
   return [...map.values()];
+}
+function normalizeGrammarNote(raw) {
+  if (!isObj12(raw) || !str13(raw.text) || !isIso2(raw.basedOn) || !isIso2(raw.at)) return void 0;
+  const day = str13(raw.day) ? raw.day : localDayOf(new Date(raw.at));
+  const count2 = typeof raw.count === "number" && Number.isInteger(raw.count) && raw.count > 0 ? raw.count : 1;
+  return { text: raw.text, basedOn: raw.basedOn, at: raw.at, day, count: count2 };
+}
+function newerNote(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  return ms8(b.at) > ms8(a2.at) ? b : a2;
+}
+function withNote(shard, note, goals) {
+  if (note) shard.grammarNote = note;
+  if (goals == null ? void 0 : goals.length) shard.goals = goals;
+  return shard;
 }
 function normList2(raw, one2) {
   if (!Array.isArray(raw)) return [];
@@ -37798,11 +40495,11 @@ function normList2(raw, one2) {
   return out;
 }
 function normalizeLearnerShard(raw) {
-  const s2 = isObj11(raw) ? raw : {};
+  const s2 = isObj12(raw) ? raw : {};
   const meta = {};
-  if (isObj11(s2.meta) && isIso(s2.meta.grammarMigratedAt)) meta.grammarMigratedAt = s2.meta.grammarMigratedAt;
-  if (isObj11(s2.meta) && isIso(s2.meta.asksMigratedAt)) meta.asksMigratedAt = s2.meta.asksMigratedAt;
-  return {
+  if (isObj12(s2.meta) && isIso2(s2.meta.grammarMigratedAt)) meta.grammarMigratedAt = s2.meta.grammarMigratedAt;
+  if (isObj12(s2.meta) && isIso2(s2.meta.asksMigratedAt)) meta.asksMigratedAt = s2.meta.asksMigratedAt;
+  return withNote({
     events: sortEvents(normList2(s2.events, normalizeEvent)),
     pool: normList2(s2.pool, normalizePool),
     mistakes: normList2(s2.mistakes, normalizeMistake),
@@ -37815,23 +40512,23 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  };
+  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []));
 }
 function sortEvents(list2) {
-  return list2.sort((a2, b) => ms7(a2.at) - ms7(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
+  return list2.sort((a2, b) => ms8(a2.at) - ms8(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
 }
 function mergeLearner(local, remote) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
   const a2 = local.meta.grammarMigratedAt;
   const b = remote.meta.grammarMigratedAt;
-  const migrated = a2 && b ? ms7(a2) <= ms7(b) ? a2 : b : a2 != null ? a2 : b;
+  const migrated = a2 && b ? ms8(a2) <= ms8(b) ? a2 : b : a2 != null ? a2 : b;
   const aa = local.meta.asksMigratedAt;
   const ab = remote.meta.asksMigratedAt;
-  const asksMigrated = aa && ab ? ms7(aa) <= ms7(ab) ? aa : ab : aa != null ? aa : ab;
+  const asksMigrated = aa && ab ? ms8(aa) <= ms8(ab) ? aa : ab : aa != null ? aa : ab;
   const meta = {};
   if (migrated) meta.grammarMigratedAt = migrated;
   if (asksMigrated) meta.asksMigratedAt = asksMigrated;
-  return {
+  return withNote({
     events: sortEvents(mergeRecords(local.events, remote.events, (l4) => l4)),
     pool: mergeRecords(local.pool, remote.pool),
     mistakes: mergeRecords(local.mistakes, remote.mistakes),
@@ -37844,10 +40541,10 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  };
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []));
 }
 function learnerFingerprint(shard) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
   const rows = [`m|${(_a = shard.meta.grammarMigratedAt) != null ? _a : ""}|${(_b = shard.meta.asksMigratedAt) != null ? _b : ""}`];
   for (const e of shard.events) rows.push(`e|${e.id}`);
   for (const p of shard.pool) rows.push(`p|${p.id}|${p.updatedAt}|${(_c = p.removedAt) != null ? _c : ""}`);
@@ -37860,32 +40557,34 @@ function learnerFingerprint(shard) {
   for (const w2 of (_h = shard.wordTouches) != null ? _h : []) rows.push(`w|${w2.id}|${w2.lookup}|${w2.pronounce}|${w2.saved}`);
   for (const c4 of (_i = shard.wordCefr) != null ? _i : []) rows.push(`c|${c4.id}|${c4.level}|${c4.at}`);
   for (const g of (_j = shard.glosses) != null ? _j : []) rows.push(`g|${g.id}|${g.at}`);
+  if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
+  for (const g of (_k = shard.goals) != null ? _k : []) rows.push(`G|${g.id}|${g.updatedAt}`);
   return rows.sort().join("\n");
 }
 function pruneLearner(shard, now2) {
   var _a, _b, _c, _d, _e, _f;
   const cutoff = readingCutoffDay(now2);
   const touchCutoff = localDayOf(new Date(now2 - EVENT_TTL_MS));
-  return {
-    events: shard.events.filter((e) => now2 - ms7(e.at) < EVENT_TTL_MS),
-    pool: shard.pool.filter((p) => !p.removedAt || now2 - ms7(p.removedAt) < POOL_TOMBSTONE_TTL_MS),
-    mistakes: shard.mistakes.filter((m2) => !m2.resolvedAt || now2 - ms7(m2.resolvedAt) < MISTAKE_RESOLVED_TTL_MS),
+  return withNote({
+    events: shard.events.filter((e) => now2 - ms8(e.at) < EVENT_TTL_MS),
+    pool: shard.pool.filter((p) => !p.removedAt || now2 - ms8(p.removedAt) < POOL_TOMBSTONE_TTL_MS),
+    mistakes: shard.mistakes.filter((m2) => !m2.resolvedAt || now2 - ms8(m2.resolvedAt) < MISTAKE_RESOLVED_TTL_MS),
     filters: shard.filters,
     questions: pruneQuestions(shard, now2),
     meta: shard.meta,
     reading: ((_a = shard.reading) != null ? _a : []).filter((r) => r.day >= cutoff),
     diaryPicks: (_b = shard.diaryPicks) != null ? _b : [],
-    asks: ((_c = shard.asks) != null ? _c : []).filter((a2) => now2 - ms7(a2.at) < EVENT_TTL_MS),
+    asks: ((_c = shard.asks) != null ? _c : []).filter((a2) => now2 - ms8(a2.at) < EVENT_TTL_MS),
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  };
+  }, shard.grammarNote, shard.goals);
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
   for (const p of shard.pool) if (!p.removedAt) used.add(p.questionId);
   for (const m2 of shard.mistakes) if (!m2.resolvedAt) used.add(m2.questionId);
-  return shard.questions.filter((q) => used.has(q.id) || now2 - ms7(q.createdAt) < QUESTION_TTL_MS);
+  return shard.questions.filter((q) => used.has(q.id) || now2 - ms8(q.createdAt) < QUESTION_TTL_MS);
 }
 
 // src/services/backup/format.ts
@@ -37900,8 +40599,8 @@ function stringMap(v5) {
   for (const [k, x3] of Object.entries(v5)) if (typeof x3 === "string") out[k] = x3;
   return out;
 }
-function arrayField(shard, key6) {
-  const v5 = isObject(shard) ? shard[key6] : void 0;
+function arrayField(shard, key7) {
+  const v5 = isObject(shard) ? shard[key7] : void 0;
   return Array.isArray(v5) ? v5 : [];
 }
 function parseData(raw) {
@@ -38363,7 +41062,7 @@ var BackupService = class {
 };
 
 // src/ui/settings/RestoreModal.ts
-var RestoreModal = class extends import_obsidian59.Modal {
+var RestoreModal = class extends import_obsidian61.Modal {
   constructor(app, backups, item, onDone) {
     super(app);
     this.backups = backups;
@@ -38390,18 +41089,18 @@ var RestoreModal = class extends import_obsidian59.Modal {
       this.contentEl.createEl("p", { text: t("backup.restore.failed", { error: errorMessage(e) }) });
     }
   }
-  render(text, folder, item) {
+  render(text2, folder, item) {
     const el2 = this.contentEl;
     el2.empty();
     const summary = item.summary ? summaryText(item.summary) : "";
     el2.createEl("p", { text: t("backup.restore.from", { time: backupTime(item.createdAt), summary }) });
     el2.createEl("h4", { text: t("backup.restore.what") });
     const what = el2.createEl("ul");
-    for (const line2 of text.what) what.createEl("li", { text: line2 });
-    if (text.extras) {
+    for (const line2 of text2.what) what.createEl("li", { text: line2 });
+    if (text2.extras) {
       el2.createEl("h4", { text: t("backup.restore.extras.title") });
-      el2.createEl("p", { text: text.extras });
-      const remove2 = new import_obsidian59.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
+      el2.createEl("p", { text: text2.extras });
+      const remove2 = new import_obsidian61.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
         (toggle2) => toggle2.setValue(this.removeExtras).onChange((v5) => this.removeExtras = v5)
       );
       if (item.reason === "before-restore") remove2.setDesc(t("backup.restore.extras.undoHint"));
@@ -38410,7 +41109,7 @@ var RestoreModal = class extends import_obsidian59.Modal {
     el2.createEl("h4", { text: t("backup.restore.devices.title") });
     const devices = el2.createEl("ul");
     for (const line2 of deviceLines()) devices.createEl("li", { text: line2 });
-    new import_obsidian59.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian61.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("backup.restore.confirm")).setWarning().onClick(async () => {
         if (this.running) return;
         this.running = true;
@@ -38422,11 +41121,11 @@ var RestoreModal = class extends import_obsidian59.Modal {
   async restore() {
     try {
       const result = await this.backups.restore(this.item.name, { removeExtras: this.removeExtras });
-      new import_obsidian59.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
+      new import_obsidian61.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
       this.onDone(result);
     } catch (e) {
-      const key6 = e instanceof BackupError && e.code === "safety-failed" ? "backup.restore.safetyFailed" : "backup.restore.failed";
-      new import_obsidian59.Notice(t(key6, { error: errorMessage(e) }), 1e4);
+      const key7 = e instanceof BackupError && e.code === "safety-failed" ? "backup.restore.safetyFailed" : "backup.restore.failed";
+      new import_obsidian61.Notice(t(key7, { error: errorMessage(e) }), 1e4);
       console.error("Vocab Tracker: restore failed", e);
     } finally {
       this.close();
@@ -38448,21 +41147,21 @@ var backupSection = {
     }
     const listEl = createDiv();
     const fill2 = () => void renderList(listEl, backups, ctx);
-    new import_obsidian60.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
+    new import_obsidian62.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
       (b) => b.setButtonText(t("settings.backup.create.button")).onClick(async () => {
         b.setDisabled(true);
         try {
           const path = await backups.create();
-          new import_obsidian60.Notice(t("settings.backup.created", { path }), 8e3);
+          new import_obsidian62.Notice(t("settings.backup.created", { path }), 8e3);
           fill2();
         } catch (e) {
-          new import_obsidian60.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
+          new import_obsidian62.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
         } finally {
           b.setDisabled(false);
         }
       })
     );
-    new import_obsidian60.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
+    new import_obsidian62.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
     el2.appendChild(listEl);
     fill2();
   }
@@ -38484,7 +41183,7 @@ async function renderList(listEl, backups, ctx) {
     return;
   }
   for (const item of items) {
-    const row = new import_obsidian60.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
+    const row = new import_obsidian62.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
     if (item.kind === "unreadable") continue;
     row.addButton(
       (b) => b.setButtonText(t("settings.backup.restore.button")).onClick(
@@ -38513,23 +41212,23 @@ var SETTINGS_SECTIONS2 = [
 ];
 
 // src/platform/ObsidianNotes.ts
-var import_obsidian61 = require("obsidian");
+var import_obsidian63 = require("obsidian");
 var ObsidianNotes = class {
   constructor(app) {
     this.app = app;
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian61.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian63.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
 // src/core/store/threads.ts
-function ms8(iso) {
+function ms9(iso) {
   return iso ? new Date(iso).getTime() : 0;
 }
 function turnStamp(t2) {
-  return Math.max(ms8(t2.updatedAt), ms8(t2.deletedAt), ms8(t2.at));
+  return Math.max(ms9(t2.updatedAt), ms9(t2.deletedAt), ms9(t2.at));
 }
 function pickTurn(a2, b) {
   if (a2.status === "streaming" && b.status !== "streaming") return b;
@@ -38543,12 +41242,12 @@ function mergeTurns(local, remote) {
     const mine = byId.get(t2.id);
     byId.set(t2.id, mine ? pickTurn(mine, t2) : t2);
   }
-  return [...byId.values()].sort((x3, y3) => ms8(x3.at) - ms8(y3.at));
+  return [...byId.values()].sort((x3, y3) => ms9(x3.at) - ms9(y3.at));
 }
 function pickThreadFields(a2, b) {
   var _a, _b;
-  const aMs = ms8(a2.updatedAt);
-  const bMs = ms8(b.updatedAt);
+  const aMs = ms9(a2.updatedAt);
+  const bMs = ms9(b.updatedAt);
   if (aMs !== bMs) return aMs > bMs ? a2 : b;
   return ((_a = a2.rev) != null ? _a : 0) >= ((_b = b.rev) != null ? _b : 0) ? a2 : b;
 }
@@ -38610,10 +41309,10 @@ function knownWordsIn(paragraph, words) {
   const out = [];
   for (const w2 of words) {
     const word = w2.trim();
-    const key6 = word.toLowerCase();
-    if (!word || seen.has(key6)) continue;
+    const key7 = word.toLowerCase();
+    if (!word || seen.has(key7)) continue;
     if (buildWordRe(word).test(paragraph)) {
-      seen.add(key6);
+      seen.add(key7);
       out.push(word);
     }
   }
@@ -38718,8 +41417,8 @@ function noteLearnerContext(content, words, paragraphThreads, now2) {
 }
 
 // src/core/learner/asks.ts
-function truncateAsk(text) {
-  const s2 = text == null ? void 0 : text.trim();
+function truncateAsk(text2) {
+  const s2 = text2 == null ? void 0 : text2.trim();
   if (!s2) return void 0;
   return [...s2].slice(0, ASK_TEXT_MAX).join("");
 }
@@ -38764,10 +41463,10 @@ function asksFromThreads(threads, surfaceOf) {
 var SHARE_TASK_ID = "buddy.share";
 var CUSTOM_TASK_ID = "buddy.custom";
 var ANSWER_FOR_AI_MAX = 1500;
-var pad5 = (n) => String(n).padStart(2, "0");
+var pad6 = (n) => String(n).padStart(2, "0");
 var hhmm = (iso) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${pad5(d.getHours())}:${pad5(d.getMinutes())}`;
+  return Number.isNaN(d.getTime()) ? "" : `${pad6(d.getHours())}:${pad6(d.getMinutes())}`;
 };
 function turnKind(turn) {
   var _a;
@@ -38884,7 +41583,7 @@ function harvest(input) {
 function renderBatchSection(input) {
   const { threadId, start: start4, entries, now: now2 } = input;
   const topics = batchTopics(input);
-  const head = `## ${pad5(now2.getHours())}:${pad5(now2.getMinutes())} \xB7 \u7B2C ${start4 + 1}\u2013${start4 + entries.length} \u5247${topics.length ? `\uFF1A${topics.join("\u3001")}` : ""}`;
+  const head = `## ${pad6(now2.getHours())}:${pad6(now2.getMinutes())} \xB7 \u7B2C ${start4 + 1}\u2013${start4 + entries.length} \u5247${topics.length ? `\uFF1A${topics.join("\u3001")}` : ""}`;
   const lines4 = [head, batchMarker(threadId, start4), ""];
   const got = harvest(input);
   if (got.length) lines4.push("### \u9019\u6B21\u7684\u6536\u7A6B", "", ...got);
@@ -38910,8 +41609,8 @@ ${section4}`.replace(/\n+$/, "\n");
 var WORDS_LINE = /^words: (\[.*\])\s*$/m;
 function appendBatch(existing, marker, section4, newWords) {
   if (existing.includes(marker)) return null;
-  let text = existing;
-  const m2 = WORDS_LINE.exec(text);
+  let text2 = existing;
+  const m2 = WORDS_LINE.exec(text2);
   if (m2) {
     let old = [];
     try {
@@ -38921,50 +41620,50 @@ function appendBatch(existing, marker, section4, newWords) {
     }
     const merged = [...old];
     for (const w2 of newWords) if (!merged.some((x3) => x3.toLowerCase() === w2.toLowerCase())) merged.push(w2);
-    text = text.replace(WORDS_LINE, `words: ${JSON.stringify(merged)}`);
+    text2 = text2.replace(WORDS_LINE, `words: ${JSON.stringify(merged)}`);
   }
-  return `${text.replace(/\s+$/, "")}
+  return `${text2.replace(/\s+$/, "")}
 
 ${section4}`.replace(/\n+$/, "\n");
 }
 
 // src/core/learner/buddyDigest.ts
-var str13 = (v5) => typeof v5 === "string" ? v5.trim() : "";
-var isObj12 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
+var str14 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var isObj13 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
 var list = (v5) => Array.isArray(v5) ? v5 : [];
 var strings2 = (v5, max) => {
   const out = [];
   for (const x3 of list(v5)) {
-    const s2 = str13(x3);
+    const s2 = str14(x3);
     if (s2 && !out.includes(s2)) out.push(s2);
     if (out.length >= max) break;
   }
   return out;
 };
-function parseDigest(text) {
-  const start4 = text.indexOf("{");
-  const end = text.lastIndexOf("}");
+function parseDigest(text2) {
+  const start4 = text2.indexOf("{");
+  const end = text2.lastIndexOf("}");
   if (start4 < 0 || end <= start4) return null;
   let raw;
   try {
-    raw = JSON.parse(text.slice(start4, end + 1));
+    raw = JSON.parse(text2.slice(start4, end + 1));
   } catch (e) {
     return null;
   }
-  if (!isObj12(raw)) return null;
+  if (!isObj13(raw)) return null;
   const corrections = [];
   for (const c4 of list(raw.corrections)) {
-    if (!isObj12(c4)) continue;
-    const yours = str13(c4.yours);
-    const better = str13(c4.better);
-    if (yours && better) corrections.push({ yours, better, why: str13(c4.why) });
+    if (!isObj13(c4)) continue;
+    const yours = str14(c4.yours);
+    const better = str14(c4.better);
+    if (yours && better) corrections.push({ yours, better, why: str14(c4.why) });
   }
   const understandings = [];
   for (const u of list(raw.understandings)) {
-    if (!isObj12(u)) continue;
-    const subject = str13(u.subject);
-    const yours = str13(u.yours);
-    if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str13(u.feedback) });
+    if (!isObj13(u)) continue;
+    const subject = str14(u.subject);
+    const yours = str14(u.yours);
+    if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str14(u.feedback) });
   }
   return { topics: strings2(raw.topics, 3), corrections, understandings, words: strings2(raw.words, 20) };
 }
@@ -38979,17 +41678,17 @@ var SCOPE_LINE_RE = new RegExp(`${LEAD}\u4F60\u554F\u7684\u662F[:\uFF1A][^\\n]*\
 function pinText(answer) {
   return answer.replace(SELECTION_NOTICE_RE, "").replace(SCOPE_LINE_RE, "").trim();
 }
-function addPin(grammar, text) {
+function addPin(grammar, text2) {
   const current = grammar.trim();
-  if (current.includes(text)) return current;
+  if (current.includes(text2)) return current;
   return current ? `${current}
 
-${text}` : text;
+${text2}` : text2;
 }
-function removePin(grammar, text) {
-  const i = grammar.indexOf(text);
+function removePin(grammar, text2) {
+  const i = grammar.indexOf(text2);
   if (i < 0) return grammar;
-  return (grammar.slice(0, i) + grammar.slice(i + text.length)).replace(/\n{3,}/g, "\n\n").trim();
+  return (grammar.slice(0, i) + grammar.slice(i + text2.length)).replace(/\n{3,}/g, "\n\n").trim();
 }
 
 // src/services/threads/ThreadService.ts
@@ -39132,9 +41831,9 @@ var ThreadService = class {
         threadId,
         onDelta: (d) => {
           var _a2;
-          const text = ((_a2 = this.partial.get(answer.id)) != null ? _a2 : "") + d;
-          this.partial.set(answer.id, text);
-          this.events.emit("thread:turn-delta", { threadId, turnId: answer.id, text });
+          const text2 = ((_a2 = this.partial.get(answer.id)) != null ? _a2 : "") + d;
+          this.partial.set(answer.id, text2);
+          this.events.emit("thread:turn-delta", { threadId, turnId: answer.id, text: text2 });
         },
         onRetry: (_attempt, delayMs) => this.events.emit("thread:retry-wait", { threadId, turnId: answer.id, delayMs })
       });
@@ -39317,10 +42016,10 @@ var ThreadService = class {
     const path = existing != null ? existing : archivePath(cfg.folder(), day);
     if (cfg.exists(path)) {
       let written = false;
-      await cfg.process(path, (text) => {
-        const next = appendBatch(text, batchMarker(threadId, start4), section4, words);
+      await cfg.process(path, (text2) => {
+        const next = appendBatch(text2, batchMarker(threadId, start4), section4, words);
         written = next !== null;
-        return next != null ? next : text;
+        return next != null ? next : text2;
       });
       if (written) (_f = cfg.onSaved) == null ? void 0 : _f.call(cfg, path);
     } else {
@@ -39582,8 +42281,8 @@ ${ref.lineStart}`;
     }
     const entry = ((_b = pair.assistant) == null ? void 0 : _b.pinnedToGrammar) ? this.wordEntryOf(thread) : void 0;
     if (entry && pair.assistant) {
-      const text = pinText(pair.assistant.content);
-      if (text) entry.grammar = removePin((_c = entry.grammar) != null ? _c : "", text);
+      const text2 = pinText(pair.assistant.content);
+      if (text2) entry.grammar = removePin((_c = entry.grammar) != null ? _c : "", text2);
     }
     this.changed(thread);
     if (entry) await this.deps.store.touch(entry);
@@ -39613,8 +42312,8 @@ ${ref.lineStart}`;
     }
     const entry = ((_a = pair.assistant) == null ? void 0 : _a.pinnedToGrammar) ? this.wordEntryOf(thread) : void 0;
     if (entry && pair.assistant) {
-      const text = pinText(pair.assistant.content);
-      if (text) entry.grammar = addPin((_b = entry.grammar) != null ? _b : "", text);
+      const text2 = pinText(pair.assistant.content);
+      if (text2) entry.grammar = addPin((_b = entry.grammar) != null ? _b : "", text2);
     }
     this.changed(thread);
     if (entry) await this.deps.store.touch(entry);
@@ -39639,9 +42338,9 @@ ${ref.lineStart}`;
     const thread = this.wordThread(entry.id);
     const turn = thread == null ? void 0 : thread.turns.find((x3) => x3.id === turnId);
     if (!thread || !turn || turn.role !== "assistant" || !!turn.pinnedToGrammar === pinned) return;
-    const text = pinText(turn.content);
-    if (!text) return;
-    entry.grammar = pinned ? addPin((_a = entry.grammar) != null ? _a : "", text) : removePin((_b = entry.grammar) != null ? _b : "", text);
+    const text2 = pinText(turn.content);
+    if (!text2) return;
+    entry.grammar = pinned ? addPin((_a = entry.grammar) != null ? _a : "", text2) : removePin((_b = entry.grammar) != null ? _b : "", text2);
     turn.pinnedToGrammar = pinned;
     turn.updatedAt = this.nowIso();
     this.changed(thread);
@@ -40376,12 +43075,12 @@ var LearnerStore = class {
   }
   recordDiaryPick(p) {
     var _a, _b;
-    const key6 = normalizePickKey(p.key);
-    if (!key6) return;
-    const id2 = `${p.kind}|${key6}`;
+    const key7 = normalizePickKey(p.key);
+    if (!key7) return;
+    const id2 = `${p.kind}|${key7}`;
     const list2 = (_b = (_a = this.data).diaryPicks) != null ? _b : _a.diaryPicks = [];
     if (list2.some((x3) => x3.id === id2)) return;
-    list2.push({ id: id2, kind: p.kind, key: key6, day: p.day, at: this.clock().toISOString() });
+    list2.push({ id: id2, kind: p.kind, key: key7, day: p.day, at: this.clock().toISOString() });
     this.scheduleWrite();
   }
   diaryPicks() {
@@ -40462,6 +43161,27 @@ var LearnerStore = class {
     var _a, _b;
     this.upsert((_b = (_a = this.data).glosses) != null ? _b : _a.glosses = [], g);
     this.events.emit("gloss:change", g);
+    this.scheduleWrite();
+  }
+  // ── Buddy's grammar note (規劃書 17 §1.6) ──────────────────────
+  grammarNote() {
+    return this.data.grammarNote;
+  }
+  setGrammarNote(note) {
+    this.data.grammarNote = note;
+    this.events.emit("note:change", note);
+    this.scheduleWrite();
+  }
+  // ── 我的目標 (規劃書 17 M2) ─────────────────────────────────────
+  // Every goal, tombstones included (GoalService filters).
+  goals() {
+    var _a;
+    return (_a = this.data.goals) != null ? _a : [];
+  }
+  upsertGoal(g) {
+    var _a, _b;
+    this.upsert((_b = (_a = this.data).goals) != null ? _b : _a.goals = [], g);
+    this.events.emit("goal:change", g);
     this.scheduleWrite();
   }
   // ── Migration ─────────────────────────────────────────────────
@@ -40578,8 +43298,8 @@ var GlossService = class {
     if (!ok) return;
     try {
       if (anchor.kind === "paragraph") {
-        const text = await this.deps.paragraphText(anchor);
-        if (text) await this.glossParagraph(anchor.path, text);
+        const text2 = await this.deps.paragraphText(anchor);
+        if (text2) await this.glossParagraph(anchor.path, text2);
       } else if (anchor.kind === "word") {
         const src = (_a = this.deps.entry(anchor.entryId)) == null ? void 0 : _a.source;
         if (!(src == null ? void 0 : src.path)) return;
@@ -40592,17 +43312,17 @@ var GlossService = class {
     }
   }
   // Resolves once the paragraph has a gloss (or the attempt failed).
-  async glossParagraph(path, text) {
-    const id2 = paragraphHash(text);
+  async glossParagraph(path, text2) {
+    const id2 = paragraphHash(text2);
     if (this.inflight.has(id2) || !this.deps.aiReady()) return;
     this.inflight.add(id2);
     try {
       await this.deps.learner.ensureLoaded();
       if (this.deps.learner.gloss(id2)) return;
-      const words = glossCandidates(text, this.deps.level(), this.deps.learner.wordCefr());
+      const words = glossCandidates(text2, this.deps.level(), this.deps.learner.wordCefr());
       let glossed = [];
       if (words.length) {
-        const input = { title: basenameOf(path), paragraph: plainParagraph(text), words };
+        const input = { title: basenameOf(path), paragraph: plainParagraph(text2), words };
         const r = await this.deps.ai.run(paragraphGloss, input, { threadId: `gloss:${id2}` });
         glossed = parseGloss(structuredJson(r), words).map((it) => {
           const g = { w: it.word, zh: it.zh, en: it.en };
@@ -40632,6 +43352,459 @@ var GlossService = class {
   }
 };
 
+// src/services/grammar/GrammarNoteService.ts
+var NOTES_PER_DAY = 3;
+var GrammarNoteService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.events = new TypedEmitter();
+    this.busy = false;
+    // The newest answer a failed call was for: no retry until a newer one.
+    this.failedFor = null;
+    var _a;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+  }
+  ensureLoaded() {
+    return this.deps.learner.ensureLoaded();
+  }
+  isBusy() {
+    return this.busy;
+  }
+  // The last call failed and nothing newer has been answered since.
+  failed() {
+    return this.failedFor !== null && this.failedFor === lastGrammarAnswerAt(this.deps.learner.learnEvents());
+  }
+  note() {
+    return this.deps.learner.grammarNote();
+  }
+  decide() {
+    const events = this.deps.learner.learnEvents();
+    const last2 = lastGrammarAnswerAt(events);
+    if (!last2) return "no-practice";
+    const note = this.note();
+    if (note && Date.parse(note.basedOn) >= Date.parse(last2)) return "fresh";
+    if (!this.deps.aiReady()) return "ai-off";
+    if (this.failedFor === last2) return "failed-before";
+    if (note && note.day === localDayOf(this.clock()) && note.count >= NOTES_PER_DAY) return "capped";
+    return "write";
+  }
+  // Writes a new note when decide() says so. Resolves when done.
+  async refresh() {
+    if (this.busy) return;
+    await this.deps.learner.ensureLoaded();
+    if (this.decide() !== "write") return;
+    const events = this.deps.learner.learnEvents();
+    const last2 = lastGrammarAnswerAt(events);
+    this.busy = true;
+    this.events.emit("note:state", { busy: true, failed: false });
+    let failed = false;
+    try {
+      const input = {
+        sessions: this.describe(recentSessions(events)),
+        pace: paceLines(answerPace(events)),
+        due: this.deps.dueTitles(),
+        background: await this.deps.background().catch(() => "")
+      };
+      const r = await this.deps.ai.run(grammarRecentNote, input, { threadId: "grammar:recentNote" });
+      const text2 = parseNote(r.text);
+      if (!text2) throw new Error("empty note");
+      const now2 = this.clock();
+      const day = localDayOf(now2);
+      const prev = this.note();
+      this.deps.learner.setGrammarNote({ text: text2, basedOn: last2, at: now2.toISOString(), day, count: (prev == null ? void 0 : prev.day) === day ? prev.count + 1 : 1 });
+      this.failedFor = null;
+    } catch (e) {
+      failed = true;
+      this.failedFor = last2;
+      console.error("Vocab Tracker: couldn't write the grammar note", e);
+    } finally {
+      this.busy = false;
+      this.events.emit("note:state", { busy: false, failed });
+    }
+  }
+  // 〔最近練習〕 text: one block per session, newest first.
+  describe(sessions) {
+    return sessions.map((s2, i) => {
+      const lines4 = [`\u7B2C ${i + 1} \u6B21\uFF08${localStamp(s2.start)}\uFF09\uFF1A\u5171 ${s2.answered} \u984C\uFF0C\u5C0D ${s2.correct} \u984C`];
+      for (const t2 of s2.topics) lines4.push(`- ${this.deps.topicTitle(t2.topicId)}\uFF1A${t2.answered} \u984C\u5C0D ${t2.correct} \u984C`);
+      const wrong = s2.wrong.filter((w2) => w2.given).slice(0, 5);
+      if (wrong.length) {
+        lines4.push("  \u7B54\u932F\u7684\u5730\u65B9\uFF1A");
+        for (const w2 of wrong) {
+          const right = w2.questionId ? this.deps.answerOf(w2.questionId) : void 0;
+          const tag = w2.errorTag ? `\uFF0C${w2.errorTag}` : "";
+          lines4.push(`  - ${this.deps.topicTitle(w2.topicId)}\uFF1A\u9078\u4E86\u300C${w2.given}\u300D${right ? `\uFF08\u6B63\u78BA\uFF1A${right}\uFF09` : ""}${tag}`);
+        }
+      }
+      return lines4.join("\n");
+    }).join("\n\n");
+  }
+};
+var pad7 = (n) => String(n).padStart(2, "0");
+function localStamp(iso) {
+  const d = new Date(iso);
+  return `${pad7(d.getMonth() + 1)}/${pad7(d.getDate())} ${pad7(d.getHours())}:${pad7(d.getMinutes())}`;
+}
+
+// src/core/goals/parse.ts
+var GoalPlanError = class extends Error {
+};
+var MIN_STRENGTHEN = 1;
+var MIN_TOPICS = 2;
+var MAX_PHRASES = 8;
+var MAX_BASIS = 4;
+var str15 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var arr2 = (v5) => Array.isArray(v5) ? v5 : [];
+var obj2 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5) ? v5 : {};
+var LEVELS2 = ["base", "rich", "precise"];
+function parseGoalPlan(raw, deps) {
+  const o = obj2(raw);
+  const reject = str15(o.reject);
+  if (reject) return { reject };
+  const seen = /* @__PURE__ */ new Set();
+  const grammar = [];
+  for (const t2 of arr2(o.topics)) {
+    const r = obj2(t2);
+    const topicId = str15(r.id);
+    if (!topicId || seen.has(topicId) || deps.difficulty(topicId) === void 0) continue;
+    seen.add(topicId);
+    let level = LEVELS2.includes(r.kind) ? r.kind : "precise";
+    const mastered = deps.status(topicId) === "mastered";
+    let before = str15(r.before);
+    let after = str15(r.after);
+    if (level === "base" && !mastered) {
+      level = "precise";
+      before = "";
+      after = "";
+    } else if (level !== "base" && mastered) level = "base";
+    const skill2 = { kind: "grammar", topicId, why: str15(r.why), level };
+    if (level !== "base" && before && after) {
+      skill2.before = before;
+      skill2.after = after;
+    }
+    grammar.push(skill2);
+  }
+  const strengthen = grammar.filter((g) => g.level !== "base").length;
+  if (strengthen < MIN_STRENGTHEN || grammar.length < MIN_TOPICS) {
+    throw new GoalPlanError(`goal.plan: ${grammar.length} topics, ${strengthen} to strengthen`);
+  }
+  grammar.sort(
+    (a2, b) => {
+      var _a, _b;
+      return Number(a2.level !== "base") - Number(b.level !== "base") || ((_a = deps.difficulty(a2.topicId)) != null ? _a : 0) - ((_b = deps.difficulty(b.topicId)) != null ? _b : 0) || deps.order(a2.topicId) - deps.order(b.topicId);
+    }
+  );
+  const indexOf = new Map(grammar.map((g, i) => [g.topicId, i]));
+  const vocab = [];
+  const words = /* @__PURE__ */ new Set();
+  for (const p of arr2(o.phrases)) {
+    const r = obj2(p);
+    const text2 = str15(r.text);
+    const k = text2.toLowerCase();
+    if (!text2 || words.has(k) || vocab.length >= MAX_PHRASES) continue;
+    words.add(k);
+    vocab.push({ kind: "vocab", text: text2, zh: str15(r.zh), example: str15(r.example) });
+  }
+  const sample = [];
+  for (const s2 of arr2(o.sample)) {
+    const r = obj2(s2);
+    const en2 = str15(r.en);
+    if (!en2) continue;
+    const marks = arr2(r.marks).map((m2) => obj2(m2)).map((m2) => ({ text: str15(m2.text), skill: indexOf.get(str15(m2.topicId)) })).filter((m2) => !!m2.text && m2.skill !== void 0 && en2.includes(m2.text));
+    sample.push({ en: en2, marks });
+  }
+  for (const v5 of vocab) {
+    if (v5.example) continue;
+    const hit = sample.find((s2) => s2.en.toLowerCase().includes(v5.text.toLowerCase()));
+    if (hit) v5.example = hit.en;
+  }
+  return {
+    ok: {
+      title: { en: str15(o.title_en), zh: str15(o.title_zh) },
+      sample,
+      skills: [...grammar, ...vocab],
+      buddy: str15(o.buddy),
+      basis: arr2(o.basis).map(str15).filter(Boolean).slice(0, MAX_BASIS)
+    }
+  };
+}
+
+// src/services/goals/GoalService.ts
+var PLAN_THREAD = "goal:plan";
+var GoalService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.events = new TypedEmitter();
+    this.pendingFocus = null;
+    this.personalizing = /* @__PURE__ */ new Set();
+    this.adding = /* @__PURE__ */ new Set();
+    var _a, _b;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+    this.newId = (_b = deps.newId) != null ? _b : (() => `${this.clock().getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
+  }
+  ensureLoaded() {
+    return this.deps.store.ensureLoaded();
+  }
+  list() {
+    return liveGoals(this.deps.store.goals());
+  }
+  get(id2) {
+    return this.list().find((g) => g.id === id2);
+  }
+  aiReady() {
+    return this.deps.aiReady();
+  }
+  // ── Focus (go to a goal from elsewhere) ───────────────────────
+  focus(goalId) {
+    this.pendingFocus = goalId;
+    this.events.emit("goal:focus", goalId);
+  }
+  // The goal some other screen asked to show, once.
+  takeFocus() {
+    const id2 = this.pendingFocus;
+    this.pendingFocus = null;
+    return id2;
+  }
+  // ── Create ────────────────────────────────────────────────────
+  // A preset: created at once (or the existing one returned). With AI on,
+  // Buddy's note is rewritten from the learner's record in the background
+  // (Round 3 Q2); the topics and sample stay as written.
+  createPreset(presetId) {
+    const def = presetById(presetId);
+    if (!def) return void 0;
+    const existing = this.get(presetGoalId(presetId));
+    if (existing) return existing;
+    const stored = this.deps.store.goals().find((g2) => g2.id === presetGoalId(presetId));
+    const fresh = presetGoal(def, this.clock());
+    const g = stored ? { ...fresh, createdAt: fresh.createdAt } : fresh;
+    this.deps.store.upsertGoal(g);
+    if (this.deps.aiReady()) void this.personalize(g.id);
+    return g;
+  }
+  isPersonalizing(goalId) {
+    return this.personalizing.has(goalId);
+  }
+  async personalize(goalId) {
+    const g = this.get(goalId);
+    if (!g || this.personalizing.has(goalId)) return;
+    this.personalizing.add(goalId);
+    this.events.emit("goal:personalizing", { goalId, busy: true });
+    try {
+      const seed = g.skills.flatMap((s2) => s2.kind === "grammar" ? [s2.topicId] : []);
+      const r = await this.runPlan(g.text, seed);
+      const cur = this.get(goalId);
+      if (cur && "ok" in r && r.ok.buddy) {
+        this.deps.store.upsertGoal({ ...cur, buddy: r.ok.buddy, basis: r.ok.basis, updatedAt: this.clock().toISOString() });
+      }
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't personalize the goal", e);
+    } finally {
+      this.personalizing.delete(goalId);
+      this.events.emit("goal:personalizing", { goalId, busy: false });
+    }
+  }
+  // 自己寫: asks goal.plan; nothing is saved (the modal shows a preview).
+  // A plan that doesn't hold up is asked for once more.
+  async plan(text2, signal) {
+    return this.runPlan(text2, void 0, signal);
+  }
+  async runPlan(text2, seedTopics, signal) {
+    const input = { ...await this.deps.planContext(), goal: text2, ...seedTopics ? { seedTopics } : {} };
+    const deps = { difficulty: this.deps.difficulty, order: this.deps.order, status: this.deps.topicStatus };
+    let last2;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await this.deps.ai.run(goalPlan, input, { threadId: PLAN_THREAD, signal });
+      try {
+        return parseGoalPlan(goalPlan.parse(r), deps);
+      } catch (e) {
+        if (!(e instanceof GoalPlanError)) throw e;
+        last2 = e;
+      }
+    }
+    throw last2;
+  }
+  cancelPlan() {
+    this.deps.ai.cancel(PLAN_THREAD);
+  }
+  // Saves a previewed plan. `excluded`: indexes of skills the learner
+  // unticked.
+  createFromDraft(text2, draft, excluded = /* @__PURE__ */ new Set()) {
+    const at = this.clock().toISOString();
+    const g = {
+      id: this.newId(),
+      source: "ai",
+      text: text2,
+      title: draft.title.zh || draft.title.en ? draft.title : { en: "", zh: text2.slice(0, 20) },
+      sample: draft.sample,
+      skills: draft.skills.map((s2, i) => excluded.has(i) ? { ...s2, excluded: true } : s2),
+      buddy: draft.buddy,
+      basis: draft.basis,
+      createdAt: at,
+      updatedAt: at
+    };
+    this.deps.store.upsertGoal(g);
+    return g;
+  }
+  // 重新拆解: a fresh goal.plan replaces the sample and skills (answers are
+  // untouched). Words already added keep their entryId by text.
+  async replan(goalId, signal) {
+    var _a;
+    const g = this.get(goalId);
+    if (!g) throw new Error(`no goal ${goalId}`);
+    const r = await this.plan(g.text, signal);
+    if ("ok" in r) {
+      const cur = (_a = this.get(goalId)) != null ? _a : g;
+      const known2 = new Map(cur.skills.flatMap((s2) => s2.kind === "vocab" && s2.entryId ? [[s2.text.toLowerCase(), s2.entryId]] : []));
+      const skills = r.ok.skills.map((s2) => s2.kind === "vocab" && known2.has(s2.text.toLowerCase()) ? { ...s2, entryId: known2.get(s2.text.toLowerCase()) } : s2);
+      this.deps.store.upsertGoal({
+        ...cur,
+        title: r.ok.title.zh || r.ok.title.en ? r.ok.title : cur.title,
+        sample: r.ok.sample,
+        skills,
+        buddy: r.ok.buddy,
+        basis: r.ok.basis,
+        updatedAt: this.clock().toISOString()
+      });
+    }
+    return r;
+  }
+  // ── Edit ──────────────────────────────────────────────────────
+  delete(goalId) {
+    const g = this.get(goalId);
+    if (!g) return;
+    const at = this.clock().toISOString();
+    this.deps.store.upsertGoal({ ...g, deletedAt: at, updatedAt: at });
+  }
+  // 調整內容: tick / untick skills, and add grammar topics (same route only;
+  // the UI offers those).
+  adjust(goalId, excluded, addTopics = []) {
+    const g = this.get(goalId);
+    if (!g) return;
+    const skills = g.skills.map((s2, i) => {
+      const { excluded: _old, ...rest } = s2;
+      void _old;
+      return excluded.has(i) ? { ...rest, excluded: true } : rest;
+    });
+    const have = new Set(skills.flatMap((s2) => s2.kind === "grammar" ? [s2.topicId] : []));
+    for (const topicId of addTopics) {
+      if (have.has(topicId)) continue;
+      have.add(topicId);
+      skills.push({ kind: "grammar", topicId, why: "", level: this.deps.topicStatus(topicId) === "mastered" ? "base" : "precise" });
+    }
+    this.deps.store.upsertGoal({ ...g, skills, updatedAt: this.clock().toISOString() });
+  }
+  // ── Vocabulary ────────────────────────────────────────────────
+  isAdding(goalId, skillIndex) {
+    return this.adding.has(`${goalId}#${skillIndex}`);
+  }
+  // ＋ 加入: adds (or likes) the phrase, with the goal's example sentence and
+  // `origin: goal:<id>`, then remembers the entry on the skill.
+  async addVocab(goalId, skillIndex) {
+    const g = this.get(goalId);
+    const s2 = g == null ? void 0 : g.skills[skillIndex];
+    if (!g || !s2 || s2.kind !== "vocab") return void 0;
+    const key7 = `${goalId}#${skillIndex}`;
+    if (this.adding.has(key7)) return void 0;
+    this.adding.add(key7);
+    try {
+      const entry = await this.deps.addWord({ word: s2.text, zh: s2.zh, example: s2.example, origin: goalOrigin(goalId) });
+      if (entry) this.setEntry(goalId, skillIndex, entry.id);
+      return entry;
+    } finally {
+      this.adding.delete(key7);
+    }
+  }
+  // ＋ 全部加入: every phrase not in the vocab list yet, one at a time.
+  async addAllVocab(goalId) {
+    const g = this.get(goalId);
+    if (!g) return 0;
+    const vocab = this.deps.providers().vocab;
+    let n = 0;
+    for (const [i, s2] of g.skills.entries()) {
+      if (s2.kind !== "vocab" || s2.excluded || vocab.state(s2) !== "none") continue;
+      if (await this.addVocab(goalId, i)) n++;
+    }
+    return n;
+  }
+  setEntry(goalId, skillIndex, entryId) {
+    const g = this.get(goalId);
+    const s2 = g == null ? void 0 : g.skills[skillIndex];
+    if (!g || !s2 || s2.kind !== "vocab" || s2.entryId === entryId) return;
+    const skills = g.skills.map((x3, i) => i === skillIndex ? { ...x3, entryId } : x3);
+    this.deps.store.upsertGoal({ ...g, skills, updatedAt: this.clock().toISOString() });
+  }
+};
+
+// src/core/grammar/goalProvider.ts
+var RATE_MIN = 0.5;
+var RATE_MAX = 0.95;
+var RATE_DEFAULT = 0.75;
+var DUE_ESTIMATE = { lo: 2, hi: 3 };
+function correctRate(attempts) {
+  return attempts.length ? attempts.filter((a2) => a2.correct).length / attempts.length : void 0;
+}
+function grammarGoalProvider(deps) {
+  const overall = () => correctRate(deps.attempts());
+  return {
+    kind: "grammar",
+    status(skill2) {
+      return deps.statusOf(skill2.topicId);
+    },
+    label(skill2) {
+      var _a, _b;
+      return (_b = (_a = topicById(skill2.topicId)) == null ? void 0 : _a.title) != null ? _b : skill2.topicId;
+    },
+    objectives(skill2) {
+      const topic = topicById(skill2.topicId);
+      if (!topic) return { stable: 0, total: 0 };
+      const stats = objectiveStats(topic, deps.attempts(skill2.topicId));
+      return { stable: stats.filter((s2) => isMastered([s2])).length, total: stats.length };
+    },
+    estimate(skill2) {
+      var _a, _b;
+      const status = deps.statusOf(skill2.topicId);
+      if (status === "mastered") return { lo: 0, hi: 0 };
+      if (status === "due") return { ...DUE_ESTIMATE };
+      const topic = topicById(skill2.topicId);
+      if (!topic) return { lo: 0, hi: 0 };
+      const mine = deps.attempts(skill2.topicId);
+      let lo2 = 0;
+      for (const s2 of objectiveStats(topic, mine)) {
+        if (isMastered([s2])) continue;
+        lo2 += Math.max(MASTERY_MIN_ANSWERED - s2.answered, MASTERY_MIN_RECENT_CORRECT - s2.recentCorrect, 0);
+      }
+      const rate = Math.min(RATE_MAX, Math.max(RATE_MIN, (_b = (_a = correctRate(mine)) != null ? _a : overall()) != null ? _b : RATE_DEFAULT));
+      return { lo: lo2, hi: Math.ceil(lo2 / rate) };
+    }
+  };
+}
+
+// src/core/vocab/goalProvider.ts
+var MATURE_STABILITY_DAYS3 = 21;
+var key4 = (s2) => s2.trim().toLowerCase().replace(/\s+/g, " ");
+function vocabGoalProvider(entries) {
+  const find3 = (skill2) => {
+    const list2 = entries();
+    const byId = skill2.entryId ? list2.find((e) => e.id === skill2.entryId && !e.deletedAt) : void 0;
+    if (byId) return byId;
+    const k = key4(skill2.text);
+    return list2.find((e) => !e.deletedAt && key4(e.word) === k);
+  };
+  return {
+    kind: "vocab",
+    entryId: (skill2) => {
+      var _a;
+      return (_a = find3(skill2)) == null ? void 0 : _a.id;
+    },
+    state(skill2) {
+      const e = find3(skill2);
+      if (!e || e.liked !== true) return "none";
+      const s2 = e.srs;
+      return s2 && s2.state === SrsState.Review && s2.stability >= MATURE_STABILITY_DAYS3 ? "mature" : "learning";
+    }
+  };
+}
+
 // src/ui/word/noteGlossCache.ts
 var NoteGlossCache = class {
   constructor(deps) {
@@ -40643,11 +43816,11 @@ var NoteGlossCache = class {
   }
   get(path, mtime) {
     var _a;
-    const key6 = `${path}
+    const key7 = `${path}
 ${mtime}
 ${this.version}`;
-    if (((_a = this.cur) == null ? void 0 : _a.key) === key6) return this.cur.map;
-    if (this.loading !== key6) void this.load(path, key6);
+    if (((_a = this.cur) == null ? void 0 : _a.key) === key7) return this.cur.map;
+    if (this.loading !== key7) void this.load(path, key7);
     return null;
   }
   // A gloss was added or synced: everything is read again.
@@ -40659,27 +43832,27 @@ ${this.version}`;
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
   }
-  async load(path, key6) {
-    this.loading = key6;
-    let text;
+  async load(path, key7) {
+    this.loading = key7;
+    let text2;
     try {
-      text = await this.deps.read(path);
+      text2 = await this.deps.read(path);
     } catch (e) {
-      text = null;
+      text2 = null;
     }
-    if (this.loading !== key6) return;
+    if (this.loading !== key7) return;
     this.loading = null;
-    const map = text === null ? /* @__PURE__ */ new Map() : this.deps.forNote(text);
-    this.cur = { key: key6, map };
+    const map = text2 === null ? /* @__PURE__ */ new Map() : this.deps.forNote(text2);
+    this.cur = { key: key7, map };
     if (map.size) for (const fn of this.listeners) fn(path);
   }
 };
 
 // src/ui/reading/NoteReviewPanel.ts
-var import_obsidian63 = require("obsidian");
+var import_obsidian65 = require("obsidian");
 
 // src/ui/reading/ParagraphBadges.ts
-var import_obsidian62 = require("obsidian");
+var import_obsidian64 = require("obsidian");
 
 // src/services/export/managedBlock.ts
 var NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -40695,31 +43868,31 @@ function endMarker(name) {
   return `%% vt:end ${name} %%`;
 }
 var MARKER_LINE = /^[ \t]*%%[ \t]*vt:(begin|end)[ \t]+([a-z0-9][a-z0-9-]*)[ \t]*%%[ \t]*$/;
-function lines2(text) {
+function lines2(text2) {
   const out = [];
   let start4 = 0;
-  while (start4 <= text.length) {
-    const nl = text.indexOf("\n", start4);
+  while (start4 <= text2.length) {
+    const nl = text2.indexOf("\n", start4);
     if (nl < 0) {
-      out.push({ start: start4, textEnd: text.length, end: text.length, eol: "" });
+      out.push({ start: start4, textEnd: text2.length, end: text2.length, eol: "" });
       break;
     }
-    const cr = nl > start4 && text[nl - 1] === "\r";
+    const cr = nl > start4 && text2[nl - 1] === "\r";
     out.push({ start: start4, textEnd: cr ? nl - 1 : nl, end: nl + 1, eol: cr ? "\r\n" : "\n" });
     start4 = nl + 1;
   }
   return out;
 }
-function markerOf(text, line2) {
-  const m2 = MARKER_LINE.exec(text.slice(line2.start, line2.textEnd).replace(/^\uFEFF/, ""));
+function markerOf(text2, line2) {
+  const m2 = MARKER_LINE.exec(text2.slice(line2.start, line2.textEnd).replace(/^\uFEFF/, ""));
   return m2 ? { kind: m2[1], name: m2[2] } : null;
 }
-function findManagedBlock(text, name) {
+function findManagedBlock(text2, name) {
   checkName(name);
-  const all = lines2(text);
+  const all = lines2(text2);
   let open = null;
   for (const line2 of all) {
-    const marker = markerOf(text, line2);
+    const marker = markerOf(text2, line2);
     if (!marker || marker.name !== name) continue;
     if (marker.kind === "begin") {
       open = line2;
@@ -40733,59 +43906,59 @@ function bodyLines(body) {
   if (body === "") return [];
   return body.replace(/\r\n?/g, "\n").split("\n").map((l4) => MARKER_LINE.test(l4) ? l4.replace("%%", "\\%%") : l4);
 }
-function detectEol(text) {
-  const nl = text.indexOf("\n");
-  return nl > 0 && text[nl - 1] === "\r" ? "\r\n" : "\n";
+function detectEol(text2) {
+  const nl = text2.indexOf("\n");
+  return nl > 0 && text2[nl - 1] === "\r" ? "\r\n" : "\n";
 }
 function renderSection(section4, eol = "\n") {
   return [beginMarker(section4.name), ...bodyLines(section4.body), endMarker(section4.name)].join(eol);
 }
-function replaceManagedBlock(text, section4) {
-  const range = findManagedBlock(text, section4.name);
+function replaceManagedBlock(text2, section4) {
+  const range = findManagedBlock(text2, section4.name);
   if (range) {
     const body = bodyLines(section4.body);
     const content = body.length ? body.join(range.eol) + range.eol : "";
-    if (text.slice(range.contentStart, range.contentEnd) === content) return text;
-    return text.slice(0, range.contentStart) + content + text.slice(range.contentEnd);
+    if (text2.slice(range.contentStart, range.contentEnd) === content) return text2;
+    return text2.slice(0, range.contentStart) + content + text2.slice(range.contentEnd);
   }
   if (section4.before) {
-    const placed = insertBeforeBlock(text, section4, section4.before);
+    const placed = insertBeforeBlock(text2, section4, section4.before);
     if (placed !== null) return placed;
   }
-  return appendSection(text, section4);
+  return appendSection(text2, section4);
 }
-function insertBeforeBlock(text, section4, anchor) {
-  const range = findManagedBlock(text, anchor);
+function insertBeforeBlock(text2, section4, anchor) {
+  const range = findManagedBlock(text2, anchor);
   if (!range) return null;
-  const all = lines2(text);
+  const all = lines2(text2);
   const begin = all.find((l4) => l4.end === range.contentStart);
   if (!begin) return null;
   const eol = range.eol;
-  return text.slice(0, begin.start) + renderSection(section4, eol) + eol + eol + text.slice(begin.start);
+  return text2.slice(0, begin.start) + renderSection(section4, eol) + eol + eol + text2.slice(begin.start);
 }
-function appendSection(text, section4) {
-  const eol = detectEol(text);
+function appendSection(text2, section4) {
+  const eol = detectEol(text2);
   let sep = "";
-  if (text !== "") {
-    if (!text.endsWith("\n")) sep = eol + eol;
-    else if (!/(\r?\n)[ \t]*\r?\n$/.test(text)) sep = eol;
+  if (text2 !== "") {
+    if (!text2.endsWith("\n")) sep = eol + eol;
+    else if (!/(\r?\n)[ \t]*\r?\n$/.test(text2)) sep = eol;
   }
-  return text + sep + renderSection(section4, eol) + eol;
+  return text2 + sep + renderSection(section4, eol) + eol;
 }
-function applyManagedBlocks(text, sections) {
-  let out = text;
+function applyManagedBlocks(text2, sections) {
+  let out = text2;
   for (const section4 of sections) out = replaceManagedBlock(out, section4);
   return out;
 }
-function removeManagedBlock(text, name) {
-  const range = findManagedBlock(text, name);
-  if (!range) return text;
-  const start4 = text.lastIndexOf("\n", range.contentStart - 2) + 1;
-  const nl = text.indexOf("\n", range.contentEnd);
-  let end = nl === -1 ? text.length : nl + 1;
-  const blank = /^[ \t]*\r?\n/.exec(text.slice(end));
+function removeManagedBlock(text2, name) {
+  const range = findManagedBlock(text2, name);
+  if (!range) return text2;
+  const start4 = text2.lastIndexOf("\n", range.contentStart - 2) + 1;
+  const nl = text2.indexOf("\n", range.contentEnd);
+  let end = nl === -1 ? text2.length : nl + 1;
+  const blank = /^[ \t]*\r?\n/.exec(text2.slice(end));
   if (blank) end += blank[0].length;
-  return text.slice(0, start4) + text.slice(end);
+  return text2.slice(0, start4) + text2.slice(end);
 }
 function buildManagedFile(head, sections, tail = "") {
   const parts = [head.replace(/\n+$/, ""), ...sections.map((s2) => renderSection(s2)), tail.replace(/\n+$/, "")];
@@ -40939,7 +44112,7 @@ var ParagraphBadges = class {
       let handles = [];
       let unloaded = false;
       let timer2 = 0;
-      const child = new import_obsidian62.MarkdownRenderChild(el2);
+      const child = new import_obsidian64.MarkdownRenderChild(el2);
       child.register(() => {
         unloaded = true;
         if (timer2) window.clearTimeout(timer2);
@@ -41004,12 +44177,12 @@ ${id2}`);
   // element. Falls back to the whole list if the DOM's `<li>` count
   // doesn't match the split — e.g. a task-list item rendered with extra
   // wrapper elements — rather than guessing at a mismatched mapping.
-  handlesFor(path, el2, first, lineStart, lineEnd, text) {
+  handlesFor(path, el2, first, lineStart, lineEnd, text2) {
     var _a, _b;
-    const whole = () => [{ ref: { path, lineStart, lineEnd, text }, host: el2, badge: null, fresh: () => null }];
+    const whole = () => [{ ref: { path, lineStart, lineEnd, text: text2 }, host: el2, badge: null, fresh: () => null }];
     const tag = (_a = first == null ? void 0 : first.tagName) == null ? void 0 : _a.toUpperCase();
     if (tag !== "UL" && tag !== "OL") return whole();
-    const lines4 = text.split("\n");
+    const lines4 = text2.split("\n");
     if (!shouldSplitList(lines4)) return whole();
     const items = splitListItems(lines4, lineStart);
     const lis = Array.from((_b = first == null ? void 0 : first.children) != null ? _b : []).filter((c4) => {
@@ -41057,7 +44230,7 @@ ${id2}`);
       badge2.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") open(e);
       });
-      (0, import_obsidian62.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
+      (0, import_obsidian64.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
       badge2.createSpan({ cls: "vt-pbadge-count" });
     }
     const countEl = badge2.querySelector(".vt-pbadge-count");
@@ -41201,7 +44374,7 @@ var NoteReviewPanels = class {
     const seen = /* @__PURE__ */ new Set();
     for (const leaf of this.host.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian63.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian65.MarkdownView)) continue;
       seen.add(view);
       const file = view.file;
       const el2 = file ? await this.eligibility(file) : null;
@@ -41236,27 +44409,27 @@ var NoteReviewPanels = class {
     const { store, threads } = this.host;
     await threads.ensureLoaded();
     const discussions = threads.paragraphThreads(file.path).length + (threads.noteThread(file.path) ? 1 : 0);
-    const key6 = `${file.path}
+    const key7 = `${file.path}
 ${file.stat.mtime}
 ${store.entries.length}
 ${discussions}`;
     const cached = this.eligible.get(file.path);
-    if ((cached == null ? void 0 : cached.key) === key6) return cached;
+    if ((cached == null ? void 0 : cached.key) === key7) return cached;
     const skip = skipsBadges(this.host.frontmatterOf(file.path));
     let scope = /* @__PURE__ */ new Set();
     if (!skip) {
       const hits = (_b = (_a = this.host.wordlists.cachedScan(file.path, file.stat.mtime)) == null ? void 0 : _a.hits) != null ? _b : [];
-      let text;
+      let text2;
       try {
-        text = await this.host.notes.read(file.path);
+        text2 = await this.host.notes.read(file.path);
       } catch (e) {
-        text = null;
+        text2 = null;
       }
       const inflections = resolveWordlistSettings(store.settings.wordlists).inflections;
-      scope = computeNoteScope(store.entries, hits, text, inflections);
+      scope = computeNoteScope(store.entries, hits, text2, inflections);
       for (const e of store.entries) if (!e.deletedAt && ((_c = e.source) == null ? void 0 : _c.path) === file.path) scope.add(e.id);
     }
-    const out = { key: key6, show: showsReview({ skip, words: scope.size, discussions }), scope };
+    const out = { key: key7, show: showsReview({ skip, words: scope.size, discussions }), scope };
     this.eligible.set(file.path, out);
     return out;
   }
@@ -41266,7 +44439,7 @@ ${discussions}`;
     for (const [view, panel] of this.panels) this.drop(view, panel);
   }
 };
-var ReviewPanel = class extends import_obsidian63.Component {
+var ReviewPanel = class extends import_obsidian65.Component {
   constructor(host, panels, path) {
     super();
     this.host = host;
@@ -41329,7 +44502,7 @@ var ReviewPanel = class extends import_obsidian63.Component {
     const prefs = this.prefs();
     this.root.toggleClass("is-open", prefs.open);
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
-    (0, import_obsidian63.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
+    (0, import_obsidian65.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
     const toggle2 = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
@@ -41366,7 +44539,7 @@ var ReviewPanel = class extends import_obsidian63.Component {
   // The note's meanings in this note (語境意思), when read already.
   glossFor() {
     const file = this.host.app.vault.getAbstractFileByPath(this.path);
-    const map = file instanceof import_obsidian63.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
+    const map = file instanceof import_obsidian65.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
     return (w2) => map ? glossOf(map, w2) : void 0;
   }
   // This round's reviewed words; a finished round starts over at (0).
@@ -41393,7 +44566,7 @@ var ReviewPanel = class extends import_obsidian63.Component {
     this.tabBodies.clear();
   }
   mountTab(tab, holder) {
-    const owner = this.addChild(new import_obsidian63.Component());
+    const owner = this.addChild(new import_obsidian65.Component());
     const el2 = holder.createDiv({ cls: `vt-nr-${tab}` });
     const entry = { el: el2, owner };
     this.tabBodies.set(tab, entry);
@@ -41491,9 +44664,9 @@ var ReadingTracker = class {
     try {
       if (!/\.md$/i.test(path)) return;
       if (this.port.isPluginNote(path)) return;
-      const text = await this.port.read(path);
-      if (text === null) return;
-      const ctx = headingContext(text, line2, basenameOf(path));
+      const text2 = await this.port.read(path);
+      if (text2 === null) return;
+      const ctx = headingContext(text2, line2, basenameOf(path));
       this.learner.recordReading({ path, title: ctx.title, heading: ctx.heading, kind });
     } catch (e) {
       console.error("Vocab Tracker: couldn't record reading", e);
@@ -41543,7 +44716,7 @@ var GrammarPages = class {
     const markdown = builtInExplanation(topicId);
     if (!markdown) return;
     try {
-      await this.deps.vault.process(path, (text) => insertExplanation(text, markdown));
+      await this.deps.vault.process(path, (text2) => insertExplanation(text2, markdown));
     } catch (e) {
       if (!isGrammarPageError(e)) throw e;
     }
@@ -41564,7 +44737,7 @@ var GrammarPages = class {
   // there; "no-section": they removed the heading) and leaves the note as it is.
   async writeExplanation(topicId, markdown) {
     const path = await this.ensure(topicId);
-    await this.deps.vault.process(path, (text) => insertExplanation(text, markdown));
+    await this.deps.vault.process(path, (text2) => insertExplanation(text2, markdown));
   }
 };
 
@@ -41624,6 +44797,9 @@ function questionThreadId(topicId) {
   return `grammar:${topicId}`;
 }
 var REFILL_THREAD_ID = "grammar:pool";
+function refillThreadOf(lane) {
+  return lane ? `${REFILL_THREAD_ID}:${lane}` : REFILL_THREAD_ID;
+}
 function gradeThreadId(questionId) {
   return `grammar-grade:${questionId}`;
 }
@@ -41643,10 +44819,10 @@ var focusOf2 = (q) => ({
 var isClickable = (q) => CLICK_TYPES.has(q.type) && !q.retiredAt && !q.deletedAt;
 function questionLine(q) {
   var _a, _b;
-  let text = q.stem;
-  if (q.type === "choice") text = q.stem.replace(/_{3,}/, q.answer);
-  else if (q.type === "find-error" && ((_a = q.accepted) == null ? void 0 : _a[0]) && q.stem.includes(q.answer)) text = q.stem.replace(q.answer, q.accepted[0]);
-  return ((_b = q.scenario) == null ? void 0 : _b.speaker) ? `${q.scenario.speaker}: ${text}` : text;
+  let text2 = q.stem;
+  if (q.type === "choice") text2 = q.stem.replace(/_{3,}/, q.answer);
+  else if (q.type === "find-error" && ((_a = q.accepted) == null ? void 0 : _a[0]) && q.stem.includes(q.answer)) text2 = q.stem.replace(q.answer, q.accepted[0]);
+  return ((_b = q.scenario) == null ? void 0 : _b.speaker) ? `${q.scenario.speaker}: ${text2}` : text2;
 }
 var QuestionService = class {
   constructor(deps) {
@@ -41676,6 +44852,7 @@ var QuestionService = class {
   // One AI call → one scenario, stored in the bank (not the pool). Returns
   // what was saved, in scenario order.
   async makeScenario(targets, count2, threadId, extra) {
+    var _a, _b, _c;
     const { grammar } = this.deps;
     const topicIds = targets.map((t2) => t2.topic.id);
     const bank = topicIds.flatMap((id2) => grammar.questions(id2));
@@ -41687,11 +44864,13 @@ var QuestionService = class {
       knownTopicTitles: this.knownTitles(),
       words: this.words(),
       avoidStems: [...bank].sort((a2, b) => {
-        var _a, _b;
-        return ((_a = b.createdAt) != null ? _a : "").localeCompare((_b = a2.createdAt) != null ? _b : "");
+        var _a2, _b2;
+        return ((_a2 = b.createdAt) != null ? _a2 : "").localeCompare((_b2 = a2.createdAt) != null ? _b2 : "");
       }).slice(0, MAX_AVOID_STEMS).map((q) => q.stem),
       sentences: topicIds.flatMap((id2) => this.sentences(id2))
     };
+    const hint = (_c = (_b = (_a = this.deps).sceneHint) == null ? void 0 : _b.call(_a)) == null ? void 0 : _c.trim();
+    if (hint) input.sceneHint = hint;
     const { value: scenario } = await runStructured(this.deps.ai, grammarQuestionsFor(targets, input.sentences), input, {
       threadId,
       signal: extra.signal
@@ -41700,9 +44879,9 @@ var QuestionService = class {
     const scenarioId = `sc-${this.newId()}`;
     const saved = [];
     for (const d of scenario.questions) {
-      const key6 = stemKey(d.stem);
-      if (taken.has(key6)) continue;
-      taken.add(key6);
+      const key7 = stemKey(d.stem);
+      if (taken.has(key7)) continue;
+      taken.add(key7);
       const { speaker, lead, ...rest } = d;
       const info = { id: scenarioId, scene: scenario.scene, seq: saved.length + 1 };
       if (speaker) info.speaker = speaker;
@@ -41746,9 +44925,9 @@ var QuestionService = class {
     try {
       await Promise.all([learner.ensureLoaded(), this.deps.grammar.ensureLoaded()]);
       this.dropUnaskable();
-      if (!needsRefill(learner.pool(GRAMMAR), GRAMMAR)) return;
+      if (!needsRefill(learner.pool(GRAMMAR, this.deps.lane), GRAMMAR)) return;
       if (!this.aiReady()) return;
-      const room = poolRoom(learner.pool(GRAMMAR), GRAMMAR);
+      const room = poolRoom(learner.pool(GRAMMAR, this.deps.lane), GRAMMAR);
       const count2 = Math.min(DEFAULT_QUESTION_COUNT, room);
       if (count2 <= 0) return;
       const f = parseGrammarFilter(filter2);
@@ -41756,7 +44935,7 @@ var QuestionService = class {
       if (!targets.length) return;
       started = true;
       this.events.emit("refill:start", void 0);
-      const saved = await this.makeScenario(targets, count2, REFILL_THREAD_ID, {
+      const saved = await this.makeScenario(targets, count2, refillThreadOf(this.deps.lane), {
         weakness: this.weakness(targets),
         previous: this.previousScenario(),
         signal: opts.signal
@@ -41767,7 +44946,7 @@ var QuestionService = class {
         keep = saved.filter((q) => allowed.has(q.topicId));
       }
       const added2 = addToPool(
-        learner.pool(GRAMMAR),
+        learner.pool(GRAMMAR, this.deps.lane),
         GRAMMAR,
         keep.map((q) => {
           var _a2;
@@ -41775,7 +44954,8 @@ var QuestionService = class {
         }),
         this.clock()
       );
-      if (added2.length) learner.upsertPool(added2);
+      const lane = this.deps.lane;
+      if (added2.length) learner.upsertPool(lane ? added2.map((i) => ({ ...i, lane })) : added2);
       this.refilling = false;
       this.events.emit("refill:end", {});
       this.events.emit("pool:change", void 0);
@@ -41832,15 +45012,15 @@ var QuestionService = class {
     return weaknessDigest(weak, (f) => {
       const [tid, oid] = f.id.split("/");
       const topic = topicById(tid);
-      const obj2 = topic == null ? void 0 : topic.objectives.find((o) => o.id === oid);
-      return obj2 ? `${f.id}\uFF08${obj2.text}\uFF09` : f.id;
+      const obj3 = topic == null ? void 0 : topic.objectives.find((o) => o.id === oid);
+      return obj3 ? `${f.id}\uFF08${obj3.text}\uFF09` : f.id;
     });
   }
   // 〔上一段〕: the scene and last two sentences of the scenario at the end
   // of the pool, so the next one carries on from it.
   previousScenario() {
     var _a;
-    const live = this.deps.learner.pool(GRAMMAR);
+    const live = this.deps.learner.pool(GRAMMAR, this.deps.lane);
     for (let i = live.length - 1; i >= 0; i--) {
       const last2 = (_a = this.deps.grammar.question(live[i].questionId)) == null ? void 0 : _a.scenario;
       if (!last2) continue;
@@ -41865,7 +45045,7 @@ var QuestionService = class {
     const learner = this.deps.learner;
     if (!learner) return;
     const now2 = this.clock();
-    const out = learner.pool(GRAMMAR).filter((i) => {
+    const out = learner.pool(GRAMMAR, this.deps.lane).filter((i) => {
       var _a;
       return !isClickable((_a = this.deps.grammar.question(i.questionId)) != null ? _a : { type: "blank", retiredAt: "x" });
     }).map((i) => {
@@ -41879,7 +45059,7 @@ var QuestionService = class {
     const learner = this.deps.learner;
     if (!learner) return [];
     const out = [];
-    for (const i of learner.pool(GRAMMAR)) {
+    for (const i of learner.pool(GRAMMAR, this.deps.lane)) {
       const q = this.deps.grammar.question(i.questionId);
       if (q && isClickable(q)) out.push(q);
     }
@@ -41903,7 +45083,7 @@ var QuestionService = class {
     this.currentFilter = filter2;
     const allowed = new Set(topicsInFilter(parseGrammarFilter(filter2), (_c = (_b = (_a = this.deps).level) == null ? void 0 : _b.call(_a)) != null ? _c : ""));
     const now2 = this.clock();
-    const items = learner.pool(GRAMMAR);
+    const items = learner.pool(GRAMMAR, this.deps.lane);
     const gone = items.filter((i) => {
       const q = this.deps.grammar.question(i.questionId);
       return !q || !allowed.has(q.topicId);
@@ -41928,6 +45108,7 @@ var QuestionService = class {
       questionId: q.id
     };
     if (!correct) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
     const now2 = this.clock();
     const existing = learner.mistake(poolItemId(q.id));
@@ -41969,7 +45150,7 @@ var QuestionService = class {
   leavePool(q, reason) {
     const learner = this.deps.learner;
     if (!learner) return;
-    const items = learner.pool(GRAMMAR);
+    const items = learner.pool(GRAMMAR, this.deps.lane);
     const item = items.find((i) => i.questionId === q.id);
     if (!item) return;
     learner.upsertPool([removeFromPool(item, reason, this.clock())]);
@@ -42167,12 +45348,12 @@ var PARA_WEAK_DAYS = 30;
 var unmark = (s2) => s2.replace(/\[\[([^[\]]+)\]\]/g, "$1");
 function practiceLine(q) {
   var _a;
-  let text = unmark(q.text);
+  let text2 = unmark(q.text);
   if (q.kind === "pick-word" || q.kind === "choice") {
     const ans = (_a = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _a.text;
-    if (ans) text = text.replace(/_{3,}/, ans);
+    if (ans) text2 = text2.replace(/_{3,}/, ans);
   }
-  return q.scenario.speaker ? `${q.scenario.speaker}: ${text}` : text;
+  return q.scenario.speaker ? `${q.scenario.speaker}: ${text2}` : text2;
 }
 var ScenarioService = class {
   constructor(deps) {
@@ -42227,9 +45408,9 @@ var ScenarioService = class {
           outOfScope++;
           continue;
         }
-        const key6 = questionKey(d);
-        if (taken.has(key6)) continue;
-        taken.add(key6);
+        const key7 = questionKey(d);
+        if (taken.has(key7)) continue;
+        taken.add(key7);
         const scenario = { id: scenarioId, scene: draft.scene, seq: saved.length + 1 };
         if (d.speaker) scenario.speaker = d.speaker;
         if ((_a = d.lead) == null ? void 0 : _a.length) scenario.lead = d.lead;
@@ -42428,6 +45609,7 @@ var ScenarioService = class {
       questionId: q.id
     };
     if (!correct && q.errorTag) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
     const existing = learner.mistake(poolItemId2(q.track, q.id));
     if (!correct) {
@@ -42479,7 +45661,7 @@ var ScenarioService = class {
 };
 
 // src/services/learner/LearnerModel.ts
-var MATURE_STABILITY_DAYS3 = 21;
+var MATURE_STABILITY_DAYS4 = 21;
 var WEAK_LIMIT = 8;
 var SCORED = /* @__PURE__ */ new Set(["correct", "wrong"]);
 var byAt = (a2, b) => a2.at < b.at ? -1 : a2.at > b.at ? 1 : 0;
@@ -42561,7 +45743,7 @@ var LearnerModel = class {
       out.total++;
       const s2 = e.srs;
       if (!s2 || s2.state === SrsState.New) continue;
-      if (s2.state === SrsState.Review && s2.stability >= MATURE_STABILITY_DAYS3) out.mature++;
+      if (s2.state === SrsState.Review && s2.stability >= MATURE_STABILITY_DAYS4) out.mature++;
       else out.learning++;
       if (Date.parse(s2.due) <= now2.getTime()) out.due++;
     }
@@ -42675,9 +45857,9 @@ function isAbbreviation(before) {
   if (/^(?:[A-Za-z]\.)+[A-Za-z]$/.test(token2)) return true;
   return ABBREVIATIONS.has(token2.toLowerCase());
 }
-function splitSentences2(text) {
+function splitSentences2(text2) {
   var _a;
-  const t2 = text.replace(/\s+/g, " ").trim();
+  const t2 = text2.replace(/\s+/g, " ").trim();
   if (!t2) return [];
   const out = [];
   let start4 = 0;
@@ -42690,10 +45872,10 @@ function splitSentences2(text) {
   if (start4 < t2.length) out.push(t2.slice(start4));
   return out;
 }
-function segmentParagraph(text) {
+function segmentParagraph(text2) {
   const out = [];
   let buf = "";
-  for (const s2 of splitSentences2(text)) {
+  for (const s2 of splitSentences2(text2)) {
     buf = buf ? `${buf} ${s2}` : s2;
     if (wordCount(buf) > SHORT_WORDS) {
       out.push(buf);
@@ -42839,10 +46021,10 @@ var DiaryService = class {
     const seen = /* @__PURE__ */ new Set();
     return out.filter((p) => {
       var _a2;
-      const key6 = `${p.kind}|${p.label.toLowerCase()}`;
+      const key7 = `${p.kind}|${p.label.toLowerCase()}`;
       const n = (_a2 = perKind.get(p.kind)) != null ? _a2 : 0;
-      if (seen.has(key6) || n >= MAX_PER_KIND) return false;
-      seen.add(key6);
+      if (seen.has(key7) || n >= MAX_PER_KIND) return false;
+      seen.add(key7);
       perKind.set(p.kind, n + 1);
       return true;
     });
@@ -42891,16 +46073,16 @@ var DiaryService = class {
     const day = this.diaryDays()[0];
     if (!day) return null;
     const path = this.pathOf(day);
-    const text = (_a = await this.deps.vault.read(path)) != null ? _a : "";
-    const body = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    const text2 = (_a = await this.deps.vault.read(path)) != null ? _a : "";
+    const body = text2.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
     const lines4 = body.split(/\r?\n/).map((l4) => l4.replace(/<[^>]+>/g, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/^>\s*/, "").replace(/\*\*/g, "").trim()).filter(Boolean).slice(1, 3);
     return { day, path, lines: lines4 };
   }
   // ── writing ───────────────────────────────────────────────────
   boldWords(m2) {
     const own = m2.points.filter((p) => p.kind === "new-word" || p.kind === "review-word").map((p) => p.label);
-    const text = [...m2.articles.flatMap((a2) => [a2.title, ...a2.headings]), ...m2.points.filter((p) => p.kind === "trivia").map((p) => p.label)].join(" ").toLowerCase();
-    const inText = this.deps.vocab.entries.map((e) => e.word.trim()).filter((w2) => /^[a-z][a-z' -]*$/i.test(w2) && new RegExp(`(^|[^a-z])${w2.toLowerCase().replace(/[^a-z ' -]/g, "")}([^a-z]|$)`).test(text));
+    const text2 = [...m2.articles.flatMap((a2) => [a2.title, ...a2.headings]), ...m2.points.filter((p) => p.kind === "trivia").map((p) => p.label)].join(" ").toLowerCase();
+    const inText = this.deps.vocab.entries.map((e) => e.word.trim()).filter((w2) => /^[a-z][a-z' -]*$/i.test(w2) && new RegExp(`(^|[^a-z])${w2.toLowerCase().replace(/[^a-z ' -]/g, "")}([^a-z]|$)`).test(text2));
     return uniq3([...own, ...inText]).slice(0, MAX_BOLD);
   }
   async ask(kind, m2, avoid, bold) {
@@ -42991,8 +46173,8 @@ var ANALYSIS_NOW = "\u8A73\u7D30\u5206\u6790 \xB7 \u73FE\u6CC1";
 var ANALYSIS_NEXT = "\u8A73\u7D30\u5206\u6790 \xB7 \u56DB\u9031\u65B9\u5411";
 var MARKER_LINE2 = /^[ \t]*%%[ \t]*vt:(?:begin|end)[ \t]+[a-z0-9-]+[ \t]*%%[ \t]*$/;
 var CALLOUT_TITLE = /^\[!\w+\][+-]?/;
-function isCalloutLayout(text) {
-  return /^> \[!abstract\]/m.test(text);
+function isCalloutLayout(text2) {
+  return /^> \[!abstract\]/m.test(text2);
 }
 function clean3(lines4) {
   return lines4.filter((l4) => !MARKER_LINE2.test(l4)).join("\n").trim();
@@ -43060,15 +46242,15 @@ ${parts[ANALYSIS_NEXT]}`);
   if (halves.length) parts[PART_ANALYSIS] = halves.join("\n\n");
   return parts;
 }
-function extractReportParts(text) {
-  const lines4 = text.split(/\r?\n/);
-  return isCalloutLayout(text) ? newParts(lines4) : oldParts(lines4);
+function extractReportParts(text2) {
+  const lines4 = text2.split(/\r?\n/);
+  return isCalloutLayout(text2) ? newParts(lines4) : oldParts(lines4);
 }
-function reportPart(text, name) {
-  const parts = extractReportParts(text);
+function reportPart(text2, name) {
+  const parts = extractReportParts(text2);
   if (parts[name] !== void 0) return parts[name];
-  const key6 = Object.keys(parts).find((k) => k.startsWith(name));
-  return key6 ? parts[key6] : "";
+  const key7 = Object.keys(parts).find((k) => k.startsWith(name));
+  return key7 ? parts[key7] : "";
 }
 
 // src/core/learner/analysisMaterial.ts
@@ -43092,7 +46274,7 @@ function subjectOf3(th, label, topic) {
   if (a2.kind === "paragraph") return cut2(a2.snapshot.trim(), SNAPSHOT_MAX);
   return topic;
 }
-function roundsOf2(input) {
+function roundsOf3(input) {
   var _a, _b, _c, _d, _e, _f, _g, _h;
   const out = [];
   const label = (_a = input.entryLabel) != null ? _a : (() => void 0);
@@ -43148,7 +46330,7 @@ function tiersSection(t2) {
 ${lines4.join("\n")}`;
 }
 function collectAnalysisMaterial(input) {
-  const rounds = roundsOf2(input);
+  const rounds = roundsOf3(input);
   const fixed = [
     `\u3014\u81EA\u8FF0\u7A0B\u5EA6\u3015${input.level || "\u672A\u6307\u5B9A"}`,
     `## \u9019\u671F\u5831\u544A\u6458\u8981
@@ -43187,14 +46369,14 @@ var REVIEW_PRIORITY = [
   PART_LEVEL_TABLE,
   PART_TRY
 ];
-function extractReportSection(text, title) {
-  return reportPart(text, title);
+function extractReportSection(text2, title) {
+  return reportPart(text2, title);
 }
 function collectReviewMaterial(weeks) {
   const sorted = [...weeks].sort((a2, b) => a2.key < b.key ? -1 : 1);
   const parts = sorted.map((w2) => {
-    const sec = Object.fromEntries(REVIEW_SECTIONS.map((n) => [n, extractReportSection(w2.text, n)]));
-    return { key: w2.key, sec };
+    const sec2 = Object.fromEntries(REVIEW_SECTIONS.map((n) => [n, extractReportSection(w2.text, n)]));
+    return { key: w2.key, sec: sec2 };
   });
   const render5 = (p, order, limit) => {
     const body = order.filter((n) => p.sec[n]).map((n) => `\u3010${n}\u3011
@@ -43230,15 +46412,15 @@ function collectReadingTitles(reading, period, max = READING_TITLE_MAX, lookback
 var ANALYSIS_BLOCK = "analysis";
 var ANALYSIS_NOW_BLOCK = "analysis-now";
 var ANALYSIS_NEXT_BLOCK = "analysis-next";
-function applyAnalysis(text, analysis, analyzedAt) {
-  const out = isCalloutLayout(text) ? applyInCallouts(text, analysis) : applyOld(text, analysis);
+function applyAnalysis(text2, analysis, analyzedAt) {
+  const out = isCalloutLayout(text2) ? applyInCallouts(text2, analysis) : applyOld(text2, analysis);
   return setFrontmatterField(out, "analyzed", analyzedAt);
 }
-function applyOld(text, analysis) {
+function applyOld(text2, analysis) {
   const body = typeof analysis === "string" ? analysis : [analysis.now, analysis.next && `**\u63A5\u4E0B\u4F86\u56DB\u9031\u53EF\u4EE5\u8A66\u8A66\u7684\u65B9\u5411**
 
 ${analysis.next}`].filter(Boolean).join("\n\n");
-  let out = text;
+  let out = text2;
   if (!/^[ \t]*%%[ \t]*vt:begin analysis[ \t]*%%/m.test(out)) {
     const slot = `${ANALYSIS_HEADING}
 
@@ -43269,10 +46451,10 @@ function setBlock(lines4, calloutStart, heading, block, body) {
   const slot = [">", `> #### ${heading}`, ">", `> %% vt:begin ${block} %%`, ...inner, `> %% vt:end ${block} %%`];
   return [...lines4.slice(0, end), ...slot, ...lines4.slice(end)];
 }
-function applyInCallouts(text, analysis) {
+function applyInCallouts(text2, analysis) {
   const a2 = typeof analysis === "string" ? { now: analysis, next: "" } : analysis;
-  const eol = text.includes("\r\n") ? "\r\n" : "\n";
-  let lines4 = text.split(/\r?\n/);
+  const eol = text2.includes("\r\n") ? "\r\n" : "\n";
+  let lines4 = text2.split(/\r?\n/);
   lines4 = setBlock(lines4, /^> \[!abstract\]/, ANALYSIS_NOW, ANALYSIS_NOW_BLOCK, a2.now);
   lines4 = setBlock(lines4, /^> \[!tip\]/, ANALYSIS_NEXT, ANALYSIS_NEXT_BLOCK, a2.next);
   return lines4.join(eol);
@@ -43295,9 +46477,9 @@ var ReportService = class {
   today() {
     return localDayOf(this.now());
   }
-  pathOf(key6) {
+  pathOf(key7) {
     const f = this.deps.folder();
-    return f ? `${f}/vocab-report-${key6}.md` : `vocab-report-${key6}.md`;
+    return f ? `${f}/vocab-report-${key7}.md` : `vocab-report-${key7}.md`;
   }
   status() {
     if (this.state === "idle" && !this.deps.enabled()) return "off";
@@ -43314,8 +46496,8 @@ var ReportService = class {
     this.state = s2;
     this.notify();
   }
-  isAnalyzing(key6) {
-    return this.running.has(`analyze:${key6}`);
+  isAnalyzing(key7) {
+    return this.running.has(`analyze:${key7}`);
   }
   reportKeys() {
     const keys = [];
@@ -43385,17 +46567,17 @@ var ReportService = class {
     }
     return { aiNote: "AI \u9019\u6B21\u6C92\u5BEB\u6210\u529F", axes: baseline, levels, baseline: levels };
   }
-  async write(key6, opts = {}) {
+  async write(key7, opts = {}) {
     var _a, _b, _c;
-    const path = this.pathOf(key6);
-    if (this.running.has(key6)) return "busy";
+    const path = this.pathOf(key7);
+    if (this.running.has(key7)) return "busy";
     if (!opts.overwrite && this.deps.vault.exists(path)) return "exists";
-    this.running.add(key6);
+    this.running.add(key7);
     this.setState("writing");
     try {
       await ((_b = (_a = this.deps).ready) == null ? void 0 : _b.call(_a));
-      const week = weekRange(key6);
-      const first = !this.reportKeys().some((k) => k < key6);
+      const week = weekRange(key7);
+      const first = !this.reportKeys().some((k) => k < key7);
       let from = week.from;
       if (first) {
         const earliest = this.earliestDay(week.to);
@@ -43415,7 +46597,7 @@ var ReportService = class {
         if (meta.levels) meta.levels = fresh;
         else if (meta.advice && meta.advice.levels === baseline) meta.advice = { ...meta.advice, levels: fresh };
       }
-      const content = renderReportFile(shown, { key: key6, first, ...meta });
+      const content = renderReportFile(shown, { key: key7, first, ...meta });
       if (this.deps.vault.exists(path)) await this.deps.vault.process(path, () => content);
       else await this.deps.vault.create(path, content);
       this.setState("idle");
@@ -43425,7 +46607,7 @@ var ReportService = class {
       this.setState("failed");
       return "failed";
     } finally {
-      this.running.delete(key6);
+      this.running.delete(key7);
     }
   }
   // Called once after the layout is ready.
@@ -43439,10 +46621,10 @@ var ReportService = class {
   // The weeks right before `key` whose reports exist but were never analysed
   // (no `analyzed`, no `analyzed-in`), oldest first, at most 8, unbroken: the
   // first gap, an analysed week or a missing report ends the walk.
-  pendingAnalysis(key6) {
+  pendingAnalysis(key7) {
     const have = new Set(this.reportKeys());
     const out = [];
-    let day = weekRange(key6).from;
+    let day = weekRange(key7).from;
     while (out.length < PENDING_ANALYSIS_MAX) {
       day = addDays(day, -1);
       const k = isoWeekKey(day);
@@ -43454,18 +46636,18 @@ var ReportService = class {
     }
     return out;
   }
-  periodOf(key6) {
+  periodOf(key7) {
     var _a;
-    const fm = this.deps.vault.frontmatterOf(this.pathOf(key6));
+    const fm = this.deps.vault.frontmatterOf(this.pathOf(key7));
     const m2 = /^(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})$/.exec(String((_a = fm == null ? void 0 : fm.period) != null ? _a : ""));
-    return m2 ? { from: m2[1], to: m2[2] } : weekRange(key6);
+    return m2 ? { from: m2[1], to: m2[2] } : weekRange(key7);
   }
   // 詳細分析 (規劃書 15 §6): reads the period's AI discussions, wrong answers
   // and word touches, and writes the answer into the report's managed blocks.
-  async analyze(key6, opts = {}) {
+  async analyze(key7, opts = {}) {
     var _a, _b, _c, _d, _e, _f, _g;
-    const path = this.pathOf(key6);
-    const id2 = `analyze:${key6}`;
+    const path = this.pathOf(key7);
+    const id2 = `analyze:${key7}`;
     if (this.running.has(id2)) return "busy";
     if (!this.deps.vault.exists(path)) return "missing";
     if (!this.deps.aiReady()) return "no-ai";
@@ -43474,11 +46656,11 @@ var ReportService = class {
     try {
       await ((_b = (_a = this.deps).ready) == null ? void 0 : _b.call(_a));
       const fm = this.deps.vault.frontmatterOf(path);
-      const own = this.periodOf(key6);
+      const own = this.periodOf(key7);
       let range = own;
       let previous = [];
       if (opts.withPrevious) {
-        previous = this.pendingAnalysis(key6);
+        previous = this.pendingAnalysis(key7);
         if (previous.length) range = { from: this.periodOf(previous[0]).from, to: own.to };
       } else if (opts.withPrevious === void 0 && typeof (fm == null ? void 0 : fm["analyzed-from"]) === "string" && /^\d{4}-\d{2}-\d{2}$/.test(fm["analyzed-from"])) {
         range = { from: fm["analyzed-from"], to: own.to };
@@ -43510,7 +46692,7 @@ var ReportService = class {
         const done = applyAnalysis(t2, value, stamp);
         return widened ? setFrontmatterField(done, "analyzed-from", range.from) : removeFrontmatterField(done, "analyzed-from");
       });
-      for (const k of previous) await this.deps.vault.process(this.pathOf(k), (t2) => setFrontmatterField(t2, "analyzed-in", key6));
+      for (const k of previous) await this.deps.vault.process(this.pathOf(k), (t2) => setFrontmatterField(t2, "analyzed-in", key7));
       return "written";
     } catch (e) {
       console.error("Vocab Tracker: report analysis failed", e);
@@ -43525,10 +46707,10 @@ var ReportService = class {
   async review(scope) {
     var _a, _b, _c, _d;
     const today = this.today();
-    const key6 = scope === "month" ? monthKeyOf(today) : quarterKeyOf(today);
-    const full = scope === "month" ? monthRange(key6) : quarterRange(key6);
+    const key7 = scope === "month" ? monthKeyOf(today) : quarterKeyOf(today);
+    const full = scope === "month" ? monthRange(key7) : quarterRange(key7);
     const range = { from: full.from, to: full.to < today ? full.to : today };
-    const id2 = `review:${key6}`;
+    const id2 = `review:${key7}`;
     if (this.running.has(id2)) return { result: "busy" };
     if (!this.deps.aiReady()) return { result: "no-ai" };
     this.running.add(id2);
@@ -43539,8 +46721,8 @@ var ReportService = class {
       for (const k of this.reportKeys()) {
         const sunday = weekRange(k).to;
         if (sunday < range.from || sunday > range.to) continue;
-        const text = await ((_d = (_c = this.deps).read) == null ? void 0 : _d.call(_c, this.pathOf(k)));
-        if (text) weeks.push({ key: k, text });
+        const text2 = await ((_d = (_c = this.deps).read) == null ? void 0 : _d.call(_c, this.pathOf(k)));
+        if (text2) weeks.push({ key: k, text: text2 });
       }
       if (!weeks.length) return { result: "empty" };
       const material = collectReviewMaterial(weeks);
@@ -43550,8 +46732,8 @@ var ReportService = class {
         level: this.deps.model.level()
       });
       const f = this.deps.folder();
-      const path = f ? `${f}/vocab-review-${key6}.md` : `vocab-review-${key6}.md`;
-      const content = renderReviewFile(key6, range, value);
+      const path = f ? `${f}/vocab-review-${key7}.md` : `vocab-review-${key7}.md`;
+      const content = renderReviewFile(key7, range, value);
       if (this.deps.vault.exists(path)) await this.deps.vault.process(path, () => content);
       else await this.deps.vault.create(path, content);
       return { result: "written", path };
@@ -43566,15 +46748,15 @@ var ReportService = class {
   // The newest report, for the dashboard card.
   async latest() {
     var _a;
-    const key6 = this.reportKeys().pop();
-    if (!key6) return null;
-    const path = this.pathOf(key6);
+    const key7 = this.reportKeys().pop();
+    if (!key7) return null;
+    const path = this.pathOf(key7);
     const fm = this.deps.vault.frontmatterOf(path);
     const v5 = String((_a = fm == null ? void 0 : fm.verdict) != null ? _a : "");
     const verdict = VERDICTS.has(v5) ? v5 : "insufficient";
     const sl = fm == null ? void 0 : fm["suggested-level"];
     const suggestedLevel = typeof sl === "string" && sl ? sl : void 0;
-    return { key: key6, path, verdict, ...suggestedLevel ? { suggestedLevel } : {}, headline: verdictHeadline(verdict, suggestedLevel) };
+    return { key: key7, path, verdict, ...suggestedLevel ? { suggestedLevel } : {}, headline: verdictHeadline(verdict, suggestedLevel) };
   }
 };
 
@@ -43589,9 +46771,9 @@ var BUDDY_REPORT_SECTIONS = [
   PART_OLD_ADVICE,
   PART_ANALYSIS
 ];
-function clip4(text, max) {
-  const chars = [...text];
-  return chars.length > max ? `${chars.slice(0, max).join("")}\u2026` : text;
+function clip4(text2, max) {
+  const chars = [...text2];
+  return chars.length > max ? `${chars.slice(0, max).join("")}\u2026` : text2;
 }
 function reportSection2(markdown, name) {
   return reportPart(markdown, name);
@@ -43749,7 +46931,7 @@ function candidateScope(c4) {
 function toWord(e) {
   return { word: e.word, partOfSpeech: e.partOfSpeech, zh: e.definitionZh };
 }
-var key4 = (w2) => w2.trim().toLowerCase();
+var key5 = (w2) => w2.trim().toLowerCase();
 var FamilyService = class {
   constructor(deps) {
     this.deps = deps;
@@ -43835,8 +47017,8 @@ var FamilyService = class {
     const out = [];
     for (const c4 of candidates) {
       for (const m2 of c4.groups.flatMap((g) => g.members)) {
-        if (m2.entryId || seen.has(key4(m2.word))) continue;
-        seen.add(key4(m2.word));
+        if (m2.entryId || seen.has(key5(m2.word))) continue;
+        seen.add(key5(m2.word));
         out.push(m2);
       }
     }
@@ -43850,20 +47032,20 @@ var FamilyService = class {
     await this.ensureLoaded();
     const renewed = /* @__PURE__ */ new Set();
     if (opts.replace) {
-      const topics = new Set(candidates.map((c4) => key4(c4.topic)));
+      const topics = new Set(candidates.map((c4) => key5(c4.topic)));
       for (const f of this.regroupable()) {
-        if (topics.has(key4(f.topic))) renewed.add(f.id);
+        if (topics.has(key5(f.topic))) renewed.add(f.id);
         else this.deps.learn.deleteFamily(f.id, "regroup");
       }
     }
     const count2 = this.deps.vocab.entries.length;
     const families = candidates.map((c4) => this.toFamily(c4, count2, renewed));
-    const wanted = new Set(((_a = opts.addWords) != null ? _a : []).map(key4));
+    const wanted = new Set(((_a = opts.addWords) != null ? _a : []).map(key5));
     const toAdd = /* @__PURE__ */ new Map();
     for (const f of families) {
       for (const m2 of familyMembers(f)) {
-        if (!m2.entryId && wanted.has(key4(m2.word)) && !toAdd.has(key4(m2.word))) {
-          toAdd.set(key4(m2.word), { word: m2.word, zh: m2.zh, familyId: f.id, emoji: m2.emoji });
+        if (!m2.entryId && wanted.has(key5(m2.word)) && !toAdd.has(key5(m2.word))) {
+          toAdd.set(key5(m2.word), { word: m2.word, zh: m2.zh, familyId: f.id, emoji: m2.emoji });
         }
       }
     }
@@ -43884,7 +47066,7 @@ var FamilyService = class {
   async addSuggested(familyId, word) {
     await this.ensureLoaded();
     const f = this.deps.learn.family(familyId);
-    const m2 = f && familyMembers(f).find((x3) => key4(x3.word) === key4(word));
+    const m2 = f && familyMembers(f).find((x3) => key5(x3.word) === key5(word));
     if (!f || !m2) return void 0;
     const index2 = new WordIndex(this.deps.vocab.entries);
     const existing = index2.find(m2.word);
@@ -43917,7 +47099,7 @@ var FamilyService = class {
     await this.ensureLoaded();
     const f = this.deps.learn.family(familyId);
     if (!f) return [];
-    const existingWords = new Set(familyMembers(f).map((m2) => key4(m2.word)));
+    const existingWords = new Set(familyMembers(f).map((m2) => key5(m2.word)));
     const known2 = this.deps.vocab.entries.filter((e) => e.liked === true).sort((a2, b) => entryAddedMs2(b) - entryAddedMs2(a2)).slice(0, MAX_FAMILY_CONTEXT).map(toWord);
     const { value: drafts } = await runStructured(
       this.deps.ai,
@@ -43933,18 +47115,18 @@ var FamilyService = class {
       },
       { threadId: familyExpandThreadId(familyId), signal }
     );
-    const groupByKey = new Map(f.groups.map((g) => [key4(g.label), g]));
+    const groupByKey = new Map(f.groups.map((g) => [key5(g.label), g]));
     const added2 = [];
     for (const d of drafts) {
-      if (existingWords.has(key4(d.word))) continue;
-      existingWords.add(key4(d.word));
-      let group = groupByKey.get(key4(d.group));
+      if (existingWords.has(key5(d.word))) continue;
+      existingWords.add(key5(d.word));
+      let group = groupByKey.get(key5(d.group));
       if (!group) {
-        group = groupByKey.get(key4(t("family.aiSuggestedGroup")));
+        group = groupByKey.get(key5(t("family.aiSuggestedGroup")));
         if (!group) {
           group = { label: t("family.aiSuggestedGroup"), members: [] };
           f.groups.push(group);
-          groupByKey.set(key4(t("family.aiSuggestedGroup")), group);
+          groupByKey.set(key5(t("family.aiSuggestedGroup")), group);
         }
       }
       const member = { word: d.word, zh: d.zh, emoji: d.emoji };
@@ -43958,7 +47140,7 @@ var FamilyService = class {
     return added2;
   }
   toFamily(c4, entryCount, renewed = /* @__PURE__ */ new Set()) {
-    const existing = this.families().find((f) => key4(f.topic) === key4(c4.topic));
+    const existing = this.families().find((f) => key5(f.topic) === key5(c4.topic));
     if (existing && renewed.has(existing.id)) {
       renewed.delete(existing.id);
       return {
@@ -44080,12 +47262,12 @@ function mergeFamily(f, c4) {
   var _a, _b;
   const groups = f.groups.map((g) => ({ label: g.label, members: [...g.members] }));
   for (const cg of c4.groups) {
-    let g = groups.find((x3) => key4(x3.label) === key4(cg.label));
+    let g = groups.find((x3) => key5(x3.label) === key5(cg.label));
     if (!g) {
       g = { label: cg.label, members: [] };
       groups.push(g);
     }
-    for (const m2 of cg.members) if (!g.members.some((x3) => key4(x3.word) === key4(m2.word))) g.members.push({ ...m2 });
+    for (const m2 of cg.members) if (!g.members.some((x3) => key5(x3.word) === key5(m2.word))) g.members.push({ ...m2 });
   }
   const seeds = [.../* @__PURE__ */ new Set([...(_a = f.seedEntryIds) != null ? _a : [], ...c4.seedEntryIds])];
   const scope = familyScope(f) === "word" || candidateScope(c4) === "word" ? "word" : "list";
@@ -44401,7 +47583,7 @@ ${body}`, /* @__PURE__ */ new Set([subject.id]));
 };
 
 // src/services/learn/MorphemeService.ts
-var key5 = (w2) => w2.trim().toLowerCase();
+var key6 = (w2) => w2.trim().toLowerCase();
 var DNA_ANALYZE_THREAD = "dna:analyze";
 var DNA_EXPAND_THREAD = "dna:expand";
 function findExistingMorpheme(list2, type, form, variants) {
@@ -44598,9 +47780,9 @@ var MorphemeService = class {
       const resolved = existing ? this.mergeIntoExisting(existing, dm) : this.createMorpheme(dm, list2);
       refToId.set(dm.ref, resolved.id);
     }
-    const byWord3 = new Map(value.words.map((w2) => [key5(w2.word), w2]));
+    const byWord3 = new Map(value.words.map((w2) => [key6(w2.word), w2]));
     for (const entry of entries) {
-      const w2 = byWord3.get(key5(entry.word));
+      const w2 = byWord3.get(key6(entry.word));
       if (!w2) continue;
       const parts = w2.status === "ok" ? w2.parts.map((p) => this.toBreakdownPart(p, refToId)) : [];
       const breakdown = { status: w2.status, parts, gloss: w2.gloss, word: entry.word, generatedAt, model };
@@ -44644,8 +47826,8 @@ var MorphemeService = class {
   }
   // verified 絕不覆蓋 (只補 suggested 沒有的字); 未 verified 只補空欄位。
   mergeIntoExisting(target, dm) {
-    const already = new Set(target.suggested.map((s2) => key5(s2.word)));
-    const extraSuggested = dm.suggested.filter((s2) => s2.word.trim() && !already.has(key5(s2.word)));
+    const already = new Set(target.suggested.map((s2) => key6(s2.word)));
+    const extraSuggested = dm.suggested.filter((s2) => s2.word.trim() && !already.has(key6(s2.word)));
     if (target.verified) {
       if (!extraSuggested.length) return target;
       const merged = { ...target, suggested: [...target.suggested, ...extraSuggested] };
@@ -44699,8 +47881,8 @@ var MorphemeService = class {
         const id2 = resolveMorphemeId(list2, part.morphemeId);
         if (seen.has(id2)) continue;
         seen.add(id2);
-        const arr2 = learnedMap.get(id2);
-        if (arr2) arr2.push(e);
+        const arr3 = learnedMap.get(id2);
+        if (arr3) arr3.push(e);
         else learnedMap.set(id2, [e]);
       }
     }
@@ -44708,8 +47890,8 @@ var MorphemeService = class {
     for (const m2 of live) {
       const learned = (_a = learnedMap.get(m2.id)) != null ? _a : [];
       if (!learned.length) continue;
-      const learnedWords = new Set(learned.map((e) => key5(e.word)));
-      out.push({ morpheme: m2, learned, suggested: m2.suggested.filter((s2) => !learnedWords.has(key5(s2.word))) });
+      const learnedWords = new Set(learned.map((e) => key6(e.word)));
+      out.push({ morpheme: m2, learned, suggested: m2.suggested.filter((s2) => !learnedWords.has(key6(s2.word))) });
     }
     out.sort((a2, b) => b.learned.length - a2.learned.length);
     return out;
@@ -44720,7 +47902,7 @@ var MorphemeService = class {
     for (const meta of this.deps.learn.allWordMeta()) {
       const e = this.entry(meta.id);
       if (!e || e.liked !== true || !meta.breakdown) continue;
-      if (meta.breakdown.parts.some((p) => p.morphemeId && resolveMorphemeId(list2, p.morphemeId) === morphemeId)) out.add(key5(e.word));
+      if (meta.breakdown.parts.some((p) => p.morphemeId && resolveMorphemeId(list2, p.morphemeId) === morphemeId)) out.add(key6(e.word));
     }
     return out;
   }
@@ -44731,14 +47913,14 @@ var MorphemeService = class {
     const m2 = this.deps.learn.morpheme(resolveMorphemeId(list2, id2));
     if (!m2) return [];
     const exclude = this.learnedWordsFor(m2.id);
-    for (const s2 of m2.suggested) exclude.add(key5(s2.word));
+    for (const s2 of m2.suggested) exclude.add(key6(s2.word));
     const { value } = await runStructured(
       this.deps.ai,
       dnaExpand,
       { morpheme: { type: m2.type, form: m2.form, variants: m2.variants, meaningZh: m2.meaningZh }, exclude: [...exclude] },
       { threadId: DNA_EXPAND_THREAD, signal }
     );
-    const fresh = value.words.filter((w2) => w2.word.trim() && !exclude.has(key5(w2.word)));
+    const fresh = value.words.filter((w2) => w2.word.trim() && !exclude.has(key6(w2.word)));
     if (fresh.length) this.deps.learn.putMorpheme({ ...m2, suggested: [...m2.suggested, ...fresh] });
     return fresh;
   }
@@ -44749,7 +47931,7 @@ var MorphemeService = class {
     await this.deps.learn.ensureLoaded();
     const resolvedId = resolveMorphemeId(this.deps.learn.morphemes(), id2);
     const m2 = this.deps.learn.morpheme(resolvedId);
-    const match = m2 == null ? void 0 : m2.suggested.find((s2) => key5(s2.word) === key5(word));
+    const match = m2 == null ? void 0 : m2.suggested.find((s2) => key6(s2.word) === key6(word));
     const w2 = (_a = match == null ? void 0 : match.word) != null ? _a : word;
     const zh = (_b = match == null ? void 0 : match.zh) != null ? _b : "";
     const index2 = new WordIndex(this.deps.vocab.entries);
@@ -44882,7 +48064,7 @@ var MorphemeService = class {
 };
 
 // src/ui/chat/SelectionTracker.ts
-var import_obsidian64 = require("obsidian");
+var import_obsidian66 = require("obsidian");
 var MAX_SELECTION_CHARS = 1500;
 var SelectionTracker = class {
   constructor(app) {
@@ -44906,15 +48088,15 @@ var SelectionTracker = class {
     if (!sel || !node) return;
     const el2 = node instanceof HTMLElement ? node : node.parentElement;
     if (!(el2 == null ? void 0 : el2.closest('.workspace-leaf-content[data-type="markdown"]'))) return;
-    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian64.MarkdownView && v5.containerEl.contains(el2));
+    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian66.MarkdownView && v5.containerEl.contains(el2));
     const raw = (view == null ? void 0 : view.getMode()) === "source" ? view.editor.getSelection() : sel.toString();
-    const text = raw.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTION_CHARS);
-    if (!text) {
+    const text2 = raw.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTION_CHARS);
+    if (!text2) {
       if (this.current) this.set(null);
       return;
     }
-    if (((_a = this.current) == null ? void 0 : _a.text) === text) return;
-    this.set({ text, path: (_b = view == null ? void 0 : view.file) == null ? void 0 : _b.path, version: ++this.version });
+    if (((_a = this.current) == null ? void 0 : _a.text) === text2) return;
+    this.set({ text: text2, path: (_b = view == null ? void 0 : view.file) == null ? void 0 : _b.path, version: ++this.version });
   }
   set(next) {
     this.current = next;
@@ -44923,10 +48105,10 @@ var SelectionTracker = class {
 };
 
 // src/platform/ObsidianWordlists.ts
-var import_obsidian65 = require("obsidian");
+var import_obsidian67 = require("obsidian");
 var EXTENSIONS = /* @__PURE__ */ new Set(["md", "txt", "csv", "tsv"]);
 function inFolder(path, folder) {
-  return path.startsWith((0, import_obsidian65.normalizePath)(folder) + "/");
+  return path.startsWith((0, import_obsidian67.normalizePath)(folder) + "/");
 }
 var ObsidianWordlists = class {
   constructor(app) {
@@ -44937,7 +48119,7 @@ var ObsidianWordlists = class {
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian65.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian67.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -44984,8 +48166,8 @@ var WordlistIndex = class {
   // inflected) belongs to, or null when it's in no list.
   match(word, inflections = true) {
     const lower2 = word.toLowerCase();
-    const key6 = inflections ? lower2 : `=${lower2}`;
-    const memo = this.memo.get(key6);
+    const key7 = inflections ? lower2 : `=${lower2}`;
+    const memo = this.memo.get(key7);
     if (memo !== void 0) return memo;
     let hit = null;
     const exact = this.byWord.get(lower2);
@@ -44999,7 +48181,7 @@ var WordlistIndex = class {
         }
       }
     }
-    this.memo.set(key6, hit);
+    this.memo.set(key7, hit);
     return hit;
   }
   // Just the tags; empty when the word is in no list.
@@ -45102,7 +48284,7 @@ var WordlistService = class extends TypedEmitter {
 };
 
 // src/ui/reading/examHighlight.ts
-var import_obsidian66 = require("obsidian");
+var import_obsidian68 = require("obsidian");
 var EXAM_WORD_CLS = "vt-exam-word";
 var SKIP3 = [
   "code",
@@ -45146,7 +48328,7 @@ function highlightExamWords(el2, lookup, colorOf) {
       const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
       span.dataset.vtTags = seg.tags.join(" ");
       span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
-      (0, import_obsidian66.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
+      (0, import_obsidian68.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
     }
     node.replaceWith(frag);
   }
@@ -45279,17 +48461,17 @@ function mergeLevel(level, labels) {
   }
   return parts.join(", ");
 }
-function cleanSentence(text) {
-  return text.replace(/^\s*(#{1,6}\s+|>\s*)+/, "").replace(/^\s*([-*+]\s+(\[.\]\s+)?|\d+[.)]\s+)/, "").replace(/(\*\*|__|==|~~|\*|_)(?=\S)|(?<=\S)(\*\*|__|==|~~|\*|_)/g, "").replace(/\s+/g, " ").trim();
+function cleanSentence(text2) {
+  return text2.replace(/^\s*(#{1,6}\s+|>\s*)+/, "").replace(/^\s*([-*+]\s+(\[.\]\s+)?|\d+[.)]\s+)/, "").replace(/(\*\*|__|==|~~|\*|_)(?=\S)|(?<=\S)(\*\*|__|==|~~|\*|_)/g, "").replace(/\s+/g, " ").trim();
 }
 function buildEntryLookup(entries) {
   const byWord3 = /* @__PURE__ */ new Map();
   for (const e of entries) {
-    const key6 = e.word.trim().toLowerCase();
-    if (!key6) continue;
-    const list2 = byWord3.get(key6);
+    const key7 = e.word.trim().toLowerCase();
+    if (!key7) continue;
+    const list2 = byWord3.get(key7);
     if (list2) list2.push(e);
-    else byWord3.set(key6, [e]);
+    else byWord3.set(key7, [e]);
   }
   const forWord = (word) => byWord3.get(word.trim().toLowerCase());
   return {
@@ -45515,10 +48697,10 @@ async function refreshStaleDictionary(entry, dictionary) {
 }
 
 // src/platform/ObsidianVault.ts
-var import_obsidian67 = require("obsidian");
+var import_obsidian69 = require("obsidian");
 var Unchanged = class {
-  constructor(text) {
-    this.text = text;
+  constructor(text2) {
+    this.text = text2;
   }
 };
 var ObsidianVault = class {
@@ -45540,7 +48722,7 @@ var ObsidianVault = class {
   // ── shared ────────────────────────────────────────────────────────────
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian67.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian69.TFile ? this.app.vault.cachedRead(file) : null;
   }
   // ── task G ────────────────────────────────────────────────────────────
   // vault.process(file, fn). Rethrow whatever `fn` throws unchanged:
@@ -45550,11 +48732,11 @@ var ObsidianVault = class {
   // minAppVersion ≥ 1.1.0 in manifest.json.
   async process(path, fn) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian67.TFile)) throw new Error(`File not found: ${path}`);
+    if (!(file instanceof import_obsidian69.TFile)) throw new Error(`File not found: ${path}`);
     try {
-      return await this.app.vault.process(file, (text) => {
-        const next = fn(text);
-        if (next === text) throw new Unchanged(text);
+      return await this.app.vault.process(file, (text2) => {
+        const next = fn(text2);
+        if (next === text2) throw new Unchanged(text2);
         return next;
       });
     } catch (e) {
@@ -45565,12 +48747,12 @@ var ObsidianVault = class {
   // Any markdown file whose metadataCache blocks already have this id.
   // metadataCache keys block ids in lower case.
   blockIdTaken(id2) {
-    const key6 = id2.toLowerCase();
+    const key7 = id2.toLowerCase();
     const { metadataCache, vault } = this.app;
     return vault.getMarkdownFiles().some((f) => {
       var _a;
       const blocks = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.blocks;
-      return !!blocks && (Object.prototype.hasOwnProperty.call(blocks, key6) || Object.prototype.hasOwnProperty.call(blocks, id2));
+      return !!blocks && (Object.prototype.hasOwnProperty.call(blocks, key7) || Object.prototype.hasOwnProperty.call(blocks, id2));
     });
   }
   // Subscribes the managed-note index to the vault and metadata cache.
@@ -45596,19 +48778,19 @@ var ObsidianVault = class {
     component.registerEvent(
       vault.on("delete", (file) => {
         var _a, _b;
-        if (file instanceof import_obsidian67.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
+        if (file instanceof import_obsidian69.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
         else (_b = this.managed) == null ? void 0 : _b.delete(file.path);
       })
     );
     if (workspace.layoutReady) this.markResolved();
   }
   exists(path) {
-    return this.app.vault.getAbstractFileByPath((0, import_obsidian67.normalizePath)(path)) !== null;
+    return this.app.vault.getAbstractFileByPath((0, import_obsidian69.normalizePath)(path)) !== null;
   }
   // Creates missing parent folders; rejects when the file already exists.
   async create(path, content) {
     var _a;
-    const target = (0, import_obsidian67.normalizePath)(path);
+    const target = (0, import_obsidian69.normalizePath)(path);
     if (this.app.vault.getAbstractFileByPath(target)) throw new Error(`File already exists: ${target}`);
     await this.ensureFolder(parentOf(target));
     const file = await this.app.vault.create(target, content);
@@ -45619,8 +48801,8 @@ var ObsidianVault = class {
   // target exists (never overwrites).
   async rename(from, to) {
     var _a;
-    const source = (0, import_obsidian67.normalizePath)(from);
-    const target = (0, import_obsidian67.normalizePath)(to);
+    const source = (0, import_obsidian69.normalizePath)(from);
+    const target = (0, import_obsidian69.normalizePath)(to);
     const file = this.app.vault.getAbstractFileByPath(source);
     if (!file) throw new Error(`File not found: ${source}`);
     if (source === target) return;
@@ -45676,11 +48858,11 @@ var ObsidianVault = class {
     var _a;
     const index2 = this.managed;
     if (!index2) return;
-    if (file instanceof import_obsidian67.TFolder) {
+    if (file instanceof import_obsidian69.TFolder) {
       index2.moveUnder(oldPath, file.path);
     } else if (index2.has(oldPath)) {
       index2.move(oldPath, file.path);
-    } else if (file instanceof import_obsidian67.TFile) {
+    } else if (file instanceof import_obsidian69.TFile) {
       index2.set(file.path, managedRefOf((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter));
     }
   }
@@ -45702,12 +48884,12 @@ var ObsidianVault = class {
     for (let i = 1; i <= parts.length; i++) {
       const path = parts.slice(0, i).join("/");
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian67.TFolder) continue;
+      if (existing instanceof import_obsidian69.TFolder) continue;
       if (existing) throw new Error(`Not a folder: ${path}`);
       try {
         await this.app.vault.createFolder(path);
       } catch (e) {
-        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian67.TFolder)) throw e;
+        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian69.TFolder)) throw e;
       }
     }
   }
@@ -45726,8 +48908,8 @@ function managedRefOf(frontmatter3) {
   const id2 = scalar(fm[ID_KEY]);
   return kind && id2 ? { kind, id: id2 } : null;
 }
-function parseFrontmatter(text) {
-  const m2 = /^\ufeff?---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(text);
+function parseFrontmatter(text2) {
+  const m2 = /^\ufeff?---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(text2);
   if (!m2) return null;
   const out = {};
   for (const line2 of m2[1].split(/\r?\n/)) {
@@ -45760,24 +48942,24 @@ var ManagedIndex = class {
   set(path, ref) {
     this.delete(path);
     if (!ref) return;
-    const key6 = refKey(ref.kind, ref.id);
-    this.byPath.set(path, key6);
-    let paths = this.byRef.get(key6);
-    if (!paths) this.byRef.set(key6, paths = /* @__PURE__ */ new Set());
+    const key7 = refKey(ref.kind, ref.id);
+    this.byPath.set(path, key7);
+    let paths = this.byRef.get(key7);
+    if (!paths) this.byRef.set(key7, paths = /* @__PURE__ */ new Set());
     paths.add(path);
   }
   delete(path) {
-    const key6 = this.byPath.get(path);
-    if (key6 === void 0) return;
+    const key7 = this.byPath.get(path);
+    if (key7 === void 0) return;
     this.byPath.delete(path);
-    const paths = this.byRef.get(key6);
+    const paths = this.byRef.get(key7);
     paths == null ? void 0 : paths.delete(path);
-    if (paths && !paths.size) this.byRef.delete(key6);
+    if (paths && !paths.size) this.byRef.delete(key7);
   }
   move(from, to) {
-    const key6 = this.byPath.get(from);
-    if (key6 === void 0) return;
-    const [kind, id2] = splitKey(key6);
+    const key7 = this.byPath.get(from);
+    if (key7 === void 0) return;
+    const [kind, id2] = splitKey(key7);
     this.delete(from);
     this.set(to, { kind, id: id2 });
   }
@@ -45798,9 +48980,9 @@ var ManagedIndex = class {
     return [...paths].sort((a2, b) => a2.length - b.length || (a2 < b ? -1 : a2 > b ? 1 : 0))[0];
   }
 };
-function splitKey(key6) {
-  const i = key6.indexOf("\n");
-  return [key6.slice(0, i), key6.slice(i + 1)];
+function splitKey(key7) {
+  const i = key7.indexOf("\n");
+  return [key7.slice(0, i), key7.slice(i + 1)];
 }
 function parentOf(path) {
   const i = path.lastIndexOf("/");
@@ -45819,16 +49001,16 @@ var DEFAULT_EXPORT_FOLDERS = {
 
 // src/services/export/frontmatter.ts
 var BOM = "\uFEFF";
-function bomLength(text) {
-  return text.startsWith(BOM) ? BOM.length : 0;
+function bomLength(text2) {
+  return text2.startsWith(BOM) ? BOM.length : 0;
 }
-function locate2(text) {
-  const bom = bomLength(text);
-  const open = /^---[ \t]*\r?\n/.exec(text.slice(bom));
+function locate2(text2) {
+  const bom = bomLength(text2);
+  const open = /^---[ \t]*\r?\n/.exec(text2.slice(bom));
   if (!open) return null;
   const close = /^(?:---|\.\.\.)[ \t]*$/gm;
   close.lastIndex = bom + open[0].length;
-  const m2 = close.exec(text);
+  const m2 = close.exec(text2);
   return m2 ? { start: bom + open[0].length, end: m2.index } : null;
 }
 var LINE = /^([\w-]+):[ \t]*(.*?)[ \t]*$/;
@@ -45844,58 +49026,58 @@ function unquote2(raw) {
   if (raw.length >= 2 && raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1).replace(/''/g, "'");
   return raw;
 }
-function lines3(text) {
-  return text.split(/(?<=\n)/).filter((l4) => l4 !== "");
+function lines3(text2) {
+  return text2.split(/(?<=\n)/).filter((l4) => l4 !== "");
 }
-function readFrontmatter(text) {
-  const at = locate2(text);
+function readFrontmatter(text2) {
+  const at = locate2(text2);
   if (!at) return null;
   const out = {};
-  for (const line2 of lines3(text.slice(at.start, at.end))) {
+  for (const line2 of lines3(text2.slice(at.start, at.end))) {
     const m2 = LINE.exec(line2.replace(/\r?\n$/, ""));
     if (m2) out[m2[1]] = unquote2(m2[2]);
   }
   return out;
 }
-function editFrontmatter(text, fields, opts = {}) {
+function editFrontmatter(text2, fields, opts = {}) {
   var _a, _b, _c, _d, _e;
-  const at = locate2(text);
+  const at = locate2(text2);
   if (!at) {
-    if (!opts.add || !opts.create) return text;
-    const eol2 = (_b = (_a = /\r\n/.exec(text)) == null ? void 0 : _a[0]) != null ? _b : "\n";
+    if (!opts.add || !opts.create) return text2;
+    const eol2 = (_b = (_a = /\r\n/.exec(text2)) == null ? void 0 : _a[0]) != null ? _b : "\n";
     const head = ["---", ...Object.entries(fields).map(([k, v5]) => `${k}: ${yamlValue(v5)}`), "---", ""].join(eol2);
-    const bom = bomLength(text);
-    return text.slice(0, bom) + head + text.slice(bom);
+    const bom = bomLength(text2);
+    return text2.slice(0, bom) + head + text2.slice(bom);
   }
-  const body = lines3(text.slice(at.start, at.end));
-  const eol = /\r\n/.test(text.slice(0, at.start)) ? "\r\n" : "\n";
+  const body = lines3(text2.slice(at.start, at.end));
+  const eol = /\r\n/.test(text2.slice(0, at.start)) ? "\r\n" : "\n";
   const done = /* @__PURE__ */ new Set();
   const out = [];
   let insertAt = -1;
   for (let i = 0; i < body.length; i++) {
     const line2 = body[i];
-    const key6 = (_c = LINE.exec(line2.replace(/\r?\n$/, ""))) == null ? void 0 : _c[1];
-    if (key6 !== void 0 && key6 in fields && !done.has(key6)) {
-      done.add(key6);
-      out.push(`${key6}: ${yamlValue(fields[key6])}${(_e = (_d = /\r?\n$/.exec(line2)) == null ? void 0 : _d[0]) != null ? _e : eol}`);
+    const key7 = (_c = LINE.exec(line2.replace(/\r?\n$/, ""))) == null ? void 0 : _c[1];
+    if (key7 !== void 0 && key7 in fields && !done.has(key7)) {
+      done.add(key7);
+      out.push(`${key7}: ${yamlValue(fields[key7])}${(_e = (_d = /\r?\n$/.exec(line2)) == null ? void 0 : _d[0]) != null ? _e : eol}`);
       while (i + 1 < body.length && /^([ \t]|- )/.test(body[i + 1])) i++;
     } else {
       out.push(line2);
     }
-    if (key6 !== void 0 && key6 === opts.after) insertAt = out.length;
+    if (key7 !== void 0 && key7 === opts.after) insertAt = out.length;
   }
   if (opts.add) {
     const added2 = Object.keys(fields).filter((k) => !done.has(k)).map((k) => `${k}: ${yamlValue(fields[k])}${eol}`);
     out.splice(insertAt < 0 ? out.length : insertAt, 0, ...added2);
   }
-  return text.slice(0, at.start) + out.join("") + text.slice(at.end);
+  return text2.slice(0, at.start) + out.join("") + text2.slice(at.end);
 }
 
 // src/services/export/renderers/aiNote.ts
 var AI_NOTE_KIND = "ai-note";
 var HEADING_PREVIEW = 40;
-function preview(text) {
-  const line2 = oneLine(text);
+function preview(text2) {
+  const line2 = oneLine(text2);
   return line2.length > HEADING_PREVIEW ? `${line2.slice(0, HEADING_PREVIEW).trimEnd()}\u2026` : line2;
 }
 function byOrder(a2, b) {
@@ -45908,14 +49090,14 @@ function byOrder(a2, b) {
   return ((_a = a2.createdAt) != null ? _a : "").localeCompare((_b = b.createdAt) != null ? _b : "");
 }
 function renderParagraph(p, article, ctx) {
-  const rounds = roundsOf(p.turns);
+  const rounds = roundsOf2(p.turns);
   if (!rounds.length) return null;
   const heading = p.index === null ? `## ${ctx.labels.paragraphOrphaned}` : `## \xB6${p.index + 1} ${preview(p.text)}`;
   const quote2 = p.index !== null && p.blockId ? `![[${article}#^${p.blockId}]]` : blockquote(p.text);
   return [heading, "", quote2, "", renderRounds(rounds, ctx, "###")].join("\n");
 }
 function renderWhole(input, ctx) {
-  const rounds = input.note ? roundsOf(input.note.turns) : [];
+  const rounds = input.note ? roundsOf2(input.note.turns) : [];
   return rounds.length ? [`## ${ctx.labels.wholeNote}`, "", renderRounds(rounds, ctx, "###")].join("\n") : null;
 }
 function renderParagraphs(input, ctx) {
@@ -45934,7 +49116,7 @@ function renderWords(input, ctx) {
   return [`## ${ctx.labels.wordsLearned}`, "", list2.length ? list2.join("\n") : italic(ctx.labels.wordsEmpty)].join("\n");
 }
 function hasAiNoteContent(input) {
-  return input.paragraphs.some((p) => roundsOf(p.turns).length > 0) || !!input.note && roundsOf(input.note.turns).length > 0;
+  return input.paragraphs.some((p) => roundsOf2(p.turns).length > 0) || !!input.note && roundsOf2(input.note.turns).length > 0;
 }
 function renderAiNoteSections(input, ctx) {
   return [
@@ -45955,8 +49137,8 @@ function sourceTarget(source) {
   const m2 = /^\[\[([^\]|#]*)/.exec(source.trim());
   return (m2 ? m2[1] : source).trim().replace(/\.md$/i, "");
 }
-function aiNoteOwner(text, articlePath, renamedTo) {
-  const fm = readFrontmatter(text);
+function aiNoteOwner(text2, articlePath, renamedTo) {
+  const fm = readFrontmatter(text2);
   if (!fm) return "unclaimed";
   const kind = fm["vocab-tracker"];
   if (kind !== void 0 && kind !== AI_NOTE_KIND) return "other";
@@ -45969,15 +49151,15 @@ function aiNoteOwner(text, articlePath, renamedTo) {
   if (renamedTo !== void 0 && target === noteBasename(renamedTo)) return "source";
   return "other";
 }
-function claimAiNote(text, articlePath) {
+function claimAiNote(text2, articlePath) {
   var _a;
   const fields = {};
-  if (((_a = readFrontmatter(text)) == null ? void 0 : _a["vocab-tracker"]) === void 0) fields["vocab-tracker"] = AI_NOTE_KIND;
+  if (((_a = readFrontmatter(text2)) == null ? void 0 : _a["vocab-tracker"]) === void 0) fields["vocab-tracker"] = AI_NOTE_KIND;
   fields["vocab-tracker-id"] = articlePath;
-  return editFrontmatter(text, fields, { add: true, after: "vocab-tracker", create: true });
+  return editFrontmatter(text2, fields, { add: true, after: "vocab-tracker", create: true });
 }
-function retargetAiNote(text, newPath) {
-  return editFrontmatter(claimAiNote(text, newPath), { source: `[[${linkTarget(newPath)}]]` });
+function retargetAiNote(text2, newPath) {
+  return editFrontmatter(claimAiNote(text2, newPath), { source: `[[${linkTarget(newPath)}]]` });
 }
 
 // src/services/export/renderers/triviaFavorites.ts
@@ -46152,8 +49334,8 @@ var NotThisArticle = class extends Error {
 function shortDate4(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
-  const pad6 = (n) => String(n).padStart(2, "0");
-  return `${pad6(d.getMonth() + 1)}/${pad6(d.getDate())}`;
+  const pad8 = (n) => String(n).padStart(2, "0");
+  return `${pad8(d.getMonth() + 1)}/${pad8(d.getDate())}`;
 }
 function jobKey(job) {
   switch (job.kind) {
@@ -46231,7 +49413,7 @@ var ExportService = class {
     if (known2 && vault.exists(known2)) return known2;
     let path = null;
     await this.enqueue(this.noteQueue(articlePath), async () => {
-      path = await this.resolveNote(articlePath, (text, owner) => owner === "id" ? text : claimAiNote(text, articlePath), null);
+      path = await this.resolveNote(articlePath, (text2, owner) => owner === "id" ? text2 : claimAiNote(text2, articlePath), null);
     });
     return path;
   }
@@ -46327,11 +49509,11 @@ var ExportService = class {
   // The 「單字頁」 button: creates the page now if needed (no debounce) and
   // returns its path, or null when the entry doesn't exist.
   async openWordPage(entryId) {
-    const key6 = jobKey({ kind: "word", entryId, create: "always" });
-    const pending = this.timers.get(key6);
+    const key7 = jobKey({ kind: "word", entryId, create: "always" });
+    const pending = this.timers.get(key7);
     if (pending) {
       clearTimeout(pending.timer);
-      this.timers.delete(key6);
+      this.timers.delete(key7);
     }
     return this.run({ kind: "word", entryId, create: "always" });
   }
@@ -46354,9 +49536,9 @@ var ExportService = class {
   }
   // Runs every pending export now and waits for all writes to land.
   async flush() {
-    for (const [key6, { timer: timer2 }] of [...this.timers]) {
+    for (const [key7, { timer: timer2 }] of [...this.timers]) {
       clearTimeout(timer2);
-      this.fire(key6);
+      this.fire(key7);
     }
     await Promise.all([...this.queues.values()]);
   }
@@ -46372,16 +49554,16 @@ var ExportService = class {
   schedule(job) {
     if (this.disposed) return;
     if (this.deps.enabled && !this.deps.enabled(job.kind)) return;
-    const key6 = jobKey(job);
-    const pending = this.timers.get(key6);
+    const key7 = jobKey(job);
+    const pending = this.timers.get(key7);
     if (pending) clearTimeout(pending.timer);
     const merged = pending ? mergeJobs(pending.job, job) : job;
-    this.timers.set(key6, { timer: setTimeout(() => this.fire(key6), this.debounceMs), job: merged });
+    this.timers.set(key7, { timer: setTimeout(() => this.fire(key7), this.debounceMs), job: merged });
   }
-  fire(key6) {
-    const pending = this.timers.get(key6);
+  fire(key7) {
+    const pending = this.timers.get(key7);
     if (!pending) return;
-    this.timers.delete(key6);
+    this.timers.delete(key7);
     void this.run(pending.job);
   }
   enqueue(path, task) {
@@ -46435,7 +49617,7 @@ var ExportService = class {
     }
     await vault.process(
       path,
-      (text) => retired.reduce((t2, name) => removeManagedBlock(t2, name), applyManagedBlocks(text, sections))
+      (text2) => retired.reduce((t2, name) => removeManagedBlock(t2, name), applyManagedBlocks(text2, sections))
     );
   }
   wordInput(entryId) {
@@ -46484,10 +49666,10 @@ var ExportService = class {
     const others = /* @__PURE__ */ new Set();
     const tryUpdate = async (path) => {
       try {
-        await vault.process(path, (text) => {
-          const owner = aiNoteOwner(text, articlePath, renamedTo);
+        await vault.process(path, (text2) => {
+          const owner = aiNoteOwner(text2, articlePath, renamedTo);
           if (owner === "other") throw new NotThisArticle();
-          return update(text, owner);
+          return update(text2, owner);
         });
       } catch (e) {
         if (!(e instanceof NotThisArticle)) throw e;
@@ -46519,7 +49701,7 @@ var ExportService = class {
     return null;
   }
   async moveNote(oldPath, newPath) {
-    const found = await this.resolveNote(oldPath, (text) => retargetAiNote(text, newPath), null, newPath);
+    const found = await this.resolveNote(oldPath, (text2) => retargetAiNote(text2, newPath), null, newPath);
     this.notePaths.delete(oldPath);
     if (!found) return;
     this.notePaths.set(newPath, found);
@@ -46562,8 +49744,8 @@ var ExportService = class {
     const allowed = create2 === "always" || create2 === "ifContent" && hasAiNoteContent(input);
     return this.resolveNote(
       articlePath,
-      (text, owner) => {
-        const updated = applyManagedBlocks(text, sections);
+      (text2, owner) => {
+        const updated = applyManagedBlocks(text2, sections);
         return owner === "id" ? updated : claimAiNote(updated, articlePath);
       },
       allowed ? () => renderAiNoteFile(input, ctx) : null
@@ -46823,8 +50005,8 @@ var SeedRecord = class {
 };
 
 // src/ui/blocks/wordReview.ts
-var import_obsidian68 = require("obsidian");
-var WordReviewModal = class extends import_obsidian68.Modal {
+var import_obsidian70 = require("obsidian");
+var WordReviewModal = class extends import_obsidian70.Modal {
   constructor(host, entry) {
     super(host.app);
     this.host = host;
@@ -46855,7 +50037,7 @@ function openWordReview(host, entry) {
 }
 
 // src/ui/reading/PluginNoteChrome.ts
-var import_obsidian69 = require("obsidian");
+var import_obsidian71 = require("obsidian");
 var PLUGIN_NOTE_CLASS = "vt-plugin-note";
 var HIDE_TITLE_CLASS = "vt-hide-inline-title";
 var HIDE_FIRST_HEADING_CLASS = "vt-hide-first-heading";
@@ -46890,7 +50072,7 @@ var PluginNoteChrome = class {
     if (this.disposed) return;
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian69.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian71.MarkdownView)) continue;
       const file = view.file;
       const cache2 = file ? this.app.metadataCache.getFileCache(file) : null;
       const el2 = view.containerEl;
@@ -46912,7 +50094,7 @@ var PluginNoteChrome = class {
 };
 
 // src/ui/reading/openInPreview.ts
-var import_obsidian70 = require("obsidian");
+var import_obsidian72 = require("obsidian");
 function isInFolder(path, folder) {
   if (!/\.md$/i.test(path)) return false;
   const trimmed = folder.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -46937,7 +50119,7 @@ function installOpenInPreview(plugin, folder) {
   let lastActive = null;
   const processLeaf = (leaf) => {
     const view = leaf.view;
-    if (!(view instanceof import_obsidian70.MarkdownView) || !view.file) return;
+    if (!(view instanceof import_obsidian72.MarkdownView) || !view.file) return;
     const next = { leafId: idOf(leaf), path: view.file.path };
     const switchNow = shouldSwitchToPreview(lastActive, next, folder());
     lastActive = next;
@@ -46947,7 +50129,7 @@ function installOpenInPreview(plugin, folder) {
       var _a;
       if (attempt > 20) return;
       const currentView = leaf.view;
-      if (!(currentView instanceof import_obsidian70.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
+      if (!(currentView instanceof import_obsidian72.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
       if (currentView.getMode() !== "source") return;
       const viewState = leaf.getViewState();
       void leaf.setViewState({ ...viewState, state: { ...viewState.state, mode: "preview" } }).then(() => {
@@ -46989,10 +50171,10 @@ function planTap(action, tracked) {
 }
 
 // src/ui/mobile/WordSheet.ts
-var import_obsidian72 = require("obsidian");
+var import_obsidian74 = require("obsidian");
 
 // src/ui/mobile/BottomSheet.ts
-var import_obsidian71 = require("obsidian");
+var import_obsidian73 = require("obsidian");
 
 // src/ui/mobile/sheetGeometry.ts
 var TAP_SLOP_PX = 6;
@@ -47099,9 +50281,9 @@ var BottomSheet = class {
       const d = this.drag;
       if (!d || e.pointerId !== d.pointerId) return;
       const dy = e.clientY - d.y;
-      const ms9 = Math.max(1, e.timeStamp - d.t);
+      const ms10 = Math.max(1, e.timeStamp - d.t);
       this.endDrag();
-      switch (dragOutcome(dy, this.panel.offsetHeight, dy / ms9, this.expanded)) {
+      switch (dragOutcome(dy, this.panel.offsetHeight, dy / ms10, this.expanded)) {
         case "tap":
           this.setExpanded(!this.expanded);
           break;
@@ -47133,7 +50315,7 @@ var BottomSheet = class {
     grab.createDiv({ cls: "vt-sheet-grab" });
     const close = grab.createEl("button", { cls: "vt-sheet-close clickable-icon" });
     close.setAttr("aria-label", opts.closeLabel);
-    (0, import_obsidian71.setIcon)(close, "x");
+    (0, import_obsidian73.setIcon)(close, "x");
     close.addEventListener("click", () => this.close());
     grab.addEventListener("pointerdown", this.onPointerDown);
     grab.addEventListener("pointermove", this.onPointerMove);
@@ -47277,7 +50459,7 @@ function isTextInput(target) {
 
 // src/ui/mobile/WordSheet.ts
 var KEYBOARD_PROBE_PATH = "Vocab Tracker \u9375\u76E4\u8A3A\u65B7.md";
-var WordSheet = class extends import_obsidian72.Component {
+var WordSheet = class extends import_obsidian74.Component {
   constructor(plugin, opts = {}) {
     super();
     this.plugin = plugin;
@@ -47478,9 +50660,9 @@ ${block}`);
     sheet.layer.toggleClass("is-ai", tab === "ai");
     sheet.setExpanded(tab === "ai");
   }
-  drawParagraph(sheet, route) {
+  drawParagraph(sheet, route2) {
     sheet.setLabel(t("mobile.sheet.label.paragraph"));
-    this.wordUi.component.addChild(new ParagraphThreadPane(sheet.content, route, this.plugin, this.wordUi.chat, this.paneNav()));
+    this.wordUi.component.addChild(new ParagraphThreadPane(sheet.content, route2, this.plugin, this.wordUi.chat, this.paneNav()));
   }
   paneNav() {
     return {
@@ -47540,12 +50722,12 @@ ${block}`);
     this.cancelRebind();
     try {
       if (!await this.plugin.threads.rebindParagraph(threadId, ref)) return;
-      new import_obsidian72.Notice(t("paragraph.rebind.done"));
+      new import_obsidian74.Notice(t("paragraph.rebind.done"));
       this.view = { kind: "paragraph", route: { name: "paragraph", threadId } };
       this.show();
     } catch (e) {
       console.error("Vocab Tracker: rebind failed", e);
-      new import_obsidian72.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian74.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 };
@@ -47600,8 +50782,8 @@ async function quickSave(word, deps) {
 }
 
 // src/services/anchors/restoreArticle.ts
-function bare(text) {
-  return normalizeParagraph(text.replace(/%%[\s\S]*?%%/g, " "));
+function bare(text2) {
+  return normalizeParagraph(text2.replace(/%%[\s\S]*?%%/g, " "));
 }
 var MIN_PREFIX = 20;
 function firstPiece(sections, snapshot2) {
@@ -47815,7 +50997,7 @@ function snapshot(e) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var import_obsidian73 = require("obsidian");
+var import_obsidian75 = require("obsidian");
 
 // src/ui/word/deleteEntryImpact.ts
 function deletionImpactLines(impact) {
@@ -47829,7 +51011,7 @@ function deletionImpactLines(impact) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var DeleteEntryModal = class extends import_obsidian73.Modal {
+var DeleteEntryModal = class extends import_obsidian75.Modal {
   constructor(app, word, impact, onResult) {
     super(app);
     this.word = word;
@@ -47858,11 +51040,11 @@ var DeleteEntryModal = class extends import_obsidian73.Modal {
       el2.createEl("p", { text: t("deleteEntry.noLinks"), cls: "vt-settings-muted" });
     }
     if (this.impact.wordPageExists) {
-      new import_obsidian73.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
+      new import_obsidian75.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
         (toggle2) => toggle2.setValue(this.trashWordPage).onChange((v5) => this.trashWordPage = v5)
       );
     }
-    new import_obsidian73.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian75.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("deleteEntry.confirm")).setWarning().onClick(() => {
         this.confirmed = true;
         this.onResult({ trashWordPage: this.trashWordPage });
@@ -47907,7 +51089,7 @@ function rerenderKeepingScroll(view) {
     requestAnimationFrame(() => preview2.applyScroll(line2));
   });
 }
-var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
+var VocabTrackerPlugin = class extends import_obsidian76.Plugin {
   constructor() {
     super(...arguments);
     this.vocabData = { entries: [] };
@@ -48001,17 +51183,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       notes: this.notes,
       anchors: this.anchors,
       // 學習夥伴 (規劃書 15 §7.3): what the buddy knows about the learner.
-      buddyContext: async (taskId) => {
-        var _a, _b;
-        const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
-        const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
-        const wordOf = (id2) => {
-          var _a2;
-          return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
-        };
-        const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
-        return buddyContext(this.learnerModel.snapshot(), md, recent);
-      },
+      buddyContext: (taskId) => this.buddyBackground(taskId),
       // 隨機分享最近讀的: paragraphs discussed and words touched in the last two weeks.
       shareMaterial: async () => {
         await this.loadLearner();
@@ -48037,7 +51209,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         create: (p, c4) => this.vault.create(p, c4),
         process: (p, fn) => this.vault.process(p, fn),
         findNote: (id2) => this.vault.findManaged("ai-note", id2),
-        onSaved: (path) => new import_obsidian74.Notice(t("buddy.archived", { path })),
+        onSaved: (path) => new import_obsidian76.Notice(t("buddy.archived", { path })),
         digestReady: () => this.ai.status() === "ready",
         isSavedWord: (w2) => this.isWordSaved(w2),
         // 單字頁 of a word in the list; null when it has none yet.
@@ -48135,6 +51307,88 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       }
     });
     setProfileDeps({ learnerModel: this.learnerModel });
+    this.grammarNote = new GrammarNoteService({
+      ai,
+      learner: {
+        ensureLoaded: () => this.loadLearner(),
+        learnEvents: () => this.learner.learnEvents(),
+        grammarNote: () => this.learner.grammarNote(),
+        setGrammarNote: (n) => this.learner.setGrammarNote(n)
+      },
+      aiReady: () => this.ai.status() === "ready",
+      background: () => this.buddyBackground("grammar.recentNote"),
+      topicTitle: (id2) => {
+        var _a, _b;
+        return (_b = (_a = topicById(id2)) == null ? void 0 : _a.title) != null ? _b : id2;
+      },
+      answerOf: (qid) => {
+        var _a;
+        return (_a = this.grammar.question(qid)) == null ? void 0 : _a.answer;
+      },
+      dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date()).map((t2) => t2.title)
+    });
+    this.goals = new GoalService({
+      ai,
+      store: {
+        ensureLoaded: () => this.loadLearner(),
+        goals: () => this.learner.goals(),
+        upsertGoal: (g) => this.learner.upsertGoal(g)
+      },
+      providers: () => this.goalProviders(),
+      aiReady: () => this.ai.status() === "ready",
+      planContext: async () => {
+        var _a, _b;
+        const st2 = this.topicStatusMap();
+        const ids = (want) => [...st2].filter(([, s2]) => s2 === want).map(([id2]) => id2);
+        return {
+          level: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "",
+          catalog: catalogPromptList(),
+          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+          background: await this.buddyBackground("goal.plan"),
+          pace: paceLines(answerPace(this.learner.learnEvents()))
+        };
+      },
+      difficulty: (id2) => {
+        var _a;
+        return (_a = topicById(id2)) == null ? void 0 : _a.difficulty;
+      },
+      order: (id2) => GRAMMAR_TOPICS.findIndex((t2) => t2.id === id2),
+      topicStatus: (id2) => {
+        var _a;
+        return (_a = this.topicStatusMap().get(id2)) != null ? _a : "new";
+      },
+      addWord: (w2) => this.addGoalWord(w2)
+    });
+    setVocabGoalSource({
+      options: () => this.goals.list().filter((g) => this.goalWordIds(g.id).length > 0).map((g) => ({ id: g.id, label: g.title.zh || g.text })),
+      wordIds: (id2) => this.goalWordIds(id2)
+    });
+    const goalQuestions = /* @__PURE__ */ new Map();
+    this.goalQuestions = (goalId) => {
+      let q = goalQuestions.get(goalId);
+      if (!q) {
+        q = new QuestionService({
+          grammar: this.grammar,
+          ai,
+          recentWords: () => this.recentWords(),
+          retention: () => this.srs.settings().retention,
+          sightings: () => grammarSightings(this.threads.paragraphThreads()),
+          useMySentences: () => resolveGrammarSettings(this.store.settings.grammar).useMySentences,
+          learner: this.learner,
+          level: () => {
+            var _a, _b;
+            return (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "";
+          },
+          lane: goalLane(goalId),
+          sceneHint: () => {
+            var _a;
+            return (_a = this.goals.get(goalId)) == null ? void 0 : _a.text;
+          }
+        });
+        goalQuestions.set(goalId, q);
+      }
+      return q;
+    };
     this.families = new FamilyService({
       ai,
       vocab: this.store,
@@ -48160,7 +51414,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian74.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian76.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -48186,7 +51440,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         process: (p, fn) => this.vault.process(p, fn),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian74.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian76.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -48294,13 +51548,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       openPath: (p) => this.openNote(p)
     });
     this.registerEvent(
-      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian74.TFolder))
+      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian76.TFolder))
     );
-    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian74.TFolder)));
+    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian76.TFolder)));
     this.app.workspace.onLayoutReady(() => {
       this.registerEvent(
         this.app.vault.on("create", (file) => {
-          if (file instanceof import_obsidian74.TFile && file.extension === "md") void this.restoreArticle(file);
+          if (file instanceof import_obsidian76.TFile && file.extension === "md") void this.restoreArticle(file);
         })
       );
       window.setTimeout(() => void this.restoreLostArticles().catch((e) => console.error("Vocab Tracker: restore sweep failed", e)), 5e3);
@@ -48328,7 +51582,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         trivia: this.trivia,
         // The bottom sheet on iPhone.
         openInSidebar: (entry) => this.surfaces.openWordCard(entry.id, "ai"),
-        notify: (m2) => new import_obsidian74.Notice(m2)
+        notify: (m2) => new import_obsidian76.Notice(m2)
       })
     );
     new PluginNoteChrome(this.app).attach(this);
@@ -48349,7 +51603,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     this.livePreviewHint = new LivePreviewHint({
       form: currentFormFactor,
       enabled: () => resolveUiPrefs(this.store.settings.ui).livePreviewHint,
-      notify: (text, actions) => actionNotice(text, actions, 8e3),
+      notify: (text2, actions) => actionNotice(text2, actions, 8e3),
       switchToReading: () => void this.switchToReadingView(),
       disable: () => void this.store.updateSettings((s2) => {
         s2.ui.livePreviewHint = false;
@@ -48366,7 +51620,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         var _a;
         for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
           const view = leaf.view;
-          if (view instanceof import_obsidian74.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
+          if (view instanceof import_obsidian76.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
             rerenderKeepingScroll(view);
           }
         }
@@ -48395,10 +51649,10 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       id: "write-last-week-report",
       name: t("command.report.write"),
       callback: () => {
-        const key6 = previousWeek(this.report.today()).key;
-        void this.report.write(key6, { overwrite: true }).then((r) => {
-          if (r === "written") new import_obsidian74.Notice(t("dashboard.report.written", { key: key6 }));
-          else if (r === "empty") new import_obsidian74.Notice(t("dashboard.report.empty"));
+        const key7 = previousWeek(this.report.today()).key;
+        void this.report.write(key7, { overwrite: true }).then((r) => {
+          if (r === "written") new import_obsidian76.Notice(t("dashboard.report.written", { key: key7 }));
+          else if (r === "empty") new import_obsidian76.Notice(t("dashboard.report.empty"));
         });
       }
     });
@@ -48426,6 +51680,11 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       id: "open-buddy",
       name: t("command.buddy.open"),
       callback: () => this.openEntryFile("buddy")
+    });
+    this.addCommand({
+      id: "new-goal",
+      name: t("command.goal.new"),
+      callback: () => openGoalModal(this)
     });
     this.addCommand({
       id: "open-dna",
@@ -48477,7 +51736,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", async (file, oldPath) => {
-        if (!(file instanceof import_obsidian74.TFile)) return;
+        if (!(file instanceof import_obsidian76.TFile)) return;
         const changed = updateSourcePaths(this.vocabData.entries, oldPath, file.path);
         if (changed.length) await this.store.touchMany(changed);
         await this.noteImports.rename(oldPath, file.path);
@@ -48525,6 +51784,100 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     await Promise.all([this.store.flush(), this.srs.flush(), (_f = this.threads) == null ? void 0 : _f.flush(), (_g = this.learn) == null ? void 0 : _g.flush(), (_h = this.grammar) == null ? void 0 : _h.flush(), (_i = this.learner) == null ? void 0 : _i.flush()]);
     await ((_j = this.exporter) == null ? void 0 : _j.flush());
     (_k = this.exporter) == null ? void 0 : _k.dispose();
+  }
+  // 學習夥伴 (規劃書 15 §7.3): what Buddy knows about the learner. The
+  // recent discussions only go with 「聊聊最近讀的」 and the learner's own
+  // questions / suggested topics.
+  async buddyBackground(taskId) {
+    var _a, _b;
+    const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
+    const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
+    const wordOf = (id2) => {
+      var _a2;
+      return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
+    };
+    const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
+    return buddyContext(this.learnerModel.snapshot(), md, recent);
+  }
+  // Grammar topic statuses right now (all 85).
+  topicStatusMap() {
+    return topicStatuses(GRAMMAR_TOPICS, this.grammar.attempts(), (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date());
+  }
+  goalProviders() {
+    let cache2 = null;
+    const statusOf2 = (id2) => {
+      var _a;
+      return (_a = (cache2 != null ? cache2 : cache2 = this.topicStatusMap()).get(id2)) != null ? _a : "new";
+    };
+    return {
+      grammar: grammarGoalProvider({ statusOf: statusOf2, attempts: (id2) => this.grammar.attempts(id2) }),
+      vocab: vocabGoalProvider(() => this.store.entries)
+    };
+  }
+  // 我的目標's ＋ 加入 (規劃書 17 §2.11): like the 字族 flow — an existing
+  // word is only liked (and gets the example if it has none); a new one is
+  // created liked, with exam labels, the goal's example sentence and
+  // `origin: goal:<id>`, then filled from the dictionary (the goal's
+  // Chinese stays when the dictionary has none).
+  async addGoalWord(w2) {
+    var _a, _b;
+    const k = w2.word.trim().toLowerCase();
+    const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
+    if (existing) {
+      if (!existing.example && w2.example) {
+        existing.example = w2.example;
+        await this.store.touch(existing);
+      }
+      if (!existing.liked) await this.store.setLiked(existing, true);
+      new import_obsidian76.Notice(t("goal.vocab.added", { word: existing.word }));
+      return existing;
+    }
+    const entry = this.newEntry(String(Date.now()), w2.word.trim(), {
+      level: this.examLabels((_b = (_a = this.wordlists.match(w2.word)) == null ? void 0 : _a.tags) != null ? _b : []).join(", "),
+      example: w2.example,
+      definitionZh: w2.zh,
+      liked: true,
+      origin: w2.origin
+    });
+    await this.store.addEntry(entry);
+    void this.enrichEntry(entry, { quiet: true });
+    new import_obsidian76.Notice(t("goal.vocab.added", { word: entry.word }));
+    return entry;
+  }
+  goalModalDeps() {
+    return {
+      goals: this.goals,
+      topicTitle: (id2) => {
+        var _a, _b;
+        return (_b = (_a = topicById(id2)) == null ? void 0 : _a.title) != null ? _b : id2;
+      },
+      topicStatus: (id2) => {
+        var _a;
+        return (_a = this.topicStatusMap().get(id2)) != null ? _a : "new";
+      },
+      routeTopics: (id2) => {
+        const w2 = routeOf(id2);
+        return w2 ? routeTopicIds(w2.route) : [];
+      }
+    };
+  }
+  // The vocab entries of a goal's phrases that are in the list.
+  goalWordIds(goalId) {
+    const g = this.goals.get(goalId);
+    if (!g) return [];
+    const vocab = vocabGoalProvider(() => this.store.entries);
+    return vocabSkills(g).map(({ skill: skill2 }) => vocab.entryId(skill2)).filter((x3) => !!x3);
+  }
+  // Word page's 「來源：我的目標 › …」 (wordHeader).
+  goalTitle(goalId) {
+    var _a;
+    const g = (_a = this.goals) == null ? void 0 : _a.get(goalId);
+    return g ? g.title.zh || g.text : void 0;
+  }
+  // Shows a goal on the grammar map's 我的目標 tab.
+  async openGoal(goalId) {
+    this.goals.focus(goalId);
+    await this.openEntryFile("grammar");
   }
   loadLearner() {
     var _a;
@@ -48663,7 +52016,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       if (plan.retag.length) await this.store.touchMany(plan.retag.map((r) => r.entry));
       await this.noteImports.mark(file.path, nowIso());
       if (created2.length || plan.retag.length) {
-        new import_obsidian74.Notice(
+        new import_obsidian76.Notice(
           t("exam.import.done", { note: file.basename, added: created2.length, tagged: plan.retag.length })
         );
         this.renderSidebar();
@@ -48713,7 +52066,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     (_a = this.sidebarView()) == null ? void 0 : _a.render();
   }
   registerWordlistEvents() {
-    const reload = (0, import_obsidian74.debounce)(() => void this.wordlists.reload(), 800, true);
+    const reload = (0, import_obsidian76.debounce)(() => void this.wordlists.reload(), 800, true);
     const inLists = (path) => inFolder(path, this.wordlistSettings().folder);
     const onChange = (file, oldPath) => {
       if (inLists(file.path) || oldPath && inLists(oldPath)) reload();
@@ -48721,7 +52074,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     this.registerEvent(this.app.vault.on("create", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("delete", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("rename", (f, oldPath) => onChange(f, oldPath)));
-    const rescanActive = (0, import_obsidian74.debounce)(() => this.refreshExamStrip(), 1500, true);
+    const rescanActive = (0, import_obsidian76.debounce)(() => this.refreshExamStrip(), 1500, true);
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
         var _a;
@@ -48744,7 +52097,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof import_obsidian74.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof import_obsidian76.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
   }
   refreshExamStrip() {
@@ -48785,7 +52138,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
   }
   // Live Preview hint's 「切換到閱讀模式」.
   async switchToReadingView() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian74.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian76.MarkdownView);
     if (!view) return;
     await view.setState({ ...view.getState(), mode: "preview" }, { history: false });
   }
@@ -48818,7 +52171,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       await this.openNote(await this.files.ensure(id2), where);
     } catch (e) {
       console.error(`Vocab Tracker: couldn't open the ${id2} entry file`, e);
-      new import_obsidian74.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian76.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // The 「單字頁」 button: the word's page, created now if it has none.
@@ -48830,7 +52183,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       if (path) await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: couldn't open the word page", e);
-      new import_obsidian74.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian76.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // "tab": a new tab, or the tab already showing the note.
@@ -48842,12 +52195,12 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
   }
   async openNote(path, where = "current") {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian74.TFile)) return;
+    if (!(file instanceof import_obsidian76.TFile)) return;
     const { workspace } = this.app;
     if (where === "tab") {
       const open = workspace.getLeavesOfType("markdown").find((leaf) => {
         var _a;
-        return leaf.view instanceof import_obsidian74.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
+        return leaf.view instanceof import_obsidian76.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
       });
       if (open) {
         workspace.setActiveLeaf(open, { focus: true });
@@ -48884,13 +52237,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       (p) => !!this.app.vault.getAbstractFileByPath(p)
     );
     const old = rename ? this.app.vault.getAbstractFileByPath(rename[0]) : null;
-    if (rename && old instanceof import_obsidian74.TFile) await this.app.fileManager.renameFile(old, rename[1]);
+    if (rename && old instanceof import_obsidian76.TFile) await this.app.fileManager.renameFile(old, rename[1]);
     if (this.app.vault.getAbstractFileByPath(VOCAB_FILE)) return;
     if (!this.app.vault.getAbstractFileByPath(VOCAB_FOLDER)) {
       await this.app.vault.createFolder(VOCAB_FOLDER);
     }
     const legacy = this.app.vault.getAbstractFileByPath(VOCAB_FILE_LEGACY);
-    if (legacy instanceof import_obsidian74.TFile) {
+    if (legacy instanceof import_obsidian76.TFile) {
       await this.app.fileManager.renameFile(legacy, VOCAB_FILE);
       return;
     }
@@ -48952,13 +52305,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     }
   }
   showWordMenu(evt, word, ctx, exists) {
-    const menu = new import_obsidian74.Menu();
+    const menu = new import_obsidian76.Menu();
     menu.addItem((item) => {
       item.setTitle(t(exists ? "mobile.menu.open" : "mobile.menu.add", { word }));
       item.setIcon(exists ? "book-open" : "plus");
       item.onClick(async () => {
         const added2 = await this.addWordToVocab(word, ctx);
-        if (added2) new import_obsidian74.Notice(t("mobile.menu.added", { word }));
+        if (added2) new import_obsidian76.Notice(t("mobile.menu.added", { word }));
       });
     });
     menu.showAtMouseEvent(evt);
@@ -48978,13 +52331,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
           await this.deleteEntry(entry);
           this.renderSidebar();
         },
-        notify: (text, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text, actions) : new import_obsidian74.Notice(text)
+        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian76.Notice(text2)
       });
       this.renderSidebar();
       (_a = this.sidebarView()) == null ? void 0 : _a.locateWord(word);
     } catch (e) {
       console.error("Vocab Tracker: couldn't save the word", e);
-      new import_obsidian74.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian76.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   getWordContext(x3, y3) {
@@ -49005,13 +52358,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       }
     }
     if (!node || node.nodeType !== Node.TEXT_NODE) return { word: "", sentence: "" };
-    const text = node.textContent || "";
+    const text2 = node.textContent || "";
     const isWordChar = (c4) => c4 !== void 0 && /[A-Za-z'\-]/.test(c4);
     let start4 = offset;
     let end = offset;
-    while (start4 > 0 && isWordChar(text[start4 - 1])) start4--;
-    while (end < text.length && isWordChar(text[end])) end++;
-    const word = text.slice(start4, end).replace(/^[-']+|[-']+$/g, "");
+    while (start4 > 0 && isWordChar(text2[start4 - 1])) start4--;
+    while (end < text2.length && isWordChar(text2[end])) end++;
+    const word = text2.slice(start4, end).replace(/^[-']+|[-']+$/g, "");
     if (!/^[A-Za-z][A-Za-z'\-]*$/.test(word)) return { word: "", sentence: "" };
     const examSpan = (_a = node.parentElement) == null ? void 0 : _a.closest(`.${EXAM_WORD_CLS}`);
     const block = examSpan == null ? void 0 : examSpan.closest("p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6");
@@ -49023,7 +52376,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       const blockText = block.textContent || "";
       return { word, sentence: extractSentence(blockText, before, before + (end - start4), null) };
     }
-    const sentence2 = extractSentence(text, start4, end, node);
+    const sentence2 = extractSentence(text2, start4, end, node);
     return { word, sentence: sentence2 };
   }
   // `reveal` (default): show the word afterwards — sidebar, or the bottom
@@ -49099,7 +52452,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     if (!entry.source || !entry.source.path) return;
     const file = this.app.vault.getAbstractFileByPath(entry.source.path);
     if (!file) {
-      new import_obsidian74.Notice("Source note not found: " + entry.source.path);
+      new import_obsidian76.Notice("Source note not found: " + entry.source.path);
       return;
     }
     const leaf = this.app.workspace.getLeaf(false);
@@ -49124,13 +52477,13 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       await this.store.touch(entry);
       if (opts.quiet) return;
       this.renderSidebar();
-      if (opts.verbose) new import_obsidian74.Notice(`Vocab Tracker: fetched "${entry.word}"`);
+      if (opts.verbose) new import_obsidian76.Notice(`Vocab Tracker: fetched "${entry.word}"`);
     } catch (e) {
       console.error("Vocab Tracker: dictionary fetch failed", e);
       const kind = dictionaryErrorKind(e);
       if (kind === "network") this.unreachable.add(entry.id);
       if (opts.quiet) return;
-      new import_obsidian74.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
+      new import_obsidian76.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
     }
   }
   // See `unreachable`. At most every NETWORK_RETRY_GAP_MS: iPhone fires
@@ -49205,7 +52558,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
         return r.content;
       });
       if (result.rebound || result.highlighted) {
-        new import_obsidian74.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
+        new import_obsidian76.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
       }
     } catch (e) {
       console.error("Vocab Tracker: couldn't restore the article's anchors", e);
@@ -49221,7 +52574,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     for (const e of this.store.entries) if (!e.deletedAt && ((_a = e.source) == null ? void 0 : _a.path)) paths.add(e.source.path);
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (file instanceof import_obsidian74.TFile && file.extension === "md") await this.restoreArticle(file, true);
+      if (file instanceof import_obsidian76.TFile && file.extension === "md") await this.restoreArticle(file, true);
     }
   }
   async unhighlightWord(word, path) {

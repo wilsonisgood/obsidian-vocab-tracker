@@ -1,14 +1,9 @@
 import { t, type I18nKey } from "../../core/i18n";
-import type { ErrorTag, GrammarStage } from "../../core/model/grammar";
+import type { ErrorTag } from "../../core/model/grammar";
 
-// The one place grammar level names and error-tag names come from (wave 15
-// integration): chips, sidebar, map, topic page and practice all read these
-// through i18n, so 基礎／中級／進階 can't drift between screens.
-
-// 1 → 基礎 / Basic, 2 → 中級 / Intermediate, 3 → 進階 / Advanced.
-export function stageLabel(stage: GrammarStage): string {
-  return t(`grammar.stage.${stage}` as I18nKey);
-}
+// Grammar error-tag names, read through i18n by every screen (wave 15
+// integration). The 基礎／中級／進階 names are gone from the UI (規劃書 17):
+// topics are labelled with their 能力路線 (core/grammar/routes.ts) instead.
 
 // One of the 26 error tags, e.g. "tense-choice" → 時態選擇 / Tense choice.
 export function errorTagLabel(tag: ErrorTag): string {

@@ -3,7 +3,7 @@ import { topicById } from "../../core/grammar/catalog";
 import { isMastered, objectiveStats } from "../../core/grammar/progress";
 import type { GrammarAttempt, GrammarSighting, GrammarTopic } from "../../core/model/grammar";
 import { isGrammarPageError, type GrammarPageErrorCode } from "../../services/grammar/topicPage";
-import { stageLabel } from "../grammar/labels";
+import { difficultyDots, routeOf, stageMark } from "../../core/grammar/routes";
 import { parseBlockParams } from "./params";
 
 // View-models for the vocab-grammar-topic block (第十五波 M, 1013 §3.2).
@@ -20,9 +20,14 @@ export function parseTopicParams(source: string): TopicParams {
   return id ? { id } : {};
 }
 
-// 「基礎 · 難度 2」.
-export function topicMeta(topic: GrammarTopic): { stage: string; difficulty: string } {
-  return { stage: stageLabel(topic.stage), difficulty: t("grammar.topic.difficulty", { n: topic.difficulty }) };
+// 規劃書 17 §1.4: 「說過去、現在、未來 › ③ 從過去到現在」 and 「●○○」.
+export function topicMeta(topic: GrammarTopic): { route: string; difficulty: string; difficultyLabel: string } {
+  const w = routeOf(topic.id);
+  return {
+    route: w ? `${w.route.title} › ${stageMark(w.index)} ${w.stage.title}` : "",
+    difficulty: difficultyDots(topic.difficulty),
+    difficultyLabel: t("grammar.topic.difficulty", { n: topic.difficulty }),
+  };
 }
 
 // ── Objectives ───────────────────────────────────────────────────

@@ -1,40 +1,58 @@
 import { MarkdownRenderChild, Notice, type MarkdownPostProcessorContext } from "obsidian";
 import { t } from "../../core/i18n";
 import { GRAMMAR_TOPICS, topicById } from "../../core/grammar/catalog";
-import { dueTopics, recommendNext, topicStatuses } from "../../core/grammar/progress";
-import type { ErrorTag, GrammarStage } from "../../core/model/grammar";
+import { dueTopics, topicStatuses } from "../../core/grammar/progress";
+import { difficultyDots, stageMark, stageTopics } from "../../core/grammar/routes";
+import { recentSessions, sessionTotals, type PracticeSession } from "../../core/learner/recentPractice";
+import type { ErrorTag, GrammarTopicStatus } from "../../core/model/grammar";
+import type { GrammarNote, LearnEvent } from "../../core/model/learner";
 import type { CefrLevel } from "../../core/model/settings";
 import type { GrammarStore } from "../../services/grammar/GrammarStore";
-import { errorTagLabel, stageLabel } from "../grammar/labels";
+import { errorTagLabel } from "../grammar/labels";
 import type { GrammarFilter, GrammarPracticeApi } from "../grammar/practiceTypes";
-import { segmented } from "../kit/segmented";
 import {
-  defaultStage,
-  lockedTooltip,
-  mapRows,
+  initialMemory,
+  memoryKey,
   parseMapParams,
-  STAGES,
-  type MapRow,
+  parseRouteMemory,
+  ringDash,
+  routeCards,
+  sessionWhen,
+  shownStage,
+  statusLabel,
+  type RouteCardView,
+  type RouteMemory,
 } from "./grammarMapModel";
 import { guardReadingClicks, learnButton } from "./learnUi";
 import { mountMistakeRedo, type MountPlayer } from "./practice/grammarTab";
-import { groupMistakes, mistakeCount, routeToPractice } from "./practice/grammarTabModel";
+import { filterForTopics, groupMistakes, mistakeCount, stageFilter } from "./practice/grammarTabModel";
 import type { PlayerHandle } from "./practice/playerTypes";
+import { GoalPage, type GoalPageDeps } from "../goals/GoalPage";
 
-// ── vocab-grammar code block (第十五波 M, 1013 §3.1) ───────────────
+// ── vocab-grammar code block (規劃書 17 M1, was 第十五波 M) ────────
 //
 //   ```vocab-grammar
-//   stage: 2      # optional: 1–3 or 基礎／中級／進階; default = the learner's CEFR level
+//   route: time   # optional: the route card opened the first time
+//   stage: 2      # legacy: opens the routes with topics of that band
 //   ```
 //
-// The grammar map (Grammar.md): a segmented 基礎／中級／進階, 「建議下一個」,
-// 「今天待複習 n 個主題」, one row per topic (status dot, title, pattern,
-// status) and an expandable 錯題本 grouped by error tag. A row opens the
-// topic page; a 🔒 only hints at unstarted prerequisites and never blocks.
+// The grammar map (Grammar.md), top to bottom: Buddy 的話 (AI, §1.6), 最近
+// 練習 (folded by default), the 11 能力路線 cards (folded by default; one
+// opens in place to a step bar and the stage's topics), and the 錯題本.
+// Which cards are open, the stage each shows and whether 最近練習 is open
+// are remembered on this device per note (localStorage
+// `vt-gr-routes:<note path>`), never synced.
 //
 // What the block needs is bundled in GrammarMapDeps so it never depends on
-// the concrete VocabTrackerPlugin (as dna.ts does with DnaBlockDeps);
-// registry.ts builds it (整合事項).
+// the concrete VocabTrackerPlugin; registry.ts builds it.
+
+// Buddy's note service (GrammarNoteService), as the map uses it.
+export interface GrammarMapNote {
+  note(): GrammarNote | undefined;
+  refresh(): Promise<void>;
+  isBusy(): boolean;
+  failed(): boolean;
+}
 
 export interface GrammarMapDeps {
   grammar: Pick<GrammarStore, "ensureLoaded" | "attempts" | "questions" | "progress" | "events">;
@@ -45,19 +63,71 @@ export interface GrammarMapDeps {
   // 第十六波 H: the map's 錯題本 reads the pool service's mistakes and redoes
   // a group in place with the scenario player. Without `api` the 錯題本 is
   // left out; without `mountPlayer` 「重做這組」 opens the group's biggest
-  // topic page. Optional until main.ts wires them (整合事項).
+  // topic page.
   api?: Pick<GrammarPracticeApi, "mistakeQuestions" | "answer" | "skip" | "retire" | "events">;
   mountPlayer?: MountPlayer;
-  // 「建議下一個 [開始]」 / 「複習」 set the grammar filter to the topic and
-  // open the practice hub's 文法 tab; without these they open the topic page.
+  // 「練這一關」／「接著練上次的」／「複習」 set the grammar filter and open
+  // the practice hub's 文法 tab; without these they open a topic page.
   setGrammarFilter?(f: GrammarFilter): void;
   openPractice?(track: "grammar"): void;
+  // 最近練習 + Buddy 的話 (規劃書 17 §1.6). Without it both are left out.
+  recent?: {
+    ensureLoaded(): Promise<void>;
+    events(): LearnEvent[];
+    note: GrammarMapNote;
+    aiReady(): boolean;
+    // Calls `fn` when the learner data or the note changes; returns the off.
+    onChange(fn: () => void): () => void;
+  };
+  // 規劃書 17 M2: the 我的目標 tab. Without it the map has no tabs.
+  goals?: {
+    page: GoalPageDeps;
+    // A goal another screen asked to show (GoalService.takeFocus).
+    takeFocus(): string | null;
+    onChange(fn: () => void): () => void;
+  };
+  // This device's storage for the card memory; defaults to localStorage.
+  memory?: { load(key: string): string | null; save(key: string, value: string): void };
   now?(): Date;
 }
 
-// The stage the learner last picked, per note, for this session only (not
-// saved): a re-render of the note keeps it.
-const pickedStage = new Map<string, GrammarStage>();
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svg<K extends keyof SVGElementTagNameMap>(parent: Element, tag: K, attrs: Record<string, string>): SVGElementTagNameMap[K] {
+  const el = document.createElementNS(SVG_NS, tag) as SVGElementTagNameMap[K];
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  parent.appendChild(el);
+  return el;
+}
+
+// 圓形進度環 with 「m/n」 (mastered) in the middle; topics practised but
+// not mastered yet fill a lighter arc after the mastered one.
+function progressRing(parent: HTMLElement, m: number, p: number, n: number): void {
+  const label = p ? t("grammar.map.ringPractised", { m, n, p }) : t("grammar.map.ring", { m, n });
+  const ring = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
+  const s = svg(ring, "svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
+  svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-track" });
+  if (m + p > 0) svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-practised", "stroke-dasharray": ringDash(m + p, n) });
+  if (m > 0) svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m, n) });
+  ring.createSpan({ cls: "vt-gr-ring-text", text: `${m}/${n}`, attr: { "aria-hidden": "true" } });
+}
+
+const localMemory = {
+  load(key: string): string | null {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  save(key: string, value: string): void {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // private mode / quota: the map just won't remember
+    }
+  },
+};
 
 export function renderGrammarMap(deps: GrammarMapDeps, source: string, el: HTMLElement, ctx: MarkdownPostProcessorContext): void {
   ctx.addChild(new GrammarMapBlock(el, deps, source, ctx.sourcePath));
@@ -67,7 +137,8 @@ class GrammarMapBlock extends MarkdownRenderChild {
   private root!: HTMLElement;
   private ready = false;
   private disposed = false;
-  private stage: GrammarStage;
+  private memory: RouteMemory | null = null;
+  private source: string;
   private mistakesOpen = false;
   // The error tag whose redo is open under its group (one at a time) and
   // the mounted practice. The host element is kept across re-renders so a
@@ -75,6 +146,7 @@ class GrammarMapBlock extends MarkdownRenderChild {
   private redoTag: ErrorTag | null = null;
   private redo: PlayerHandle | null = null;
   private redoHost: HTMLElement | null = null;
+  private goalPage: GoalPage | null = null;
 
   constructor(
     containerEl: HTMLElement,
@@ -83,7 +155,27 @@ class GrammarMapBlock extends MarkdownRenderChild {
     private sourcePath: string
   ) {
     super(containerEl);
-    this.stage = pickedStage.get(sourcePath) ?? parseMapParams(source).stage ?? defaultStage(deps.level());
+    this.source = source;
+  }
+
+  private get store() {
+    return this.deps.memory ?? localMemory;
+  }
+
+  // Read on every render, so a second vocab-grammar block in the same note
+  // (or a re-render) shares the same memory.
+  private loadMemory(): RouteMemory {
+    return (
+      parseRouteMemory(this.store.load(memoryKey(this.sourcePath))) ??
+      this.memory ??
+      initialMemory(parseMapParams(this.source), (id) => topicById(id)?.difficulty ?? 1)
+    );
+  }
+
+  private saveMemory(m: RouteMemory): void {
+    this.memory = m;
+    this.store.save(memoryKey(this.sourcePath), JSON.stringify(m));
+    this.render();
   }
 
   onload(): void {
@@ -104,14 +196,22 @@ class GrammarMapBlock extends MarkdownRenderChild {
     this.register(events.on("question:upsert", refresh));
     this.register(events.on("grammar:reloaded", refresh));
     if (this.deps.api) this.register(this.deps.api.events.on("pool:change", refresh));
+    if (this.deps.recent) this.register(this.deps.recent.onChange(refresh));
+    if (this.deps.goals) {
+      this.goalPage = new GoalPage(this.deps.goals.page);
+      this.register(this.deps.goals.onChange(refresh));
+    }
     this.register(() => {
       this.disposed = true;
       this.closeRedo();
     });
 
-    void this.deps.grammar.ensureLoaded().then(() => {
+    const recent = this.deps.recent;
+    void Promise.all([this.deps.grammar.ensureLoaded(), recent?.ensureLoaded()]).then(() => {
       this.ready = true;
       this.render();
+      // 有新練習才重寫: refresh() itself decides whether to call the AI.
+      if (recent) void recent.note.refresh().finally(refresh);
     });
   }
 
@@ -121,72 +221,229 @@ class GrammarMapBlock extends MarkdownRenderChild {
     });
   }
 
-  // The topic's practice in the hub, or (not wired) its page.
-  private practice(topicId: string): void {
-    if (!routeToPractice(this.deps, topicId)) this.open(topicId);
+  // Practice `f` in the hub; not wired: the first topic's page.
+  private practiceFilter(f: GrammarFilter, fallbackTopic: string | undefined): void {
+    const { setGrammarFilter, openPractice } = this.deps;
+    if (setGrammarFilter && openPractice) {
+      setGrammarFilter(f);
+      openPractice("grammar");
+    } else if (fallbackTopic) this.open(fallbackTopic);
   }
 
   private render(): void {
     if (this.disposed || !this.ready) return;
     const { grammar } = this.deps;
     const now = this.deps.now?.() ?? new Date();
-    const attempts = grammar.attempts();
-    const statuses = topicStatuses(GRAMMAR_TOPICS, attempts, (id) => grammar.progress(id), now);
-    const statusOf = (id: string) => statuses.get(id) ?? "new";
+    const statuses = topicStatuses(GRAMMAR_TOPICS, grammar.attempts(), (id) => grammar.progress(id), now);
+    const statusOf = (id: string): GrammarTopicStatus => statuses.get(id) ?? "new";
+    let memory = this.loadMemory();
+    const focus = this.deps.goals?.takeFocus();
+    if (focus) {
+      memory = { ...memory, tab: "goals", goal: focus };
+      this.memory = memory;
+      this.store.save(memoryKey(this.sourcePath), JSON.stringify(memory));
+    }
 
     this.redoHost?.detach();
     this.root.empty();
 
     const head = this.root.createDiv({ cls: "vt-gr-head" });
     head.createDiv({ cls: "vt-gr-title", text: t("grammar.map.title") });
-    segmented(head, {
-      options: STAGES.map((s) => ({ value: String(s), label: stageLabel(s) })),
-      value: String(this.stage),
-      ariaLabel: t("grammar.map.stage"),
-      onChange: (v) => {
-        this.stage = Number(v) as GrammarStage;
-        pickedStage.set(this.sourcePath, this.stage);
-        this.render();
-      },
-    });
-
-    const next = recommendNext(GRAMMAR_TOPICS, statusOf, this.deps.level());
-    if (next) {
-      const bar = this.root.createDiv({ cls: "vt-gr-bar vt-gr-next" });
-      bar.createSpan({ cls: "vt-gr-bar-label", text: `${t("grammar.map.next")}：` });
-      bar.createSpan({ cls: "vt-gr-bar-main", text: next.title });
-      bar.createSpan({ cls: "vt-gr-bar-sub", text: next.pattern });
-      learnButton(bar, { label: t("grammar.map.start"), icon: "play", cta: true, onClick: () => this.practice(next.id) });
+    const onGoals = !!this.goalPage && memory.tab === "goals";
+    if (this.goalPage) {
+      const tabs = head.createDiv({ cls: "vt-gr-tabs", attr: { role: "tablist" } });
+      const tab = (key: "skills" | "goals", label: string) => {
+        const on = (key === "goals") === onGoals;
+        const b = tabs.createEl("button", { cls: "vt-gr-tab", text: label, attr: { type: "button", role: "tab", "aria-selected": String(on) } });
+        b.addEventListener("click", () => {
+          if (!on) this.saveMemory({ ...memory, tab: key });
+        });
+      };
+      tab("skills", t("grammar.map.tab.skills"));
+      tab("goals", t("grammar.map.tab.goals"));
+    }
+    if (onGoals && this.goalPage) {
+      this.goalPage.render(
+        this.root,
+        memory.goal,
+        (id) => this.saveMemory({ ...this.loadMemory(), tab: "goals", goal: id }),
+        () => this.render()
+      );
+      return;
     }
 
-    const due = dueTopics(GRAMMAR_TOPICS, (id) => grammar.progress(id), now);
-    if (due.length) {
-      const bar = this.root.createDiv({ cls: "vt-gr-bar vt-gr-due" });
-      bar.createSpan({ cls: "vt-gr-bar-main", text: t("grammar.map.due", { n: due.length }) });
-      learnButton(bar, { label: t("grammar.map.review"), icon: "repeat", onClick: () => this.practice(due[0].id) });
+    if (this.deps.recent) {
+      const sessions = recentSessions(this.deps.recent.events());
+      this.renderBuddy(sessions);
+      this.renderRecent(sessions, memory, statusOf, now);
     }
-
-    const rows = mapRows(this.stage, GRAMMAR_TOPICS, statusOf, attempts);
-    const list = this.root.createDiv({ cls: "vt-gr-list" });
-    if (!rows.length) list.createDiv({ cls: "vt-gr-empty", text: t("grammar.map.empty") });
-    for (const row of rows) this.renderRow(list, row);
-
+    this.renderRoutes(memory, statusOf);
     this.renderMistakes();
   }
 
-  private renderRow(list: HTMLElement, row: MapRow): void {
-    const btn = list.createEl("button", { cls: ["vt-gr-row", `is-${row.status}`], attr: { type: "button" } });
-    btn.createSpan({ cls: ["vt-gr-dot", `is-${row.status}`], attr: { "aria-hidden": "true" } });
-    const text = btn.createSpan({ cls: "vt-gr-row-text" });
-    text.createSpan({ cls: "vt-gr-row-title", text: row.topic.title });
-    text.createSpan({ cls: "vt-gr-row-pattern", text: row.topic.pattern });
-    if (row.lockedBy.length) {
-      const tip = lockedTooltip(row.lockedBy);
-      const lock = btn.createSpan({ cls: "vt-gr-lock", text: "🔒", attr: { title: tip, "aria-label": tip } });
-      lock.setAttr("role", "img");
+  // ── Buddy 的話 ──────────────────────────────────────────────
+
+  private renderBuddy(sessions: PracticeSession[]): void {
+    const recent = this.deps.recent!;
+    if (!sessions.length) return;
+    const note = recent.note.note();
+    if (!recent.aiReady() && !note) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.aiOff") });
+      return;
     }
-    btn.createSpan({ cls: "vt-gr-row-status", text: row.statusText });
-    btn.addEventListener("click", () => this.open(row.topic.id));
+    const busy = recent.note.isBusy();
+    const failed = recent.note.failed();
+    if (!note && !busy) {
+      if (failed) this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.failed") });
+      return;
+    }
+    const box = this.root.createDiv({ cls: "vt-gr-buddy" });
+    box.createSpan({ cls: "vt-gr-buddy-av", text: "✦", attr: { "aria-hidden": "true" } });
+    const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
+    tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+    tx.createEl("p", { text: note?.text ?? t("grammar.map.buddy.writing") });
+    const foot = [t("grammar.map.buddy.foot")];
+    if (busy && note) foot.push(t("grammar.map.buddy.rewriting"));
+    else if (failed) foot.push(t("grammar.map.buddy.failed"));
+    tx.createDiv({ cls: "vt-gr-small", text: foot.join(" · ") });
+  }
+
+  // ── 最近練習 ────────────────────────────────────────────────
+
+  private renderRecent(sessions: PracticeSession[], memory: RouteMemory, statusOf: (id: string) => GrammarTopicStatus, now: Date): void {
+    if (!sessions.length) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.recent.none") });
+      return;
+    }
+    const open = memory.recentOpen;
+    const tot = sessionTotals(sessions);
+    const box = this.root.createDiv({ cls: ["vt-gr-recent", open ? "is-open" : "is-folded"] });
+    const h = box.createEl("button", { cls: "vt-gr-recent-head", attr: { type: "button", "aria-expanded": String(open) } });
+    h.createSpan({ cls: "vt-gr-chev", text: "▶", attr: { "aria-hidden": "true" } });
+    h.createEl("b", { text: t("grammar.map.recent.title") });
+    h.createSpan({
+      cls: "vt-gr-small",
+      text: t("grammar.map.recent.summary", { n: sessions.length, q: tot.answered, c: tot.correct }),
+    });
+    h.addEventListener("click", () => this.saveMemory({ ...memory, recentOpen: !open }));
+    if (!open) return;
+
+    const list = box.createDiv({ cls: "vt-gr-recent-list" });
+    for (const s of sessions) {
+      const row = list.createDiv({ cls: "vt-gr-recent-row" });
+      row.createSpan({ cls: "vt-gr-recent-when", text: sessionWhen(s.end, now) });
+      const items = row.createSpan({ cls: "vt-gr-recent-items" });
+      for (const it of s.topics) {
+        const topic = topicById(it.topicId);
+        if (!topic) continue;
+        const b = items.createEl("button", { cls: "vt-gr-recent-item", attr: { type: "button" } });
+        b.createSpan({ cls: ["vt-gr-dot", `is-${statusOf(topic.id)}`], attr: { "aria-hidden": "true" } });
+        b.createSpan({ text: topic.title });
+        b.createSpan({ cls: "vt-gr-small", text: `${it.correct}/${it.answered}` });
+        b.addEventListener("click", () => this.open(topic.id));
+      }
+      row.createSpan({ cls: "vt-gr-recent-n", text: t("grammar.map.recent.count", { n: s.answered }) });
+    }
+
+    const btns = box.createDiv({ cls: "vt-gr-btn-row" });
+    const lastIds = sessions[0].topics.map((x) => x.topicId);
+    learnButton(btns, {
+      label: t("grammar.map.recent.continue"),
+      icon: "play",
+      cta: true,
+      onClick: () => this.practiceFilter(filterForTopics(lastIds), lastIds[0]),
+    });
+    const { grammar } = this.deps;
+    const due = dueTopics(GRAMMAR_TOPICS, (id) => grammar.progress(id), now);
+    if (due.length) {
+      learnButton(btns, {
+        label: t("grammar.map.recent.review", { n: due.length }),
+        icon: "repeat",
+        onClick: () => this.practiceFilter(filterForTopics(due.map((x) => x.id)), due[0].id),
+      });
+    }
+  }
+
+  // ── 11 條能力路線 ────────────────────────────────────────────
+
+  private renderRoutes(memory: RouteMemory, statusOf: (id: string) => GrammarTopicStatus): void {
+    const cards = routeCards(statusOf, this.deps.level());
+    const gh = this.root.createDiv({ cls: "vt-gr-routes-head" });
+    gh.createSpan({ text: t("grammar.map.routes", { n: cards.length }) });
+    const links = gh.createSpan();
+    const link = (label: string, onClick: () => void) => {
+      const b = links.createEl("button", { cls: "vt-gr-link", text: label, attr: { type: "button" } });
+      b.addEventListener("click", onClick);
+    };
+    link(t("grammar.map.expandAll"), () => this.saveMemory({ ...memory, open: cards.map((c) => c.route.id) }));
+    links.createSpan({ text: " · " });
+    link(t("grammar.map.collapseAll"), () => this.saveMemory({ ...memory, open: [] }));
+
+    const grid = this.root.createDiv({ cls: "vt-gr-routes" });
+    for (const card of cards) this.renderCard(grid, card, memory, statusOf);
+    this.root.createDiv({ cls: "vt-gr-small", text: t("grammar.map.remembered") });
+  }
+
+  private renderCard(grid: HTMLElement, card: RouteCardView, memory: RouteMemory, statusOf: (id: string) => GrammarTopicStatus): void {
+    const { route } = card;
+    const isOpen = memory.open.includes(route.id);
+    const el = grid.createDiv({ cls: ["vt-gr-route", isOpen ? "is-open" : "is-folded"] });
+    const h = el.createEl("button", { cls: "vt-gr-route-head", attr: { type: "button", "aria-expanded": String(isOpen) } });
+    const top = h.createSpan({ cls: "vt-gr-route-top" });
+    top.createSpan({ cls: "vt-gr-chev", text: "▶", attr: { "aria-hidden": "true" } });
+    top.createSpan({ cls: "vt-gr-route-name", text: route.title });
+    progressRing(top, card.mastered, card.practised, card.total);
+    h.createSpan({ cls: "vt-gr-route-can", text: route.canDo });
+    h.addEventListener("click", () => {
+      const open = isOpen ? memory.open.filter((id) => id !== route.id) : [...memory.open, route.id];
+      this.saveMemory({ ...memory, open });
+    });
+    if (!isOpen) return;
+
+    const body = el.createDiv({ cls: "vt-gr-route-body" });
+    const si = shownStage(card, memory);
+    const steps = body.createDiv({ cls: "vt-gr-steps", attr: { role: "group", "aria-label": t("grammar.map.steps") } });
+    route.stages.forEach((stage, i) => {
+      const st = card.states[i];
+      const b = steps.createEl("button", {
+        cls: ["vt-gr-step", st === "full" ? "is-done" : st === "part" ? "is-part" : "is-none"],
+        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage.title}` },
+      });
+      b.createSpan({ cls: "vt-gr-step-c", text: st === "full" ? "✓" : String(i + 1) });
+      b.createSpan({ cls: "vt-gr-step-l", text: stage.title });
+      b.addEventListener("click", () => this.saveMemory({ ...memory, stage: { ...memory.stage, [route.id]: i } }));
+    });
+
+    const stage = route.stages[si];
+    const panel = body.createDiv({ cls: "vt-gr-stage-panel" });
+    const name = panel.createDiv({ cls: "vt-gr-small" });
+    name.createSpan({ text: `${stageMark(si)} ${stage.title}` });
+    if (si === card.recommended) name.createSpan({ cls: "vt-gr-badge", text: t("grammar.map.recommended") });
+    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage.canDo }) });
+    for (const ex of stage.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex });
+    if (stage.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage.tryIt }) });
+    const chips = panel.createDiv({ cls: "vt-gr-topic-chips" });
+    const topics = stageTopics(stage);
+    for (const topic of topics) {
+      const status = statusOf(topic.id);
+      const c = chips.createEl("button", {
+        cls: "vt-gr-topic-chip",
+        attr: { type: "button", title: `${topic.pattern} · ${statusLabel(status)}` },
+      });
+      c.createSpan({ cls: ["vt-gr-dot", `is-${status}`], attr: { "aria-hidden": "true" } });
+      c.createSpan({ text: topic.title });
+      const diff = t("grammar.topic.difficulty", { n: topic.difficulty });
+      c.createSpan({ cls: "vt-gr-diff", text: difficultyDots(topic.difficulty), attr: { "aria-label": diff } });
+      c.addEventListener("click", () => this.open(topic.id));
+    }
+    const row = panel.createDiv({ cls: "vt-gr-btn-row" });
+    learnButton(row, {
+      label: t("grammar.map.practiceStage"),
+      icon: "play",
+      cta: true,
+      onClick: () => this.practiceFilter(stageFilter(route.id, si), topics[0]?.id),
+    });
+    row.createSpan({ cls: "vt-gr-small", text: t("grammar.map.practiceStageHint") });
   }
 
   private renderMistakes(): void {

@@ -5,7 +5,7 @@ import { topicById } from "../../core/grammar/catalog";
 import { parseGrammarTrailer, stripGrammarTrailer } from "../../core/grammar/trailer";
 import type { GrammarStage } from "../../core/model/grammar";
 import type { Turn } from "../../core/model/thread";
-import { stageLabel } from "../grammar/labels";
+import { routeOf } from "../../core/grammar/routes";
 
 // What a 文法解析 answer shows (wave 15 S, 1013 §3.5): the text without its
 // machine-readable `<!-- vt-grammar: … -->` trailer, and a chip per topic
@@ -38,7 +38,7 @@ export function grammarChips(turn: Pick<Turn, "role" | "taskId" | "status" | "co
   const out: GrammarChip[] = [];
   for (const id of parseGrammarTrailer(turn.content)) {
     const topic = topicById(id);
-    if (topic) out.push({ topicId: id, label: `${topic.title} · ${stageLabel(topic.stage)}`, stage: topic.stage });
+    if (topic) out.push({ topicId: id, label: `${routeOf(id)?.route.title ?? ""} · ${topic.title}`, stage: topic.stage });
   }
   return out;
 }

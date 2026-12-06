@@ -21,6 +21,7 @@ import type { LearnAi } from "../learn/ports";
 import { runStructured } from "../learn/structured";
 import type { LearnerStore } from "../learner/LearnerStore";
 import type { ParaRequest, ScenarioEvents, ScenarioPracticeApi, ScenarioRequest, StoryRequest } from "./scenarioApi";
+import { stampPace } from "../../core/learner/answerPace";
 
 // The scenario front desk for 常用字 / 單字情境 / 混合 (第十七波 S): asks
 // the AI for one connected scenario at a time, stores its questions in the
@@ -366,7 +367,7 @@ export class ScenarioService implements ScenarioPracticeApi {
     q: PracticeQuestion,
     optionId: string,
     correct: boolean,
-    opts: { hinted: boolean; fromMistakes: boolean }
+    opts: { hinted: boolean; fromMistakes: boolean; ms?: number; qtype?: string }
   ): void {
     const learner = this.deps.learner;
     const now = this.clock();
@@ -381,6 +382,7 @@ export class ScenarioService implements ScenarioPracticeApi {
       questionId: q.id,
     };
     if (!correct && q.errorTag) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
 
     const existing = learner.mistake(poolItemId(q.track, q.id));

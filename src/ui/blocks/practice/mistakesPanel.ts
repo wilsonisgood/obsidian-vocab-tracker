@@ -103,7 +103,7 @@ export function renderMistakesPanel(
           onAnswer: (a) => {
             done.add(a.question.id);
             const q = byId.get(a.question.id);
-            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true });
+            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true, ms: a.ms, qtype: a.question.kind });
             updateCount();
           },
           onSkip: (pq) => {
