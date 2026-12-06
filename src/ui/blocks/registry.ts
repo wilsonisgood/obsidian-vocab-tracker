@@ -7,6 +7,7 @@ import { renderDashboard } from "./dashboard";
 import { renderDna, type DnaBlockDeps } from "./dna";
 import { renderFamilies } from "./families";
 import { renderFlashcards } from "./flashcards";
+import { renderGoalWrite, type GoalWriteBlockDeps } from "./goalWrite";
 import { renderGrammarMap, type GrammarMapDeps } from "./grammarMap";
 import { renderGrammarPractice, type GrammarPracticeDeps } from "./grammarPractice";
 import { renderGrammarTopic, type GrammarTopicDeps } from "./grammarTopic";
@@ -22,6 +23,7 @@ import { polyTab } from "./practice/polyTab";
 import { renderMistakesPanel } from "./practice/mistakesPanel";
 import { pickVocabRefs, vocabScopeIds } from "./practice/vocabFilterModel";
 import { toPlayerQuestion } from "./practice/scenarioQuestionView";
+import { routeToPractice } from "./practice/grammarTabModel";
 import { parseFilterValue } from "./practice/filterBarModel";
 import type { MountMistakes } from "./practice/mixTypes";
 import { renderPolysemyMap, type PolysemyMapDeps } from "./polysemyMap";
@@ -111,6 +113,7 @@ export function goalPageDeps(plugin: VocabTrackerPlugin): GoalPageDeps {
       plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
       void plugin.openPracticeTab("grammar");
     },
+    write: (goalId) => void plugin.openGoalWrite(goalId),
     reviewVocab: (goalId) => {
       plugin.learner.setFilter("vocab", { status: ["all"], goal: [goalId] });
       void plugin.openPracticeTab("vocab");
@@ -202,6 +205,26 @@ export function grammarRouting(plugin: VocabTrackerPlugin): {
   return {
     setGrammarFilter: (f) => plugin.learner.setFilter("grammar", f),
     openPractice: (track) => void plugin.openPracticeTab(track),
+  };
+}
+
+// 規劃書 17 M3: the writing note's vocab-goal-write block.
+function goalWriteDeps(plugin: VocabTrackerPlugin): GoalWriteBlockDeps {
+  const svc = plugin.goalWrite;
+  return {
+    read: (path) => svc.read(path),
+    submit: (path) => svc.submit(path),
+    isBusy: (path) => svc.isBusy(path),
+    onChange: (cb) => svc.onChange(cb),
+    onNoteModified: (path, cb) => {
+      const ref = plugin.app.vault.on("modify", (f) => {
+        if (f.path === path) cb();
+      });
+      return () => plugin.app.vault.offref(ref);
+    },
+    aiReady: () => svc.aiReady(),
+    topicTitle: (id) => topicById(id)?.title,
+    practice: (id) => void routeToPractice(grammarRouting(plugin), id),
   };
 }
 
@@ -376,6 +399,7 @@ export const BLOCKS: readonly BlockDef[] = [
   { lang: "vocab-grammar-topic", render: (p, s, el, ctx) => renderGrammarTopic(grammarTopicDeps(p), s, el, ctx) },
   // 第十七波 Q: Polysemy.md 的意思地圖.
   { lang: "vocab-polysemy", render: (p, s, el, ctx) => renderPolysemyMap(polysemyDeps(p), s, el, ctx) },
+  { lang: "vocab-goal-write", render: (p, s, el, ctx) => renderGoalWrite(goalWriteDeps(p), s, el, ctx) },
   { lang: "vocab-grammar-practice", render: (p, s, el, ctx) => renderGrammarPractice(grammarPracticeDeps(p), s, el, ctx) },
 ];
 

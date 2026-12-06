@@ -1,5 +1,5 @@
 import { TypedEmitter } from "../../core/events";
-import { goalOrigin, liveGoals, type GoalRecord, type GoalSkill, type SkillStatus, type VocabSkill } from "../../core/goals/model";
+import { goalOrigin, liveGoals, type GoalRecord, type GoalWriting, type GoalSkill, type SkillStatus, type VocabSkill } from "../../core/goals/model";
 import { GoalPlanError, parseGoalPlan, type GoalDraft, type GoalPlanResult } from "../../core/goals/parse";
 import { presetById, presetGoal, presetGoalId } from "../../core/goals/presets";
 import type { GoalProviders } from "../../core/goals/providers";
@@ -205,6 +205,15 @@ export class GoalService {
       });
     }
     return r;
+  }
+
+  // 寫寫看 (M3): one row per writing note; the newest score replaces the old
+  // one of the same note.
+  recordWriting(goalId: string, w: GoalWriting): void {
+    const g = this.get(goalId);
+    if (!g) return;
+    const writings = [...(g.writings ?? []).filter((x) => x.notePath !== w.notePath), w];
+    this.deps.store.upsertGoal({ ...g, writings, updatedAt: this.clock().toISOString() });
   }
 
   // ── Edit ──────────────────────────────────────────────────────

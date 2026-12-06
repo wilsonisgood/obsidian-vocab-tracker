@@ -38,6 +38,8 @@ export interface GoalPageDeps {
   practice(goalId: string): void;
   // 複習這些單字: the vocab tab on this goal's words.
   reviewVocab(goalId: string): void;
+  // 寫寫看 (M3): opens (or creates) the goal's writing note.
+  write(goalId: string): void;
   // ＋ 新增目標 / 調整內容 / 刪除 confirmation (Obsidian modals).
   openNewGoal(onCreated: (goalId: string) => void): void;
   openAdjust(goal: GoalRecord): void;
@@ -441,10 +443,11 @@ export class GoalPage {
     if (k) {
       learnButton(row, { label: t("goal.practice.cta", { n: k }), icon: "play", cta: true, onClick: () => this.deps.practice(goal.id) });
       row.createSpan({ cls: "vt-gr-small", text: t("goal.practice.hint", { n: ROUND_SIZE, r: sum.rounds ? rangeText(sum.rounds) : "1" }) });
-    } else if (sum.grammar.total) {
-      const done = learnButton(row, { label: t("goal.practice.allDone"), icon: "check", onClick: () => {} });
-      done.disabled = true;
     }
+    // 寫寫看: once all the grammar is in hand it takes the main button.
+    const allDone = !k && sum.grammar.total > 0;
+    learnButton(row, { label: t("goal.write.button"), icon: "pencil", cta: allDone, onClick: () => this.deps.write(goal.id) });
+    if (allDone) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.practice.allDone") });
     if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
   }
 }

@@ -49,6 +49,7 @@ import { GrammarNoteService } from "./src/services/grammar/GrammarNoteService";
 import { openGoalModal, type GoalModalDeps } from "./src/ui/goals/GoalModal";
 import { routeOf, routeTopicIds } from "./src/core/grammar/routes";
 import { GoalService, type AddGoalWord } from "./src/services/goals/GoalService";
+import { GoalWriteService } from "./src/services/goals/GoalWriteService";
 import { goalLane, vocabSkills } from "./src/core/goals/model";
 import { setVocabGoalSource } from "./src/ui/blocks/practice/vocabFilterModel";
 import type { GoalProviders } from "./src/core/goals/providers";
@@ -232,6 +233,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   learnerModel!: LearnerModel;
   grammarNote!: GrammarNoteService;
   goals!: GoalService;
+  // 規劃書 17 M3: 寫寫看.
+  goalWrite!: GoalWriteService;
   // 規劃書 17 M2: each goal's 「練還缺的」 has its own grammar pool lane.
   goalQuestions!: (goalId: string) => QuestionService;
   families!: FamilyService;
@@ -527,6 +530,23 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       order: (id) => GRAMMAR_TOPICS.findIndex((t) => t.id === id),
       topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
       addWord: (w) => this.addGoalWord(w),
+    });
+    this.goalWrite = new GoalWriteService({
+      ai,
+      aiReady: () => this.ai.status() === "ready",
+      vault: {
+        exists: (p) => this.vault.exists(p),
+        create: (p, c) => this.vault.create(p, c),
+        process: (p, fn) => this.vault.process(p, fn),
+        read: (p) => this.vault.read(p),
+        list: (folder) => {
+          const f = this.app.vault.getAbstractFileByPath(folder);
+          return f instanceof TFolder ? f.children.map((c) => c.path) : [];
+        },
+      },
+      folder: () => this.files.paths().goals,
+      goals: this.goals,
+      topicTitle: (id) => topicById(id)?.title,
     });
     // 複習這些單字: the vocab tab's 「我的目標」 chip.
     setVocabGoalSource({
@@ -1112,6 +1132,19 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   goalTitle(goalId: string): string | undefined {
     const g = this.goals?.get(goalId);
     return g ? g.title.zh || g.text : undefined;
+  }
+
+  // 寫寫看: opens the goal's newest writing note, or makes one.
+  async openGoalWrite(goalId: string): Promise<void> {
+    try {
+      await this.loadLearner();
+      const path = await this.goalWrite.openOrCreate(goalId);
+      if (!path) return void new Notice(t("goal.write.noGoal"));
+      await this.openNote(path);
+    } catch (e) {
+      console.error("Vocab Tracker: open writing note failed", e);
+      new Notice(t("goal.write.openFailed"));
+    }
   }
 
   // Shows a goal on the grammar map's 我的目標 tab.
