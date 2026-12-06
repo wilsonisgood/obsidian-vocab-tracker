@@ -1027,7 +1027,7 @@ export const en = {
   "ai.task.buddy.level": "Where am I now?",
   "ai.task.buddy.reading": "Find something to read",
   "ai.task.buddy.plan": "Plan the next few weeks",
-  "buddy.title": "Learning buddy",
+  "buddy.title": "Buddy",
   "buddy.new": "New chat",
   "buddy.placeholder": "Chat about anything, e.g. does this sentence sound natural?",
   "buddy.untitled": "New chat",
@@ -1041,5 +1041,5 @@ export const en = {
   "buddy.nearFull.body": "One more and the first 8 questions will be tidied into the discussions folder, leaving only the latest two in this chat.",
   "buddy.nearFull.ok": "Got it",
   "buddy.archived": "Tidied into the discussions folder: {path}",
-  "command.buddy.open": "Chat with your learning buddy",
+  "command.buddy.open": "Chat with Buddy",
 } as const;
