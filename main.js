@@ -1791,6 +1791,7 @@ var en = {
   "grammar.map.expandAll": "Expand all",
   "grammar.map.collapseAll": "Collapse all",
   "grammar.map.remembered": "Open routes and the stage each shows are remembered (on this device only).",
+  "grammar.map.ringPractised": "{m}/{n} topics mastered, {p} more practised",
   "grammar.map.ring": "{m}/{n} topics mastered",
   "grammar.map.steps": "Stages",
   "grammar.map.recommended": "Start here",
@@ -2808,6 +2809,7 @@ var zhTW = {
   "grammar.map.expandAll": "\u5168\u90E8\u5C55\u958B",
   "grammar.map.collapseAll": "\u5168\u90E8\u6536\u5408",
   "grammar.map.remembered": "\u5C55\u958B\u54EA\u5E7E\u689D\u3001\u5404\u505C\u5728\u7B2C\u5E7E\u95DC\u90FD\u6703\u8A18\u4F4F\uFF08\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\uFF09\u3002",
+  "grammar.map.ringPractised": "\u5DF2\u638C\u63E1 {m}/{n} \u500B\u4E3B\u984C\uFF0C\u53E6\u6709 {p} \u500B\u7DF4\u904E\u9084\u6C92\u638C\u63E1",
   "grammar.map.ring": "\u5DF2\u638C\u63E1 {m}/{n} \u500B\u4E3B\u984C",
   "grammar.map.steps": "\u95DC\u5361",
   "grammar.map.recommended": "\u5EFA\u8B70\u5F9E\u9019\u88E1\u958B\u59CB",
@@ -5816,6 +5818,11 @@ var ROUTES = [
 var ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
 var MAIN = /* @__PURE__ */ new Map();
 for (const r of ROUTES) r.stages.forEach((s2, index2) => s2.topicIds.forEach((id2) => MAIN.set(id2, { route: r, stage: s2, index: index2 })));
+var STAGE_BY_ID = /* @__PURE__ */ new Map();
+for (const r of ROUTES) r.stages.forEach((stage, index2) => STAGE_BY_ID.set(stage.id, { route: r, stage, index: index2 }));
+function stageById(id2) {
+  return STAGE_BY_ID.get(id2);
+}
 function routeById(id2) {
   return ROUTE_BY_ID.get(id2);
 }
@@ -8844,11 +8851,18 @@ function parseGrammarFilter(v5) {
     for (const t2 of o.topics) if (typeof t2 === "string" && t2 && !topics.includes(t2)) topics.push(t2);
   }
   const f = { stages, topics };
-  const r = typeof o.route === "string" ? routeById(o.route) : void 0;
-  if (r) {
-    f.route = r.id;
-    if (typeof o.step === "number" && Number.isInteger(o.step) && o.step >= 0 && o.step < r.stages.length) f.step = o.step;
+  const rawRoutes = Array.isArray(o.routes) ? o.routes : typeof o.route === "string" ? [o.route] : [];
+  const routes = [];
+  for (const id2 of rawRoutes) if (typeof id2 === "string" && routeById(id2) && !routes.includes(id2)) routes.push(id2);
+  if (!routes.length) return f;
+  f.routes = routes;
+  const rawSteps = Array.isArray(o.steps) ? o.steps : typeof o.step === "number" && Number.isInteger(o.step) && typeof o.route === "string" ? [`${o.route}/${o.step + 1}`] : [];
+  const steps = [];
+  for (const id2 of rawSteps) {
+    const w2 = typeof id2 === "string" ? stageById(id2) : void 0;
+    if (w2 && routes.includes(w2.route.id) && !steps.includes(w2.stage.id)) steps.push(w2.stage.id);
   }
+  if (steps.length) f.steps = steps;
   return f;
 }
 function stageOfDifficulty(difficulty) {
@@ -8858,10 +8872,22 @@ function startStage(level) {
   return stageOfDifficulty(startDifficulty(level));
 }
 function routeScope(f) {
-  const r = f.route ? routeById(f.route) : void 0;
-  if (!r) return [];
-  const s2 = f.step !== void 0 ? r.stages[f.step] : void 0;
-  return s2 ? stageTopics(s2).map((t2) => t2.id) : routeTopicIds(r);
+  var _a;
+  const out = [];
+  const add4 = (id2) => {
+    if (!out.includes(id2)) out.push(id2);
+  };
+  for (const rid of (_a = f.routes) != null ? _a : []) {
+    const r = routeById(rid);
+    if (!r) continue;
+    const picked2 = r.stages.filter((s2) => {
+      var _a2;
+      return (_a2 = f.steps) == null ? void 0 : _a2.includes(s2.id);
+    });
+    if (picked2.length) for (const s2 of picked2) stageTopics(s2).forEach((t2) => add4(t2.id));
+    else routeTopicIds(r).forEach(add4);
+  }
+  return out;
 }
 function topicsInFilter(f, level) {
   const want = new Set(f.topics);
@@ -8892,16 +8918,17 @@ function errorTagLabel(tag) {
 var SIGHTING_DAYS = 7;
 var REFILL_THRESHOLD = 4;
 function filterToValue(f) {
+  var _a, _b, _c;
   const v5 = {};
-  if (f.route) v5.route = [f.route];
-  if (f.route && f.step !== void 0) v5.step = [String(f.step)];
+  if ((_a = f.routes) == null ? void 0 : _a.length) v5.route = [...f.routes];
+  if (((_b = f.routes) == null ? void 0 : _b.length) && ((_c = f.steps) == null ? void 0 : _c.length)) v5.step = [...f.steps];
   if (f.topics.length > 0) v5.topic = [...f.topics];
   return v5;
 }
 function valueToFilter(v5, level) {
   var _a, _b, _c;
   void level;
-  const f = parseGrammarFilter({ stages: [], topics: (_a = v5.topic) != null ? _a : [], route: (_b = v5.route) == null ? void 0 : _b[0], step: ((_c = v5.step) == null ? void 0 : _c[0]) !== void 0 ? Number(v5.step[0]) : void 0 });
+  const f = parseGrammarFilter({ stages: [], topics: (_a = v5.topic) != null ? _a : [], routes: (_b = v5.route) != null ? _b : [], steps: (_c = v5.step) != null ? _c : [] });
   const scope = routeScope(f);
   if (scope.length) {
     const ok = new Set(scope);
@@ -8913,23 +8940,31 @@ function shownTopics(f) {
   const scope = routeScope(f);
   return scope.length ? scope.map((id2) => topicById(id2)).filter((t2) => !!t2) : [...GRAMMAR_TOPICS];
 }
+function stepLabel(stageId, withRoute) {
+  const w2 = stageById(stageId);
+  if (!w2) return stageId;
+  const s2 = `${stageMark(w2.index)} ${w2.stage.title}`;
+  return withRoute ? `${w2.route.title} ${s2}` : s2;
+}
 function grammarGroups(f, level) {
+  var _a;
   void level;
   const groups = [
     {
       id: "route",
       label: t("practice.grammar.route"),
-      multi: false,
-      options: ROUTES.map((r2) => ({ id: r2.id, label: r2.title }))
+      multi: true,
+      options: ROUTES.map((r) => ({ id: r.id, label: r.title }))
     }
   ];
-  const r = f.route ? routeById(f.route) : void 0;
-  if (r) {
+  const chosen = ((_a = f.routes) != null ? _a : []).map((id2) => routeById(id2)).filter((r) => !!r);
+  if (chosen.length) {
+    const many = chosen.length > 1;
     groups.push({
       id: "step",
       label: t("practice.grammar.step"),
-      multi: false,
-      options: r.stages.map((s2, i) => ({ id: String(i), label: `${stageMark(i)} ${s2.title}` }))
+      multi: true,
+      options: chosen.flatMap((r) => r.stages.map((s2) => ({ id: s2.id, label: stepLabel(s2.id, many) })))
     });
   }
   groups.push({
@@ -8941,17 +8976,19 @@ function grammarGroups(f, level) {
   return groups;
 }
 var SUMMARY_TOPICS_MAX = 3;
+var listOf = (labels) => labels.length > SUMMARY_TOPICS_MAX ? t("practice.grammar.topicsMore", { list: joinWords(labels.slice(0, SUMMARY_TOPICS_MAX)), n: labels.length }) : joinWords(labels);
 function grammarSummary(f, level) {
-  void level;
-  const r = f.route ? routeById(f.route) : void 0;
-  let head = r ? r.title : t("practice.grammar.allRoutes");
-  if (r && f.step !== void 0 && r.stages[f.step]) head += ` \u203A ${stageMark(f.step)} ${r.stages[f.step].title}`;
+  var _a, _b;
+  const routes = ((_a = f.routes) != null ? _a : []).map((id2) => {
+    var _a2;
+    return (_a2 = routeById(id2)) == null ? void 0 : _a2.title;
+  }).filter((x3) => !!x3);
+  let head = routes.length ? joinWords(routes) : t("practice.grammar.allRoutes");
+  if (routes.length && ((_b = f.steps) == null ? void 0 : _b.length)) head += ` \u203A ${joinWords(f.steps.map((id2) => stepLabel(id2, routes.length > 1)))}`;
   const named2 = shownTopics(f).filter((t2) => f.topics.includes(t2.id));
   let topics;
-  if (named2.length > SUMMARY_TOPICS_MAX) {
-    topics = t("practice.grammar.topicsMore", { list: joinWords(named2.slice(0, SUMMARY_TOPICS_MAX).map((t2) => t2.title)), n: named2.length });
-  } else if (named2.length) topics = joinWords(named2.map((t2) => t2.title));
-  else if (r) topics = t("practice.grammar.allTopics");
+  if (named2.length) topics = listOf(named2.map((t2) => t2.title));
+  else if (routes.length) topics = t("practice.grammar.allTopics");
   else if (f.stages.length) topics = t("practice.grammar.topicCount", { n: topicsInFilter(f, level).length });
   else topics = t("practice.grammar.byLevel");
   return `${head} \xB7 ${topics}`;
@@ -8964,11 +9001,13 @@ function filterForTopics(ids) {
   }));
   const f = { stages: [], topics };
   const only = routes.size === 1 ? [...routes][0] : void 0;
-  if (only) f.route = only;
+  if (only) f.routes = [only];
   return f;
 }
 function stageFilter(routeId, step) {
-  return parseGrammarFilter({ stages: [], topics: [], route: routeId, step });
+  var _a;
+  const stage = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
+  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage ? [stage.id] : [] });
 }
 function recentSightingTopics(sightings, now2, days = SIGHTING_DAYS) {
   const since = now2.getTime() - days * 24 * 60 * 60 * 1e3;
@@ -19547,6 +19586,7 @@ function routeCards(statusOf2, level) {
     const view = {
       route: route2,
       mastered: ids.filter((id2) => statusOf2(id2) === "mastered").length,
+      practised: ids.filter((id2) => statusOf2(id2) === "learning" || statusOf2(id2) === "due").length,
       total: ids.length,
       states: route2.stages.map((s2) => stageState(s2, statusOf2))
     };
@@ -21483,12 +21523,13 @@ function svg(parent, tag, attrs) {
   parent.appendChild(el2);
   return el2;
 }
-function progressRing(parent, m2, n) {
-  const label = t("grammar.map.ring", { m: m2, n });
+function progressRing(parent, m2, p, n) {
+  const label = p ? t("grammar.map.ringPractised", { m: m2, n, p }) : t("grammar.map.ring", { m: m2, n });
   const ring = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
   const s2 = svg(ring, "svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
   svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-track" });
-  svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m2, n) });
+  if (m2 + p > 0) svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-practised", "stroke-dasharray": ringDash(m2 + p, n) });
+  if (m2 > 0) svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m2, n) });
   ring.createSpan({ cls: "vt-gr-ring-text", text: `${m2}/${n}`, attr: { "aria-hidden": "true" } });
 }
 var localMemory = {
@@ -21709,7 +21750,7 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     const top = h.createSpan({ cls: "vt-gr-route-top" });
     top.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
     top.createSpan({ cls: "vt-gr-route-name", text: route2.title });
-    progressRing(top, card2.mastered, card2.total);
+    progressRing(top, card2.mastered, card2.practised, card2.total);
     h.createSpan({ cls: "vt-gr-route-can", text: route2.canDo });
     h.addEventListener("click", () => {
       const open = isOpen2 ? memory.open.filter((id2) => id2 !== route2.id) : [...memory.open, route2.id];
@@ -28568,14 +28609,20 @@ function pickScenarioEntries(entries, value, now2, max = SCENARIO_MAX_WORDS) {
   const onlyNew = filter2.status === "new";
   const nowMs = now2.getTime();
   const ok = entries.filter(
-    (e) => matchesFilter(e, { ...filter2, requireLiked: true }) && e.definitionZh.trim() !== "" && (!onlyNew || isNewCard(e))
+    (e) => {
+      var _a;
+      return matchesFilter(e, { ...filter2, requireLiked: true }) && ((_a = e.definitionZh) != null ? _a : "").trim() !== "" && (!onlyNew || isNewCard(e));
+    }
   );
   const due = ok.filter((e) => isDue(e, nowMs)).sort((a2, b) => new Date(a2.srs.due).getTime() - new Date(b.srs.due).getTime());
   const rest = ok.filter((e) => !isDue(e, nowMs)).sort((a2, b) => addedStamp(a2) < addedStamp(b) ? 1 : addedStamp(a2) > addedStamp(b) ? -1 : 0);
   return [...due, ...rest].slice(0, max);
 }
 function toVocabRefs(entries) {
-  return entries.map((e) => ({ id: e.id, word: e.word, zh: e.definitionZh.trim(), pos: e.partOfSpeech }));
+  return entries.map((e) => {
+    var _a;
+    return { id: e.id, word: e.word, zh: ((_a = e.definitionZh) != null ? _a : "").trim(), pos: e.partOfSpeech };
+  });
 }
 function pickVocabRefs(entries, value, now2, max = SCENARIO_MAX_WORDS) {
   return toVocabRefs(pickScenarioEntries(entries, value, now2, max));

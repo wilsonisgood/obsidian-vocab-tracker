@@ -1,7 +1,7 @@
 import { joinWords, t as tr, type I18nKey } from "../../../core/i18n";
 import { GRAMMAR_TOPICS, topicById } from "../../../core/grammar/catalog";
 import type { ErrorTag, GrammarTopic } from "../../../core/model/grammar";
-import { routeById, routeOf, ROUTES, stageMark } from "../../../core/grammar/routes";
+import { routeById, routeOf, ROUTES, stageById, stageMark } from "../../../core/grammar/routes";
 import { routeScope } from "../../../core/grammar/practiceFilter";
 import type { CefrLevel } from "../../../core/model/settings";
 import { errorTagLabel } from "../../grammar/labels";
@@ -11,7 +11,7 @@ import {
   type GrammarFilter,
   type GrammarQuestionLike,
 } from "../../grammar/practiceTypes";
-import { selectedLabels, type FilterGroup, type FilterValue, type QuickPick } from "./filterBarModel";
+import { type FilterGroup, type FilterValue, type QuickPick } from "./filterBarModel";
 import type { PlayerQuestion } from "./playerTypes";
 
 // Pure logic of the 文法 practice tab (第十六波 H): the filter bar's value
@@ -29,18 +29,18 @@ export const REFILL_THRESHOLD = 4;
 
 export function filterToValue(f: GrammarFilter): FilterValue {
   const v: FilterValue = {};
-  if (f.route) v.route = [f.route];
-  if (f.route && f.step !== undefined) v.step = [String(f.step)];
+  if (f.routes?.length) v.route = [...f.routes];
+  if (f.routes?.length && f.steps?.length) v.step = [...f.steps];
   if (f.topics.length > 0) v.topic = [...f.topics];
   return v;
 }
 
-// The chips' value back to a filter. A 關卡 without its route, and topics
-// outside the chosen route / stage (the chip changed under them), are
+// The chips' value back to a filter. 關卡 of unchosen routes, and topics
+// outside the chosen routes / stages (a chip changed under them), are
 // dropped.
 export function valueToFilter(v: FilterValue, level: CefrLevel | ""): GrammarFilter {
   void level;
-  const f = parseGrammarFilter({ stages: [], topics: v.topic ?? [], route: v.route?.[0], step: v.step?.[0] !== undefined ? Number(v.step[0]) : undefined });
+  const f = parseGrammarFilter({ stages: [], topics: v.topic ?? [], routes: v.route ?? [], steps: v.step ?? [] });
   const scope = routeScope(f);
   if (scope.length) {
     const ok = new Set(scope);
@@ -49,10 +49,18 @@ export function valueToFilter(v: FilterValue, level: CefrLevel | ""): GrammarFil
   return f;
 }
 
-// The topics the 主題 chips list: the route / stage's, else all of them.
+// The topics the 主題 chips list: the chosen routes / stages', else all.
 function shownTopics(f: GrammarFilter): GrammarTopic[] {
   const scope = routeScope(f);
   return scope.length ? scope.map((id) => topicById(id)).filter((t): t is GrammarTopic => !!t) : [...GRAMMAR_TOPICS];
+}
+
+// 「③ 從過去到現在」, prefixed with the route when several are chosen.
+function stepLabel(stageId: string, withRoute: boolean): string {
+  const w = stageById(stageId);
+  if (!w) return stageId;
+  const s = `${stageMark(w.index)} ${w.stage.title}`;
+  return withRoute ? `${w.route.title} ${s}` : s;
 }
 
 export function grammarGroups(f: GrammarFilter, level: CefrLevel | ""): FilterGroup[] {
@@ -61,17 +69,18 @@ export function grammarGroups(f: GrammarFilter, level: CefrLevel | ""): FilterGr
     {
       id: "route",
       label: tr("practice.grammar.route"),
-      multi: false,
+      multi: true,
       options: ROUTES.map((r) => ({ id: r.id, label: r.title })),
     },
   ];
-  const r = f.route ? routeById(f.route) : undefined;
-  if (r) {
+  const chosen = (f.routes ?? []).map((id) => routeById(id)).filter((r): r is NonNullable<typeof r> => !!r);
+  if (chosen.length) {
+    const many = chosen.length > 1;
     groups.push({
       id: "step",
       label: tr("practice.grammar.step"),
-      multi: false,
-      options: r.stages.map((s, i) => ({ id: String(i), label: `${stageMark(i)} ${s.title}` })),
+      multi: true,
+      options: chosen.flatMap((r) => r.stages.map((s) => ({ id: s.id, label: stepLabel(s.id, many) }))),
     });
   }
   groups.push({
@@ -85,18 +94,20 @@ export function grammarGroups(f: GrammarFilter, level: CefrLevel | ""): FilterGr
 
 export const SUMMARY_TOPICS_MAX = 3;
 
+const listOf = (labels: string[]) =>
+  labels.length > SUMMARY_TOPICS_MAX
+    ? tr("practice.grammar.topicsMore", { list: joinWords(labels.slice(0, SUMMARY_TOPICS_MAX)), n: labels.length })
+    : joinWords(labels);
+
 // 「說過去、現在、未來 › ③ 從過去到現在 · 全部主題」, 「全部路線 · 現在完成式、過去式」.
 export function grammarSummary(f: GrammarFilter, level: CefrLevel | ""): string {
-  void level;
-  const r = f.route ? routeById(f.route) : undefined;
-  let head = r ? r.title : tr("practice.grammar.allRoutes");
-  if (r && f.step !== undefined && r.stages[f.step]) head += ` › ${stageMark(f.step)} ${r.stages[f.step].title}`;
+  const routes = (f.routes ?? []).map((id) => routeById(id)?.title).filter((x): x is string => !!x);
+  let head = routes.length ? joinWords(routes) : tr("practice.grammar.allRoutes");
+  if (routes.length && f.steps?.length) head += ` › ${joinWords(f.steps.map((id) => stepLabel(id, routes.length > 1)))}`;
   const named = shownTopics(f).filter((t) => f.topics.includes(t.id));
   let topics: string;
-  if (named.length > SUMMARY_TOPICS_MAX) {
-    topics = tr("practice.grammar.topicsMore", { list: joinWords(named.slice(0, SUMMARY_TOPICS_MAX).map((t) => t.title)), n: named.length });
-  } else if (named.length) topics = joinWords(named.map((t) => t.title));
-  else if (r) topics = tr("practice.grammar.allTopics");
+  if (named.length) topics = listOf(named.map((t) => t.title));
+  else if (routes.length) topics = tr("practice.grammar.allTopics");
   else if (f.stages.length) topics = tr("practice.grammar.topicCount", { n: topicsInFilter(f, level).length });
   else topics = tr("practice.grammar.byLevel");
   return `${head} · ${topics}`;
@@ -110,13 +121,14 @@ export function filterForTopics(ids: readonly string[]): GrammarFilter {
   const routes = new Set(topics.map((id) => routeOf(id)?.route.id));
   const f: GrammarFilter = { stages: [], topics };
   const only = routes.size === 1 ? [...routes][0] : undefined;
-  if (only) f.route = only;
+  if (only) f.routes = [only];
   return f;
 }
 
-// 「練這一關」: one stage of a route.
+// 「練這一關」: one stage (0-based) of a route.
 export function stageFilter(routeId: string, step: number): GrammarFilter {
-  return parseGrammarFilter({ stages: [], topics: [], route: routeId, step });
+  const stage = routeById(routeId)?.stages[step];
+  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage ? [stage.id] : [] });
 }
 
 // 本週讀到的: topic ids of sightings in the last SIGHTING_DAYS days.

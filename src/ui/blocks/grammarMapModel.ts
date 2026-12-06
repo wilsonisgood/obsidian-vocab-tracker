@@ -101,6 +101,9 @@ export type StageState = "full" | "part" | "none";
 export interface RouteCardView {
   route: Route;
   mastered: number;
+  // Started but not mastered yet (learning / due): the ring's lighter arc,
+  // so practice shows up before a topic is mastered.
+  practised: number;
   total: number;
   states: StageState[];
   // The 「建議從這裡開始」 stage; undefined when nothing's left to start.
@@ -133,6 +136,7 @@ export function routeCards(statusOf: (id: string) => GrammarTopicStatus, level: 
     const view: RouteCardView = {
       route,
       mastered: ids.filter((id) => statusOf(id) === "mastered").length,
+      practised: ids.filter((id) => statusOf(id) === "learning" || statusOf(id) === "due").length,
       total: ids.length,
       states: route.stages.map((s) => stageState(s, statusOf)),
     };

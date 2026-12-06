@@ -767,6 +767,7 @@ export const zhTW: Record<keyof typeof en, string> = {
   "grammar.map.expandAll": "全部展開",
   "grammar.map.collapseAll": "全部收合",
   "grammar.map.remembered": "展開哪幾條、各停在第幾關都會記住（只存在這台裝置）。",
+  "grammar.map.ringPractised": "已掌握 {m}/{n} 個主題，另有 {p} 個練過還沒掌握",
   "grammar.map.ring": "已掌握 {m}/{n} 個主題",
   "grammar.map.steps": "關卡",
   "grammar.map.recommended": "建議從這裡開始",

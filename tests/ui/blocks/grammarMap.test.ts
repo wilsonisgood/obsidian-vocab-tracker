@@ -90,7 +90,7 @@ describe("grammar map block", () => {
     expect(card().textContent).toContain("學完你能：談人生經驗");
     expect(JSON.parse(window.localStorage.getItem("vt-gr-routes:Grammar.md")!)).toEqual({ open: ["time"], stage: { time: 2 }, recentOpen: false });
     (card().querySelector(".vt-gr-btn-row button") as FakeElement).click();
-    expect(setGrammarFilter).toHaveBeenCalledWith({ stages: [], topics: [], route: "time", step: 2 });
+    expect(setGrammarFilter).toHaveBeenCalledWith({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] });
     expect(openPractice).toHaveBeenCalledWith("grammar");
 
     // a re-render (another block in the same note) reads the same memory
@@ -126,7 +126,7 @@ describe("grammar map block", () => {
     const btns = el.querySelectorAll(".vt-gr-recent .vt-gr-btn-row button");
     expect(btns).toHaveLength(1); // nothing due → no review button
     (btns[0] as FakeElement).click();
-    expect(setGrammarFilter).toHaveBeenCalledWith({ stages: [], topics: ["present-perfect-intro"], route: "time" });
+    expect(setGrammarFilter).toHaveBeenCalledWith({ stages: [], topics: ["present-perfect-intro"], routes: ["time"] });
   });
 
   it("AI off: the list still shows, Buddy's spot explains", async () => {

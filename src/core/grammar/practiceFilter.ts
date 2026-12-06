@@ -2,7 +2,7 @@ import type { GrammarStage } from "../model/grammar";
 import type { CefrLevel } from "../model/settings";
 import { GRAMMAR_TOPICS } from "./catalog";
 import { startDifficulty } from "./progress";
-import { routeById, routeTopicIds, stageTopics } from "./routes";
+import { routeById, routeTopicIds, stageById, stageTopics } from "./routes";
 
 // The 練習中心 grammar tab's filter (第十六波, 規劃書 12). Stored in the
 // learner shard (LearnerStore.filter("grammar")) as plain JSON, so every
@@ -14,10 +14,11 @@ export interface GrammarFilter {
   stages: GrammarStage[];
   // Empty = every topic of the chosen route / stage (see topicsInFilter).
   topics: string[];
-  // 規劃書 17: one 能力路線 (routes.ts id); absent = 全部路線.
-  route?: string;
-  // 0-based stage (關卡) of `route`; absent = the whole route.
-  step?: number;
+  // 規劃書 17: 能力路線 ids (routes.ts); absent = 全部路線.
+  routes?: string[];
+  // 關卡 ids ("time/3") of the chosen routes. A route with none of its
+  // stages listed counts whole.
+  steps?: string[];
 }
 
 const STAGES: readonly GrammarStage[] = [1, 2, 3];
@@ -30,11 +31,23 @@ export function parseGrammarFilter(v: unknown): GrammarFilter {
     for (const t of o.topics) if (typeof t === "string" && t && !topics.includes(t)) topics.push(t);
   }
   const f: GrammarFilter = { stages, topics };
-  const r = typeof o.route === "string" ? routeById(o.route) : undefined;
-  if (r) {
-    f.route = r.id;
-    if (typeof o.step === "number" && Number.isInteger(o.step) && o.step >= 0 && o.step < r.stages.length) f.step = o.step;
+  // Older M1 builds stored one `route` + a 0-based `step`.
+  const rawRoutes: unknown[] = Array.isArray(o.routes) ? o.routes : typeof o.route === "string" ? [o.route] : [];
+  const routes: string[] = [];
+  for (const id of rawRoutes) if (typeof id === "string" && routeById(id) && !routes.includes(id)) routes.push(id);
+  if (!routes.length) return f;
+  f.routes = routes;
+  const rawSteps: unknown[] = Array.isArray(o.steps)
+    ? o.steps
+    : typeof o.step === "number" && Number.isInteger(o.step) && typeof o.route === "string"
+      ? [`${o.route}/${o.step + 1}`]
+      : [];
+  const steps: string[] = [];
+  for (const id of rawSteps) {
+    const w = typeof id === "string" ? stageById(id) : undefined;
+    if (w && routes.includes(w.route.id) && !steps.includes(w.stage.id)) steps.push(w.stage.id);
   }
+  if (steps.length) f.steps = steps;
   return f;
 }
 
@@ -47,13 +60,22 @@ export function startStage(level: CefrLevel | ""): GrammarStage {
   return stageOfDifficulty(startDifficulty(level));
 }
 
-// The topics a route filter covers: the stage's (main + shared) or the
-// whole route's. Empty when `route` is unknown.
-export function routeScope(f: Pick<GrammarFilter, "route" | "step">): string[] {
-  const r = f.route ? routeById(f.route) : undefined;
-  if (!r) return [];
-  const s = f.step !== undefined ? r.stages[f.step] : undefined;
-  return s ? stageTopics(s).map((t) => t.id) : routeTopicIds(r);
+// The topics a route filter covers, in route order without duplicates:
+// per chosen route, its chosen stages' topics (main + shared), or the whole
+// route when none of its stages is chosen. Empty without routes.
+export function routeScope(f: Pick<GrammarFilter, "routes" | "steps">): string[] {
+  const out: string[] = [];
+  const add = (id: string) => {
+    if (!out.includes(id)) out.push(id);
+  };
+  for (const rid of f.routes ?? []) {
+    const r = routeById(rid);
+    if (!r) continue;
+    const picked = r.stages.filter((s) => f.steps?.includes(s.id));
+    if (picked.length) for (const s of picked) stageTopics(s).forEach((t) => add(t.id));
+    else routeTopicIds(r).forEach(add);
+  }
+  return out;
 }
 
 // Topic ids. With a route: that route / stage, narrowed by named topics

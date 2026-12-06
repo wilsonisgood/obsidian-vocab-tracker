@@ -154,7 +154,7 @@ export function pickScenarioEntries(
   const ok = entries.filter(
     (e) =>
       matchesFilter(e, { ...filter, requireLiked: true }) &&
-      e.definitionZh.trim() !== "" &&
+      (e.definitionZh ?? "").trim() !== "" &&
       (!onlyNew || isNewCard(e))
   );
   const due = ok.filter((e) => isDue(e, nowMs)).sort((a, b) => new Date(a.srs!.due).getTime() - new Date(b.srs!.due).getTime());
@@ -165,7 +165,7 @@ export function pickScenarioEntries(
 }
 
 export function toVocabRefs(entries: readonly VocabEntry[]): VocabRef[] {
-  return entries.map((e) => ({ id: e.id, word: e.word, zh: e.definitionZh.trim(), pos: e.partOfSpeech }));
+  return entries.map((e) => ({ id: e.id, word: e.word, zh: (e.definitionZh ?? "").trim(), pos: e.partOfSpeech }));
 }
 
 export function pickVocabRefs(entries: readonly VocabEntry[], value: FilterValue, now: Date, max = SCENARIO_MAX_WORDS): VocabRef[] {

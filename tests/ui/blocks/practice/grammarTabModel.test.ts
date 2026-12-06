@@ -96,31 +96,39 @@ describe("filter chips", () => {
   const perfect = time.stages[2].topicIds;
 
   it("round-trips a route filter and drops topics outside the route / stage", () => {
-    const f = { stages: [], topics: [perfect[0], "be-verb"], route: "time", step: 2 };
-    expect(valueToFilter(filterToValue(f), "")).toEqual({ stages: [], topics: [perfect[0]], route: "time", step: 2 });
+    const f = { stages: [], topics: [perfect[0], "be-verb"], routes: ["time"], steps: ["time/3"] };
+    expect(valueToFilter(filterToValue(f), "")).toEqual({ stages: [], topics: [perfect[0]], routes: ["time"], steps: ["time/3"] });
+    // 關卡 of a route that was unticked go with it
+    expect(valueToFilter({ route: ["cond"], step: ["time/3", "cond/2"] }, "")).toEqual({ stages: [], topics: [], routes: ["cond"], steps: ["cond/2"] });
     expect(filterToValue({ stages: [], topics: [] })).toEqual({});
     // a stage without its route is dropped
-    expect(valueToFilter({ step: ["1"] }, "")).toEqual({ stages: [], topics: [] });
+    expect(valueToFilter({ step: ["time/1"] }, "")).toEqual({ stages: [], topics: [] });
     // legacy stages never come back from the chips
     expect(filterToValue({ stages: [2], topics: [] })).toEqual({});
   });
 
-  it("offers routes, the chosen route's stages, and its topics", () => {
+  it("offers routes and stages as multi-select, the chosen routes' stages, and their topics", () => {
     const all = grammarGroups({ stages: [], topics: [] }, "");
     expect(all.map((x) => x.id)).toEqual(["route", "topic"]);
     expect(all[0].options).toHaveLength(11);
     expect(all[1].options).toHaveLength(85);
-    const g = grammarGroups({ stages: [], topics: [], route: "time" }, "");
+    expect(all[0].multi).toBe(true);
+    const g = grammarGroups({ stages: [], topics: [], routes: ["time"] }, "");
     expect(g.map((x) => x.id)).toEqual(["route", "step", "topic"]);
+    expect(g[1].multi).toBe(true);
     expect(g[1].options.map((o) => o.label)[2]).toBe("③ 從過去到現在");
     expect(g[2].options.length).toBe(routeTopicIds(time).length);
-    const st = grammarGroups({ stages: [], topics: [], route: "time", step: 2 }, "");
+    const st = grammarGroups({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] }, "");
     expect(st[2].options.map((o) => o.id)).toEqual(perfect);
+    const two = grammarGroups({ stages: [], topics: [], routes: ["time", "cond"] }, "");
+    expect(two[1].options).toHaveLength(5 + 3);
+    expect(two[1].options[2].label).toBe("說過去、現在、未來 ③ 從過去到現在");
   });
 
   it("summarises the filter without 基礎／中級／進階", () => {
-    expect(grammarSummary({ stages: [], topics: [], route: "time" }, "")).toBe("說過去、現在、未來 · 全部主題");
-    expect(grammarSummary({ stages: [], topics: [], route: "time", step: 2 }, "")).toBe("說過去、現在、未來 › ③ 從過去到現在 · 全部主題");
+    expect(grammarSummary({ stages: [], topics: [], routes: ["time"] }, "")).toBe("說過去、現在、未來 · 全部主題");
+    expect(grammarSummary({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] }, "")).toBe("說過去、現在、未來 › ③ 從過去到現在 · 全部主題");
+    expect(grammarSummary({ stages: [], topics: [], routes: ["time", "cond"] }, "")).toBe("說過去、現在、未來、條件與假設 · 全部主題");
     const [a, b] = perfect.map((id) => topicById(id)!.title);
     expect(grammarSummary({ stages: [], topics: perfect.slice(0, 2) }, "")).toBe(`全部路線 · ${a}、${b}`);
     expect(grammarSummary({ stages: [], topics: [] }, "")).toBe("全部路線 · 依程度挑主題");
@@ -135,15 +143,15 @@ describe("quick picks", () => {
   it("builds a filter from topic ids and offers only non-empty picks", () => {
     expect(filterForTopics([s1[0].id, s2[0].id, "nope", s1[0].id])).toEqual({ stages: [], topics: [s1[0].id, s2[0].id] });
     // one shared route: the filter names it
-    expect(filterForTopics(["past-simple", "present-simple"])).toEqual({ stages: [], topics: ["past-simple", "present-simple"], route: "time" });
+    expect(filterForTopics(["past-simple", "present-simple"])).toEqual({ stages: [], topics: ["past-simple", "present-simple"], routes: ["time"] });
     const picks = grammarQuickPicks({ weekTopics: [s1[0].id], dueTopics: [], weakTopics: [s2[0].id] }, "");
     expect(picks.map((p) => p.label)).toEqual(["本週讀到的", "上次錯的"]);
     expect(picks[1].apply({})).toEqual({ route: [routeOf(s2[0].id)!.route.id], topic: [s2[0].id] });
   });
 
   it("練這一關 practises one stage", () => {
-    expect(stageFilter("time", 2)).toEqual({ stages: [], topics: [], route: "time", step: 2 });
-    expect(stageFilter("time", 9)).toEqual({ stages: [], topics: [], route: "time" });
+    expect(stageFilter("time", 2)).toEqual({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] });
+    expect(stageFilter("time", 9)).toEqual({ stages: [], topics: [], routes: ["time"] });
   });
 
   it("keeps sightings from the last 7 days", () => {
@@ -159,7 +167,7 @@ describe("quick picks", () => {
 
 describe("reroute", () => {
   it("sets the filter to the topic and opens the grammar tab", () => {
-    const want = { stages: [], topics: [s2[0].id], route: routeOf(s2[0].id)!.route.id };
+    const want = { stages: [], topics: [s2[0].id], routes: [routeOf(s2[0].id)!.route.id] };
     expect(topicFilter(s2[0].id)).toEqual(want);
     expect(topicFilter("nope")).toBeNull();
     const calls: unknown[] = [];

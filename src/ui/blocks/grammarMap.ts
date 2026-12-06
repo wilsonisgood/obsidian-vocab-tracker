@@ -92,13 +92,15 @@ function svg<K extends keyof SVGElementTagNameMap>(parent: Element, tag: K, attr
   return el;
 }
 
-// 圓形進度環 with 「m/n」 in the middle.
-function progressRing(parent: HTMLElement, m: number, n: number): void {
-  const label = t("grammar.map.ring", { m, n });
+// 圓形進度環 with 「m/n」 (mastered) in the middle; topics practised but
+// not mastered yet fill a lighter arc after the mastered one.
+function progressRing(parent: HTMLElement, m: number, p: number, n: number): void {
+  const label = p ? t("grammar.map.ringPractised", { m, n, p }) : t("grammar.map.ring", { m, n });
   const ring = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
   const s = svg(ring, "svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
   svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-track" });
-  svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m, n) });
+  if (m + p > 0) svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-practised", "stroke-dasharray": ringDash(m + p, n) });
+  if (m > 0) svg(s, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m, n) });
   ring.createSpan({ cls: "vt-gr-ring-text", text: `${m}/${n}`, attr: { "aria-hidden": "true" } });
 }
 
@@ -349,7 +351,7 @@ class GrammarMapBlock extends MarkdownRenderChild {
     const top = h.createSpan({ cls: "vt-gr-route-top" });
     top.createSpan({ cls: "vt-gr-chev", text: "▶", attr: { "aria-hidden": "true" } });
     top.createSpan({ cls: "vt-gr-route-name", text: route.title });
-    progressRing(top, card.mastered, card.total);
+    progressRing(top, card.mastered, card.practised, card.total);
     h.createSpan({ cls: "vt-gr-route-can", text: route.canDo });
     h.addEventListener("click", () => {
       const open = isOpen ? memory.open.filter((id) => id !== route.id) : [...memory.open, route.id];

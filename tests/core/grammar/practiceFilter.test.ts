@@ -45,19 +45,29 @@ describe("topicsInFilter", () => {
 });
 
 describe("route filters (規劃書 17)", () => {
-  it("parses route / step and drops unknown ones", () => {
-    expect(parseGrammarFilter({ stages: [], topics: [], route: "time", step: 2 })).toEqual({ stages: [], topics: [], route: "time", step: 2 });
-    expect(parseGrammarFilter({ route: "time", step: 9 })).toEqual({ stages: [], topics: [], route: "time" });
+  it("parses routes / steps, reads the old single route + step, drops unknown ones", () => {
+    expect(parseGrammarFilter({ routes: ["time", "cond", "nope", "time"], steps: ["time/3", "cond/1", "intro/1", "x/1"] })).toEqual({
+      stages: [], topics: [], routes: ["time", "cond"], steps: ["time/3", "cond/1"],
+    });
+    expect(parseGrammarFilter({ stages: [], topics: [], route: "time", step: 2 })).toEqual({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] });
+    expect(parseGrammarFilter({ route: "time", step: 9 })).toEqual({ stages: [], topics: [], routes: ["time"] });
     expect(parseGrammarFilter({ route: "nope", step: 0 })).toEqual({ stages: [], topics: [] });
   });
 
-  it("a route covers its main + shared topics; a stage only its own; named topics narrow inside", () => {
-    const all = topicsInFilter({ stages: [], topics: [], route: "link" }, "");
+  it("routes cover main + shared topics; chosen stages narrow their own route only; named topics narrow inside", () => {
+    const all = topicsInFilter({ stages: [], topics: [], routes: ["link"] }, "");
     expect(all).toHaveLength(5);
     expect(all).toContain("basic-conjunctions");
-    expect(topicsInFilter({ stages: [], topics: [], route: "time", step: 2 }, "")).toEqual(["present-perfect-intro", "present-perfect-vs-past", "present-perfect-continuous"]);
-    expect(topicsInFilter({ stages: [], topics: ["present-perfect-vs-past", "be-verb"], route: "time", step: 2 }, "")).toEqual(["present-perfect-vs-past"]);
-    expect(topicsInFilter({ stages: [], topics: ["be-verb"], route: "time", step: 2 }, "")).toHaveLength(3);
+    const perfect = ["present-perfect-intro", "present-perfect-vs-past", "present-perfect-continuous"];
+    expect(topicsInFilter({ stages: [], topics: [], routes: ["time"], steps: ["time/3"] }, "")).toEqual(perfect);
+    // two routes: time ③ + the whole cond route
+    const two = topicsInFilter({ stages: [], topics: [], routes: ["time", "cond"], steps: ["time/3"] }, "");
+    expect(two.slice(0, 3)).toEqual(perfect);
+    expect(two).toHaveLength(3 + 7);
+    // two stages of one route
+    expect(topicsInFilter({ stages: [], topics: [], routes: ["time"], steps: ["time/3", "time/4"] }, "")).toHaveLength(6);
+    expect(topicsInFilter({ stages: [], topics: ["present-perfect-vs-past", "be-verb"], routes: ["time"], steps: ["time/3"] }, "")).toEqual(["present-perfect-vs-past"]);
+    expect(topicsInFilter({ stages: [], topics: ["be-verb"], routes: ["time"], steps: ["time/3"] }, "")).toHaveLength(3);
   });
 
   it("no route, no stage: named topics from anywhere, else the starting band", () => {

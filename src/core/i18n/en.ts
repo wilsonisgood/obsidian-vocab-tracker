@@ -776,6 +776,7 @@ export const en = {
   "grammar.map.expandAll": "Expand all",
   "grammar.map.collapseAll": "Collapse all",
   "grammar.map.remembered": "Open routes and the stage each shows are remembered (on this device only).",
+  "grammar.map.ringPractised": "{m}/{n} topics mastered, {p} more practised",
   "grammar.map.ring": "{m}/{n} topics mastered",
   "grammar.map.steps": "Stages",
   "grammar.map.recommended": "Start here",

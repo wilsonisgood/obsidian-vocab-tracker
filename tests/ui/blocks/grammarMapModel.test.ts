@@ -67,6 +67,9 @@ describe("route cards", () => {
     const c = cards.find((x) => x.route.id === "time")!;
     expect(c.total).toBe(routeTopicIds(time).length);
     expect(c.mastered).toBe(2);
+    expect(c.practised).toBe(0);
+    const p = routeCards(statusMap({ "past-simple": "learning", "used-to-past-habit": "due", "present-simple": "mastered" }), "").find((x) => x.route.id === "time")!;
+    expect([p.mastered, p.practised]).toEqual([1, 2]);
     // shared node counts on both routes
     expect(cards.find((x) => x.route.id === "place")!.mastered).toBe(1);
   });

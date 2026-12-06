@@ -217,6 +217,14 @@ const ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
 const MAIN = new Map<string, { route: Route; stage: RouteStage; index: number }>();
 for (const r of ROUTES) r.stages.forEach((s, index) => s.topicIds.forEach((id) => MAIN.set(id, { route: r, stage: s, index })));
 
+const STAGE_BY_ID = new Map<string, { route: Route; stage: RouteStage; index: number }>();
+for (const r of ROUTES) r.stages.forEach((stage, index) => STAGE_BY_ID.set(stage.id, { route: r, stage, index }));
+
+// "time/3" → its route, stage and 0-based index.
+export function stageById(id: string): { route: Route; stage: RouteStage; index: number } | undefined {
+  return STAGE_BY_ID.get(id);
+}
+
 export function routeById(id: string): Route | undefined {
   return ROUTE_BY_ID.get(id);
 }
