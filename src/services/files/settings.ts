@@ -46,6 +46,8 @@ export interface FilesPaths {
   threads: string;
   diary: string;
   report: string;
+  // 我的目標 M3: the writing notes (no setting of its own).
+  goals: string;
 }
 
 export function filesPaths(s: FilesSettings): FilesPaths {
@@ -55,6 +57,7 @@ export function filesPaths(s: FilesSettings): FilesPaths {
     threads: joinPath(s.folder, s.threadsFolder),
     diary: joinPath(s.folder, s.diaryFolder),
     report: joinPath(s.folder, s.reportFolder),
+    goals: joinPath(s.folder, "Goals"),
   };
 }
 

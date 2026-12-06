@@ -35,6 +35,8 @@ describe("grammar goal provider (規劃書 17 §2.14)", () => {
     expect(providers({ "past-simple": "due" }).grammar.estimate({ kind: "grammar", topicId: "past-simple", why: "", level: "base" })).toEqual({ lo: 2, hi: 3 });
     expect(providers({ "past-simple": "mastered" }).grammar.estimate({ kind: "grammar", topicId: "past-simple", why: "", level: "base" })).toEqual({ lo: 0, hi: 0 });
     expect(p.grammar.objectives({ kind: "grammar", topicId: "past-simple", why: "", level: "base" })).toEqual({ stable: 0, total: 3 });
+    expect(p.grammar.practiced({ kind: "grammar", topicId: "past-simple", why: "", level: "base" })).toEqual({ answered: 3, correct: 2 });
+    expect(providers({}).grammar.practiced({ kind: "grammar", topicId: "past-simple", why: "", level: "base" })).toEqual({ answered: 0, correct: 0 });
   });
 });
 

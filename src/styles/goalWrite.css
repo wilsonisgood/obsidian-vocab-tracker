@@ -1,0 +1,41 @@
+/* 我的目標 M3 寫寫看: the vocab-goal-write block at the top of a writing
+   note. Reuses vt-gr-* (buttons, small text) from grammar-map.css. */
+.vt-gw {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--vt-border);
+  border-radius: 8px;
+  background: var(--vt-surface);
+}
+
+.vt-gw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.vt-gw-count {
+  flex: 1 1 auto;
+}
+
+.vt-gw-reason {
+  color: var(--vt-muted);
+}
+
+.vt-gw-latest {
+  font-weight: 600;
+}
+
+.vt-gw-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vt .vt-gw button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

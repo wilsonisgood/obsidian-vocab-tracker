@@ -18,6 +18,9 @@ export interface GrammarSkillProvider {
   label(skill: GrammarSkill): string;
   // 學習重點 that already meet the mastery bar / all of them.
   objectives(skill: GrammarSkill): { stable: number; total: number };
+  // Every answer on the topic so far, from any practice surface (主題頁,
+  // 練習中心, 錯題本, 目標練習 — they all share one attempt log).
+  practiced(skill: GrammarSkill): { answered: number; correct: number };
 }
 
 // Vocabulary: not in the list / learning / mature (SRS 已熟悉).

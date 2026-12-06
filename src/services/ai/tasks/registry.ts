@@ -11,6 +11,7 @@ import { GRAMMAR_TASKS as GRAMMAR_QUESTION_TASKS } from "./grammarQuestions";
 import { GRAMMAR_TASKS as GRAMMAR_VISUAL_TASKS } from "./grammarVisual";
 import { GRAMMAR_NOTE_TASKS } from "./grammarRecentNote";
 import { GOAL_TASKS } from "./goalPlan";
+import { WRITE_TASKS } from "./writeGrade";
 import { reportAdvise } from "./report";
 import { reportAnalyze } from "./reportAnalyze";
 import { reportReview } from "./reportReview";
@@ -72,6 +73,7 @@ export function defaultTaskRegistry(): TaskRegistry {
     ...GRAMMAR_VISUAL_TASKS,
     ...GRAMMAR_NOTE_TASKS,
     ...GOAL_TASKS,
+    ...WRITE_TASKS,
     ...PRACTICE_TASKS,
     ...PARAPHRASE_TASKS,
     ...GLOSS_TASKS,
