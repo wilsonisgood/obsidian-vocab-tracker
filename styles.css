@@ -5410,6 +5410,41 @@ body.is-phone .modal.vt-goal-modal {
   gap: 8px;
 }
 
+/* src/styles/goalWrite.css */
+.vt-gw {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--vt-border);
+  border-radius: 8px;
+  background: var(--vt-surface);
+}
+.vt-gw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.vt-gw-count {
+  flex: 1 1 auto;
+}
+.vt-gw-reason {
+  color: var(--vt-muted);
+}
+.vt-gw-latest {
+  font-weight: 600;
+}
+.vt-gw-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vt .vt-gw button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* src/styles/grammar-practice.css */
 .vt-gr-practice-bar {
   display: flex;
