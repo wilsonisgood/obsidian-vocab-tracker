@@ -1723,9 +1723,6 @@ var en = {
   // services/backup/format.ts morphemes count, alongside settings.backup.summary.trivia.
   "settings.backup.summary.morphemes": "{n} morphemes",
   // ── Grammar learning (wave 15): shared stage / errorTag labels are in ui/grammar/labels.ts ──
-  "grammar.stage.1": "Basic",
-  "grammar.stage.2": "Intermediate",
-  "grammar.stage.3": "Advanced",
   "grammar.errorTag.tense-choice": "Tense choice",
   "grammar.errorTag.aspect": "Aspect",
   "grammar.errorTag.agreement": "Agreement",
@@ -1757,14 +1754,7 @@ var en = {
   "grammar.sidebar.due": "Due for review",
   "grammar.sidebar.practice": "Practice",
   "grammar.map.title": "Grammar map",
-  "grammar.map.stage": "Grammar level",
   "grammar.map.loading": "Loading\u2026",
-  "grammar.map.next": "Up next",
-  "grammar.map.start": "Start",
-  "grammar.map.due": "{n} topics to review today",
-  "grammar.map.review": "Review",
-  "grammar.map.empty": "No topics at this level.",
-  "grammar.map.locked": "Not learned yet: {list}",
   "grammar.map.mistakes": "Mistakes ({n})",
   "grammar.map.mistakes.empty": "No mistakes right now.",
   "grammar.map.mistakes.count": "{n} questions",
@@ -1775,8 +1765,47 @@ var en = {
   "grammar.map.status.learning": "Learning",
   "grammar.map.status.mastered": "Mastered",
   "grammar.map.status.due": "Due",
+  "grammar.map.buddy.name": "Buddy",
+  "grammar.map.buddy.aiOff": "Turn on AI and Buddy will look at what you practised lately and leave you a note here.",
+  "grammar.map.buddy.failed": "Couldn't update \u2014 will try again next time",
+  "grammar.map.buddy.foot": "Based on your last 3 sessions, your answer pace per question type and your learning record \xB7 rewritten only after new practice",
+  "grammar.map.buddy.writing": "Buddy is looking at your recent practice\u2026",
+  "grammar.map.buddy.rewriting": "Rewriting for your new practice\u2026",
+  "grammar.map.recent.title": "Recent practice",
+  "grammar.map.recent.summary": "Last {n} sessions \xB7 {q} questions \xB7 {c} correct",
+  "grammar.map.recent.none": "No practice yet \u2014 pick a route below to start.",
+  "grammar.map.recent.count": "{n} questions",
+  "grammar.map.recent.continue": "Continue where I left off",
+  "grammar.map.recent.review": "Review {n} due",
+  "grammar.map.when.today": "Today {time}",
+  "grammar.map.when.yesterday": "Yesterday {time}",
+  "grammar.map.when.date": "{m}/{d} ({wd})",
+  "grammar.map.weekday.0": "Sun",
+  "grammar.map.weekday.1": "Mon",
+  "grammar.map.weekday.2": "Tue",
+  "grammar.map.weekday.3": "Wed",
+  "grammar.map.weekday.4": "Thu",
+  "grammar.map.weekday.5": "Fri",
+  "grammar.map.weekday.6": "Sat",
+  "grammar.map.routes": "{n} skill routes",
+  "grammar.map.expandAll": "Expand all",
+  "grammar.map.collapseAll": "Collapse all",
+  "grammar.map.remembered": "Open routes and the stage each shows are remembered (on this device only).",
+  "grammar.map.ring": "{m}/{n} topics mastered",
+  "grammar.map.steps": "Stages",
+  "grammar.map.recommended": "Start here",
+  "grammar.map.canDo": "You'll be able to: {text}",
+  "grammar.map.tryIt": "Try it: {text}",
+  "grammar.map.practiceStage": "Practise this stage",
+  "grammar.map.practiceStageHint": "Only this stage's topics",
+  "practice.grammar.route": "Route",
+  "practice.grammar.step": "Stage",
+  "practice.grammar.allRoutes": "All routes",
+  "practice.grammar.byLevel": "Topics for your level",
+  "practice.grammar.topicCount": "{n} topics",
+  "practice.grammar.topicsMore": "{list}\u2026 ({n} topics)",
   "grammar.topic.difficulty": "Level {n}",
-  "grammar.topic.objectives": "Objectives",
+  "grammar.topic.objectives": "Key points",
   "grammar.topic.sightings": "In your reading",
   "grammar.topic.sightings.empty": "Nothing yet. Use the Grammar action on a paragraph discussion while reading; patterns it finds are listed here.",
   "grammar.topic.related": "Related topics",
@@ -1834,7 +1863,6 @@ var en = {
   "practice.player.ask.pick": "Pick the word that fits the blank",
   "practice.player.ask.find-error": "Which part is wrong?",
   "practice.grammar.label": "Grammar",
-  "practice.grammar.stage": "Stage",
   "practice.grammar.topic": "Topics",
   "practice.grammar.quickWeek": "Read this week",
   "practice.grammar.quickDue": "Due for review",
@@ -2712,9 +2740,6 @@ var zhTW = {
   // services/backup/format.ts 字素摘要，照 settings.backup.summary.trivia 的寫法。
   "settings.backup.summary.morphemes": "{n} \u500B\u5B57\u7D20",
   // ── 文法學習（第十五波）：stage / errorTag 共用標籤在 ui/grammar/labels.ts ──
-  "grammar.stage.1": "\u57FA\u790E",
-  "grammar.stage.2": "\u4E2D\u7D1A",
-  "grammar.stage.3": "\u9032\u968E",
   "grammar.errorTag.tense-choice": "\u6642\u614B\u9078\u64C7",
   "grammar.errorTag.aspect": "\u6642\u8C8C",
   "grammar.errorTag.agreement": "\u4E3B\u8A5E\u52D5\u8A5E\u4E00\u81F4",
@@ -2746,14 +2771,7 @@ var zhTW = {
   "grammar.sidebar.due": "\u5F85\u8907\u7FD2",
   "grammar.sidebar.practice": "\u7DF4\u7FD2",
   "grammar.map.title": "\u6587\u6CD5\u5730\u5716",
-  "grammar.map.stage": "\u6587\u6CD5\u7B49\u7D1A",
   "grammar.map.loading": "\u8F09\u5165\u4E2D\u2026",
-  "grammar.map.next": "\u5EFA\u8B70\u4E0B\u4E00\u500B",
-  "grammar.map.start": "\u958B\u59CB",
-  "grammar.map.due": "\u4ECA\u5929\u5F85\u8907\u7FD2 {n} \u500B\u4E3B\u984C",
-  "grammar.map.review": "\u8907\u7FD2",
-  "grammar.map.empty": "\u9019\u500B\u7B49\u7D1A\u6C92\u6709\u4E3B\u984C\u3002",
-  "grammar.map.locked": "\u524D\u7F6E\u4E3B\u984C\u9084\u6C92\u5B78\uFF1A{list}",
   "grammar.map.mistakes": "\u932F\u984C\u672C\uFF08{n}\uFF09",
   "grammar.map.mistakes.empty": "\u76EE\u524D\u6C92\u6709\u932F\u984C\u3002",
   "grammar.map.mistakes.count": "{n} \u984C",
@@ -2764,8 +2782,47 @@ var zhTW = {
   "grammar.map.status.learning": "\u5B78\u7FD2\u4E2D",
   "grammar.map.status.mastered": "\u5DF2\u638C\u63E1",
   "grammar.map.status.due": "\u5F85\u8907\u7FD2",
+  "grammar.map.buddy.name": "Buddy",
+  "grammar.map.buddy.aiOff": "\u958B\u555F AI \u5F8C\uFF0CBuddy \u6703\u5728\u9019\u88E1\u770B\u770B\u4F60\u6700\u8FD1\u7DF4\u4E86\u4EC0\u9EBC\uFF0C\u7559\u4E00\u6BB5\u8A71\u7D66\u4F60\u3002",
+  "grammar.map.buddy.failed": "\u66F4\u65B0\u5931\u6557\uFF0C\u4E0B\u6B21\u518D\u8A66",
+  "grammar.map.buddy.foot": "\u770B\u4E86\u6700\u8FD1 3 \u6B21\u7DF4\u7FD2\u3001\u5404\u984C\u578B\u7684\u4F5C\u7B54\u901F\u5EA6\u548C\u4F60\u7684\u5B78\u7FD2\u7D00\u9304 \xB7 \u6709\u65B0\u7684\u7DF4\u7FD2\u624D\u6703\u91CD\u5BEB",
+  "grammar.map.buddy.writing": "Buddy \u6B63\u5728\u770B\u4F60\u6700\u8FD1\u7684\u7DF4\u7FD2\u2026",
+  "grammar.map.buddy.rewriting": "\u6B63\u5728\u4F9D\u65B0\u7684\u7DF4\u7FD2\u91CD\u5BEB\u2026",
+  "grammar.map.recent.title": "\u6700\u8FD1\u7DF4\u7FD2",
+  "grammar.map.recent.summary": "\u6700\u8FD1 {n} \u6B21 \xB7 {q} \u984C \xB7 \u7B54\u5C0D {c} \u984C",
+  "grammar.map.recent.none": "\u9084\u6C92\u6709\u7DF4\u7FD2\u7D00\u9304\uFF0C\u5F9E\u4E0B\u9762\u6311\u4E00\u689D\u8DEF\u7DDA\u958B\u59CB\u5427\u3002",
+  "grammar.map.recent.count": "{n} \u984C",
+  "grammar.map.recent.continue": "\u63A5\u8457\u7DF4\u4E0A\u6B21\u7684",
+  "grammar.map.recent.review": "\u8907\u7FD2 {n} \u500B\u5F85\u8907\u7FD2",
+  "grammar.map.when.today": "\u4ECA\u5929 {time}",
+  "grammar.map.when.yesterday": "\u6628\u5929 {time}",
+  "grammar.map.when.date": "{m}/{d}\uFF08{wd}\uFF09",
+  "grammar.map.weekday.0": "\u65E5",
+  "grammar.map.weekday.1": "\u4E00",
+  "grammar.map.weekday.2": "\u4E8C",
+  "grammar.map.weekday.3": "\u4E09",
+  "grammar.map.weekday.4": "\u56DB",
+  "grammar.map.weekday.5": "\u4E94",
+  "grammar.map.weekday.6": "\u516D",
+  "grammar.map.routes": "{n} \u689D\u80FD\u529B\u8DEF\u7DDA",
+  "grammar.map.expandAll": "\u5168\u90E8\u5C55\u958B",
+  "grammar.map.collapseAll": "\u5168\u90E8\u6536\u5408",
+  "grammar.map.remembered": "\u5C55\u958B\u54EA\u5E7E\u689D\u3001\u5404\u505C\u5728\u7B2C\u5E7E\u95DC\u90FD\u6703\u8A18\u4F4F\uFF08\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\uFF09\u3002",
+  "grammar.map.ring": "\u5DF2\u638C\u63E1 {m}/{n} \u500B\u4E3B\u984C",
+  "grammar.map.steps": "\u95DC\u5361",
+  "grammar.map.recommended": "\u5EFA\u8B70\u5F9E\u9019\u88E1\u958B\u59CB",
+  "grammar.map.canDo": "\u5B78\u5B8C\u4F60\u80FD\uFF1A{text}",
+  "grammar.map.tryIt": "\u63DB\u4F60\u8A66\u8A66\uFF1A{text}",
+  "grammar.map.practiceStage": "\u7DF4\u9019\u4E00\u95DC",
+  "grammar.map.practiceStageHint": "\u53EA\u51FA\u9019\u4E00\u95DC\u7684\u4E3B\u984C",
+  "practice.grammar.route": "\u8DEF\u7DDA",
+  "practice.grammar.step": "\u95DC\u5361",
+  "practice.grammar.allRoutes": "\u5168\u90E8\u8DEF\u7DDA",
+  "practice.grammar.byLevel": "\u4F9D\u7A0B\u5EA6\u6311\u4E3B\u984C",
+  "practice.grammar.topicCount": "{n} \u500B\u4E3B\u984C",
+  "practice.grammar.topicsMore": "{list} \u7B49 {n} \u500B\u4E3B\u984C",
   "grammar.topic.difficulty": "\u96E3\u5EA6 {n}",
-  "grammar.topic.objectives": "\u5B78\u7FD2\u76EE\u6A19",
+  "grammar.topic.objectives": "\u5B78\u7FD2\u91CD\u9EDE",
   "grammar.topic.sightings": "\u5728\u4F60\u7684\u6587\u7AE0\u88E1",
   "grammar.topic.sightings.empty": "\u9084\u6C92\u6709\u3002\u7528\u6BB5\u843D\u8A0E\u8AD6\u7684\u300C\u6587\u6CD5\u300D\u89E3\u6790\u8B80\u6587\u7AE0\uFF0C\u6293\u5230\u7684\u53E5\u578B\u6703\u5217\u5728\u9019\u88E1\u3002",
   "grammar.topic.related": "\u76F8\u95DC\u4E3B\u984C",
@@ -2823,7 +2880,6 @@ var zhTW = {
   "practice.player.ask.pick": "\u9078\u51FA\u6700\u9069\u5408\u586B\u5165\u7A7A\u683C\u7684\u5B57",
   "practice.player.ask.find-error": "\u54EA\u500B\u90E8\u5206\u6709\u932F\uFF1F",
   "practice.grammar.label": "\u6587\u6CD5",
-  "practice.grammar.stage": "\u968E\u6BB5",
   "practice.grammar.topic": "\u4E3B\u984C",
   "practice.grammar.quickWeek": "\u672C\u9031\u8B80\u5230\u7684",
   "practice.grammar.quickDue": "\u5F85\u8907\u7FD2",
@@ -5451,12 +5507,336 @@ function sightingsOfPath(sightings, path) {
   return sightings.filter((s2) => s2.path === path);
 }
 
-// src/ui/grammar/labels.ts
-function stageLabel(stage) {
-  return t(`grammar.stage.${stage}`);
+// src/core/grammar/routes.ts
+function route(id2, title, questName, canDo, stages) {
+  return {
+    id: id2,
+    title,
+    questName,
+    canDo,
+    stages: stages.map(([t2, c4, ex2, ids, shared3, tryIt], i) => ({
+      id: `${id2}/${i + 1}`,
+      title: t2,
+      canDo: c4,
+      examples: ex2,
+      topicIds: ids,
+      ...(shared3 == null ? void 0 : shared3.length) ? { shared: shared3 } : {},
+      ...tryIt ? { tryIt } : {}
+    }))
+  };
 }
-function errorTagLabel(tag) {
-  return t(`grammar.errorTag.${tag}`);
+var ROUTES = [
+  route("intro", "\u4ECB\u7D39\u8207\u63D0\u554F", "\u65B0\u624B\u6751", "\u4ECB\u7D39\u81EA\u5DF1\u548C\u8EAB\u908A\u7684\u4EBA\u4E8B\u7269\uFF0C\u4E5F\u80FD\u958B\u53E3\u554F\u554F\u984C", [
+    [
+      "\u4ECB\u7D39\u4EBA\u548C\u6771\u897F",
+      "\u8AAA\u51FA\u9019\u662F\u4EC0\u9EBC\u3001\u8AB0\u662F\u8AB0\u3001\u9019\u88E1\u6709\u4EC0\u9EBC",
+      ["This is my brother, Ken. There's a cat in his room.", "Those books are mine, and I've got two more at home."],
+      ["be-verb", "personal-pronouns", "noun-plurals", "demonstratives", "there-is-are", "have-got"],
+      [],
+      "\u4ECB\u7D39\u4E00\u4E0B\u4F60\u623F\u9593\u88E1\u6709\u4EC0\u9EBC"
+    ],
+    [
+      "\u958B\u53E3\u554F\u3001\u8ACB\u4EBA\u505A",
+      "\u554F\u5225\u4EBA\u554F\u984C\u3001\u8ACB\u5225\u4EBA\u505A\u4E8B\u3001\u8AAA\u51FA\u6771\u897F\u662F\u8AB0\u7684",
+      ["Where do you live? Did you see Amy's bag?", "Please close the window. I can do it myself."],
+      ["do-does-did-questions", "wh-questions", "imperatives", "possessive-s", "reflexive-pronouns"],
+      [],
+      "\u554F\u65B0\u540C\u4E8B\u4E09\u500B\u554F\u984C\uFF0C\u8A8D\u8B58\u4E00\u4E0B\u4ED6"
+    ]
+  ]),
+  route("time", "\u8AAA\u904E\u53BB\u3001\u73FE\u5728\u3001\u672A\u4F86", "\u6642\u5149\u65C5\u4EBA", "\u628A\u4E00\u4EF6\u4E8B\u7684\u904E\u53BB\u3001\u73FE\u5728\u3001\u672A\u4F86\u8AAA\u6E05\u695A", [
+    [
+      "\u6B64\u523B\u8207\u65E5\u5E38",
+      "\u63CF\u8FF0\u6BCF\u5929\u7684\u7FD2\u6163\u548C\u6B63\u5728\u767C\u751F\u7684\u4E8B",
+      ["I usually take the bus, but today I'm walking.", "I always have coffee at eight in the morning."],
+      ["present-simple", "present-continuous", "frequency-adverbs"],
+      ["prepositions-time-place"],
+      "\u8AAA\u8AAA\u4F60\u5E73\u5E38\u7684\u65E9\u4E0A\uFF0C\u548C\u6B64\u523B\u6B63\u5728\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u6628\u5929\u3001\u4EE5\u524D\u8207\u660E\u5929",
+      "\u8B1B\u6628\u5929\u767C\u751F\u7684\u4E8B\u3001\u4EE5\u524D\u7684\u7FD2\u6163\u3001\u63A5\u4E0B\u4F86\u7684\u8A08\u756B",
+      ["I used to live in Tainan. Last year I moved to Taipei.", "Next month I'm going to visit my parents."],
+      ["past-simple", "used-to-past-habit", "future-will-going-to"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u5C0F\u6642\u5019\u5E38\u505A\u3001\u73FE\u5728\u4E0D\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u5F9E\u904E\u53BB\u5230\u73FE\u5728",
+      "\u8AC7\u4EBA\u751F\u7D93\u9A57\uFF0C\u548C\u4E00\u76F4\u6301\u7E8C\u5230\u73FE\u5728\u7684\u4E8B",
+      ["I've been learning English for three years.", "Have you ever tried stinky tofu? I tried it last week."],
+      ["present-perfect-intro", "present-perfect-vs-past", "present-perfect-continuous"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u5B78\u67D0\u6A23\u6771\u897F\u591A\u4E45\u4E86"
+    ],
+    [
+      "\u8AAA\u4E00\u500B\u5B8C\u6574\u7684\u6545\u4E8B",
+      "\u628A\u5E7E\u4EF6\u4E8B\u4F9D\u5148\u5F8C\u8AAA\u6210\u4E00\u500B\u6545\u4E8B\uFF0C\u4E5F\u80FD\u8AC7\u672A\u4F86\u67D0\u500B\u6642\u9593\u9EDE",
+      ["By the time I got to the station, the train had left.", "This time next week, I'll be lying on a beach."],
+      ["past-perfect", "future-time-clauses", "future-continuous-perfect"],
+      [],
+      "\u8AAA\u4E00\u6B21\u5DEE\u9EDE\u8D95\u4E0D\u4E0A\u8ECA\u3001\u98DB\u6A5F\u6216\u7D04\u6703\u7684\u7D93\u9A57"
+    ],
+    [
+      "\u6642\u9593\u7684\u7D30\u7BC0",
+      "\u7CBE\u6E96\u8868\u9054\u6642\u9593\u7684\u7D30\u5FAE\u5DEE\u5225\uFF0C\u5F9E\u904E\u53BB\u7684\u89D2\u5EA6\u8AC7\u672A\u4F86",
+      ["I was going to call you, but I forgot.", "She told me she would be late, so I've been reading."],
+      ["perfect-vs-progressive-nuance", "future-in-the-past"],
+      ["reported-speech"],
+      "\u8AAA\u4E00\u4EF6\u4F60\u672C\u4F86\u6253\u7B97\u505A\u3001\u5F8C\u4F86\u6C92\u505A\u7684\u4E8B"
+    ]
+  ]),
+  route("place", "\u4F4D\u7F6E\u3001\u6642\u9593\u8207\u642D\u914D", "\u7A7A\u9593\u63A2\u96AA\u5BB6", "\u7CBE\u78BA\u63CF\u8FF0\u4F4D\u7F6E\u3001\u6642\u9593\uFF0C\u7528\u5C0D\u56FA\u5B9A\u642D\u914D", [
+    [
+      "\u5728\u54EA\u88E1\u3001\u4EC0\u9EBC\u6642\u5019",
+      "\u8AAA\u6E05\u695A\u5728\u54EA\u88E1\u3001\u4EC0\u9EBC\u6642\u5019",
+      ["The meeting is at three on Monday, in Room 5.", "I was born in May, in a small town."],
+      ["prepositions-time-place"],
+      [],
+      "\u7D04\u670B\u53CB\u898B\u9762\uFF1A\u8AAA\u6E05\u695A\u65E5\u671F\u3001\u6642\u9593\u548C\u5730\u9EDE"
+    ],
+    [
+      "\u56FA\u5B9A\u642D\u6A94",
+      "\u7528\u5C0D depend on\u3001good at\u3001look after \u9019\u985E\u642D\u914D",
+      ["It depends on the weather.", "I'm good at cooking, so I look after dinner at home."],
+      ["verb-preposition", "adjective-preposition", "phrasal-verbs"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5F88\u64C5\u9577\u3001\u548C\u4E00\u4EF6\u4F60\u5F88\u6015\u7684\u4E8B"
+    ],
+    [
+      "\u4ECB\u7CFB\u8A5E\u7684\u610F\u601D",
+      "\u7528\u4ECB\u7CFB\u8A5E\u8868\u9054\u539F\u56E0\u3001\u65B9\u5F0F\u548C\u62BD\u8C61\u7684\u95DC\u4FC2",
+      ["He was praised for his courage.", "We solved the problem by working together."],
+      ["preposition-meaning", "preposition-abstract"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u662F\u9760\u4EC0\u9EBC\u65B9\u6CD5\u8A18\u55AE\u5B57\u7684"
+    ]
+  ]),
+  route("build", "\u628A\u53E5\u5B50\u8B8A\u9577", "\u53E5\u5B50\u5EFA\u7BC9\u5E2B", "\u628A\u597D\u5E7E\u500B\u60F3\u6CD5\u7D44\u6210\u4E00\u500B\u81EA\u7136\u7684\u9577\u53E5", [
+    [
+      "\u63A5\u8D77\u5169\u500B\u60F3\u6CD5",
+      "\u7528 because / but / who / which \u628A\u5169\u53E5\u63A5\u6210\u4E00\u53E5",
+      ["I stayed home because it was raining.", "I have a friend who speaks four languages."],
+      ["basic-conjunctions", "relative-clauses-basic"],
+      [],
+      "\u628A\u300C\u6211\u559C\u6B61\u9019\u5BB6\u5E97\u300D\u548C\u4E00\u500B\u7406\u7531\u63A5\u6210\u4E00\u53E5"
+    ],
+    [
+      "\u52A0\u4E0A\u4FEE\u98FE",
+      "\u5728\u53E5\u5B50\u88E1\u88DC\u5145\u8AAA\u660E\u300C\u54EA\u4E00\u500B\u300D\u300C\u4EC0\u9EBC\u4E8B\u300D",
+      ["My sister, who lives in Paris, doesn't know what I do.", "Feeling tired, I went to bed early."],
+      ["relative-clauses-defining-non", "noun-clauses", "participle-clauses-intro"],
+      [],
+      "\u4ECB\u7D39\u4E00\u4F4D\u670B\u53CB\uFF0C\u9806\u4FBF\u88DC\u5145\u4ED6\u4F4F\u54EA\u88E1\u3001\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u9AD8\u968E\u53E5\u69CB",
+      "\u5BEB\u51FA\u7CBE\u7C21\u53C8\u6B63\u5F0F\u7684\u8907\u96DC\u53E5",
+      ["Having finished the report, she left early.", "The reason for the delay was a lack of staff."],
+      ["advanced-relative-clauses", "participle-reduced-clauses", "nominalization", "ellipsis-substitution"],
+      [],
+      "\u7528\u4E00\u53E5\u8A71\u4EA4\u4EE3\u4F60\u4ECA\u5929\u5B8C\u6210\u4E86\u4EC0\u9EBC\u3001\u63A5\u8457\u505A\u4E86\u4EC0\u9EBC"
+    ]
+  ]),
+  route("verb", "\u52D5\u8A5E\u7684\u5F62\u5F0F", "\u52D5\u8A5E\u934A\u91D1\u5E2B", "\u7528\u5C0D doing / to do\u3001\u88AB\u52D5\u3001\u4F7F\u5F79", [
+    [
+      "\u52D5\u8A5E\u5F8C\u9762\u63A5\u4EC0\u9EBC",
+      "\u77E5\u9053 enjoy doing\u3001want to do\uFF0C\u8AAA\u51FA\u505A\u4E8B\u7684\u76EE\u7684",
+      ["I enjoy cooking, and I want to learn some new dishes.", "I went out to buy some eggs."],
+      ["gerund-infinitive-intro", "purpose-to-infinitive"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5F88\u4EAB\u53D7\u505A\u7684\u4E8B\uFF0C\u548C\u4F60\u6700\u8FD1\u60F3\u5B78\u7684\u6771\u897F"
+    ],
+    [
+      "\u63DB\u500B\u89D2\u5EA6\u8AAA",
+      "\u7528\u88AB\u52D5\u8A9E\u614B\u628A\u7126\u9EDE\u653E\u5728\u300C\u4E8B\u60C5\u300D\u800C\u4E0D\u662F\u300C\u8AB0\u505A\u7684\u300D",
+      ["The bridge was built in 1990.", "The new library is being designed by a local team."],
+      ["passive-basic", "passive-advanced", "impersonal-passive"],
+      [],
+      "\u4ECB\u7D39\u4F60\u5BB6\u9644\u8FD1\u4E00\u68DF\u5EFA\u7BC9\uFF1A\u4EC0\u9EBC\u6642\u5019\u84CB\u7684\u3001\u88AB\u62FF\u4F86\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u610F\u601D\u6703\u8B8A\u7684\u52D5\u8A5E",
+      "\u5206\u6E05 stop doing / stop to do\uFF0C\u8AAA\u51FA\u300C\u8ACB\u4EBA\u505A\u300D\u300C\u770B\u898B\u67D0\u4EBA\u5728\u505A\u300D",
+      ["I stopped to buy coffee on the way.", "She made me wait, and I'm not used to waiting."],
+      ["gerund-vs-infinitive-meaning", "used-to-be-used-to", "causative-perception-verbs"],
+      ["participle-adjectives"],
+      "\u8AAA\u4E00\u4EF6\u4F60\u525B\u642C\u5BB6\u6216\u63DB\u5DE5\u4F5C\u6642\u9084\u4E0D\u7FD2\u6163\u7684\u4E8B"
+    ]
+  ]),
+  route("cond", "\u689D\u4EF6\u8207\u5047\u8A2D", "\u5047\u8A2D\u9B54\u6CD5\u5E2B", "\u8868\u9054\u689D\u4EF6\u3001\u60F3\u50CF\u548C\u907A\u61BE", [
+    [
+      "\u5982\u679C\u2026\u2026\u5C31\u2026\u2026",
+      "\u8AAA\u51FA\u689D\u4EF6\u548C\u7D50\u679C\uFF0C\u4E5F\u6703\u7528 unless\u3001in case",
+      ["If it rains tomorrow, we'll stay home.", "Take an umbrella in case it rains."],
+      ["conditionals-basic", "conditionals-real", "unless-in-case-as-long-as"],
+      [],
+      "\u8AAA\u8AAA\u660E\u5929\u653E\u5047\u7684\u8A71\u4F60\u6703\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u60F3\u50CF\u8207\u5F8C\u6094",
+      "\u8AAA\u300C\u8981\u662F\u7576\u521D\u2026\u73FE\u5728\u5C31\u2026\u300D\uFF0C\u8868\u9054\u60F3\u50CF\u548C\u5F8C\u6094",
+      ["If I had more time, I would travel more.", "I wish I had studied harder when I was in school."],
+      ["conditionals-unreal", "wish-if-only", "mixed-conditionals"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u5E0C\u671B\u7576\u521D\u505A\u4E86\u4E0D\u4E00\u6A23\u9078\u64C7\u7684\u4E8B"
+    ],
+    [
+      "\u6B63\u5F0F\u7684\u5047\u8A2D",
+      "\u7528 Had I known\u2026 \u9019\u7A2E\u6B63\u5F0F\u5BEB\u6CD5",
+      ["Had I known about the traffic, I would have left earlier.", "Should you have any questions, please let me know."],
+      ["formal-conditional-inversion"],
+      [],
+      "\u7528\u6B63\u5F0F\u7684\u8A9E\u6C23\uFF0C\u5728 email \u7D50\u5C3E\u8ACB\u5C0D\u65B9\u6709\u554F\u984C\u518D\u806F\u7D61"
+    ]
+  ]),
+  route("tone", "\u8A9E\u6C23\uFF1A\u80FD\u529B\u3001\u63A8\u6E2C\u3001\u5EFA\u8B70", "\u8A9E\u6C23\u8ABF\u97F3\u5E2B", "\u8ABF\u6574\u7FA9\u52D9\u3001\u63A8\u6E2C\u3001\u5EFA\u8B70\u548C\u6B63\u5F0F\u7A0B\u5EA6", [
+    [
+      "\u80FD\u529B\u8207\u7FA9\u52D9",
+      "\u8AAA\u51FA\u6703\u4E0D\u6703\u3001\u53EF\u4E0D\u53EF\u4EE5\u3001\u4E00\u5B9A\u8981",
+      ["I can swim, but I have to work tomorrow.", "You mustn't park here."],
+      ["can-cant", "must-vs-have-to"],
+      [],
+      "\u8AAA\u4E00\u4EF6\u4F60\u6703\u505A\u7684\u4E8B\uFF0C\u548C\u4E00\u4EF6\u9019\u9031\u4E00\u5B9A\u5F97\u505A\u7684\u4E8B"
+    ],
+    [
+      "\u63A8\u6E2C\u8207\u5EFA\u8B70",
+      "\u59D4\u5A49\u5730\u63A8\u6E2C\u548C\u5EFA\u8B70\uFF08must have been\u3001had better\uFF09",
+      ["She must have missed the bus.", "You'd better leave now, or you might be late."],
+      ["modals-deduction", "would-rather-had-better", "modals-nuance"],
+      [],
+      "\u670B\u53CB\u9072\u5230\u9084\u6C92\u56DE\u8A0A\u606F\uFF0C\u731C\u731C\u770B\u767C\u751F\u4E86\u4EC0\u9EBC"
+    ],
+    [
+      "\u8A9E\u6C23\u8207\u8A9E\u9AD4",
+      "\u540C\u4E00\u4EF6\u4E8B\u5BEB\u6210\u8F15\u9B06\u7248\u548C\u6B63\u5F0F\u7248",
+      ["It's a nice day, isn't it?", "Reportedly, the plan has changed. We regret any inconvenience."],
+      ["question-tags", "stance-adverbs", "register-choice"],
+      [],
+      "\u628A\u300C\u6211\u660E\u5929\u4E0D\u80FD\u53BB\u300D\u5BEB\u6210\u50B3\u7D66\u670B\u53CB\u548C\u5BC4\u7D66\u4E3B\u7BA1\u7684\u5169\u500B\u7248\u672C"
+    ]
+  ]),
+  route("paint", "\u5F62\u5BB9\u8207\u6BD4\u8F03", "\u63CF\u7E6A\u5E2B", "\u751F\u52D5\u5730\u5F62\u5BB9\u3001\u6E05\u695A\u5730\u6BD4\u8F03", [
+    [
+      "\u5F62\u5BB9\u5F97\u66F4\u751F\u52D5",
+      "\u5206\u6E05 bored / boring\uFF0C\u7528\u526F\u8A5E\u4FEE\u98FE\u52D5\u4F5C",
+      ["I was bored because the movie was boring.", "She sings beautifully, and she always practises hard."],
+      ["adjectives-adverbs", "participle-adjectives"],
+      ["frequency-adverbs"],
+      "\u5F62\u5BB9\u4E00\u90E8\u8B93\u4F60\u5F88\u5931\u671B\u7684\u96FB\u5F71"
+    ],
+    [
+      "\u6BD4\u4E00\u6BD4",
+      "\u6BD4\u8F03\u5169\u6A23\u6771\u897F\uFF0C\u8AAA\u51FA\u300C\u8D8A\u4F86\u8D8A\u2026\u300D\u300C\u6700\u2026\u4E4B\u4E00\u300D",
+      ["This phone is much cheaper than that one.", "It's getting colder and colder. It's one of the coldest winters ever."],
+      ["comparatives-superlatives", "comparison-advanced"],
+      [],
+      "\u6BD4\u8F03\u4F60\u4F4F\u904E\u7684\u5169\u500B\u5730\u65B9"
+    ]
+  ]),
+  route("qty", "\u54EA\u4E00\u500B\u3001\u6709\u591A\u5C11", "\u6578\u91CF\u7375\u4EBA", "\u8AAA\u6E96\u300C\u54EA\u4E00\u500B\u3001\u591A\u5C11\u3001\u5168\u90E8\u9084\u662F\u4E00\u90E8\u5206\u300D", [
+    [
+      "a / the / some",
+      "\u7528\u5C0D\u51A0\u8A5E\u548C\u91CF\u8A5E",
+      ["I need some water and an apple.", "There isn't much milk left, but we have a lot of eggs."],
+      ["articles-basic", "countable-uncountable", "some-any-much-many"],
+      [],
+      "\u8AAA\u8AAA\u51B0\u7BB1\u88E1\u9084\u5269\u4EC0\u9EBC\u3001\u7F3A\u4EC0\u9EBC"
+    ],
+    [
+      "\u5168\u90E8\u3001\u6BCF\u500B\u3001\u6C92\u6709",
+      "\u8AAA\u51FA\u300C\u5169\u500B\u90FD\u300D\u300C\u6BCF\u4E00\u500B\u300D\u300C\u5E7E\u4E4E\u6C92\u6709\u300D",
+      ["Both of my parents work.", "Each student has a locker, but few of them use it."],
+      ["all-both-each", "negation-quantifiers-advanced"],
+      [],
+      "\u8AAA\u8AAA\u4F60\u7684\u670B\u53CB\u5011\uFF1A\u5927\u5BB6\u90FD\u559C\u6B61\u4EC0\u9EBC\u3001\u5E7E\u4E4E\u6C92\u4EBA\u505A\u4EC0\u9EBC"
+    ],
+    [
+      "\u7CBE\u6E96\u6307\u6D89",
+      "\u641E\u5B9A the number of / a number of\u3001each of\u2026 is \u9019\u985E\u96E3\u9EDE",
+      ["The number of students is growing.", "A number of people have asked about the course."],
+      ["articles-advanced", "determiners-reference", "agreement-difficult"],
+      [],
+      "\u63CF\u8FF0\u4E00\u500B\u6700\u8FD1\u8B8A\u591A\u6216\u8B8A\u5C11\u7684\u73FE\u8C61"
+    ]
+  ]),
+  route("link", "\u8F49\u6298\u3001\u8F49\u8FF0\u8207\u9023\u8CAB", "\u929C\u63A5\u5927\u5E2B", "\u8F49\u8FF0\u5225\u4EBA\u7684\u8A71\uFF0C\u5BEB\u51FA\u524D\u5F8C\u9023\u8CAB\u7684\u6BB5\u843D", [
+    [
+      "\u8F49\u6298\u8207\u8B93\u6B65",
+      "\u7528 although\u3001however\u3001despite \u8868\u9054\u8F49\u6298",
+      ["Although it was late, she kept working.", "The hotel was old. However, the staff were lovely."],
+      ["concession-contrast"],
+      ["basic-conjunctions"],
+      "\u8AAA\u4E00\u4EF6\u300C\u96D6\u7136\u5F88\u7D2F\uFF0C\u9084\u662F\u505A\u4E86\u300D\u7684\u4E8B"
+    ],
+    [
+      "\u8F49\u8FF0",
+      "\u8F49\u8FF0\u5225\u4EBA\u8AAA\u904E\u7684\u8A71",
+      ["He said he would come.", "My boss asked me whether I could stay late."],
+      ["reported-speech"],
+      [],
+      "\u8F49\u8FF0\u4E00\u53E5\u4ECA\u5929\u6709\u4EBA\u5C0D\u4F60\u8AAA\u7684\u8A71"
+    ],
+    [
+      "\u6574\u7BC7\u4E32\u8D77\u4F86",
+      "\u5BEB\u51FA\u6BB5\u843D\u4E4B\u9593\u6709\u908F\u8F2F\u7684\u6587\u7AE0",
+      ["Prices rose sharply, whereas wages stayed flat.", "In addition, the new plan is cheaper. As a result, most people prefer it."],
+      ["discourse-connectors"],
+      ["ellipsis-substitution"],
+      "\u7528\u4E09\u53E5\u8A71\u8AAA\u660E\u4F60\u70BA\u4EC0\u9EBC\u60F3\u63DB\u5DE5\u4F5C\u6216\u642C\u5BB6"
+    ]
+  ]),
+  route("focus", "\u5F37\u8ABF\u8207\u7126\u9EDE", "\u8868\u9054\u85DD\u8853\u5BB6", "\u6C7A\u5B9A\u53E5\u5B50\u7684\u7126\u9EDE\uFF0C\u5F37\u8ABF\u6700\u60F3\u8AAA\u7684\u4E8B", [
+    [
+      "\u5F37\u8ABF",
+      "\u7528 It was\u2026 that\u3001What I need is\u2026 \u5F37\u8ABF\u91CD\u9EDE",
+      ["What I need is more time.", "It was my sister who found the keys."],
+      ["emphasis-do-so-such", "cleft-sentences", "formal-it-object"],
+      [],
+      "\u5F37\u8ABF\u4E00\u4EF6\u4F60\u73FE\u5728\u6700\u9700\u8981\u7684\u6771\u897F"
+    ],
+    [
+      "\u5012\u88DD",
+      "\u7528 Never have I\u2026 \u9019\u7A2E\u5012\u88DD\u88FD\u9020\u6548\u679C",
+      ["Never have I seen such a mess.", "Tired as I was, I finished the report."],
+      ["negative-inversion", "concessive-inversion"],
+      [],
+      "\u7528\u5012\u88DD\u8AAA\u4E00\u500B\u4F60\u5F9E\u4F86\u6C92\u898B\u904E\u7684\u666F\u8C61"
+    ],
+    [
+      "\u8CC7\u8A0A\u7684\u9806\u5E8F",
+      "\u5B89\u6392\u820A\u8CC7\u8A0A\u548C\u65B0\u8CC7\u8A0A\u7684\u9806\u5E8F\uFF0C\u8B93\u6587\u7AE0\u8B80\u8D77\u4F86\u9806",
+      ["Most surprising was the price.", "Not until the end did I understand the story."],
+      ["word-order-information-structure", "advanced-negation"],
+      [],
+      "\u4ECB\u7D39\u4E00\u5BB6\u5E97\uFF0C\u628A\u6700\u8B93\u4F60\u9A5A\u8A1D\u7684\u5730\u65B9\u653E\u5728\u53E5\u5B50\u958B\u982D"
+    ]
+  ])
+];
+var ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
+var MAIN = /* @__PURE__ */ new Map();
+for (const r of ROUTES) r.stages.forEach((s2, index2) => s2.topicIds.forEach((id2) => MAIN.set(id2, { route: r, stage: s2, index: index2 })));
+function routeById(id2) {
+  return ROUTE_BY_ID.get(id2);
+}
+function routeOf(topicId) {
+  return MAIN.get(topicId);
+}
+function stageTopics(stage) {
+  var _a;
+  return [...stage.topicIds, ...(_a = stage.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
+}
+function routeTopicIds(r) {
+  return [...new Set(r.stages.flatMap((s2) => {
+    var _a;
+    return [...s2.topicIds, ...(_a = s2.shared) != null ? _a : []];
+  }))];
+}
+function stageMark(index2) {
+  return String.fromCharCode(9312 + index2);
+}
+function difficultyDots(difficulty) {
+  return difficulty >= 7 ? "\u25CF\u25CF\u25CF" : difficulty >= 4 ? "\u25CF\u25CF\u25CB" : "\u25CF\u25CB\u25CB";
 }
 
 // src/ui/chat/grammarChips.ts
@@ -5467,11 +5847,12 @@ function displayContent(content) {
   return stripSuggestions(stripGrammarTrailer(content));
 }
 function grammarChips(turn) {
+  var _a, _b;
   if (turn.role !== "assistant" || turn.taskId !== GRAMMAR_TASK_ID || turn.status !== "done") return [];
   const out = [];
   for (const id2 of parseGrammarTrailer(turn.content)) {
     const topic = topicById(id2);
-    if (topic) out.push({ topicId: id2, label: `${topic.title} \xB7 ${stageLabel(topic.stage)}`, stage: topic.stage });
+    if (topic) out.push({ topicId: id2, label: `${(_b = (_a = routeOf(id2)) == null ? void 0 : _a.route.title) != null ? _b : ""} \xB7 ${topic.title}`, stage: topic.stage });
   }
   return out;
 }
@@ -7885,34 +8266,34 @@ function needsBlockIdNotice(s2, sectionText2) {
 // src/ui/sidebar/routes.ts
 var LIST_ROUTE = { name: "list" };
 var REBINDING_BODY_CLS = "vt-rebinding";
-function routeKey(route) {
-  switch (route.name) {
+function routeKey(route2) {
+  switch (route2.name) {
     case "list":
       return "list";
     case "paragraph":
-      return `paragraph:${route.threadId}`;
+      return `paragraph:${route2.threadId}`;
     case "paragraph-draft":
-      return `draft:${route.section.path}:${route.section.lineStart}`;
+      return `draft:${route2.section.path}:${route2.section.lineStart}`;
   }
 }
 function sameRoute(a2, b) {
   return routeKey(a2) === routeKey(b);
 }
-function routePath(route, threadPath) {
-  switch (route.name) {
+function routePath(route2, threadPath) {
+  switch (route2.name) {
     case "list":
       return null;
     case "paragraph":
-      return threadPath(route.threadId);
+      return threadPath(route2.threadId);
     case "paragraph-draft":
-      return route.section.path;
+      return route2.section.path;
   }
 }
-function routeForActiveNote(route, activePath, threadPath) {
-  if (route.name === "list" || activePath === null) return route;
-  const path = routePath(route, threadPath);
-  if (path === null) return route.name === "paragraph-draft" ? LIST_ROUTE : route;
-  return path === activePath ? route : LIST_ROUTE;
+function routeForActiveNote(route2, activePath, threadPath) {
+  if (route2.name === "list" || activePath === null) return route2;
+  const path = routePath(route2, threadPath);
+  if (path === null) return route2.name === "paragraph-draft" ? LIST_ROUTE : route2;
+  return path === activePath ? route2 : LIST_ROUTE;
 }
 var SidebarRouter = class {
   constructor() {
@@ -7925,9 +8306,9 @@ var SidebarRouter = class {
     return this.route.name !== "list";
   }
   // Returns false when already there (nothing to redraw).
-  go(route) {
-    if (sameRoute(route, this.route)) return false;
-    this.route = route;
+  go(route2) {
+    if (sameRoute(route2, this.route)) return false;
+    this.route = route2;
     return true;
   }
   back() {
@@ -7946,9 +8327,9 @@ var SidebarRouter = class {
 
 // src/ui/sidebar/ParagraphThreadPane.ts
 var ParagraphThreadPane = class extends import_obsidian15.Component {
-  constructor(parent, route, host, chatState, nav) {
+  constructor(parent, route2, host, chatState, nav) {
     super();
-    this.route = route;
+    this.route = route2;
     this.host = host;
     this.chatState = chatState;
     this.nav = nav;
@@ -8088,9 +8469,9 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   renderChat(el2) {
     var _a, _b;
     const { app, threads, ai, selection: selection2, manifest } = this.host;
-    const route = this.route;
-    const threadId = route.name === "paragraph" ? route.threadId : this.key;
-    const sourcePath = route.name === "paragraph-draft" ? route.section.path : (_b = (_a = this.anchor()) == null ? void 0 : _a.path) != null ? _b : "";
+    const route2 = this.route;
+    const threadId = route2.name === "paragraph" ? route2.threadId : this.key;
+    const sourcePath = route2.name === "paragraph-draft" ? route2.section.path : (_b = (_a = this.anchor()) == null ? void 0 : _a.path) != null ? _b : "";
     this.addChild(
       new ChatPanel(el2, {
         app,
@@ -8103,7 +8484,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
         sourcePath,
         placeholder: t("paragraph.pane.placeholder"),
         state: this.chatState,
-        send: (req) => friendlyErrors(route.name === "paragraph-draft" ? this.sendDraft(route.section, req) : this.sendThread(threadId, req)),
+        send: (req) => friendlyErrors(route2.name === "paragraph-draft" ? this.sendDraft(route2.section, req) : this.sendThread(threadId, req)),
         retry: (turnId) => friendlyErrors(threads.retryParagraph(threadId, turnId)),
         onOpenSettings: () => openPluginSettings(app, manifest.id),
         onGrammarTopic: this.host.grammarPages ? (topicId) => {
@@ -8152,17 +8533,17 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   async refreshStatus() {
     void this.refreshAiNote();
     const seq = ++this.seq;
-    const route = this.route;
-    if (route.name === "paragraph-draft") {
-      const content = await this.readNote(route.section.path);
+    const route2 = this.route;
+    if (route2.name === "paragraph-draft") {
+      const content = await this.readNote(route2.section.path);
       if (!this.alive || seq !== this.seq || content === null) return;
-      const n = paragraphNumberAt(splitParagraphSpans(content), route.section.lineStart);
+      const n = paragraphNumberAt(splitParagraphSpans(content), route2.section.lineStart);
       this.titleEl.setText(t("paragraph.pane.title", { n }));
       return;
     }
     let where = null;
     try {
-      where = await this.host.threads.paragraphStatus(route.threadId);
+      where = await this.host.threads.paragraphStatus(route2.threadId);
     } catch (e) {
       console.error("Vocab Tracker: couldn't resolve a paragraph anchor", e);
     }
@@ -8189,7 +8570,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
     this.notesEl.appendChild(note);
     const bar2 = this.notesEl.createDiv({ cls: "vt-plist-actions" });
     const rebind = bar2.createEl("button", { cls: "vt-plist-action", text: t("paragraph.action.rebind") });
-    const id2 = route.threadId;
+    const id2 = route2.threadId;
     rebind.addEventListener("click", () => this.nav.rebind(id2));
     confirmButton(bar2, t("paragraph.action.delete"), t("paragraph.action.confirmDelete"), () => {
       void this.host.threads.deleteThread(id2).then(() => new import_obsidian15.Notice(t("paragraph.deleted")));
@@ -8440,21 +8821,6 @@ function topicStatuses(topics, attempts, progressOf, now2) {
   for (const t2 of topics) out.set(t2.id, topicStatus(t2, (_a = byTopic.get(t2.id)) != null ? _a : [], progressOf(t2.id), now2));
   return out;
 }
-function bySequence(a2, b) {
-  return a2.stage - b.stage || a2.order - b.order;
-}
-function recommendNext(topics, statusOf2, level) {
-  const start4 = startDifficulty(level);
-  const sorted = [...topics].sort(bySequence);
-  const byId = new Map(sorted.map((t2) => [t2.id, t2]));
-  const prereqOk = (t2) => t2.prerequisites.every((id2) => {
-    const p = byId.get(id2);
-    return !p || p.difficulty < start4 || statusOf2(id2) !== "new";
-  });
-  const next = sorted.find((t2) => t2.difficulty >= start4 && statusOf2(t2.id) !== "mastered" && prereqOk(t2));
-  if (next) return next;
-  return sorted.find((t2) => statusOf2(t2.id) === "learning");
-}
 function dueTopics(topics, progressOf, now2) {
   var _a;
   const due = [];
@@ -8477,7 +8843,13 @@ function parseGrammarFilter(v5) {
   if (Array.isArray(o.topics)) {
     for (const t2 of o.topics) if (typeof t2 === "string" && t2 && !topics.includes(t2)) topics.push(t2);
   }
-  return { stages, topics };
+  const f = { stages, topics };
+  const r = typeof o.route === "string" ? routeById(o.route) : void 0;
+  if (r) {
+    f.route = r.id;
+    if (typeof o.step === "number" && Number.isInteger(o.step) && o.step >= 0 && o.step < r.stages.length) f.step = o.step;
+  }
+  return f;
 }
 function stageOfDifficulty(difficulty) {
   return difficulty <= 3 ? 1 : difficulty <= 6 ? 2 : 3;
@@ -8485,162 +8857,35 @@ function stageOfDifficulty(difficulty) {
 function startStage(level) {
   return stageOfDifficulty(startDifficulty(level));
 }
+function routeScope(f) {
+  const r = f.route ? routeById(f.route) : void 0;
+  if (!r) return [];
+  const s2 = f.step !== void 0 ? r.stages[f.step] : void 0;
+  return s2 ? stageTopics(s2).map((t2) => t2.id) : routeTopicIds(r);
+}
 function topicsInFilter(f, level) {
+  const want = new Set(f.topics);
+  const scope = routeScope(f);
+  if (scope.length) {
+    const named2 = scope.filter((id2) => want.has(id2));
+    return named2.length ? named2 : scope;
+  }
+  if (!f.stages.length && f.topics.length) {
+    const named2 = GRAMMAR_TOPICS.filter((t2) => want.has(t2.id));
+    if (named2.length) return named2.map((t2) => t2.id);
+  }
   const stages = f.stages.length ? f.stages : [startStage(level)];
   const inStages = GRAMMAR_TOPICS.filter((t2) => stages.includes(t2.stage));
   if (f.topics.length) {
-    const want = new Set(f.topics);
     const named2 = inStages.filter((t2) => want.has(t2.id));
     if (named2.length) return named2.map((t2) => t2.id);
   }
   return inStages.map((t2) => t2.id);
 }
 
-// src/core/model/srs.ts
-var SrsState = { New: 0, Learning: 1, Review: 2, Relearning: 3 };
-var Rating = { Again: 1, Hard: 2, Good: 3, Easy: 4 };
-var RATINGS = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
-var CARD_MODES = ["en-zh", "zh-en", "cloze", "listen"];
-var DEFAULT_SRS_SETTINGS = { retention: 0.9, dailyNew: 20 };
-function resolveSrsSettings(partial) {
-  const retention = Number(partial == null ? void 0 : partial.retention);
-  const dailyNew = Number(partial == null ? void 0 : partial.dailyNew);
-  return {
-    retention: Number.isFinite(retention) && retention > 0 ? Math.min(0.99, Math.max(0.7, retention)) : DEFAULT_SRS_SETTINGS.retention,
-    dailyNew: Number.isFinite(dailyNew) && dailyNew >= 0 ? Math.floor(dailyNew) : DEFAULT_SRS_SETTINGS.dailyNew
-  };
-}
-
-// src/ui/blocks/params.ts
-function parseBlockParams(source) {
-  const out = {};
-  for (const raw of source.split(/\r?\n/)) {
-    const line2 = raw.trim();
-    if (!line2 || line2.startsWith("#") || line2.startsWith("//")) continue;
-    const i = line2.indexOf(":");
-    if (i <= 0) continue;
-    const key6 = line2.slice(0, i).trim().toLowerCase();
-    const value = line2.slice(i + 1).trim();
-    if (key6) out[key6] = value;
-  }
-  return out;
-}
-var MODE_ALIASES = {
-  "en-zh": "en-zh",
-  "en\u2192zh": "en-zh",
-  "\u82F1\u2192\u4E2D": "en-zh",
-  "zh-en": "zh-en",
-  "zh\u2192en": "zh-en",
-  "\u4E2D\u2192\u82F1": "zh-en",
-  cloze: "cloze",
-  "\u4F8B\u53E5\u586B\u7A7A": "cloze",
-  listen: "listen",
-  "\u807D\u97F3\u62FC\u5B57": "listen"
-};
-function parseFlashcardParams(source) {
-  var _a, _b, _c;
-  const p = parseBlockParams(source);
-  const mode = (_b = MODE_ALIASES[((_a = p.mode) != null ? _a : "").toLowerCase()]) != null ? _b : CARD_MODES[0];
-  const out = { mode };
-  const src = ((_c = p.source) != null ? _c : "").replace(/^["']|["']$/g, "").replace(/^\/+/, "");
-  if (src) out.source = src;
-  const limit = Number(p.limit);
-  if (p.limit !== void 0 && Number.isInteger(limit) && limit > 0) out.limit = limit;
-  const unquote3 = (s2) => (s2 != null ? s2 : "").replace(/^["']|["']$/g, "").trim();
-  const id2 = unquote3(p.id);
-  const word = unquote3(p.word);
-  if (id2) out.id = id2;
-  else if (word) out.word = word;
-  return out;
-}
-
-// src/ui/blocks/grammarMapModel.ts
-var STAGES2 = [1, 2, 3];
-function stageOfDifficulty2(difficulty) {
-  return difficulty >= 7 ? 3 : difficulty >= 4 ? 2 : 1;
-}
-function defaultStage(level) {
-  return stageOfDifficulty2(startDifficulty(level));
-}
-function parseMapParams(source) {
-  var _a, _b;
-  const raw = ((_a = parseBlockParams(source).stage) != null ? _a : "").trim().toLowerCase();
-  if (!raw) return {};
-  const byName = {
-    \u57FA\u790E: 1,
-    basic: 1,
-    \u4E2D\u7D1A: 2,
-    intermediate: 2,
-    \u9032\u968E: 3,
-    advanced: 3
-  };
-  const n = (_b = byName[raw]) != null ? _b : Number(raw);
-  return n === 1 || n === 2 || n === 3 ? { stage: n } : {};
-}
-function statusLabel(status) {
-  return t(`grammar.map.status.${status}`);
-}
-function objectivesReached(topic, attempts) {
-  const stats = objectiveStats(topic, attempts);
-  return { reached: stats.filter((s2) => isMastered([s2])).length, total: stats.length };
-}
-function mapRows(stage, topics, statusOf2, attempts) {
-  return topics.filter((t2) => t2.stage === stage).sort((a2, b) => a2.order - b.order).map((topic) => {
-    const status = statusOf2(topic.id);
-    let statusText = statusLabel(status);
-    if (status === "learning") {
-      const { reached, total: total2 } = objectivesReached(topic, attempts);
-      statusText = `${statusText} ${reached}/${total2}`;
-    }
-    const lockedBy = status === "new" ? topic.prerequisites.map((id2) => topicById(id2)).filter((p) => !!p && statusOf2(p.id) === "new") : [];
-    return { topic, status, statusText, lockedBy };
-  });
-}
-function lockedTooltip(lockedBy) {
-  return t("grammar.map.locked", { list: joinWords(lockedBy.map((x3) => x3.title)) });
-}
-
-// src/ui/blocks/practice/filterBarModel.ts
-function selectedIds(value, groupId) {
-  var _a;
-  return (_a = value[groupId]) != null ? _a : [];
-}
-function toggleOption(value, group, optionId) {
-  const cur = selectedIds(value, group.id);
-  let next;
-  if (group.multi) next = cur.includes(optionId) ? cur.filter((x3) => x3 !== optionId) : [...cur, optionId];
-  else next = cur.includes(optionId) ? [] : [optionId];
-  const out = { ...value };
-  if (next.length > 0) out[group.id] = next;
-  else delete out[group.id];
-  return out;
-}
-function selectedLabels(value, group) {
-  const sel = selectedIds(value, group.id);
-  return group.options.filter((o) => sel.includes(o.id)).map((o) => o.label);
-}
-function parseFilterValue(raw) {
-  const out = {};
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
-  for (const [k, v5] of Object.entries(raw)) {
-    if (!Array.isArray(v5)) continue;
-    const ids = v5.filter((x3) => typeof x3 === "string" && x3 !== "");
-    if (ids.length > 0) out[k] = [...new Set(ids)];
-  }
-  return out;
-}
-function pruneValue(value, groups) {
-  const out = {};
-  for (const g of groups) {
-    const ok = new Set(g.options.map((o) => o.id));
-    const kept = selectedIds(value, g.id).filter((id2) => ok.has(id2));
-    if (kept.length > 0) out[g.id] = g.multi ? kept : kept.slice(0, 1);
-  }
-  return out;
-}
-function sameFilter(a2, b) {
-  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
-  return norm(a2) === norm(b);
+// src/ui/grammar/labels.ts
+function errorTagLabel(tag) {
+  return t(`grammar.errorTag.${tag}`);
 }
 
 // src/ui/blocks/practice/grammarTabModel.ts
@@ -8648,53 +8893,82 @@ var SIGHTING_DAYS = 7;
 var REFILL_THRESHOLD = 4;
 function filterToValue(f) {
   const v5 = {};
-  if (f.stages.length > 0) v5.stage = f.stages.map(String);
+  if (f.route) v5.route = [f.route];
+  if (f.route && f.step !== void 0) v5.step = [String(f.step)];
   if (f.topics.length > 0) v5.topic = [...f.topics];
   return v5;
 }
 function valueToFilter(v5, level) {
-  var _a, _b;
-  const stages = ((_a = v5.stage) != null ? _a : []).map(Number).filter((n) => n === 1 || n === 2 || n === 3);
-  const f = parseGrammarFilter({ stages, topics: (_b = v5.topic) != null ? _b : [] });
-  const shown = new Set(shownStages(f, level));
-  f.topics = f.topics.filter((id2) => {
-    const t2 = topicById(id2);
-    return !!t2 && shown.has(t2.stage);
-  });
+  var _a, _b, _c;
+  void level;
+  const f = parseGrammarFilter({ stages: [], topics: (_a = v5.topic) != null ? _a : [], route: (_b = v5.route) == null ? void 0 : _b[0], step: ((_c = v5.step) == null ? void 0 : _c[0]) !== void 0 ? Number(v5.step[0]) : void 0 });
+  const scope = routeScope(f);
+  if (scope.length) {
+    const ok = new Set(scope);
+    f.topics = f.topics.filter((id2) => ok.has(id2));
+  } else f.topics = f.topics.filter((id2) => !!topicById(id2));
   return f;
 }
-function shownStages(f, level) {
-  return f.stages.length > 0 ? f.stages : [defaultStage(level)];
+function shownTopics(f) {
+  const scope = routeScope(f);
+  return scope.length ? scope.map((id2) => topicById(id2)).filter((t2) => !!t2) : [...GRAMMAR_TOPICS];
 }
 function grammarGroups(f, level) {
-  const stages = new Set(shownStages(f, level));
-  return [
+  void level;
+  const groups = [
     {
-      id: "stage",
-      label: t("practice.grammar.stage"),
+      id: "route",
+      label: t("practice.grammar.route"),
       multi: false,
-      options: STAGES2.map((s2) => ({ id: String(s2), label: stageLabel(s2) }))
-    },
-    {
-      id: "topic",
-      label: t("practice.grammar.topic"),
-      multi: true,
-      options: GRAMMAR_TOPICS.filter((t2) => stages.has(t2.stage)).map((t2) => ({ id: t2.id, label: t2.title }))
+      options: ROUTES.map((r2) => ({ id: r2.id, label: r2.title }))
     }
   ];
+  const r = f.route ? routeById(f.route) : void 0;
+  if (r) {
+    groups.push({
+      id: "step",
+      label: t("practice.grammar.step"),
+      multi: false,
+      options: r.stages.map((s2, i) => ({ id: String(i), label: `${stageMark(i)} ${s2.title}` }))
+    });
+  }
+  groups.push({
+    id: "topic",
+    label: t("practice.grammar.topic"),
+    multi: true,
+    options: shownTopics(f).map((t2) => ({ id: t2.id, label: t2.title }))
+  });
+  return groups;
 }
+var SUMMARY_TOPICS_MAX = 3;
 function grammarSummary(f, level) {
-  const groups = grammarGroups(f, level);
-  const v5 = filterToValue(f);
-  const stage = groups[0];
-  const stageText = f.stages.length > 0 ? joinWords(selectedLabels(v5, stage)) : stageLabel(defaultStage(level));
-  const topics = f.topics.length > 0 ? joinWords(selectedLabels(v5, groups[1])) : t("practice.grammar.allTopics");
-  return `${stageText} \xB7 ${topics}`;
+  void level;
+  const r = f.route ? routeById(f.route) : void 0;
+  let head = r ? r.title : t("practice.grammar.allRoutes");
+  if (r && f.step !== void 0 && r.stages[f.step]) head += ` \u203A ${stageMark(f.step)} ${r.stages[f.step].title}`;
+  const named2 = shownTopics(f).filter((t2) => f.topics.includes(t2.id));
+  let topics;
+  if (named2.length > SUMMARY_TOPICS_MAX) {
+    topics = t("practice.grammar.topicsMore", { list: joinWords(named2.slice(0, SUMMARY_TOPICS_MAX).map((t2) => t2.title)), n: named2.length });
+  } else if (named2.length) topics = joinWords(named2.map((t2) => t2.title));
+  else if (r) topics = t("practice.grammar.allTopics");
+  else if (f.stages.length) topics = t("practice.grammar.topicCount", { n: topicsInFilter(f, level).length });
+  else topics = t("practice.grammar.byLevel");
+  return `${head} \xB7 ${topics}`;
 }
 function filterForTopics(ids) {
   const topics = [...new Set(ids)].filter((id2) => !!topicById(id2));
-  const stages = [...new Set(topics.map((id2) => topicById(id2).stage))].sort();
-  return { stages, topics };
+  const routes = new Set(topics.map((id2) => {
+    var _a;
+    return (_a = routeOf(id2)) == null ? void 0 : _a.route.id;
+  }));
+  const f = { stages: [], topics };
+  const only = routes.size === 1 ? [...routes][0] : void 0;
+  if (only) f.route = only;
+  return f;
+}
+function stageFilter(routeId, step) {
+  return parseGrammarFilter({ stages: [], topics: [], route: routeId, step });
 }
 function recentSightingTopics(sightings, now2, days = SIGHTING_DAYS) {
   const since = now2.getTime() - days * 24 * 60 * 60 * 1e3;
@@ -8711,13 +8985,13 @@ function grammarQuickPicks(src, level) {
 }
 function topicFilter(topicId) {
   const t2 = topicById(topicId);
-  return t2 ? { stages: [t2.stage], topics: [t2.id] } : null;
+  return t2 ? filterForTopics([t2.id]) : null;
 }
-function routeToPractice(route, topicId) {
+function routeToPractice(route2, topicId) {
   const f = topicFilter(topicId);
-  if (!f || !route.setGrammarFilter || !route.openPractice) return false;
-  route.setGrammarFilter(f);
-  route.openPractice("grammar");
+  if (!f || !route2.setGrammarFilter || !route2.openPractice) return false;
+  route2.setGrammarFilter(f);
+  route2.openPractice("grammar");
   return true;
 }
 var BLANK = /_{3,}/;
@@ -9332,6 +9606,64 @@ function datesText(d, first = "added") {
   if (d.added) parts.push(dateLabel(first, d.added));
   if (d.updated) parts.push(dateLabel("updated", d.updated));
   return parts.join(" \xB7 ");
+}
+
+// src/core/model/srs.ts
+var SrsState = { New: 0, Learning: 1, Review: 2, Relearning: 3 };
+var Rating = { Again: 1, Hard: 2, Good: 3, Easy: 4 };
+var RATINGS = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
+var CARD_MODES = ["en-zh", "zh-en", "cloze", "listen"];
+var DEFAULT_SRS_SETTINGS = { retention: 0.9, dailyNew: 20 };
+function resolveSrsSettings(partial) {
+  const retention = Number(partial == null ? void 0 : partial.retention);
+  const dailyNew = Number(partial == null ? void 0 : partial.dailyNew);
+  return {
+    retention: Number.isFinite(retention) && retention > 0 ? Math.min(0.99, Math.max(0.7, retention)) : DEFAULT_SRS_SETTINGS.retention,
+    dailyNew: Number.isFinite(dailyNew) && dailyNew >= 0 ? Math.floor(dailyNew) : DEFAULT_SRS_SETTINGS.dailyNew
+  };
+}
+
+// src/ui/blocks/params.ts
+function parseBlockParams(source) {
+  const out = {};
+  for (const raw of source.split(/\r?\n/)) {
+    const line2 = raw.trim();
+    if (!line2 || line2.startsWith("#") || line2.startsWith("//")) continue;
+    const i = line2.indexOf(":");
+    if (i <= 0) continue;
+    const key6 = line2.slice(0, i).trim().toLowerCase();
+    const value = line2.slice(i + 1).trim();
+    if (key6) out[key6] = value;
+  }
+  return out;
+}
+var MODE_ALIASES = {
+  "en-zh": "en-zh",
+  "en\u2192zh": "en-zh",
+  "\u82F1\u2192\u4E2D": "en-zh",
+  "zh-en": "zh-en",
+  "zh\u2192en": "zh-en",
+  "\u4E2D\u2192\u82F1": "zh-en",
+  cloze: "cloze",
+  "\u4F8B\u53E5\u586B\u7A7A": "cloze",
+  listen: "listen",
+  "\u807D\u97F3\u62FC\u5B57": "listen"
+};
+function parseFlashcardParams(source) {
+  var _a, _b, _c;
+  const p = parseBlockParams(source);
+  const mode = (_b = MODE_ALIASES[((_a = p.mode) != null ? _a : "").toLowerCase()]) != null ? _b : CARD_MODES[0];
+  const out = { mode };
+  const src = ((_c = p.source) != null ? _c : "").replace(/^["']|["']$/g, "").replace(/^\/+/, "");
+  if (src) out.source = src;
+  const limit = Number(p.limit);
+  if (p.limit !== void 0 && Number.isInteger(limit) && limit > 0) out.limit = limit;
+  const unquote3 = (s2) => (s2 != null ? s2 : "").replace(/^["']|["']$/g, "").trim();
+  const id2 = unquote3(p.id);
+  const word = unquote3(p.word);
+  if (id2) out.id = id2;
+  else if (word) out.word = word;
+  return out;
 }
 
 // src/ui/blocks/verbsModel.ts
@@ -10544,8 +10876,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   openThread(threadId) {
     this.navigate({ name: "paragraph", threadId });
   }
-  navigate(route) {
-    if (this.router.go(route)) this.draw();
+  navigate(route2) {
+    if (this.router.go(route2)) this.draw();
   }
   startRebind(threadId) {
     this.rebindThreadId = threadId;
@@ -10653,8 +10985,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   render() {
     var _a, _b;
     const active2 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
-    const route = routeForActiveNote(this.router.current, active2, this.threadPath);
-    this.router.go(route);
+    const route2 = routeForActiveNote(this.router.current, active2, this.threadPath);
+    this.router.go(route2);
     if (this.pane && sameRoute(this.pane.route, this.router.current)) return;
     this.draw();
   }
@@ -10682,11 +11014,11 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
     this.drawFilterToggle(root2);
     this.rebindEl = root2.createDiv({ cls: "vt-rebind-banner" });
     this.drawRebindBanner();
-    const route = this.router.current;
-    if (route.name === "list") {
+    const route2 = this.router.current;
+    if (route2.name === "list") {
       this.drawList(root2, scope);
     } else {
-      this.pane = scope.addChild(new ParagraphThreadPane(root2, route, this.plugin, this.wordUi.chat, this.paneNav()));
+      this.pane = scope.addChild(new ParagraphThreadPane(root2, route2, this.plugin, this.wordUi.chat, this.paneNav()));
     }
   }
   drawFilterToggle(root2) {
@@ -11088,7 +11420,7 @@ function emojiOf(meta, entry) {
   return (_a = meta == null ? void 0 : meta.emoji) != null ? _a : defaultEmoji(entry.partOfSpeech);
 }
 
-// node_modules/d3-dispatch/src/dispatch.js
+// ../../../node_modules/d3-dispatch/src/dispatch.js
 var noop = { value: () => {
 } };
 function dispatch() {
@@ -11158,7 +11490,7 @@ function set(type, name, callback) {
 }
 var dispatch_default = dispatch;
 
-// node_modules/d3-selection/src/namespaces.js
+// ../../../node_modules/d3-selection/src/namespaces.js
 var xhtml = "http://www.w3.org/1999/xhtml";
 var namespaces_default = {
   svg: "http://www.w3.org/2000/svg",
@@ -11168,14 +11500,14 @@ var namespaces_default = {
   xmlns: "http://www.w3.org/2000/xmlns/"
 };
 
-// node_modules/d3-selection/src/namespace.js
+// ../../../node_modules/d3-selection/src/namespace.js
 function namespace_default(name) {
   var prefix = name += "", i = prefix.indexOf(":");
   if (i >= 0 && (prefix = name.slice(0, i)) !== "xmlns") name = name.slice(i + 1);
   return namespaces_default.hasOwnProperty(prefix) ? { space: namespaces_default[prefix], local: name } : name;
 }
 
-// node_modules/d3-selection/src/creator.js
+// ../../../node_modules/d3-selection/src/creator.js
 function creatorInherit(name) {
   return function() {
     var document2 = this.ownerDocument, uri = this.namespaceURI;
@@ -11192,7 +11524,7 @@ function creator_default(name) {
   return (fullname.local ? creatorFixed : creatorInherit)(fullname);
 }
 
-// node_modules/d3-selection/src/selector.js
+// ../../../node_modules/d3-selection/src/selector.js
 function none() {
 }
 function selector_default(selector) {
@@ -11201,7 +11533,7 @@ function selector_default(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/select.js
+// ../../../node_modules/d3-selection/src/selection/select.js
 function select_default(select) {
   if (typeof select !== "function") select = selector_default(select);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -11215,12 +11547,12 @@ function select_default(select) {
   return new Selection(subgroups, this._parents);
 }
 
-// node_modules/d3-selection/src/array.js
+// ../../../node_modules/d3-selection/src/array.js
 function array(x3) {
   return x3 == null ? [] : Array.isArray(x3) ? x3 : Array.from(x3);
 }
 
-// node_modules/d3-selection/src/selectorAll.js
+// ../../../node_modules/d3-selection/src/selectorAll.js
 function empty() {
   return [];
 }
@@ -11230,7 +11562,7 @@ function selectorAll_default(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/selectAll.js
+// ../../../node_modules/d3-selection/src/selection/selectAll.js
 function arrayAll(select) {
   return function() {
     return array(select.apply(this, arguments));
@@ -11250,7 +11582,7 @@ function selectAll_default(select) {
   return new Selection(subgroups, parents);
 }
 
-// node_modules/d3-selection/src/matcher.js
+// ../../../node_modules/d3-selection/src/matcher.js
 function matcher_default(selector) {
   return function() {
     return this.matches(selector);
@@ -11262,7 +11594,7 @@ function childMatcher(selector) {
   };
 }
 
-// node_modules/d3-selection/src/selection/selectChild.js
+// ../../../node_modules/d3-selection/src/selection/selectChild.js
 var find = Array.prototype.find;
 function childFind(match) {
   return function() {
@@ -11276,7 +11608,7 @@ function selectChild_default(match) {
   return this.select(match == null ? childFirst : childFind(typeof match === "function" ? match : childMatcher(match)));
 }
 
-// node_modules/d3-selection/src/selection/selectChildren.js
+// ../../../node_modules/d3-selection/src/selection/selectChildren.js
 var filter = Array.prototype.filter;
 function children() {
   return Array.from(this.children);
@@ -11290,7 +11622,7 @@ function selectChildren_default(match) {
   return this.selectAll(match == null ? children : childrenFilter(typeof match === "function" ? match : childMatcher(match)));
 }
 
-// node_modules/d3-selection/src/selection/filter.js
+// ../../../node_modules/d3-selection/src/selection/filter.js
 function filter_default(match) {
   if (typeof match !== "function") match = matcher_default(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -11303,12 +11635,12 @@ function filter_default(match) {
   return new Selection(subgroups, this._parents);
 }
 
-// node_modules/d3-selection/src/selection/sparse.js
+// ../../../node_modules/d3-selection/src/selection/sparse.js
 function sparse_default(update) {
   return new Array(update.length);
 }
 
-// node_modules/d3-selection/src/selection/enter.js
+// ../../../node_modules/d3-selection/src/selection/enter.js
 function enter_default() {
   return new Selection(this._enter || this._groups.map(sparse_default), this._parents);
 }
@@ -11335,14 +11667,14 @@ EnterNode.prototype = {
   }
 };
 
-// node_modules/d3-selection/src/constant.js
+// ../../../node_modules/d3-selection/src/constant.js
 function constant_default(x3) {
   return function() {
     return x3;
   };
 }
 
-// node_modules/d3-selection/src/selection/data.js
+// ../../../node_modules/d3-selection/src/selection/data.js
 function bindIndex(parent, group, enter, update, exit, data) {
   var i = 0, node, groupLength = group.length, dataLength = data.length;
   for (; i < dataLength; ++i) {
@@ -11414,12 +11746,12 @@ function arraylike(data) {
   return typeof data === "object" && "length" in data ? data : Array.from(data);
 }
 
-// node_modules/d3-selection/src/selection/exit.js
+// ../../../node_modules/d3-selection/src/selection/exit.js
 function exit_default() {
   return new Selection(this._exit || this._groups.map(sparse_default), this._parents);
 }
 
-// node_modules/d3-selection/src/selection/join.js
+// ../../../node_modules/d3-selection/src/selection/join.js
 function join_default(onenter, onupdate, onexit) {
   var enter = this.enter(), update = this, exit = this.exit();
   if (typeof onenter === "function") {
@@ -11437,7 +11769,7 @@ function join_default(onenter, onupdate, onexit) {
   return enter && update ? enter.merge(update).order() : update;
 }
 
-// node_modules/d3-selection/src/selection/merge.js
+// ../../../node_modules/d3-selection/src/selection/merge.js
 function merge_default(context) {
   var selection2 = context.selection ? context.selection() : context;
   for (var groups0 = this._groups, groups1 = selection2._groups, m0 = groups0.length, m1 = groups1.length, m2 = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m2; ++j) {
@@ -11453,7 +11785,7 @@ function merge_default(context) {
   return new Selection(merges, this._parents);
 }
 
-// node_modules/d3-selection/src/selection/order.js
+// ../../../node_modules/d3-selection/src/selection/order.js
 function order_default() {
   for (var groups = this._groups, j = -1, m2 = groups.length; ++j < m2; ) {
     for (var group = groups[j], i = group.length - 1, next = group[i], node; --i >= 0; ) {
@@ -11466,7 +11798,7 @@ function order_default() {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/sort.js
+// ../../../node_modules/d3-selection/src/selection/sort.js
 function sort_default(compare) {
   if (!compare) compare = ascending;
   function compareNode(a2, b) {
@@ -11486,7 +11818,7 @@ function ascending(a2, b) {
   return a2 < b ? -1 : a2 > b ? 1 : a2 >= b ? 0 : NaN;
 }
 
-// node_modules/d3-selection/src/selection/call.js
+// ../../../node_modules/d3-selection/src/selection/call.js
 function call_default() {
   var callback = arguments[0];
   arguments[0] = this;
@@ -11494,12 +11826,12 @@ function call_default() {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/nodes.js
+// ../../../node_modules/d3-selection/src/selection/nodes.js
 function nodes_default() {
   return Array.from(this);
 }
 
-// node_modules/d3-selection/src/selection/node.js
+// ../../../node_modules/d3-selection/src/selection/node.js
 function node_default() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length; i < n; ++i) {
@@ -11510,19 +11842,19 @@ function node_default() {
   return null;
 }
 
-// node_modules/d3-selection/src/selection/size.js
+// ../../../node_modules/d3-selection/src/selection/size.js
 function size_default() {
   let size = 0;
   for (const node of this) ++size;
   return size;
 }
 
-// node_modules/d3-selection/src/selection/empty.js
+// ../../../node_modules/d3-selection/src/selection/empty.js
 function empty_default() {
   return !this.node();
 }
 
-// node_modules/d3-selection/src/selection/each.js
+// ../../../node_modules/d3-selection/src/selection/each.js
 function each_default(callback) {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
@@ -11532,7 +11864,7 @@ function each_default(callback) {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/attr.js
+// ../../../node_modules/d3-selection/src/selection/attr.js
 function attrRemove(name) {
   return function() {
     this.removeAttribute(name);
@@ -11576,12 +11908,12 @@ function attr_default(name, value) {
   return this.each((value == null ? fullname.local ? attrRemoveNS : attrRemove : typeof value === "function" ? fullname.local ? attrFunctionNS : attrFunction : fullname.local ? attrConstantNS : attrConstant)(fullname, value));
 }
 
-// node_modules/d3-selection/src/window.js
+// ../../../node_modules/d3-selection/src/window.js
 function window_default(node) {
   return node.ownerDocument && node.ownerDocument.defaultView || node.document && node || node.defaultView;
 }
 
-// node_modules/d3-selection/src/selection/style.js
+// ../../../node_modules/d3-selection/src/selection/style.js
 function styleRemove(name) {
   return function() {
     this.style.removeProperty(name);
@@ -11606,7 +11938,7 @@ function styleValue(node, name) {
   return node.style.getPropertyValue(name) || window_default(node).getComputedStyle(node, null).getPropertyValue(name);
 }
 
-// node_modules/d3-selection/src/selection/property.js
+// ../../../node_modules/d3-selection/src/selection/property.js
 function propertyRemove(name) {
   return function() {
     delete this[name];
@@ -11628,7 +11960,7 @@ function property_default(name, value) {
   return arguments.length > 1 ? this.each((value == null ? propertyRemove : typeof value === "function" ? propertyFunction : propertyConstant)(name, value)) : this.node()[name];
 }
 
-// node_modules/d3-selection/src/selection/classed.js
+// ../../../node_modules/d3-selection/src/selection/classed.js
 function classArray(string) {
   return string.trim().split(/^|\s+/);
 }
@@ -11691,7 +12023,7 @@ function classed_default(name, value) {
   return this.each((typeof value === "function" ? classedFunction : value ? classedTrue : classedFalse)(names, value));
 }
 
-// node_modules/d3-selection/src/selection/text.js
+// ../../../node_modules/d3-selection/src/selection/text.js
 function textRemove() {
   this.textContent = "";
 }
@@ -11710,7 +12042,7 @@ function text_default(value) {
   return arguments.length ? this.each(value == null ? textRemove : (typeof value === "function" ? textFunction : textConstant)(value)) : this.node().textContent;
 }
 
-// node_modules/d3-selection/src/selection/html.js
+// ../../../node_modules/d3-selection/src/selection/html.js
 function htmlRemove() {
   this.innerHTML = "";
 }
@@ -11729,7 +12061,7 @@ function html_default(value) {
   return arguments.length ? this.each(value == null ? htmlRemove : (typeof value === "function" ? htmlFunction : htmlConstant)(value)) : this.node().innerHTML;
 }
 
-// node_modules/d3-selection/src/selection/raise.js
+// ../../../node_modules/d3-selection/src/selection/raise.js
 function raise() {
   if (this.nextSibling) this.parentNode.appendChild(this);
 }
@@ -11737,7 +12069,7 @@ function raise_default() {
   return this.each(raise);
 }
 
-// node_modules/d3-selection/src/selection/lower.js
+// ../../../node_modules/d3-selection/src/selection/lower.js
 function lower() {
   if (this.previousSibling) this.parentNode.insertBefore(this, this.parentNode.firstChild);
 }
@@ -11745,7 +12077,7 @@ function lower_default() {
   return this.each(lower);
 }
 
-// node_modules/d3-selection/src/selection/append.js
+// ../../../node_modules/d3-selection/src/selection/append.js
 function append_default(name) {
   var create2 = typeof name === "function" ? name : creator_default(name);
   return this.select(function() {
@@ -11753,7 +12085,7 @@ function append_default(name) {
   });
 }
 
-// node_modules/d3-selection/src/selection/insert.js
+// ../../../node_modules/d3-selection/src/selection/insert.js
 function constantNull() {
   return null;
 }
@@ -11764,7 +12096,7 @@ function insert_default(name, before) {
   });
 }
 
-// node_modules/d3-selection/src/selection/remove.js
+// ../../../node_modules/d3-selection/src/selection/remove.js
 function remove() {
   var parent = this.parentNode;
   if (parent) parent.removeChild(this);
@@ -11773,7 +12105,7 @@ function remove_default() {
   return this.each(remove);
 }
 
-// node_modules/d3-selection/src/selection/clone.js
+// ../../../node_modules/d3-selection/src/selection/clone.js
 function selection_cloneShallow() {
   var clone = this.cloneNode(false), parent = this.parentNode;
   return parent ? parent.insertBefore(clone, this.nextSibling) : clone;
@@ -11786,12 +12118,12 @@ function clone_default(deep) {
   return this.select(deep ? selection_cloneDeep : selection_cloneShallow);
 }
 
-// node_modules/d3-selection/src/selection/datum.js
+// ../../../node_modules/d3-selection/src/selection/datum.js
 function datum_default(value) {
   return arguments.length ? this.property("__data__", value) : this.node().__data__;
 }
 
-// node_modules/d3-selection/src/selection/on.js
+// ../../../node_modules/d3-selection/src/selection/on.js
 function contextListener(listener) {
   return function(event) {
     listener.call(this, event, this.__data__);
@@ -11854,7 +12186,7 @@ function on_default(typename, value, options) {
   return this;
 }
 
-// node_modules/d3-selection/src/selection/dispatch.js
+// ../../../node_modules/d3-selection/src/selection/dispatch.js
 function dispatchEvent(node, type, params) {
   var window2 = window_default(node), event = window2.CustomEvent;
   if (typeof event === "function") {
@@ -11880,7 +12212,7 @@ function dispatch_default2(type, params) {
   return this.each((typeof params === "function" ? dispatchFunction : dispatchConstant)(type, params));
 }
 
-// node_modules/d3-selection/src/selection/iterator.js
+// ../../../node_modules/d3-selection/src/selection/iterator.js
 function* iterator_default() {
   for (var groups = this._groups, j = 0, m2 = groups.length; j < m2; ++j) {
     for (var group = groups[j], i = 0, n = group.length, node; i < n; ++i) {
@@ -11889,7 +12221,7 @@ function* iterator_default() {
   }
 }
 
-// node_modules/d3-selection/src/selection/index.js
+// ../../../node_modules/d3-selection/src/selection/index.js
 var root = [null];
 function Selection(groups, parents) {
   this._groups = groups;
@@ -11941,26 +12273,26 @@ Selection.prototype = selection.prototype = {
 };
 var selection_default = selection;
 
-// node_modules/d3-selection/src/select.js
+// ../../../node_modules/d3-selection/src/select.js
 function select_default2(selector) {
   return typeof selector === "string" ? new Selection([[document.querySelector(selector)]], [document.documentElement]) : new Selection([[selector]], root);
 }
 
-// node_modules/d3-selection/src/sourceEvent.js
+// ../../../node_modules/d3-selection/src/sourceEvent.js
 function sourceEvent_default(event) {
   let sourceEvent;
   while (sourceEvent = event.sourceEvent) event = sourceEvent;
   return event;
 }
 
-// node_modules/d3-selection/src/pointer.js
+// ../../../node_modules/d3-selection/src/pointer.js
 function pointer_default(event, node) {
   event = sourceEvent_default(event);
   if (node === void 0) node = event.currentTarget;
   if (node) {
-    var svg = node.ownerSVGElement || node;
-    if (svg.createSVGPoint) {
-      var point = svg.createSVGPoint();
+    var svg2 = node.ownerSVGElement || node;
+    if (svg2.createSVGPoint) {
+      var point = svg2.createSVGPoint();
       point.x = event.clientX, point.y = event.clientY;
       point = point.matrixTransform(node.getScreenCTM().inverse());
       return [point.x, point.y];
@@ -11973,7 +12305,7 @@ function pointer_default(event, node) {
   return [event.pageX, event.pageY];
 }
 
-// node_modules/d3-drag/src/noevent.js
+// ../../../node_modules/d3-drag/src/noevent.js
 var nonpassive = { passive: false };
 var nonpassivecapture = { capture: true, passive: false };
 function nopropagation(event) {
@@ -11984,7 +12316,7 @@ function noevent_default(event) {
   event.stopImmediatePropagation();
 }
 
-// node_modules/d3-drag/src/nodrag.js
+// ../../../node_modules/d3-drag/src/nodrag.js
 function nodrag_default(view) {
   var root2 = view.document.documentElement, selection2 = select_default2(view).on("dragstart.drag", noevent_default, nonpassivecapture);
   if ("onselectstart" in root2) {
@@ -12010,10 +12342,10 @@ function yesdrag(view, noclick) {
   }
 }
 
-// node_modules/d3-drag/src/constant.js
+// ../../../node_modules/d3-drag/src/constant.js
 var constant_default2 = (x3) => () => x3;
 
-// node_modules/d3-drag/src/event.js
+// ../../../node_modules/d3-drag/src/event.js
 function DragEvent(type, {
   sourceEvent,
   subject,
@@ -12045,7 +12377,7 @@ DragEvent.prototype.on = function() {
   return value === this._ ? this : value;
 };
 
-// node_modules/d3-drag/src/drag.js
+// ../../../node_modules/d3-drag/src/drag.js
 function defaultFilter(event) {
   return !event.ctrlKey && !event.button;
 }
@@ -12190,7 +12522,7 @@ function drag_default() {
   return drag;
 }
 
-// node_modules/d3-quadtree/src/add.js
+// ../../../node_modules/d3-quadtree/src/add.js
 function add_default(d) {
   const x3 = +this._x.call(null, d), y3 = +this._y.call(null, d);
   return add(this.cover(x3, y3), x3, y3, d);
@@ -12237,7 +12569,7 @@ function addAll(data) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/cover.js
+// ../../../node_modules/d3-quadtree/src/cover.js
 function cover_default(x3, y3) {
   if (isNaN(x3 = +x3) || isNaN(y3 = +y3)) return this;
   var x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1;
@@ -12273,7 +12605,7 @@ function cover_default(x3, y3) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/data.js
+// ../../../node_modules/d3-quadtree/src/data.js
 function data_default2() {
   var data = [];
   this.visit(function(node) {
@@ -12284,12 +12616,12 @@ function data_default2() {
   return data;
 }
 
-// node_modules/d3-quadtree/src/extent.js
+// ../../../node_modules/d3-quadtree/src/extent.js
 function extent_default(_) {
   return arguments.length ? this.cover(+_[0][0], +_[0][1]).cover(+_[1][0], +_[1][1]) : isNaN(this._x0) ? void 0 : [[this._x0, this._y0], [this._x1, this._y1]];
 }
 
-// node_modules/d3-quadtree/src/quad.js
+// ../../../node_modules/d3-quadtree/src/quad.js
 function quad_default(node, x0, y0, x1, y1) {
   this.node = node;
   this.x0 = x0;
@@ -12298,7 +12630,7 @@ function quad_default(node, x0, y0, x1, y1) {
   this.y1 = y1;
 }
 
-// node_modules/d3-quadtree/src/find.js
+// ../../../node_modules/d3-quadtree/src/find.js
 function find_default(x3, y3, radius) {
   var data, x0 = this._x0, y0 = this._y0, x1, y1, x22, y22, x32 = this._x1, y32 = this._y1, quads = [], node = this._root, q, i;
   if (node) quads.push(new quad_default(node, x0, y0, x32, y32));
@@ -12336,7 +12668,7 @@ function find_default(x3, y3, radius) {
   return data;
 }
 
-// node_modules/d3-quadtree/src/remove.js
+// ../../../node_modules/d3-quadtree/src/remove.js
 function remove_default2(d) {
   if (isNaN(x3 = +this._x.call(null, d)) || isNaN(y3 = +this._y.call(null, d))) return this;
   var parent, node = this._root, retainer, previous, next, x0 = this._x0, y0 = this._y0, x1 = this._x1, y1 = this._y1, x3, y3, xm, ym, right, bottom, i, j;
@@ -12366,12 +12698,12 @@ function removeAll(data) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/root.js
+// ../../../node_modules/d3-quadtree/src/root.js
 function root_default() {
   return this._root;
 }
 
-// node_modules/d3-quadtree/src/size.js
+// ../../../node_modules/d3-quadtree/src/size.js
 function size_default2() {
   var size = 0;
   this.visit(function(node) {
@@ -12382,7 +12714,7 @@ function size_default2() {
   return size;
 }
 
-// node_modules/d3-quadtree/src/visit.js
+// ../../../node_modules/d3-quadtree/src/visit.js
 function visit_default(callback) {
   var quads = [], q, node = this._root, child, x0, y0, x1, y1;
   if (node) quads.push(new quad_default(node, this._x0, this._y0, this._x1, this._y1));
@@ -12398,7 +12730,7 @@ function visit_default(callback) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/visitAfter.js
+// ../../../node_modules/d3-quadtree/src/visitAfter.js
 function visitAfter_default(callback) {
   var quads = [], next = [], q;
   if (this._root) quads.push(new quad_default(this._root, this._x0, this._y0, this._x1, this._y1));
@@ -12419,7 +12751,7 @@ function visitAfter_default(callback) {
   return this;
 }
 
-// node_modules/d3-quadtree/src/x.js
+// ../../../node_modules/d3-quadtree/src/x.js
 function defaultX(d) {
   return d[0];
 }
@@ -12427,7 +12759,7 @@ function x_default(_) {
   return arguments.length ? (this._x = _, this) : this._x;
 }
 
-// node_modules/d3-quadtree/src/y.js
+// ../../../node_modules/d3-quadtree/src/y.js
 function defaultY(d) {
   return d[1];
 }
@@ -12435,7 +12767,7 @@ function y_default(_) {
   return arguments.length ? (this._y = _, this) : this._y;
 }
 
-// node_modules/d3-quadtree/src/quadtree.js
+// ../../../node_modules/d3-quadtree/src/quadtree.js
 function quadtree(nodes, x3, y3) {
   var tree = new Quadtree(x3 == null ? defaultX : x3, y3 == null ? defaultY : y3, NaN, NaN, NaN, NaN);
   return nodes == null ? tree : tree.addAll(nodes);
@@ -12485,19 +12817,19 @@ treeProto.visitAfter = visitAfter_default;
 treeProto.x = x_default;
 treeProto.y = y_default;
 
-// node_modules/d3-force/src/constant.js
+// ../../../node_modules/d3-force/src/constant.js
 function constant_default3(x3) {
   return function() {
     return x3;
   };
 }
 
-// node_modules/d3-force/src/jiggle.js
+// ../../../node_modules/d3-force/src/jiggle.js
 function jiggle_default(random) {
   return (random() - 0.5) * 1e-6;
 }
 
-// node_modules/d3-force/src/collide.js
+// ../../../node_modules/d3-force/src/collide.js
 function x(d) {
   return d.x + d.vx;
 }
@@ -12570,7 +12902,7 @@ function collide_default(radius) {
   return force;
 }
 
-// node_modules/d3-force/src/link.js
+// ../../../node_modules/d3-force/src/link.js
 function index(d) {
   return d.index;
 }
@@ -12652,7 +12984,7 @@ function link_default(links) {
   return force;
 }
 
-// node_modules/d3-timer/src/timer.js
+// ../../../node_modules/d3-timer/src/timer.js
 var frame = 0;
 var timeout = 0;
 var interval = 0;
@@ -12754,7 +13086,7 @@ function sleep(time) {
   }
 }
 
-// node_modules/d3-timer/src/timeout.js
+// ../../../node_modules/d3-timer/src/timeout.js
 function timeout_default(callback, delay, time) {
   var t2 = new Timer();
   delay = delay == null ? 0 : +delay;
@@ -12765,7 +13097,7 @@ function timeout_default(callback, delay, time) {
   return t2;
 }
 
-// node_modules/d3-force/src/lcg.js
+// ../../../node_modules/d3-force/src/lcg.js
 var a = 1664525;
 var c = 1013904223;
 var m = 4294967296;
@@ -12774,7 +13106,7 @@ function lcg_default() {
   return () => (s2 = (a * s2 + c) % m) / m;
 }
 
-// node_modules/d3-force/src/simulation.js
+// ../../../node_modules/d3-force/src/simulation.js
 function x2(d) {
   return d.x;
 }
@@ -12883,7 +13215,7 @@ function simulation_default(nodes) {
   };
 }
 
-// node_modules/d3-force/src/manyBody.js
+// ../../../node_modules/d3-force/src/manyBody.js
 function manyBody_default() {
   var nodes, node, random, alpha, strength = constant_default3(-30), strengths, distanceMin2 = 1, distanceMax2 = Infinity, theta2 = 0.81;
   function force(_) {
@@ -12962,7 +13294,7 @@ function manyBody_default() {
   return force;
 }
 
-// node_modules/d3-force/src/x.js
+// ../../../node_modules/d3-force/src/x.js
 function x_default2(x3) {
   var strength = constant_default3(0.1), nodes, strengths, xz;
   if (typeof x3 !== "function") x3 = constant_default3(x3 == null ? 0 : +x3);
@@ -12993,7 +13325,7 @@ function x_default2(x3) {
   return force;
 }
 
-// node_modules/d3-force/src/y.js
+// ../../../node_modules/d3-force/src/y.js
 function y_default2(y3) {
   var strength = constant_default3(0.1), nodes, strengths, yz;
   if (typeof y3 !== "function") y3 = constant_default3(y3 == null ? 0 : +y3);
@@ -13024,7 +13356,7 @@ function y_default2(y3) {
   return force;
 }
 
-// node_modules/d3-transition/src/transition/schedule.js
+// ../../../node_modules/d3-transition/src/transition/schedule.js
 var emptyOn = dispatch_default("start", "end", "cancel", "interrupt");
 var emptyTween = [];
 var CREATED = 0;
@@ -13135,7 +13467,7 @@ function create(node, id2, self) {
   }
 }
 
-// node_modules/d3-transition/src/interrupt.js
+// ../../../node_modules/d3-transition/src/interrupt.js
 function interrupt_default(node, name) {
   var schedules = node.__transition, schedule, active2, empty2 = true, i;
   if (!schedules) return;
@@ -13154,14 +13486,14 @@ function interrupt_default(node, name) {
   if (empty2) delete node.__transition;
 }
 
-// node_modules/d3-transition/src/selection/interrupt.js
+// ../../../node_modules/d3-transition/src/selection/interrupt.js
 function interrupt_default2(name) {
   return this.each(function() {
     interrupt_default(this, name);
   });
 }
 
-// node_modules/d3-color/src/define.js
+// ../../../node_modules/d3-color/src/define.js
 function define_default(constructor, factory, prototype) {
   constructor.prototype = factory.prototype = prototype;
   prototype.constructor = constructor;
@@ -13172,7 +13504,7 @@ function extend(parent, definition) {
   return prototype;
 }
 
-// node_modules/d3-color/src/color.js
+// ../../../node_modules/d3-color/src/color.js
 function Color() {
 }
 var darker = 0.7;
@@ -13509,7 +13841,7 @@ function hsl2rgb(h, m1, m2) {
   return (h < 60 ? m1 + (m2 - m1) * h / 60 : h < 180 ? m2 : h < 240 ? m1 + (m2 - m1) * (240 - h) / 60 : m1) * 255;
 }
 
-// node_modules/d3-interpolate/src/basis.js
+// ../../../node_modules/d3-interpolate/src/basis.js
 function basis(t1, v0, v1, v22, v32) {
   var t2 = t1 * t1, t3 = t2 * t1;
   return ((1 - 3 * t1 + 3 * t2 - t3) * v0 + (4 - 6 * t2 + 3 * t3) * v1 + (1 + 3 * t1 + 3 * t2 - 3 * t3) * v22 + t3 * v32) / 6;
@@ -13522,7 +13854,7 @@ function basis_default(values) {
   };
 }
 
-// node_modules/d3-interpolate/src/basisClosed.js
+// ../../../node_modules/d3-interpolate/src/basisClosed.js
 function basisClosed_default(values) {
   var n = values.length;
   return function(t2) {
@@ -13531,10 +13863,10 @@ function basisClosed_default(values) {
   };
 }
 
-// node_modules/d3-interpolate/src/constant.js
+// ../../../node_modules/d3-interpolate/src/constant.js
 var constant_default4 = (x3) => () => x3;
 
-// node_modules/d3-interpolate/src/color.js
+// ../../../node_modules/d3-interpolate/src/color.js
 function linear(a2, d) {
   return function(t2) {
     return a2 + t2 * d;
@@ -13555,7 +13887,7 @@ function nogamma(a2, b) {
   return d ? linear(a2, d) : constant_default4(isNaN(a2) ? b : a2);
 }
 
-// node_modules/d3-interpolate/src/rgb.js
+// ../../../node_modules/d3-interpolate/src/rgb.js
 var rgb_default = (function rgbGamma(y3) {
   var color2 = gamma(y3);
   function rgb2(start4, end) {
@@ -13595,14 +13927,14 @@ function rgbSpline(spline) {
 var rgbBasis = rgbSpline(basis_default);
 var rgbBasisClosed = rgbSpline(basisClosed_default);
 
-// node_modules/d3-interpolate/src/number.js
+// ../../../node_modules/d3-interpolate/src/number.js
 function number_default(a2, b) {
   return a2 = +a2, b = +b, function(t2) {
     return a2 * (1 - t2) + b * t2;
   };
 }
 
-// node_modules/d3-interpolate/src/string.js
+// ../../../node_modules/d3-interpolate/src/string.js
 var reA = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
 var reB = new RegExp(reA.source, "g");
 function zero(b) {
@@ -13644,7 +13976,7 @@ function string_default(a2, b) {
   });
 }
 
-// node_modules/d3-interpolate/src/transform/decompose.js
+// ../../../node_modules/d3-interpolate/src/transform/decompose.js
 var degrees = 180 / Math.PI;
 var identity = {
   translateX: 0,
@@ -13670,7 +14002,7 @@ function decompose_default(a2, b, c4, d, e, f) {
   };
 }
 
-// node_modules/d3-interpolate/src/transform/parse.js
+// ../../../node_modules/d3-interpolate/src/transform/parse.js
 var svgNode;
 function parseCss(value) {
   const m2 = new (typeof DOMMatrix === "function" ? DOMMatrix : WebKitCSSMatrix)(value + "");
@@ -13685,7 +14017,7 @@ function parseSvg(value) {
   return decompose_default(value.a, value.b, value.c, value.d, value.e, value.f);
 }
 
-// node_modules/d3-interpolate/src/transform/index.js
+// ../../../node_modules/d3-interpolate/src/transform/index.js
 function interpolateTransform(parse12, pxComma, pxParen, degParen) {
   function pop(s2) {
     return s2.length ? s2.pop() + " " : "";
@@ -13740,7 +14072,7 @@ function interpolateTransform(parse12, pxComma, pxParen, degParen) {
 var interpolateTransformCss = interpolateTransform(parseCss, "px, ", "px)", "deg)");
 var interpolateTransformSvg = interpolateTransform(parseSvg, ", ", ")", ")");
 
-// node_modules/d3-interpolate/src/zoom.js
+// ../../../node_modules/d3-interpolate/src/zoom.js
 var epsilon2 = 1e-12;
 function cosh(x3) {
   return ((x3 = Math.exp(x3)) + 1 / x3) / 2;
@@ -13785,7 +14117,7 @@ var zoom_default = (function zoomRho(rho, rho2, rho4) {
   return zoom;
 })(Math.SQRT2, 2, 4);
 
-// node_modules/d3-transition/src/transition/tween.js
+// ../../../node_modules/d3-transition/src/transition/tween.js
 function tweenRemove(id2, name) {
   var tween0, tween1;
   return function() {
@@ -13846,13 +14178,13 @@ function tweenValue(transition2, name, value) {
   };
 }
 
-// node_modules/d3-transition/src/transition/interpolate.js
+// ../../../node_modules/d3-transition/src/transition/interpolate.js
 function interpolate_default(a2, b) {
   var c4;
   return (typeof b === "number" ? number_default : b instanceof color ? rgb_default : (c4 = color(b)) ? (b = c4, rgb_default) : string_default)(a2, b);
 }
 
-// node_modules/d3-transition/src/transition/attr.js
+// ../../../node_modules/d3-transition/src/transition/attr.js
 function attrRemove2(name) {
   return function() {
     this.removeAttribute(name);
@@ -13902,7 +14234,7 @@ function attr_default2(name, value) {
   return this.attrTween(name, typeof value === "function" ? (fullname.local ? attrFunctionNS2 : attrFunction2)(fullname, i, tweenValue(this, "attr." + name, value)) : value == null ? (fullname.local ? attrRemoveNS2 : attrRemove2)(fullname) : (fullname.local ? attrConstantNS2 : attrConstant2)(fullname, i, value));
 }
 
-// node_modules/d3-transition/src/transition/attrTween.js
+// ../../../node_modules/d3-transition/src/transition/attrTween.js
 function attrInterpolate(name, i) {
   return function(t2) {
     this.setAttribute(name, i.call(this, t2));
@@ -13942,7 +14274,7 @@ function attrTween_default(name, value) {
   return this.tween(key6, (fullname.local ? attrTweenNS : attrTween)(fullname, value));
 }
 
-// node_modules/d3-transition/src/transition/delay.js
+// ../../../node_modules/d3-transition/src/transition/delay.js
 function delayFunction(id2, value) {
   return function() {
     init(this, id2).delay = +value.apply(this, arguments);
@@ -13958,7 +14290,7 @@ function delay_default(value) {
   return arguments.length ? this.each((typeof value === "function" ? delayFunction : delayConstant)(id2, value)) : get2(this.node(), id2).delay;
 }
 
-// node_modules/d3-transition/src/transition/duration.js
+// ../../../node_modules/d3-transition/src/transition/duration.js
 function durationFunction(id2, value) {
   return function() {
     set2(this, id2).duration = +value.apply(this, arguments);
@@ -13974,7 +14306,7 @@ function duration_default(value) {
   return arguments.length ? this.each((typeof value === "function" ? durationFunction : durationConstant)(id2, value)) : get2(this.node(), id2).duration;
 }
 
-// node_modules/d3-transition/src/transition/ease.js
+// ../../../node_modules/d3-transition/src/transition/ease.js
 function easeConstant(id2, value) {
   if (typeof value !== "function") throw new Error();
   return function() {
@@ -13986,7 +14318,7 @@ function ease_default(value) {
   return arguments.length ? this.each(easeConstant(id2, value)) : get2(this.node(), id2).ease;
 }
 
-// node_modules/d3-transition/src/transition/easeVarying.js
+// ../../../node_modules/d3-transition/src/transition/easeVarying.js
 function easeVarying(id2, value) {
   return function() {
     var v5 = value.apply(this, arguments);
@@ -13999,7 +14331,7 @@ function easeVarying_default(value) {
   return this.each(easeVarying(this._id, value));
 }
 
-// node_modules/d3-transition/src/transition/filter.js
+// ../../../node_modules/d3-transition/src/transition/filter.js
 function filter_default2(match) {
   if (typeof match !== "function") match = matcher_default(match);
   for (var groups = this._groups, m2 = groups.length, subgroups = new Array(m2), j = 0; j < m2; ++j) {
@@ -14012,7 +14344,7 @@ function filter_default2(match) {
   return new Transition(subgroups, this._parents, this._name, this._id);
 }
 
-// node_modules/d3-transition/src/transition/merge.js
+// ../../../node_modules/d3-transition/src/transition/merge.js
 function merge_default2(transition2) {
   if (transition2._id !== this._id) throw new Error();
   for (var groups0 = this._groups, groups1 = transition2._groups, m0 = groups0.length, m1 = groups1.length, m2 = Math.min(m0, m1), merges = new Array(m0), j = 0; j < m2; ++j) {
@@ -14028,7 +14360,7 @@ function merge_default2(transition2) {
   return new Transition(merges, this._parents, this._name, this._id);
 }
 
-// node_modules/d3-transition/src/transition/on.js
+// ../../../node_modules/d3-transition/src/transition/on.js
 function start(name) {
   return (name + "").trim().split(/^|\s+/).every(function(t2) {
     var i = t2.indexOf(".");
@@ -14049,7 +14381,7 @@ function on_default2(name, listener) {
   return arguments.length < 2 ? get2(this.node(), id2).on.on(name) : this.each(onFunction(id2, name, listener));
 }
 
-// node_modules/d3-transition/src/transition/remove.js
+// ../../../node_modules/d3-transition/src/transition/remove.js
 function removeFunction(id2) {
   return function() {
     var parent = this.parentNode;
@@ -14061,7 +14393,7 @@ function remove_default3() {
   return this.on("end.remove", removeFunction(this._id));
 }
 
-// node_modules/d3-transition/src/transition/select.js
+// ../../../node_modules/d3-transition/src/transition/select.js
 function select_default3(select) {
   var name = this._name, id2 = this._id;
   if (typeof select !== "function") select = selector_default(select);
@@ -14077,7 +14409,7 @@ function select_default3(select) {
   return new Transition(subgroups, this._parents, name, id2);
 }
 
-// node_modules/d3-transition/src/transition/selectAll.js
+// ../../../node_modules/d3-transition/src/transition/selectAll.js
 function selectAll_default2(select) {
   var name = this._name, id2 = this._id;
   if (typeof select !== "function") select = selectorAll_default(select);
@@ -14097,13 +14429,13 @@ function selectAll_default2(select) {
   return new Transition(subgroups, parents, name, id2);
 }
 
-// node_modules/d3-transition/src/transition/selection.js
+// ../../../node_modules/d3-transition/src/transition/selection.js
 var Selection2 = selection_default.prototype.constructor;
 function selection_default2() {
   return new Selection2(this._groups, this._parents);
 }
 
-// node_modules/d3-transition/src/transition/style.js
+// ../../../node_modules/d3-transition/src/transition/style.js
 function styleNull(name, interpolate) {
   var string00, string10, interpolate0;
   return function() {
@@ -14144,7 +14476,7 @@ function style_default2(name, value, priority) {
   return value == null ? this.styleTween(name, styleNull(name, i)).on("end.style." + name, styleRemove2(name)) : typeof value === "function" ? this.styleTween(name, styleFunction2(name, i, tweenValue(this, "style." + name, value))).each(styleMaybeRemove(this._id, name)) : this.styleTween(name, styleConstant2(name, i, value), priority).on("end.style." + name, null);
 }
 
-// node_modules/d3-transition/src/transition/styleTween.js
+// ../../../node_modules/d3-transition/src/transition/styleTween.js
 function styleInterpolate(name, i, priority) {
   return function(t2) {
     this.style.setProperty(name, i.call(this, t2), priority);
@@ -14168,7 +14500,7 @@ function styleTween_default(name, value, priority) {
   return this.tween(key6, styleTween(name, value, priority == null ? "" : priority));
 }
 
-// node_modules/d3-transition/src/transition/text.js
+// ../../../node_modules/d3-transition/src/transition/text.js
 function textConstant2(value) {
   return function() {
     this.textContent = value;
@@ -14184,7 +14516,7 @@ function text_default2(value) {
   return this.tween("text", typeof value === "function" ? textFunction2(tweenValue(this, "text", value)) : textConstant2(value == null ? "" : value + ""));
 }
 
-// node_modules/d3-transition/src/transition/textTween.js
+// ../../../node_modules/d3-transition/src/transition/textTween.js
 function textInterpolate(i) {
   return function(t2) {
     this.textContent = i.call(this, t2);
@@ -14208,7 +14540,7 @@ function textTween_default(value) {
   return this.tween(key6, textTween(value));
 }
 
-// node_modules/d3-transition/src/transition/transition.js
+// ../../../node_modules/d3-transition/src/transition/transition.js
 function transition_default() {
   var name = this._name, id0 = this._id, id1 = newId();
   for (var groups = this._groups, m2 = groups.length, j = 0; j < m2; ++j) {
@@ -14227,7 +14559,7 @@ function transition_default() {
   return new Transition(groups, this._parents, name, id1);
 }
 
-// node_modules/d3-transition/src/transition/end.js
+// ../../../node_modules/d3-transition/src/transition/end.js
 function end_default() {
   var on0, on1, that = this, id2 = that._id, size = that.size();
   return new Promise(function(resolve, reject) {
@@ -14248,7 +14580,7 @@ function end_default() {
   });
 }
 
-// node_modules/d3-transition/src/transition/index.js
+// ../../../node_modules/d3-transition/src/transition/index.js
 var id = 0;
 function Transition(groups, parents, name, id2) {
   this._groups = groups;
@@ -14296,12 +14628,12 @@ Transition.prototype = transition.prototype = {
   [Symbol.iterator]: selection_prototype[Symbol.iterator]
 };
 
-// node_modules/d3-ease/src/cubic.js
+// ../../../node_modules/d3-ease/src/cubic.js
 function cubicInOut(t2) {
   return ((t2 *= 2) <= 1 ? t2 * t2 * t2 : (t2 -= 2) * t2 * t2 + 2) / 2;
 }
 
-// node_modules/d3-transition/src/selection/transition.js
+// ../../../node_modules/d3-transition/src/selection/transition.js
 var defaultTiming = {
   time: null,
   // Set on use.
@@ -14335,14 +14667,14 @@ function transition_default2(name) {
   return new Transition(groups, this._parents, name, id2);
 }
 
-// node_modules/d3-transition/src/selection/index.js
+// ../../../node_modules/d3-transition/src/selection/index.js
 selection_default.prototype.interrupt = interrupt_default2;
 selection_default.prototype.transition = transition_default2;
 
-// node_modules/d3-zoom/src/constant.js
+// ../../../node_modules/d3-zoom/src/constant.js
 var constant_default5 = (x3) => () => x3;
 
-// node_modules/d3-zoom/src/event.js
+// ../../../node_modules/d3-zoom/src/event.js
 function ZoomEvent(type, {
   sourceEvent,
   target,
@@ -14358,7 +14690,7 @@ function ZoomEvent(type, {
   });
 }
 
-// node_modules/d3-zoom/src/transform.js
+// ../../../node_modules/d3-zoom/src/transform.js
 function Transform(k, x3, y3) {
   this.k = k;
   this.x = x3;
@@ -14407,7 +14739,7 @@ function transform(node) {
   return node.__zoom;
 }
 
-// node_modules/d3-zoom/src/noevent.js
+// ../../../node_modules/d3-zoom/src/noevent.js
 function nopropagation2(event) {
   event.stopImmediatePropagation();
 }
@@ -14416,7 +14748,7 @@ function noevent_default2(event) {
   event.stopImmediatePropagation();
 }
 
-// node_modules/d3-zoom/src/zoom.js
+// ../../../node_modules/d3-zoom/src/zoom.js
 function defaultFilter2(event) {
   return (!event.ctrlKey || event.type === "wheel") && !event.button;
 }
@@ -14872,15 +15204,15 @@ function measure(host) {
   const pageTop = hr.top - sr.top + scroller.scrollTop;
   return galaxyFillHeight(bottom - sr.top - MARGIN, pageTop);
 }
-function autoFitGalaxy(svg) {
+function autoFitGalaxy(svg2) {
   var _a;
   let last2 = -1;
   let watched = null;
-  const win = svg.ownerDocument.defaultView;
+  const win = svg2.ownerDocument.defaultView;
   const timers = [];
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => apply()) : null;
   const hostOf = () => {
-    const h = svg.parentElement;
+    const h = svg2.parentElement;
     return h && h.classList.contains("vt-gx-graph") ? h : null;
   };
   function watch(host) {
@@ -14891,7 +15223,7 @@ function autoFitGalaxy(svg) {
     watched = scroller;
     ro.observe(scroller);
     if (scroller.firstElementChild) ro.observe(scroller.firstElementChild);
-    ro.observe(svg);
+    ro.observe(svg2);
   }
   function apply() {
     const host = hostOf();
@@ -14910,7 +15242,7 @@ function autoFitGalaxy(svg) {
     timers.push(win.requestAnimationFrame(apply), win.setTimeout(apply, 300), win.setTimeout(apply, 1e3));
   };
   later2();
-  ro == null ? void 0 : ro.observe(svg);
+  ro == null ? void 0 : ro.observe(svg2);
   win == null ? void 0 : win.addEventListener("resize", apply);
   win == null ? void 0 : win.addEventListener("orientationchange", later2);
   (_a = win == null ? void 0 : win.visualViewport) == null ? void 0 : _a.addEventListener("resize", apply);
@@ -14940,7 +15272,7 @@ function asNode(x3) {
   return x3;
 }
 var GalaxyGraph = class {
-  constructor(svg, opts) {
+  constructor(svg2, opts) {
     this.sim = null;
     this.selected = null;
     this.width = 600;
@@ -14951,10 +15283,10 @@ var GalaxyGraph = class {
     this.lastModel = null;
     this.stopFit = null;
     var _a;
-    this.svgEl = svg;
+    this.svgEl = svg2;
     this.opts = opts;
     this.reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    this.svg = select_default2(svg);
+    this.svg = select_default2(svg2);
     this.root = this.svg.append("g").attr("class", "vt-gx-root");
     this.gLinks = this.root.append("g").attr("class", "vt-gx-links");
     this.gNodes = this.root.append("g").attr("class", "vt-gx-nodes");
@@ -14966,14 +15298,14 @@ var GalaxyGraph = class {
     ]).filter((ev2) => zoomFilter(ev2, { embedded: opts.embedded, mobile: opts.mobile })).on("zoom", (ev2) => this.root.attr("transform", ev2.transform.toString()));
     this.svg.call(this.zoomBehavior).on("dblclick.zoom", null);
     this.svg.on("click", (ev2) => {
-      if (ev2.target === svg) this.select(null);
+      if (ev2.target === svg2) this.select(null);
     });
     this.resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
-      const r = svg.getBoundingClientRect();
+      const r = svg2.getBoundingClientRect();
       if (Math.abs(r.width - this.width) > RESIZE_THRESHOLD || Math.abs(r.height - this.height) > RESIZE_THRESHOLD) this.recenter();
     }) : null;
-    (_a = this.resizeObserver) == null ? void 0 : _a.observe(svg);
-    this.stopFit = autoFitGalaxy(svg);
+    (_a = this.resizeObserver) == null ? void 0 : _a.observe(svg2);
+    this.stopFit = autoFitGalaxy(svg2);
   }
   measure() {
     const r = this.svgEl.getBoundingClientRect();
@@ -16235,13 +16567,13 @@ function svgEl(parent, tag, attrs, cls) {
 function drawRadar(host, axes) {
   const box = host.createDiv({ cls: "vt-report-radar" });
   const L = radarLayout(axes);
-  const svg = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
-  for (const ring of L.rings) svgEl(svg, "polygon", { points: ring }, "vt-radar-ring");
-  L.spokes.forEach((s2, i) => svgEl(svg, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
-  svgEl(svg, "polygon", { points: L.polygon }, "vt-radar-area");
-  L.vertices.forEach((v5) => v5.clear && svgEl(svg, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
+  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
+  for (const ring of L.rings) svgEl(svg2, "polygon", { points: ring }, "vt-radar-ring");
+  L.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
+  svgEl(svg2, "polygon", { points: L.polygon }, "vt-radar-area");
+  L.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
   for (const l4 of L.labels) {
-    const text = svgEl(svg, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
+    const text = svgEl(svg2, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
     text.textContent = l4.text;
   }
   const hints = axes.filter((a2) => !a2.clear && a2.hint);
@@ -18172,8 +18504,8 @@ function findTarget(entries, target) {
   return word ? live.find((e) => e.word.toLowerCase() === word) : void 0;
 }
 function shortDay(d) {
-  const pad6 = (n) => String(n).padStart(2, "0");
-  return `${pad6(d.getMonth() + 1)}/${pad6(d.getDate())}`;
+  const pad8 = (n) => String(n).padStart(2, "0");
+  return `${pad8(d.getMonth() + 1)}/${pad8(d.getDate())}`;
 }
 function dueLabel2(entry, now2 = /* @__PURE__ */ new Date()) {
   if (isNewCard(entry) || !entry.srs) return l2("dueNew");
@@ -19088,6 +19420,164 @@ function tile(container, value, label) {
 
 // src/ui/blocks/grammarMap.ts
 var import_obsidian34 = require("obsidian");
+
+// src/core/learner/recentPractice.ts
+var SESSION_GAP_MS = 30 * 6e4;
+var RECENT_SESSIONS = 3;
+var ANSWER = /* @__PURE__ */ new Set(["correct", "wrong", "hinted"]);
+function topicOfEvent(e) {
+  return e.focus.id.split("/")[0];
+}
+function isGrammarAnswer(e) {
+  return e.track === "grammar" && e.focus.kind === "grammar-objective" && ANSWER.has(e.result);
+}
+function recentSessions(events, limit = RECENT_SESSIONS) {
+  const answers = events.filter(isGrammarAnswer).sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at));
+  const groups = [];
+  let lastMs = -Infinity;
+  for (const e of answers) {
+    const t2 = Date.parse(e.at);
+    if (t2 - lastMs > SESSION_GAP_MS || !groups.length) groups.push([]);
+    groups[groups.length - 1].push(e);
+    lastMs = t2;
+  }
+  return groups.reverse().slice(0, limit).map(toSession);
+}
+function toSession(list2) {
+  const byTopic = /* @__PURE__ */ new Map();
+  const wrong = [];
+  let correct = 0;
+  for (const e of list2) {
+    const topicId = topicOfEvent(e);
+    let row = byTopic.get(topicId);
+    if (!row) byTopic.set(topicId, row = { topicId, answered: 0, correct: 0 });
+    row.answered++;
+    if (e.result === "wrong") {
+      const w2 = { topicId };
+      if (e.questionId) w2.questionId = e.questionId;
+      if (e.given) w2.given = e.given;
+      if (e.errorTag) w2.errorTag = e.errorTag;
+      wrong.push(w2);
+    } else {
+      row.correct++;
+      correct++;
+    }
+  }
+  return { start: list2[0].at, end: list2[list2.length - 1].at, topics: [...byTopic.values()], answered: list2.length, correct, wrong };
+}
+function lastGrammarAnswerAt(events) {
+  let best;
+  for (const e of events) if (isGrammarAnswer(e) && (!best || Date.parse(e.at) > Date.parse(best))) best = e.at;
+  return best;
+}
+function sessionTotals(sessions) {
+  return sessions.reduce((a2, s2) => ({ answered: a2.answered + s2.answered, correct: a2.correct + s2.correct }), { answered: 0, correct: 0 });
+}
+
+// src/ui/blocks/grammarMapModel.ts
+function stageOfDifficulty2(difficulty) {
+  return difficulty >= 7 ? 3 : difficulty >= 4 ? 2 : 1;
+}
+function parseMapParams(source) {
+  var _a, _b, _c, _d;
+  const p = parseBlockParams(source);
+  const out = {};
+  const rawRoute = ((_a = p.route) != null ? _a : "").trim();
+  if (rawRoute) {
+    const r = (_b = routeById(rawRoute.toLowerCase())) != null ? _b : ROUTES.find((x3) => x3.title === rawRoute);
+    if (r) out.route = r.id;
+  }
+  const raw = ((_c = p.stage) != null ? _c : "").trim().toLowerCase();
+  if (raw) {
+    const byName = { \u57FA\u790E: 1, basic: 1, \u4E2D\u7D1A: 2, intermediate: 2, \u9032\u968E: 3, advanced: 3 };
+    const n = (_d = byName[raw]) != null ? _d : Number(raw);
+    if (n === 1 || n === 2 || n === 3) out.stage = n;
+  }
+  return out;
+}
+var MEMORY_PREFIX = "vt-gr-routes:";
+function memoryKey(notePath) {
+  return `${MEMORY_PREFIX}${notePath}`;
+}
+function parseRouteMemory(raw) {
+  if (!raw) return null;
+  let v5;
+  try {
+    v5 = JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+  if (typeof v5 !== "object" || v5 === null || Array.isArray(v5)) return null;
+  const o = v5;
+  const open = Array.isArray(o.open) ? [...new Set(o.open.filter((x3) => typeof x3 === "string" && !!routeById(x3)))] : [];
+  const stage = {};
+  if (typeof o.stage === "object" && o.stage !== null) {
+    for (const [id2, n] of Object.entries(o.stage)) {
+      const r = routeById(id2);
+      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage[id2] = n;
+    }
+  }
+  return { open, stage, recentOpen: o.recentOpen === true };
+}
+function initialMemory(params, difficultyOf) {
+  let open = [];
+  if (params.route) open = [params.route];
+  else if (params.stage) {
+    const band = params.stage;
+    open = ROUTES.filter((r) => routeTopicIds(r).some((id2) => stageOfDifficulty2(difficultyOf(id2)) === band)).map((r) => r.id);
+  }
+  return { open, stage: {}, recentOpen: false };
+}
+function stageState(stage, statusOf2) {
+  const st2 = stageTopics(stage).map((x3) => statusOf2(x3.id));
+  if (st2.length && st2.every((s2) => s2 === "mastered")) return "full";
+  return st2.some((s2) => s2 !== "new") ? "part" : "none";
+}
+function recommendedStage(route2, statusOf2, level) {
+  const start4 = startDifficulty(level);
+  const open = (s2, minD) => stageTopics(s2).some((x3) => x3.difficulty >= minD && (statusOf2(x3.id) === "new" || statusOf2(x3.id) === "learning"));
+  const i = route2.stages.findIndex((s2) => open(s2, start4));
+  if (i >= 0) return i;
+  const j = route2.stages.findIndex((s2) => open(s2, 0));
+  return j >= 0 ? j : void 0;
+}
+function routeCards(statusOf2, level) {
+  return ROUTES.map((route2) => {
+    const ids = routeTopicIds(route2);
+    const view = {
+      route: route2,
+      mastered: ids.filter((id2) => statusOf2(id2) === "mastered").length,
+      total: ids.length,
+      states: route2.stages.map((s2) => stageState(s2, statusOf2))
+    };
+    const rec = recommendedStage(route2, statusOf2, level);
+    if (rec !== void 0) view.recommended = rec;
+    return view;
+  });
+}
+function shownStage(card2, memory) {
+  var _a, _b;
+  return (_b = (_a = memory.stage[card2.route.id]) != null ? _a : card2.recommended) != null ? _b : 0;
+}
+function ringDash(m2, n, r = 15.5) {
+  const c4 = 2 * Math.PI * r;
+  const f = n > 0 ? Math.min(1, m2 / n) : 0;
+  return `${(c4 * f).toFixed(1)} ${c4.toFixed(1)}`;
+}
+function statusLabel(status) {
+  return t(`grammar.map.status.${status}`);
+}
+var pad3 = (n) => String(n).padStart(2, "0");
+var sameDay = (a2, b) => a2.getFullYear() === b.getFullYear() && a2.getMonth() === b.getMonth() && a2.getDate() === b.getDate();
+function sessionWhen(iso, now2) {
+  const d = new Date(iso);
+  const time = `${d.getHours()}:${pad3(d.getMinutes())}`;
+  if (sameDay(d, now2)) return t("grammar.map.when.today", { time });
+  const y3 = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate() - 1);
+  if (sameDay(d, y3)) return t("grammar.map.when.yesterday", { time });
+  const wd = t(`grammar.map.weekday.${d.getDay()}`);
+  return t("grammar.map.when.date", { m: d.getMonth() + 1, d: d.getDate(), wd });
+}
 
 // src/services/ai/transport/sse.ts
 var SseParser = class {
@@ -20510,6 +21000,49 @@ function mistakeLine(text, max = MISTAKE_LINE_MAX) {
   return flat3.length > max ? `${flat3.slice(0, max - 1).trimEnd()}\u2026` : flat3;
 }
 
+// src/ui/blocks/practice/filterBarModel.ts
+function selectedIds(value, groupId) {
+  var _a;
+  return (_a = value[groupId]) != null ? _a : [];
+}
+function toggleOption(value, group, optionId) {
+  const cur = selectedIds(value, group.id);
+  let next;
+  if (group.multi) next = cur.includes(optionId) ? cur.filter((x3) => x3 !== optionId) : [...cur, optionId];
+  else next = cur.includes(optionId) ? [] : [optionId];
+  const out = { ...value };
+  if (next.length > 0) out[group.id] = next;
+  else delete out[group.id];
+  return out;
+}
+function selectedLabels(value, group) {
+  const sel = selectedIds(value, group.id);
+  return group.options.filter((o) => sel.includes(o.id)).map((o) => o.label);
+}
+function parseFilterValue(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [k, v5] of Object.entries(raw)) {
+    if (!Array.isArray(v5)) continue;
+    const ids = v5.filter((x3) => typeof x3 === "string" && x3 !== "");
+    if (ids.length > 0) out[k] = [...new Set(ids)];
+  }
+  return out;
+}
+function pruneValue(value, groups) {
+  const out = {};
+  for (const g of groups) {
+    const ok = new Set(g.options.map((o) => o.id));
+    const kept = selectedIds(value, g.id).filter((id2) => ok.has(id2));
+    if (kept.length > 0) out[g.id] = g.multi ? kept : kept.slice(0, 1);
+  }
+  return out;
+}
+function sameFilter(a2, b) {
+  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
+  return norm(a2) === norm(b);
+}
+
 // src/ui/blocks/practice/filterBar.ts
 function renderFilterBar(el2, opts) {
   const root2 = el2.createDiv({ cls: "vt-pr-filter" });
@@ -20719,7 +21252,7 @@ var GrammarTabView = class {
         callbacks: {
           onAnswer: (a2) => {
             const q = this.byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
             this.ctl.afterAction();
           },
           onSkip: (pq) => {
@@ -20926,7 +21459,7 @@ function mountMistakeRedo(host, o) {
           var _a;
           done.add(a2.question.id);
           const q = byId.get(a2.question.id);
-          if (q) o.api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true });
+          if (q) o.api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true, ms: a2.ms, qtype: a2.question.kind });
           (_a = o.onChange) == null ? void 0 : _a.call(o);
         },
         onSkip: (pq) => {
@@ -20943,18 +21476,47 @@ function mountMistakeRedo(host, o) {
 }
 
 // src/ui/blocks/grammarMap.ts
-var pickedStage = /* @__PURE__ */ new Map();
+var SVG_NS2 = "http://www.w3.org/2000/svg";
+function svg(parent, tag, attrs) {
+  const el2 = document.createElementNS(SVG_NS2, tag);
+  for (const [k, v5] of Object.entries(attrs)) el2.setAttribute(k, v5);
+  parent.appendChild(el2);
+  return el2;
+}
+function progressRing(parent, m2, n) {
+  const label = t("grammar.map.ring", { m: m2, n });
+  const ring = parent.createSpan({ cls: "vt-gr-ring", attr: { role: "img", "aria-label": label, title: label } });
+  const s2 = svg(ring, "svg", { viewBox: "0 0 36 36", "aria-hidden": "true" });
+  svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-track" });
+  svg(s2, "circle", { cx: "18", cy: "18", r: "15.5", class: "vt-gr-ring-fill", "stroke-dasharray": ringDash(m2, n) });
+  ring.createSpan({ cls: "vt-gr-ring-text", text: `${m2}/${n}`, attr: { "aria-hidden": "true" } });
+}
+var localMemory = {
+  load(key6) {
+    try {
+      return window.localStorage.getItem(key6);
+    } catch (e) {
+      return null;
+    }
+  },
+  save(key6, value) {
+    try {
+      window.localStorage.setItem(key6, value);
+    } catch (e) {
+    }
+  }
+};
 function renderGrammarMap(deps, source, el2, ctx) {
   ctx.addChild(new GrammarMapBlock(el2, deps, source, ctx.sourcePath));
 }
 var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
   constructor(containerEl, deps, source, sourcePath) {
-    var _a, _b;
     super(containerEl);
     this.deps = deps;
     this.sourcePath = sourcePath;
     this.ready = false;
     this.disposed = false;
+    this.memory = null;
     this.mistakesOpen = false;
     // The error tag whose redo is open under its group (one at a time) and
     // the mounted practice. The host element is kept across re-renders so a
@@ -20962,7 +21524,25 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     this.redoTag = null;
     this.redo = null;
     this.redoHost = null;
-    this.stage = (_b = (_a = pickedStage.get(sourcePath)) != null ? _a : parseMapParams(source).stage) != null ? _b : defaultStage(deps.level());
+    this.source = source;
+  }
+  get store() {
+    var _a;
+    return (_a = this.deps.memory) != null ? _a : localMemory;
+  }
+  // Read on every render, so a second vocab-grammar block in the same note
+  // (or a re-render) shares the same memory.
+  loadMemory() {
+    var _a, _b;
+    return (_b = (_a = parseRouteMemory(this.store.load(memoryKey(this.sourcePath)))) != null ? _a : this.memory) != null ? _b : initialMemory(parseMapParams(this.source), (id2) => {
+      var _a2, _b2;
+      return (_b2 = (_a2 = topicById(id2)) == null ? void 0 : _a2.difficulty) != null ? _b2 : 1;
+    });
+  }
+  saveMemory(m2) {
+    this.memory = m2;
+    this.store.save(memoryKey(this.sourcePath), JSON.stringify(m2));
+    this.render();
   }
   onload() {
     this.containerEl.empty();
@@ -20978,13 +21558,16 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
     this.register(events.on("question:upsert", refresh));
     this.register(events.on("grammar:reloaded", refresh));
     if (this.deps.api) this.register(this.deps.api.events.on("pool:change", refresh));
+    if (this.deps.recent) this.register(this.deps.recent.onChange(refresh));
     this.register(() => {
       this.disposed = true;
       this.closeRedo();
     });
-    void this.deps.grammar.ensureLoaded().then(() => {
+    const recent = this.deps.recent;
+    void Promise.all([this.deps.grammar.ensureLoaded(), recent == null ? void 0 : recent.ensureLoaded()]).then(() => {
       this.ready = true;
       this.render();
+      if (recent) void recent.note.refresh().finally(refresh);
     });
   }
   open(topicId) {
@@ -20992,68 +21575,193 @@ var GrammarMapBlock = class extends import_obsidian34.MarkdownRenderChild {
       new import_obsidian34.Notice(t("grammar.map.openFailed", { msg: e instanceof Error ? e.message : String(e) }));
     });
   }
-  // The topic's practice in the hub, or (not wired) its page.
-  practice(topicId) {
-    if (!routeToPractice(this.deps, topicId)) this.open(topicId);
+  // Practice `f` in the hub; not wired: the first topic's page.
+  practiceFilter(f, fallbackTopic) {
+    const { setGrammarFilter, openPractice } = this.deps;
+    if (setGrammarFilter && openPractice) {
+      setGrammarFilter(f);
+      openPractice("grammar");
+    } else if (fallbackTopic) this.open(fallbackTopic);
   }
   render() {
     var _a, _b, _c, _d;
     if (this.disposed || !this.ready) return;
     const { grammar } = this.deps;
     const now2 = (_c = (_b = (_a = this.deps).now) == null ? void 0 : _b.call(_a)) != null ? _c : /* @__PURE__ */ new Date();
-    const attempts = grammar.attempts();
-    const statuses = topicStatuses(GRAMMAR_TOPICS, attempts, (id2) => grammar.progress(id2), now2);
+    const statuses = topicStatuses(GRAMMAR_TOPICS, grammar.attempts(), (id2) => grammar.progress(id2), now2);
     const statusOf2 = (id2) => {
       var _a2;
       return (_a2 = statuses.get(id2)) != null ? _a2 : "new";
     };
+    const memory = this.loadMemory();
     (_d = this.redoHost) == null ? void 0 : _d.detach();
     this.root.empty();
     const head = this.root.createDiv({ cls: "vt-gr-head" });
     head.createDiv({ cls: "vt-gr-title", text: t("grammar.map.title") });
-    segmented(head, {
-      options: STAGES2.map((s2) => ({ value: String(s2), label: stageLabel(s2) })),
-      value: String(this.stage),
-      ariaLabel: t("grammar.map.stage"),
-      onChange: (v5) => {
-        this.stage = Number(v5);
-        pickedStage.set(this.sourcePath, this.stage);
-        this.render();
-      }
-    });
-    const next = recommendNext(GRAMMAR_TOPICS, statusOf2, this.deps.level());
-    if (next) {
-      const bar2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-next" });
-      bar2.createSpan({ cls: "vt-gr-bar-label", text: `${t("grammar.map.next")}\uFF1A` });
-      bar2.createSpan({ cls: "vt-gr-bar-main", text: next.title });
-      bar2.createSpan({ cls: "vt-gr-bar-sub", text: next.pattern });
-      learnButton(bar2, { label: t("grammar.map.start"), icon: "play", cta: true, onClick: () => this.practice(next.id) });
+    if (this.deps.recent) {
+      const sessions = recentSessions(this.deps.recent.events());
+      this.renderBuddy(sessions);
+      this.renderRecent(sessions, memory, statusOf2, now2);
     }
-    const due = dueTopics(GRAMMAR_TOPICS, (id2) => grammar.progress(id2), now2);
-    if (due.length) {
-      const bar2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-due" });
-      bar2.createSpan({ cls: "vt-gr-bar-main", text: t("grammar.map.due", { n: due.length }) });
-      learnButton(bar2, { label: t("grammar.map.review"), icon: "repeat", onClick: () => this.practice(due[0].id) });
-    }
-    const rows = mapRows(this.stage, GRAMMAR_TOPICS, statusOf2, attempts);
-    const list2 = this.root.createDiv({ cls: "vt-gr-list" });
-    if (!rows.length) list2.createDiv({ cls: "vt-gr-empty", text: t("grammar.map.empty") });
-    for (const row of rows) this.renderRow(list2, row);
+    this.renderRoutes(memory, statusOf2);
     this.renderMistakes();
   }
-  renderRow(list2, row) {
-    const btn = list2.createEl("button", { cls: ["vt-gr-row", `is-${row.status}`], attr: { type: "button" } });
-    btn.createSpan({ cls: ["vt-gr-dot", `is-${row.status}`], attr: { "aria-hidden": "true" } });
-    const text = btn.createSpan({ cls: "vt-gr-row-text" });
-    text.createSpan({ cls: "vt-gr-row-title", text: row.topic.title });
-    text.createSpan({ cls: "vt-gr-row-pattern", text: row.topic.pattern });
-    if (row.lockedBy.length) {
-      const tip = lockedTooltip(row.lockedBy);
-      const lock = btn.createSpan({ cls: "vt-gr-lock", text: "\u{1F512}", attr: { title: tip, "aria-label": tip } });
-      lock.setAttr("role", "img");
+  // ── Buddy 的話 ──────────────────────────────────────────────
+  renderBuddy(sessions) {
+    var _a;
+    const recent = this.deps.recent;
+    if (!sessions.length) return;
+    const note = recent.note.note();
+    if (!recent.aiReady() && !note) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.aiOff") });
+      return;
     }
-    btn.createSpan({ cls: "vt-gr-row-status", text: row.statusText });
-    btn.addEventListener("click", () => this.open(row.topic.id));
+    const busy = recent.note.isBusy();
+    const failed = recent.note.failed();
+    if (!note && !busy) {
+      if (failed) this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.buddy.failed") });
+      return;
+    }
+    const box = this.root.createDiv({ cls: "vt-gr-buddy" });
+    box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+    const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
+    tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+    tx.createEl("p", { text: (_a = note == null ? void 0 : note.text) != null ? _a : t("grammar.map.buddy.writing") });
+    const foot = [t("grammar.map.buddy.foot")];
+    if (busy && note) foot.push(t("grammar.map.buddy.rewriting"));
+    else if (failed) foot.push(t("grammar.map.buddy.failed"));
+    tx.createDiv({ cls: "vt-gr-small", text: foot.join(" \xB7 ") });
+  }
+  // ── 最近練習 ────────────────────────────────────────────────
+  renderRecent(sessions, memory, statusOf2, now2) {
+    if (!sessions.length) {
+      this.root.createDiv({ cls: "vt-gr-note", text: t("grammar.map.recent.none") });
+      return;
+    }
+    const open = memory.recentOpen;
+    const tot = sessionTotals(sessions);
+    const box = this.root.createDiv({ cls: ["vt-gr-recent", open ? "is-open" : "is-folded"] });
+    const h = box.createEl("button", { cls: "vt-gr-recent-head", attr: { type: "button", "aria-expanded": String(open) } });
+    h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    h.createEl("b", { text: t("grammar.map.recent.title") });
+    h.createSpan({
+      cls: "vt-gr-small",
+      text: t("grammar.map.recent.summary", { n: sessions.length, q: tot.answered, c: tot.correct })
+    });
+    h.addEventListener("click", () => this.saveMemory({ ...memory, recentOpen: !open }));
+    if (!open) return;
+    const list2 = box.createDiv({ cls: "vt-gr-recent-list" });
+    for (const s2 of sessions) {
+      const row = list2.createDiv({ cls: "vt-gr-recent-row" });
+      row.createSpan({ cls: "vt-gr-recent-when", text: sessionWhen(s2.end, now2) });
+      const items = row.createSpan({ cls: "vt-gr-recent-items" });
+      for (const it of s2.topics) {
+        const topic = topicById(it.topicId);
+        if (!topic) continue;
+        const b = items.createEl("button", { cls: "vt-gr-recent-item", attr: { type: "button" } });
+        b.createSpan({ cls: ["vt-gr-dot", `is-${statusOf2(topic.id)}`], attr: { "aria-hidden": "true" } });
+        b.createSpan({ text: topic.title });
+        b.createSpan({ cls: "vt-gr-small", text: `${it.correct}/${it.answered}` });
+        b.addEventListener("click", () => this.open(topic.id));
+      }
+      row.createSpan({ cls: "vt-gr-recent-n", text: t("grammar.map.recent.count", { n: s2.answered }) });
+    }
+    const btns = box.createDiv({ cls: "vt-gr-btn-row" });
+    const lastIds = sessions[0].topics.map((x3) => x3.topicId);
+    learnButton(btns, {
+      label: t("grammar.map.recent.continue"),
+      icon: "play",
+      cta: true,
+      onClick: () => this.practiceFilter(filterForTopics(lastIds), lastIds[0])
+    });
+    const { grammar } = this.deps;
+    const due = dueTopics(GRAMMAR_TOPICS, (id2) => grammar.progress(id2), now2);
+    if (due.length) {
+      learnButton(btns, {
+        label: t("grammar.map.recent.review", { n: due.length }),
+        icon: "repeat",
+        onClick: () => this.practiceFilter(filterForTopics(due.map((x3) => x3.id)), due[0].id)
+      });
+    }
+  }
+  // ── 11 條能力路線 ────────────────────────────────────────────
+  renderRoutes(memory, statusOf2) {
+    const cards = routeCards(statusOf2, this.deps.level());
+    const gh = this.root.createDiv({ cls: "vt-gr-routes-head" });
+    gh.createSpan({ text: t("grammar.map.routes", { n: cards.length }) });
+    const links = gh.createSpan();
+    const link2 = (label, onClick) => {
+      const b = links.createEl("button", { cls: "vt-gr-link", text: label, attr: { type: "button" } });
+      b.addEventListener("click", onClick);
+    };
+    link2(t("grammar.map.expandAll"), () => this.saveMemory({ ...memory, open: cards.map((c4) => c4.route.id) }));
+    links.createSpan({ text: " \xB7 " });
+    link2(t("grammar.map.collapseAll"), () => this.saveMemory({ ...memory, open: [] }));
+    const grid = this.root.createDiv({ cls: "vt-gr-routes" });
+    for (const card2 of cards) this.renderCard(grid, card2, memory, statusOf2);
+    this.root.createDiv({ cls: "vt-gr-small", text: t("grammar.map.remembered") });
+  }
+  renderCard(grid, card2, memory, statusOf2) {
+    const { route: route2 } = card2;
+    const isOpen2 = memory.open.includes(route2.id);
+    const el2 = grid.createDiv({ cls: ["vt-gr-route", isOpen2 ? "is-open" : "is-folded"] });
+    const h = el2.createEl("button", { cls: "vt-gr-route-head", attr: { type: "button", "aria-expanded": String(isOpen2) } });
+    const top = h.createSpan({ cls: "vt-gr-route-top" });
+    top.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+    top.createSpan({ cls: "vt-gr-route-name", text: route2.title });
+    progressRing(top, card2.mastered, card2.total);
+    h.createSpan({ cls: "vt-gr-route-can", text: route2.canDo });
+    h.addEventListener("click", () => {
+      const open = isOpen2 ? memory.open.filter((id2) => id2 !== route2.id) : [...memory.open, route2.id];
+      this.saveMemory({ ...memory, open });
+    });
+    if (!isOpen2) return;
+    const body = el2.createDiv({ cls: "vt-gr-route-body" });
+    const si = shownStage(card2, memory);
+    const steps = body.createDiv({ cls: "vt-gr-steps", attr: { role: "group", "aria-label": t("grammar.map.steps") } });
+    route2.stages.forEach((stage2, i) => {
+      const st2 = card2.states[i];
+      const b = steps.createEl("button", {
+        cls: ["vt-gr-step", st2 === "full" ? "is-done" : st2 === "part" ? "is-part" : "is-none"],
+        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage2.title}` }
+      });
+      b.createSpan({ cls: "vt-gr-step-c", text: st2 === "full" ? "\u2713" : String(i + 1) });
+      b.createSpan({ cls: "vt-gr-step-l", text: stage2.title });
+      b.addEventListener("click", () => this.saveMemory({ ...memory, stage: { ...memory.stage, [route2.id]: i } }));
+    });
+    const stage = route2.stages[si];
+    const panel = body.createDiv({ cls: "vt-gr-stage-panel" });
+    const name = panel.createDiv({ cls: "vt-gr-small" });
+    name.createSpan({ text: `${stageMark(si)} ${stage.title}` });
+    if (si === card2.recommended) name.createSpan({ cls: "vt-gr-badge", text: t("grammar.map.recommended") });
+    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage.canDo }) });
+    for (const ex2 of stage.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
+    if (stage.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage.tryIt }) });
+    const chips2 = panel.createDiv({ cls: "vt-gr-topic-chips" });
+    const topics = stageTopics(stage);
+    for (const topic of topics) {
+      const status = statusOf2(topic.id);
+      const c4 = chips2.createEl("button", {
+        cls: "vt-gr-topic-chip",
+        attr: { type: "button", title: `${topic.pattern} \xB7 ${statusLabel(status)}` }
+      });
+      c4.createSpan({ cls: ["vt-gr-dot", `is-${status}`], attr: { "aria-hidden": "true" } });
+      c4.createSpan({ text: topic.title });
+      const diff = t("grammar.topic.difficulty", { n: topic.difficulty });
+      c4.createSpan({ cls: "vt-gr-diff", text: difficultyDots(topic.difficulty), attr: { "aria-label": diff } });
+      c4.addEventListener("click", () => this.open(topic.id));
+    }
+    const row = panel.createDiv({ cls: "vt-gr-btn-row" });
+    learnButton(row, {
+      label: t("grammar.map.practiceStage"),
+      icon: "play",
+      cta: true,
+      onClick: () => {
+        var _a;
+        return this.practiceFilter(stageFilter(route2.id, si), (_a = topics[0]) == null ? void 0 : _a.id);
+      }
+    });
+    row.createSpan({ cls: "vt-gr-small", text: t("grammar.map.practiceStageHint") });
   }
   renderMistakes() {
     const { api } = this.deps;
@@ -21133,6 +21841,7 @@ var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
     this.alive = true;
   }
   onload() {
+    var _a, _b;
     this.containerEl.empty();
     this.root = this.containerEl.createDiv({ cls: ["vt", "vt-learn", "vt-gr", "vt-gr-practice-card"] });
     guardReadingClicks(this, this.root);
@@ -21142,7 +21851,7 @@ var GrammarPracticeCard = class extends import_obsidian35.MarkdownRenderChild {
       this.root.createDiv({ cls: "vt-gr-empty", text: t("grammar.practiceCard.noTopic") });
       return;
     }
-    this.renderHubCard(topic.id, `${stageLabel(topic.stage)} \xB7 ${topic.title}`);
+    this.renderHubCard(topic.id, `${(_b = (_a = routeOf(topic.id)) == null ? void 0 : _a.route.title) != null ? _b : ""} \xB7 ${topic.title}`);
   }
   renderHubCard(topicId, sub) {
     const card2 = this.root.createDiv({ cls: "vt-gr-bar vt-gr-practice-bar" });
@@ -23439,12 +24148,12 @@ function sanitizeExplanation(markdown) {
 function insertExplanation(text, markdown) {
   const body = sanitizeExplanation(markdown);
   if (!body) throw new GrammarPageError("empty-text");
-  const sec = findExplanationSection(text);
-  if (!sec) throw new GrammarPageError("no-section");
-  if (!sec.empty) throw new GrammarPageError("not-empty");
+  const sec2 = findExplanationSection(text);
+  if (!sec2) throw new GrammarPageError("no-section");
+  if (!sec2.empty) throw new GrammarPageError("not-empty");
   const lines4 = text.replace(/\r\n?/g, "\n").split("\n");
-  const head = lines4.slice(0, sec.heading + 1);
-  let rest = lines4.slice(sec.heading + 1);
+  const head = lines4.slice(0, sec2.heading + 1);
+  let rest = lines4.slice(sec2.heading + 1);
   while (rest.length && rest[0].trim() === "") rest = rest.slice(1);
   return [...head, "", body, ...rest.length ? ["", ...rest] : [""]].join("\n");
 }
@@ -23457,7 +24166,12 @@ function parseTopicParams(source) {
   return id2 ? { id: id2 } : {};
 }
 function topicMeta(topic) {
-  return { stage: stageLabel(topic.stage), difficulty: t("grammar.topic.difficulty", { n: topic.difficulty }) };
+  const w2 = routeOf(topic.id);
+  return {
+    route: w2 ? `${w2.route.title} \u203A ${stageMark(w2.index)} ${w2.stage.title}` : "",
+    difficulty: difficultyDots(topic.difficulty),
+    difficultyLabel: t("grammar.topic.difficulty", { n: topic.difficulty })
+  };
 }
 function objectiveRows(topic, attempts) {
   const stats = objectiveStats(topic, attempts);
@@ -26468,7 +27182,7 @@ var PracticeDock = class {
             this.done.add(a2.question.id);
             this.answers.push({ id: a2.question.id, correct: a2.correct });
             const q = byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
           },
           onSkip: (pq) => {
             this.done.add(pq.id);
@@ -26601,8 +27315,8 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
     const meta = topicMeta(topic);
     const head = this.root.createDiv({ cls: "vt-gr-topic-head" });
     const tags = head.createDiv({ cls: "vt-gr-topic-tags" });
-    tags.createSpan({ cls: ["vt-gr-stage", `is-stage-${topic.stage}`], text: meta.stage });
-    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty });
+    if (meta.route) tags.createSpan({ cls: "vt-gr-route-tag", text: meta.route });
+    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty, attr: { title: meta.difficultyLabel, "aria-label": meta.difficultyLabel } });
     head.createDiv({ cls: "vt-gr-topic-title", text: topic.title });
     head.createEl("code", { cls: "vt-gr-topic-pattern", text: topic.pattern });
     head.createDiv({ cls: "vt-gr-topic-summary", text: topic.summary });
@@ -26682,9 +27396,9 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
   }
   // ── Objectives / sightings / related ──────────────────────────
   renderObjectives(topic) {
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.objectives") });
-    const list2 = sec.createDiv({ cls: "vt-gr-objectives" });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.objectives") });
+    const list2 = sec2.createDiv({ cls: "vt-gr-objectives" });
     for (const o of objectiveRows(topic, this.deps.grammar.attempts(topic.id))) {
       const row = list2.createDiv({ cls: ["vt-gr-objective", `is-${o.state}`] });
       row.createSpan({ cls: ["vt-gr-dot", `is-${o.state === "done" ? "mastered" : o.state === "partial" ? "learning" : "new"}`], attr: { "aria-hidden": "true" } });
@@ -26693,16 +27407,16 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
     }
   }
   renderSightings(topic) {
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.sightings") });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.sightings") });
     const all = grammarSightings(this.deps.threads.paragraphThreads());
     const rows = sightingRows(all, topic.id);
     if (!rows.length) {
-      sec.createDiv({ cls: "vt-gr-empty", text: t("grammar.topic.sightings.empty") });
+      sec2.createDiv({ cls: "vt-gr-empty", text: t("grammar.topic.sightings.empty") });
       return;
     }
     for (const r of rows) {
-      const btn = sec.createEl("button", { cls: "vt-gr-sighting", attr: { type: "button" } });
+      const btn = sec2.createEl("button", { cls: "vt-gr-sighting", attr: { type: "button" } });
       btn.createSpan({ cls: "vt-gr-sighting-text", text: `\u201C${r.snapshot}\u201D` });
       btn.createSpan({ cls: "vt-gr-sighting-note", text: `\u2014 ${r.note}` });
       btn.addEventListener("click", () => {
@@ -26715,9 +27429,9 @@ var GrammarTopicBlock = class extends import_obsidian36.MarkdownRenderChild {
   renderRelated(topic) {
     const chips2 = topicChips(topic);
     if (!chips2.length) return;
-    const sec = this.root.createDiv({ cls: "vt-gr-sec" });
-    sec.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.related") });
-    const row = sec.createDiv({ cls: "vt-gr-chips" });
+    const sec2 = this.root.createDiv({ cls: "vt-gr-sec" });
+    sec2.createDiv({ cls: "vt-gr-sec-title", text: t("grammar.topic.related") });
+    const row = sec2.createDiv({ cls: "vt-gr-chips" });
     for (const c4 of chips2) {
       const chip2 = row.createEl("button", { cls: ["vt-gr-chip", `is-${c4.kind}`], attr: { type: "button" } });
       chip2.createSpan({ cls: ["vt-gr-stage", `is-stage-${c4.topic.stage}`, "is-dot"], attr: { "aria-hidden": "true" } });
@@ -27708,7 +28422,7 @@ function mountScenarioPane(el2, o) {
         onAnswer: (a2) => {
           var _a2;
           (_a2 = o.onAnswer) == null ? void 0 : _a2.call(o, a2);
-          act(a2.question, (q) => api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false }));
+          act(a2.question, (q) => api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind }));
         },
         onSkip: (pq) => act(pq, (q) => api.skip(q))
       }
@@ -28548,7 +29262,7 @@ function renderMistakesPanel(el2, deps, owner) {
           onAnswer: (a2) => {
             done.add(a2.question.id);
             const q = byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: true, ms: a2.ms, qtype: a2.question.kind });
             updateCount();
           },
           onSkip: (pq) => {
@@ -28707,8 +29421,8 @@ function wordCollapsed(word, wordCount2, overrides) {
   var _a;
   return (_a = overrides.get(word)) != null ? _a : wordCount2 > 1;
 }
-function wordCheckedSummary(sec) {
-  return { checked: sec.rows.filter((r) => r.checked && !r.outOfLevel).length, total: sec.rows.length };
+function wordCheckedSummary(sec2) {
+  return { checked: sec2.rows.filter((r) => r.checked && !r.outOfLevel).length, total: sec2.rows.length };
 }
 
 // src/ui/blocks/practice/polyTab.ts
@@ -28767,7 +29481,7 @@ var PolyTabView = class {
         callbacks: {
           onAnswer: (a2) => {
             const q = this.byId.get(a2.question.id);
-            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false });
+            if (q) api.answer(q, a2.optionId, a2.correct, { hinted: a2.hinted, fromMistakes: false, ms: a2.ms, qtype: a2.question.kind });
             this.afterAnswer();
           },
           onSkip: (pq) => {
@@ -28866,26 +29580,26 @@ var PolyTabView = class {
     });
     if (!this.mapOpen) return;
     const body = el2.createDiv({ cls: "vt-pr-poly-map-body" });
-    for (const sec of sections) {
+    for (const sec2 of sections) {
       const box = body.createDiv({ cls: "vt-pr-poly-word" });
-      const folded = wordCollapsed(sec.word, sections.length, this.wordFold);
+      const folded = wordCollapsed(sec2.word, sections.length, this.wordFold);
       const title = box.createDiv({ cls: "vt-pr-poly-word-title" });
       const fold2 = title.createEl("button", {
         cls: "vt-pr-poly-fold",
         text: folded ? "\u25B8" : "\u25BE",
-        attr: { type: "button", "aria-expanded": String(!folded), "aria-label": sec.word }
+        attr: { type: "button", "aria-expanded": String(!folded), "aria-label": sec2.word }
       });
       fold2.addEventListener("click", () => {
-        this.wordFold.set(sec.word, !folded);
+        this.wordFold.set(sec2.word, !folded);
         this.renderMap();
       });
-      title.createSpan({ text: sec.word });
+      title.createSpan({ text: sec2.word });
       if (folded) {
-        const sum = wordCheckedSummary(sec);
+        const sum = wordCheckedSummary(sec2);
         title.createSpan({ cls: "vt-pr-poly-fold-sum", text: t("practice.poly.wordChecked", { x: sum.checked, y: sum.total }) });
         continue;
       }
-      for (const r of sec.rows) {
+      for (const r of sec2.rows) {
         const row = box.createEl("label", { cls: "vt-pr-poly-sense" });
         row.toggleClass("is-off", !r.checked || r.outOfLevel);
         const cb = row.createEl("input", { attr: { type: "checkbox" } });
@@ -29107,6 +29821,85 @@ var PolysemyMapBlock = class extends import_obsidian39.MarkdownRenderChild {
     });
   }
 };
+
+// src/core/learner/answerPace.ts
+var PACE_WINDOW = 15;
+var MAX_ANSWER_MS = 3 * 6e4;
+var OUTLIER_FACTOR = 5;
+var AnswerTimer = class {
+  constructor() {
+    this.id = null;
+    this.startedAt = 0;
+    this.spoiled = false;
+  }
+  start(id2, now2) {
+    if (this.id === id2) return;
+    this.id = id2;
+    this.startedAt = now2;
+    this.spoiled = false;
+  }
+  interrupt() {
+    if (this.id) this.spoiled = true;
+  }
+  stop(id2, now2) {
+    if (this.id !== id2) return void 0;
+    const ms9 = now2 - this.startedAt;
+    const ok = !this.spoiled && ms9 > 0 && ms9 <= MAX_ANSWER_MS;
+    this.id = null;
+    return ok ? Math.round(ms9) : void 0;
+  }
+};
+function timed(events, qtype) {
+  const out = [];
+  for (const e of events) if (e.qtype === qtype && typeof e.ms === "number" && e.ms > 0) out.push(e.ms);
+  return out;
+}
+var mean = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+function acceptAnswerMs(ms9, qtype, events) {
+  if (ms9 === void 0 || !qtype || !Number.isFinite(ms9) || ms9 <= 0 || ms9 > MAX_ANSWER_MS) return void 0;
+  const past = timed(events, qtype);
+  if (past.length >= PACE_WINDOW && ms9 > OUTLIER_FACTOR * mean(past.slice(-PACE_WINDOW))) return void 0;
+  return Math.round(ms9);
+}
+function answerPace(events) {
+  const types = [...new Set(events.filter((e) => e.qtype && typeof e.ms === "number").map((e) => e.qtype))];
+  const out = [];
+  for (const qtype of types) {
+    const all = timed(events, qtype);
+    if (!all.length) continue;
+    const last2 = all.slice(-PACE_WINDOW);
+    const p = { qtype, avgMs: mean(last2), n: last2.length };
+    const prev = all.slice(-2 * PACE_WINDOW, -PACE_WINDOW);
+    if (prev.length === PACE_WINDOW) p.prevAvgMs = mean(prev);
+    out.push(p);
+  }
+  return out.sort((a2, b) => b.n - a2.n || (a2.qtype < b.qtype ? -1 : 1));
+}
+var QTYPE_NAMES = {
+  choice: "\u9078\u586B\u7A7A",
+  "find-error": "\u627E\u932F",
+  paraphrase: "\u63DB\u53E5\u8A71\u8AAA",
+  "which-sense": "\u54EA\u500B\u610F\u601D",
+  "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
+  "pick-word": "\u9078\u55AE\u5B57"
+};
+function qtypeName(qtype) {
+  var _a;
+  return (_a = QTYPE_NAMES[qtype]) != null ? _a : qtype;
+}
+var sec = (ms9) => Math.max(1, Math.round(ms9 / 1e3));
+function paceLines(pace) {
+  return pace.map((p) => {
+    const prev = p.prevAvgMs !== void 0 ? `\uFF08\u4E0A\u4E00\u7D44 ${sec(p.prevAvgMs)} \u79D2\uFF09` : "";
+    return `${qtypeName(p.qtype)}\uFF1A\u6700\u8FD1 ${p.n} \u984C\u5E73\u5747 ${sec(p.avgMs)} \u79D2${prev}`;
+  });
+}
+function stampPace(e, opts, events) {
+  if (!opts.qtype) return;
+  e.qtype = opts.qtype;
+  const ms9 = acceptAnswerMs(opts.ms, opts.qtype, events);
+  if (ms9 !== void 0) e.ms = ms9;
+}
 
 // src/ui/blocks/practice/scenarioPlayerModel.ts
 function segmentBlanks(text) {
@@ -29400,6 +30193,11 @@ function mountScenarioPlayer(el2, opts, owner) {
   let expanded = false;
   let emptyNotified = false;
   let dead = false;
+  const timer2 = new AnswerTimer();
+  owner.registerDomEvent(document, "visibilitychange", () => {
+    if (document.visibilityState === "hidden") timer2.interrupt();
+  });
+  owner.registerDomEvent(window, "blur", () => timer2.interrupt());
   const questions2 = () => opts.questions();
   function sync(next2) {
     var _a, _b;
@@ -29417,7 +30215,8 @@ function mountScenarioPlayer(el2, opts, owner) {
     if (!r || !state.current) return;
     const q = state.current;
     state = r.state;
-    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted });
+    const ms9 = timer2.stop(q.id, Date.now());
+    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted, ...ms9 !== void 0 ? { ms: ms9 } : {} });
     render5();
   }
   function next() {
@@ -29567,6 +30366,7 @@ function mountScenarioPlayer(el2, opts, owner) {
     const hadFocus = root2.contains(document.activeElement);
     root2.empty();
     renderHistory(root2);
+    if (state.current && state.phase === "asking") timer2.start(state.current.id, Date.now());
     if (state.current && state.phase !== "empty") renderCurrent(root2, state.current);
     else {
       root2.createDiv({ cls: "vt-pr-empty", text: (_b = (_a = opts.emptyText) == null ? void 0 : _a.call(opts)) != null ? _b : t("practice.player.empty") });
@@ -29592,8 +30392,8 @@ function mountScenarioPlayer(el2, opts, owner) {
 var import_obsidian41 = require("obsidian");
 
 // src/core/learner/buddyGroups.ts
-var pad3 = (n) => String(n).padStart(2, "0");
-var localDay = (d) => `${d.getFullYear()}-${pad3(d.getMonth() + 1)}-${pad3(d.getDate())}`;
+var pad4 = (n) => String(n).padStart(2, "0");
+var localDay = (d) => `${d.getFullYear()}-${pad4(d.getMonth() + 1)}-${pad4(d.getDate())}`;
 function dayStart(d) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 }
@@ -31709,7 +32509,21 @@ function grammarMapDeps(plugin) {
     openTopic: (id2) => plugin.grammarPages.open(id2),
     api: plugin.grammarQuestions,
     mountPlayer: mountScenarioPlayer,
-    ...grammarRouting(plugin)
+    ...grammarRouting(plugin),
+    recent: {
+      ensureLoaded: () => plugin.grammarNote.ensureLoaded(),
+      events: () => plugin.learner.learnEvents({ track: "grammar" }),
+      note: plugin.grammarNote,
+      aiReady: () => plugin.ai.status() === "ready",
+      onChange: (fn) => {
+        const offs = [
+          plugin.learner.events.on("note:change", fn),
+          plugin.learner.events.on("learner:reloaded", fn),
+          plugin.grammarNote.events.on("note:state", fn)
+        ];
+        return () => offs.forEach((off) => off());
+      }
+    }
   };
 }
 function grammarTopicDeps(plugin) {
@@ -31908,7 +32722,7 @@ function registerBlocks(plugin) {
   }
 }
 
-// node_modules/ts-fsrs/dist/index.mjs
+// ../../../node_modules/ts-fsrs/dist/index.mjs
 var FSRSError = class _FSRSError extends Error {
   constructor(message = "FSRS Error") {
     var _a;
@@ -35733,6 +36547,57 @@ ${visualGuide(kind)}`],
 };
 var GRAMMAR_TASKS4 = [grammarVisual];
 
+// src/services/ai/tasks/grammarRecentNote.ts
+var GRAMMAR_RECENT_NOTE_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u3014\u6700\u8FD1\u7DF4\u7FD2\u3015\u662F\u4ED6\u6700\u8FD1 3 \u6B21\u6587\u6CD5\u7DF4\u7FD2\u7684\u660E\u7D30\uFF08\u6642\u9593\u3001\u4E3B\u984C\u3001\u984C\u6578\u3001\u5C0D\u5E7E\u984C\u3001\u7B54\u932F\u6642\u9078\u4E86\u4EC0\u9EBC\uFF09\uFF1B\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015\u662F\u4ED6\u7684\u5B78\u7FD2\u7D00\u9304\u3002
+
+${WARM_TONE}
+
+\u5BEB\u4E00\u6BB5 100\u2013160 \u5B57\u7684\u8A71\u7D66\u4ED6\uFF0C\u50CF\u670B\u53CB\u770B\u5B8C\u4ED6\u7684\u7DF4\u7FD2\u7D00\u9304\u5F8C\u96A8\u53E3\u8AAA\u7684\uFF1A
+1. \u5148\u8AAA\u770B\u5F97\u5230\u7684\u9032\u6B65\uFF0C\u5F15\u7528\u5BE6\u969B\u6578\u5B57\u6216\u4E3B\u984C\uFF0C\u4E0D\u8981\u7A7A\u6CDB\u5730\u7A31\u8B9A\u3002
+2. \u6311\u4E00\u500B\u6700\u503C\u5F97\u6CE8\u610F\u7684\u5361\u9EDE\uFF0C\u7528\u4ED6\u5BE6\u969B\u932F\u7684\u4F8B\u5B50\u8AAA\u660E\uFF08\u4F8B\u5982\u4ED6\u5E38\u628A\u54EA\u500B\u5BEB\u6210\u54EA\u500B\uFF09\uFF0C\u7D66\u4E00\u500B\u4E0B\u6B21\u7DF4\u7FD2\u6642\u53EF\u4EE5\u60F3\u4E00\u4E0B\u7684\u5C0F\u63D0\u793A\u3002
+3. \u6700\u5F8C\u5EFA\u8B70\u4E0B\u4E00\u6B65\u53EF\u4EE5\u7DF4\u4EC0\u9EBC\uFF08\u53EF\u4EE5\u63D0\u5230\u5F85\u8907\u7FD2\u7684\u4E3B\u984C\uFF09\u3002
+\u3014\u4F5C\u7B54\u901F\u5EA6\u3015\u53EA\u662F\u719F\u6089\u5EA6\u7684\u53C3\u8003\uFF1A\u8B8A\u5FEB\u3001\u8B8A\u7A69\u53EF\u4EE5\u9806\u53E3\u63D0\u4E00\u53E5\uFF1B\u8B8A\u6162\u5C31\u4E0D\u8981\u63D0\uFF0C\u4E0D\u51C6\u7528\u300C\u592A\u6162\u3001\u8981\u52A0\u5FEB\u3001\u8D85\u6642\u300D\u9019\u985E\u5B57\u773C\uFF0C\u4E5F\u4E0D\u8981\u7528\u901F\u5EA6\u5224\u65B7\u5B78\u6703\u4E86\u6C92\u6709\u3002
+\u4E0D\u8981\u5217\u6E05\u55AE\uFF0C\u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u5FC5\u9808\u300D\u9019\u985E\u6709\u58D3\u529B\u7684\u5B57\u3002\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C\u82F1\u6587\u4F8B\u53E5\u4FDD\u7559\u82F1\u6587\u3002\u53EA\u8F38\u51FA\u9019\u6BB5\u8A71\u672C\u8EAB\uFF0C\u4E0D\u8981\u6A19\u984C\u3001\u524D\u8A00\u6216\u5F15\u865F\u3002`;
+function grammarRecentNoteUser(input) {
+  const parts = [`\u3014\u6700\u8FD1\u7DF4\u7FD2\u3015
+${input.sessions}`];
+  if (input.due.length) parts.push(`\u3014\u5F85\u8907\u7FD2\u7684\u4E3B\u984C\u3015
+${input.due.join("\u3001")}`);
+  if (input.pace.length) parts.push(`\u3014\u4F5C\u7B54\u901F\u5EA6\u3015
+${input.pace.join("\n")}`);
+  parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim() || "\uFF08\u9084\u6C92\u6709\u5176\u4ED6\u7D00\u9304\uFF09"}`);
+  return parts.join("\n\n");
+}
+var grammarRecentNote = {
+  id: "grammar.recentNote",
+  version: 1,
+  surface: "grammar",
+  tier: "fast",
+  maxTokens: 1024,
+  build(input, ctx) {
+    return composeRequest({
+      base: GRAMMAR_RECENT_NOTE_PROMPT,
+      profile: ctx.profile,
+      history: [],
+      user: grammarRecentNoteUser(input),
+      tier: "fast",
+      maxTokens: 1024
+    });
+  },
+  parse(r) {
+    return parseNote(r.text);
+  }
+};
+function parseNote(text) {
+  let s2 = text.trim();
+  const fence = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(s2);
+  if (fence) s2 = fence[1].trim();
+  s2 = s2.replace(/^[「"“](.*)[」"”]$/s, "$1").trim();
+  return s2;
+}
+var GRAMMAR_NOTE_TASKS = [grammarRecentNote];
+
 // src/services/ai/tasks/report.ts
 var REPORT_ADVICE_SCHEMA = {
   type: "object",
@@ -36156,6 +37021,7 @@ function defaultTaskRegistry() {
     ...GRAMMAR_TASKS,
     ...GRAMMAR_TASKS3,
     ...GRAMMAR_TASKS4,
+    ...GRAMMAR_NOTE_TASKS,
     ...PRACTICE_TASKS,
     ...PARAPHRASE_TASKS,
     ...GLOSS_TASKS,
@@ -37182,14 +38048,14 @@ var reportSection = {
 var import_obsidian60 = require("obsidian");
 
 // src/ui/settings/backupText.ts
-function pad4(n) {
+function pad5(n) {
   return String(n).padStart(2, "0");
 }
 function backupTime(iso) {
   if (!iso) return t("settings.backup.noTime");
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return t("settings.backup.noTime");
-  return `${d.getFullYear()}/${pad4(d.getMonth() + 1)}/${pad4(d.getDate())} ${pad4(d.getHours())}:${pad4(d.getMinutes())}`;
+  return `${d.getFullYear()}/${pad5(d.getMonth() + 1)}/${pad5(d.getDate())} ${pad5(d.getHours())}:${pad5(d.getMinutes())}`;
 }
 var REASON = {
   manual: "settings.backup.reason.manual",
@@ -37580,6 +38446,8 @@ function normalizeEvent(raw) {
   if (typeof raw.given === "string") e.given = raw.given;
   if (str12(raw.errorTag)) e.errorTag = raw.errorTag;
   if (str12(raw.questionId)) e.questionId = raw.questionId;
+  if (typeof raw.ms === "number" && Number.isFinite(raw.ms) && raw.ms > 0) e.ms = raw.ms;
+  if (str12(raw.qtype)) e.qtype = raw.qtype;
   return e;
 }
 function normalizePool(raw) {
@@ -37788,6 +38656,20 @@ function mergeTouches(a2, b) {
   }
   return [...map.values()];
 }
+function normalizeGrammarNote(raw) {
+  if (!isObj11(raw) || !str12(raw.text) || !isIso(raw.basedOn) || !isIso(raw.at)) return void 0;
+  const day = str12(raw.day) ? raw.day : localDayOf(new Date(raw.at));
+  const count2 = typeof raw.count === "number" && Number.isInteger(raw.count) && raw.count > 0 ? raw.count : 1;
+  return { text: raw.text, basedOn: raw.basedOn, at: raw.at, day, count: count2 };
+}
+function newerNote(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  return ms7(b.at) > ms7(a2.at) ? b : a2;
+}
+function withNote(shard, note) {
+  if (note) shard.grammarNote = note;
+  return shard;
+}
 function normList2(raw, one2) {
   if (!Array.isArray(raw)) return [];
   const out = [];
@@ -37802,7 +38684,7 @@ function normalizeLearnerShard(raw) {
   const meta = {};
   if (isObj11(s2.meta) && isIso(s2.meta.grammarMigratedAt)) meta.grammarMigratedAt = s2.meta.grammarMigratedAt;
   if (isObj11(s2.meta) && isIso(s2.meta.asksMigratedAt)) meta.asksMigratedAt = s2.meta.asksMigratedAt;
-  return {
+  return withNote({
     events: sortEvents(normList2(s2.events, normalizeEvent)),
     pool: normList2(s2.pool, normalizePool),
     mistakes: normList2(s2.mistakes, normalizeMistake),
@@ -37815,7 +38697,7 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  };
+  }, normalizeGrammarNote(s2.grammarNote));
 }
 function sortEvents(list2) {
   return list2.sort((a2, b) => ms7(a2.at) - ms7(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
@@ -37831,7 +38713,7 @@ function mergeLearner(local, remote) {
   const meta = {};
   if (migrated) meta.grammarMigratedAt = migrated;
   if (asksMigrated) meta.asksMigratedAt = asksMigrated;
-  return {
+  return withNote({
     events: sortEvents(mergeRecords(local.events, remote.events, (l4) => l4)),
     pool: mergeRecords(local.pool, remote.pool),
     mistakes: mergeRecords(local.mistakes, remote.mistakes),
@@ -37844,7 +38726,7 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  };
+  }, newerNote(local.grammarNote, remote.grammarNote));
 }
 function learnerFingerprint(shard) {
   var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
@@ -37860,13 +38742,14 @@ function learnerFingerprint(shard) {
   for (const w2 of (_h = shard.wordTouches) != null ? _h : []) rows.push(`w|${w2.id}|${w2.lookup}|${w2.pronounce}|${w2.saved}`);
   for (const c4 of (_i = shard.wordCefr) != null ? _i : []) rows.push(`c|${c4.id}|${c4.level}|${c4.at}`);
   for (const g of (_j = shard.glosses) != null ? _j : []) rows.push(`g|${g.id}|${g.at}`);
+  if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   return rows.sort().join("\n");
 }
 function pruneLearner(shard, now2) {
   var _a, _b, _c, _d, _e, _f;
   const cutoff = readingCutoffDay(now2);
   const touchCutoff = localDayOf(new Date(now2 - EVENT_TTL_MS));
-  return {
+  return withNote({
     events: shard.events.filter((e) => now2 - ms7(e.at) < EVENT_TTL_MS),
     pool: shard.pool.filter((p) => !p.removedAt || now2 - ms7(p.removedAt) < POOL_TOMBSTONE_TTL_MS),
     mistakes: shard.mistakes.filter((m2) => !m2.resolvedAt || now2 - ms7(m2.resolvedAt) < MISTAKE_RESOLVED_TTL_MS),
@@ -37879,7 +38762,7 @@ function pruneLearner(shard, now2) {
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  };
+  }, shard.grammarNote);
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
@@ -38764,10 +39647,10 @@ function asksFromThreads(threads, surfaceOf) {
 var SHARE_TASK_ID = "buddy.share";
 var CUSTOM_TASK_ID = "buddy.custom";
 var ANSWER_FOR_AI_MAX = 1500;
-var pad5 = (n) => String(n).padStart(2, "0");
+var pad6 = (n) => String(n).padStart(2, "0");
 var hhmm = (iso) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${pad5(d.getHours())}:${pad5(d.getMinutes())}`;
+  return Number.isNaN(d.getTime()) ? "" : `${pad6(d.getHours())}:${pad6(d.getMinutes())}`;
 };
 function turnKind(turn) {
   var _a;
@@ -38884,7 +39767,7 @@ function harvest(input) {
 function renderBatchSection(input) {
   const { threadId, start: start4, entries, now: now2 } = input;
   const topics = batchTopics(input);
-  const head = `## ${pad5(now2.getHours())}:${pad5(now2.getMinutes())} \xB7 \u7B2C ${start4 + 1}\u2013${start4 + entries.length} \u5247${topics.length ? `\uFF1A${topics.join("\u3001")}` : ""}`;
+  const head = `## ${pad6(now2.getHours())}:${pad6(now2.getMinutes())} \xB7 \u7B2C ${start4 + 1}\u2013${start4 + entries.length} \u5247${topics.length ? `\uFF1A${topics.join("\u3001")}` : ""}`;
   const lines4 = [head, batchMarker(threadId, start4), ""];
   const got = harvest(input);
   if (got.length) lines4.push("### \u9019\u6B21\u7684\u6536\u7A6B", "", ...got);
@@ -40464,6 +41347,15 @@ var LearnerStore = class {
     this.events.emit("gloss:change", g);
     this.scheduleWrite();
   }
+  // ── Buddy's grammar note (規劃書 17 §1.6) ──────────────────────
+  grammarNote() {
+    return this.data.grammarNote;
+  }
+  setGrammarNote(note) {
+    this.data.grammarNote = note;
+    this.events.emit("note:change", note);
+    this.scheduleWrite();
+  }
   // ── Migration ─────────────────────────────────────────────────
   // Call after ensureLoaded() (and after the GrammarStore has loaded).
   // Returns false — doing nothing — when it already ran, or the store isn't
@@ -40631,6 +41523,100 @@ var GlossService = class {
     return out.sort((a2, b) => a2.at < b.at ? 1 : a2.at > b.at ? -1 : 0);
   }
 };
+
+// src/services/grammar/GrammarNoteService.ts
+var NOTES_PER_DAY = 3;
+var GrammarNoteService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.events = new TypedEmitter();
+    this.busy = false;
+    // The newest answer a failed call was for: no retry until a newer one.
+    this.failedFor = null;
+    var _a;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+  }
+  ensureLoaded() {
+    return this.deps.learner.ensureLoaded();
+  }
+  isBusy() {
+    return this.busy;
+  }
+  // The last call failed and nothing newer has been answered since.
+  failed() {
+    return this.failedFor !== null && this.failedFor === lastGrammarAnswerAt(this.deps.learner.learnEvents());
+  }
+  note() {
+    return this.deps.learner.grammarNote();
+  }
+  decide() {
+    const events = this.deps.learner.learnEvents();
+    const last2 = lastGrammarAnswerAt(events);
+    if (!last2) return "no-practice";
+    const note = this.note();
+    if (note && Date.parse(note.basedOn) >= Date.parse(last2)) return "fresh";
+    if (!this.deps.aiReady()) return "ai-off";
+    if (this.failedFor === last2) return "failed-before";
+    if (note && note.day === localDayOf(this.clock()) && note.count >= NOTES_PER_DAY) return "capped";
+    return "write";
+  }
+  // Writes a new note when decide() says so. Resolves when done.
+  async refresh() {
+    if (this.busy) return;
+    await this.deps.learner.ensureLoaded();
+    if (this.decide() !== "write") return;
+    const events = this.deps.learner.learnEvents();
+    const last2 = lastGrammarAnswerAt(events);
+    this.busy = true;
+    this.events.emit("note:state", { busy: true, failed: false });
+    let failed = false;
+    try {
+      const input = {
+        sessions: this.describe(recentSessions(events)),
+        pace: paceLines(answerPace(events)),
+        due: this.deps.dueTitles(),
+        background: await this.deps.background().catch(() => "")
+      };
+      const r = await this.deps.ai.run(grammarRecentNote, input, { threadId: "grammar:recentNote" });
+      const text = parseNote(r.text);
+      if (!text) throw new Error("empty note");
+      const now2 = this.clock();
+      const day = localDayOf(now2);
+      const prev = this.note();
+      this.deps.learner.setGrammarNote({ text, basedOn: last2, at: now2.toISOString(), day, count: (prev == null ? void 0 : prev.day) === day ? prev.count + 1 : 1 });
+      this.failedFor = null;
+    } catch (e) {
+      failed = true;
+      this.failedFor = last2;
+      console.error("Vocab Tracker: couldn't write the grammar note", e);
+    } finally {
+      this.busy = false;
+      this.events.emit("note:state", { busy: false, failed });
+    }
+  }
+  // 〔最近練習〕 text: one block per session, newest first.
+  describe(sessions) {
+    return sessions.map((s2, i) => {
+      const lines4 = [`\u7B2C ${i + 1} \u6B21\uFF08${localStamp(s2.start)}\uFF09\uFF1A\u5171 ${s2.answered} \u984C\uFF0C\u5C0D ${s2.correct} \u984C`];
+      for (const t2 of s2.topics) lines4.push(`- ${this.deps.topicTitle(t2.topicId)}\uFF1A${t2.answered} \u984C\u5C0D ${t2.correct} \u984C`);
+      const wrong = s2.wrong.filter((w2) => w2.given).slice(0, 5);
+      if (wrong.length) {
+        lines4.push("  \u7B54\u932F\u7684\u5730\u65B9\uFF1A");
+        for (const w2 of wrong) {
+          const right = w2.questionId ? this.deps.answerOf(w2.questionId) : void 0;
+          const tag = w2.errorTag ? `\uFF0C${w2.errorTag}` : "";
+          lines4.push(`  - ${this.deps.topicTitle(w2.topicId)}\uFF1A\u9078\u4E86\u300C${w2.given}\u300D${right ? `\uFF08\u6B63\u78BA\uFF1A${right}\uFF09` : ""}${tag}`);
+        }
+      }
+      return lines4.join("\n");
+    }).join("\n\n");
+  }
+};
+var pad7 = (n) => String(n).padStart(2, "0");
+function localStamp(iso) {
+  const d = new Date(iso);
+  return `${pad7(d.getMonth() + 1)}/${pad7(d.getDate())} ${pad7(d.getHours())}:${pad7(d.getMinutes())}`;
+}
 
 // src/ui/word/noteGlossCache.ts
 var NoteGlossCache = class {
@@ -41928,6 +42914,7 @@ var QuestionService = class {
       questionId: q.id
     };
     if (!correct) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
     const now2 = this.clock();
     const existing = learner.mistake(poolItemId(q.id));
@@ -42428,6 +43415,7 @@ var ScenarioService = class {
       questionId: q.id
     };
     if (!correct && q.errorTag) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
     const existing = learner.mistake(poolItemId2(q.track, q.id));
     if (!correct) {
@@ -43193,8 +44181,8 @@ function extractReportSection(text, title) {
 function collectReviewMaterial(weeks) {
   const sorted = [...weeks].sort((a2, b) => a2.key < b.key ? -1 : 1);
   const parts = sorted.map((w2) => {
-    const sec = Object.fromEntries(REVIEW_SECTIONS.map((n) => [n, extractReportSection(w2.text, n)]));
-    return { key: w2.key, sec };
+    const sec2 = Object.fromEntries(REVIEW_SECTIONS.map((n) => [n, extractReportSection(w2.text, n)]));
+    return { key: w2.key, sec: sec2 };
   });
   const render5 = (p, order, limit) => {
     const body = order.filter((n) => p.sec[n]).map((n) => `\u3010${n}\u3011
@@ -46152,8 +47140,8 @@ var NotThisArticle = class extends Error {
 function shortDate4(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
-  const pad6 = (n) => String(n).padStart(2, "0");
-  return `${pad6(d.getMonth() + 1)}/${pad6(d.getDate())}`;
+  const pad8 = (n) => String(n).padStart(2, "0");
+  return `${pad8(d.getMonth() + 1)}/${pad8(d.getDate())}`;
 }
 function jobKey(job) {
   switch (job.kind) {
@@ -47478,9 +48466,9 @@ ${block}`);
     sheet.layer.toggleClass("is-ai", tab === "ai");
     sheet.setExpanded(tab === "ai");
   }
-  drawParagraph(sheet, route) {
+  drawParagraph(sheet, route2) {
     sheet.setLabel(t("mobile.sheet.label.paragraph"));
-    this.wordUi.component.addChild(new ParagraphThreadPane(sheet.content, route, this.plugin, this.wordUi.chat, this.paneNav()));
+    this.wordUi.component.addChild(new ParagraphThreadPane(sheet.content, route2, this.plugin, this.wordUi.chat, this.paneNav()));
   }
   paneNav() {
     return {
@@ -48001,17 +48989,7 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       notes: this.notes,
       anchors: this.anchors,
       // 學習夥伴 (規劃書 15 §7.3): what the buddy knows about the learner.
-      buddyContext: async (taskId) => {
-        var _a, _b;
-        const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
-        const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
-        const wordOf = (id2) => {
-          var _a2;
-          return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
-        };
-        const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
-        return buddyContext(this.learnerModel.snapshot(), md, recent);
-      },
+      buddyContext: (taskId) => this.buddyBackground(taskId),
       // 隨機分享最近讀的: paragraphs discussed and words touched in the last two weeks.
       shareMaterial: async () => {
         await this.loadLearner();
@@ -48135,6 +49113,26 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
       }
     });
     setProfileDeps({ learnerModel: this.learnerModel });
+    this.grammarNote = new GrammarNoteService({
+      ai,
+      learner: {
+        ensureLoaded: () => this.loadLearner(),
+        learnEvents: () => this.learner.learnEvents(),
+        grammarNote: () => this.learner.grammarNote(),
+        setGrammarNote: (n) => this.learner.setGrammarNote(n)
+      },
+      aiReady: () => this.ai.status() === "ready",
+      background: () => this.buddyBackground("grammar.recentNote"),
+      topicTitle: (id2) => {
+        var _a, _b;
+        return (_b = (_a = topicById(id2)) == null ? void 0 : _a.title) != null ? _b : id2;
+      },
+      answerOf: (qid) => {
+        var _a;
+        return (_a = this.grammar.question(qid)) == null ? void 0 : _a.answer;
+      },
+      dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date()).map((t2) => t2.title)
+    });
     this.families = new FamilyService({
       ai,
       vocab: this.store,
@@ -48525,6 +49523,20 @@ var VocabTrackerPlugin = class extends import_obsidian74.Plugin {
     await Promise.all([this.store.flush(), this.srs.flush(), (_f = this.threads) == null ? void 0 : _f.flush(), (_g = this.learn) == null ? void 0 : _g.flush(), (_h = this.grammar) == null ? void 0 : _h.flush(), (_i = this.learner) == null ? void 0 : _i.flush()]);
     await ((_j = this.exporter) == null ? void 0 : _j.flush());
     (_k = this.exporter) == null ? void 0 : _k.dispose();
+  }
+  // 學習夥伴 (規劃書 15 §7.3): what Buddy knows about the learner. The
+  // recent discussions only go with 「聊聊最近讀的」 and the learner's own
+  // questions / suggested topics.
+  async buddyBackground(taskId) {
+    var _a, _b;
+    const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
+    const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
+    const wordOf = (id2) => {
+      var _a2;
+      return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
+    };
+    const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
+    return buddyContext(this.learnerModel.snapshot(), md, recent);
   }
   loadLearner() {
     var _a;

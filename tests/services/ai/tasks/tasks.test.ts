@@ -419,6 +419,8 @@ describe("task registry", () => {
       "grammar.questions",
       "grammar.grade",
       "grammar.visual",
+      // 規劃書 17: GrammarNoteService calls this for the grammar map.
+      "grammar.recentNote",
       // 第十七波: the practice tabs call this directly.
       "practice.scenario",
       // 對話整理: ThreadService.archiveBuddy calls this directly.

@@ -2,7 +2,7 @@ import { MarkdownRenderChild, type MarkdownPostProcessorContext } from "obsidian
 import { t } from "../../core/i18n";
 import { topicById } from "../../core/grammar/catalog";
 import type { GrammarPracticeApi, GrammarFilter } from "../grammar/practiceTypes";
-import { stageLabel } from "../grammar/labels";
+import { routeOf } from "../../core/grammar/routes";
 import { guardReadingClicks, learnButton } from "./learnUi";
 import { parseBlockParams } from "./params";
 import { routeToPractice } from "./practice/grammarTabModel";
@@ -60,7 +60,7 @@ class GrammarPracticeCard extends MarkdownRenderChild {
       this.root.createDiv({ cls: "vt-gr-empty", text: t("grammar.practiceCard.noTopic") });
       return;
     }
-    this.renderHubCard(topic.id, `${stageLabel(topic.stage)} · ${topic.title}`);
+    this.renderHubCard(topic.id, `${routeOf(topic.id)?.route.title ?? ""} · ${topic.title}`);
   }
 
   private renderHubCard(topicId: string, sub: string): void {

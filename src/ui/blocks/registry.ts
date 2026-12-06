@@ -64,6 +64,20 @@ function grammarMapDeps(plugin: VocabTrackerPlugin): GrammarMapDeps {
     api: plugin.grammarQuestions,
     mountPlayer: mountScenarioPlayer,
     ...grammarRouting(plugin),
+    recent: {
+      ensureLoaded: () => plugin.grammarNote.ensureLoaded(),
+      events: () => plugin.learner.learnEvents({ track: "grammar" }),
+      note: plugin.grammarNote,
+      aiReady: () => plugin.ai.status() === "ready",
+      onChange: (fn) => {
+        const offs = [
+          plugin.learner.events.on("note:change", fn),
+          plugin.learner.events.on("learner:reloaded", fn),
+          plugin.grammarNote.events.on("note:state", fn),
+        ];
+        return () => offs.forEach((off) => off());
+      },
+    },
   };
 }
 

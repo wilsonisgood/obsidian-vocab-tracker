@@ -25,7 +25,7 @@ export interface GrammarPracticeApi {
     q: GrammarQuestion,
     optionText: string,
     correct: boolean,
-    opts: { hinted: boolean; fromMistakes: boolean }
+    opts: { hinted: boolean; fromMistakes: boolean; ms?: number; qtype?: string }
   ): void;
   skip(q: GrammarQuestion): void;
   // 👎: retires the question, leaves the pool, resolves its mistake.

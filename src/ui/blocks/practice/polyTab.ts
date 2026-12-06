@@ -117,7 +117,7 @@ class PolyTabView {
         callbacks: {
           onAnswer: (a) => {
             const q = this.byId.get(a.question.id);
-            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false });
+            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false, ms: a.ms, qtype: a.question.kind });
             this.afterAnswer();
           },
           onSkip: (pq) => {

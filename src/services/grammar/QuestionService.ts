@@ -29,6 +29,7 @@ import { runStructured } from "../learn/structured";
 import type { LearnerStore } from "../learner/LearnerStore";
 import type { GrammarStore } from "./GrammarStore";
 import type { GrammarPracticeApi } from "./practiceApi";
+import { stampPace } from "../../core/learner/answerPace";
 
 // The question bank's front desk (wave 15 P, 1013 §1.3): asks the AI for a
 // batch of questions once, stores them, hands practice rounds what's in the
@@ -420,7 +421,7 @@ export class QuestionService implements GrammarPracticeApi {
     q: GrammarQuestion,
     optionText: string,
     correct: boolean,
-    opts: { hinted: boolean; fromMistakes: boolean }
+    opts: { hinted: boolean; fromMistakes: boolean; ms?: number; qtype?: string }
   ): void {
     const attempt = this.record(q, optionText, correct);
     const learner = this.deps.learner;
@@ -436,6 +437,7 @@ export class QuestionService implements GrammarPracticeApi {
       questionId: q.id,
     };
     if (!correct) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
 
     const now = this.clock();

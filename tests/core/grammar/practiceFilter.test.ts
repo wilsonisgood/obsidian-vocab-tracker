@@ -43,3 +43,25 @@ describe("topicsInFilter", () => {
     expect(topicsInFilter({ stages: [2], topics: [other, "nope"] }, "")).toEqual(ids(2));
   });
 });
+
+describe("route filters (規劃書 17)", () => {
+  it("parses route / step and drops unknown ones", () => {
+    expect(parseGrammarFilter({ stages: [], topics: [], route: "time", step: 2 })).toEqual({ stages: [], topics: [], route: "time", step: 2 });
+    expect(parseGrammarFilter({ route: "time", step: 9 })).toEqual({ stages: [], topics: [], route: "time" });
+    expect(parseGrammarFilter({ route: "nope", step: 0 })).toEqual({ stages: [], topics: [] });
+  });
+
+  it("a route covers its main + shared topics; a stage only its own; named topics narrow inside", () => {
+    const all = topicsInFilter({ stages: [], topics: [], route: "link" }, "");
+    expect(all).toHaveLength(5);
+    expect(all).toContain("basic-conjunctions");
+    expect(topicsInFilter({ stages: [], topics: [], route: "time", step: 2 }, "")).toEqual(["present-perfect-intro", "present-perfect-vs-past", "present-perfect-continuous"]);
+    expect(topicsInFilter({ stages: [], topics: ["present-perfect-vs-past", "be-verb"], route: "time", step: 2 }, "")).toEqual(["present-perfect-vs-past"]);
+    expect(topicsInFilter({ stages: [], topics: ["be-verb"], route: "time", step: 2 }, "")).toHaveLength(3);
+  });
+
+  it("no route, no stage: named topics from anywhere, else the starting band", () => {
+    expect(topicsInFilter({ stages: [], topics: ["register-choice", "be-verb"] }, "")).toEqual(["be-verb", "register-choice"]);
+    expect(topicsInFilter({ stages: [], topics: ["nope"] }, "")).toEqual(topicsOfStage(1).map((t) => t.id));
+  });
+});

@@ -4,6 +4,7 @@ import { DIARY_PICK_KINDS, FOCUS_KINDS, LEARN_RESULTS, READING_KINDS, TRACKS } f
 import { localDayOf, mergeReading, readingCutoffDay, sortKinds } from "../../core/learner/reading";
 import { ASK_SURFACES } from "../../core/model/learner";
 import type {
+  GrammarNote,
   AskEvent,
   DiaryPick,
   FocusRef,
@@ -65,6 +66,8 @@ function normalizeEvent(raw: unknown): LearnEvent | null {
   if (typeof raw.given === "string") e.given = raw.given;
   if (str(raw.errorTag)) e.errorTag = raw.errorTag;
   if (str(raw.questionId)) e.questionId = raw.questionId;
+  if (typeof raw.ms === "number" && Number.isFinite(raw.ms) && raw.ms > 0) e.ms = raw.ms;
+  if (str(raw.qtype)) e.qtype = raw.qtype;
   return e;
 }
 
@@ -293,6 +296,23 @@ function mergeTouches(a: readonly WordTouch[], b: readonly WordTouch[]): WordTou
   return [...map.values()];
 }
 
+function normalizeGrammarNote(raw: unknown): GrammarNote | undefined {
+  if (!isObj(raw) || !str(raw.text) || !isIso(raw.basedOn) || !isIso(raw.at)) return undefined;
+  const day = str(raw.day) ? raw.day : localDayOf(new Date(raw.at));
+  const count = typeof raw.count === "number" && Number.isInteger(raw.count) && raw.count > 0 ? raw.count : 1;
+  return { text: raw.text, basedOn: raw.basedOn, at: raw.at, day, count };
+}
+
+function newerNote(a: GrammarNote | undefined, b: GrammarNote | undefined): GrammarNote | undefined {
+  if (!a || !b) return a ?? b;
+  return ms(b.at) > ms(a.at) ? b : a;
+}
+
+function withNote(shard: LearnerShard, note: GrammarNote | undefined): LearnerShard {
+  if (note) shard.grammarNote = note;
+  return shard;
+}
+
 function normList<T>(raw: unknown, one: (r: unknown) => T | null): T[] {
   if (!Array.isArray(raw)) return [];
   const out: T[] = [];
@@ -308,7 +328,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
   const meta: LearnerShard["meta"] = {};
   if (isObj(s.meta) && isIso(s.meta.grammarMigratedAt)) meta.grammarMigratedAt = s.meta.grammarMigratedAt;
   if (isObj(s.meta) && isIso(s.meta.asksMigratedAt)) meta.asksMigratedAt = s.meta.asksMigratedAt;
-  return {
+  return withNote({
     events: sortEvents(normList(s.events, normalizeEvent)),
     pool: normList(s.pool, normalizePool),
     mistakes: normList(s.mistakes, normalizeMistake),
@@ -321,7 +341,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  };
+  }, normalizeGrammarNote(s.grammarNote));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -338,7 +358,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
   const meta: LearnerShard["meta"] = {};
   if (migrated) meta.grammarMigratedAt = migrated;
   if (asksMigrated) meta.asksMigratedAt = asksMigrated;
-  return {
+  return withNote({
     events: sortEvents(mergeRecords(local.events, remote.events, (l) => l)),
     pool: mergeRecords(local.pool, remote.pool),
     mistakes: mergeRecords(local.mistakes, remote.mistakes),
@@ -351,7 +371,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  };
+  }, newerNote(local.grammarNote, remote.grammarNote));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -368,13 +388,14 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const w of shard.wordTouches ?? []) rows.push(`w|${w.id}|${w.lookup}|${w.pronounce}|${w.saved}`);
   for (const c of shard.wordCefr ?? []) rows.push(`c|${c.id}|${c.level}|${c.at}`);
   for (const g of shard.glosses ?? []) rows.push(`g|${g.id}|${g.at}`);
+  if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   return rows.sort().join("\n");
 }
 
 export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
   const cutoff = readingCutoffDay(now);
   const touchCutoff = localDayOf(new Date(now - EVENT_TTL_MS));
-  return {
+  return withNote({
     events: shard.events.filter((e) => now - ms(e.at) < EVENT_TTL_MS),
     pool: shard.pool.filter((p) => !p.removedAt || now - ms(p.removedAt) < POOL_TOMBSTONE_TTL_MS),
     mistakes: shard.mistakes.filter((m) => !m.resolvedAt || now - ms(m.resolvedAt) < MISTAKE_RESOLVED_TTL_MS),
@@ -387,7 +408,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  };
+  }, shard.grammarNote);
 }
 
 // Questions that no live pool item and no open mistake points at go once

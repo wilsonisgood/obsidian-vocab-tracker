@@ -25,9 +25,10 @@ describe("params", () => {
 });
 
 describe("header", () => {
-  it("reads 「基礎 · 難度 n」 from the topic", () => {
-    const t = topicById("be-verb")!;
-    expect(topicMeta(t)).toEqual({ stage: "基礎", difficulty: `難度 ${t.difficulty}` });
+  it("reads 「路線 › ① 關卡」 and the difficulty dots from the topic", () => {
+    const t = topicById("present-perfect-intro")!;
+    expect(topicMeta(t)).toEqual({ route: "說過去、現在、未來 › ③ 從過去到現在", difficulty: "●○○", difficultyLabel: `難度 ${t.difficulty}` });
+    expect(topicMeta(topicById("register-choice")!).difficulty).toBe("●●●");
   });
 });
 

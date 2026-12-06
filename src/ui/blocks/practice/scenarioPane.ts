@@ -126,7 +126,7 @@ export function mountScenarioPane(el: HTMLElement, o: ScenarioPaneOptions): Scen
       callbacks: {
         onAnswer: (a) => {
           o.onAnswer?.(a);
-          act(a.question, (q) => api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false }));
+          act(a.question, (q) => api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false, ms: a.ms, qtype: a.question.kind }));
         },
         onSkip: (pq) => act(pq, (q) => api.skip(q)),
       },

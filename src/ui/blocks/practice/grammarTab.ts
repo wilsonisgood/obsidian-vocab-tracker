@@ -119,7 +119,7 @@ class GrammarTabView {
         callbacks: {
           onAnswer: (a) => {
             const q = this.byId.get(a.question.id);
-            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false });
+            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false, ms: a.ms, qtype: a.question.kind });
             this.ctl.afterAction();
           },
           onSkip: (pq) => {
@@ -367,7 +367,7 @@ export function mountMistakeRedo(host: HTMLElement, o: MistakeRedoOptions): Play
         onAnswer: (a) => {
           done.add(a.question.id);
           const q = byId.get(a.question.id);
-          if (q) o.api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true });
+          if (q) o.api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: true, ms: a.ms, qtype: a.question.kind });
           o.onChange?.();
         },
         onSkip: (pq) => {

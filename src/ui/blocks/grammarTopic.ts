@@ -153,8 +153,8 @@ class GrammarTopicBlock extends MarkdownRenderChild {
     const meta = topicMeta(topic);
     const head = this.root.createDiv({ cls: "vt-gr-topic-head" });
     const tags = head.createDiv({ cls: "vt-gr-topic-tags" });
-    tags.createSpan({ cls: ["vt-gr-stage", `is-stage-${topic.stage}`], text: meta.stage });
-    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty });
+    if (meta.route) tags.createSpan({ cls: "vt-gr-route-tag", text: meta.route });
+    tags.createSpan({ cls: "vt-gr-difficulty", text: meta.difficulty, attr: { title: meta.difficultyLabel, "aria-label": meta.difficultyLabel } });
     head.createDiv({ cls: "vt-gr-topic-title", text: topic.title });
     head.createEl("code", { cls: "vt-gr-topic-pattern", text: topic.pattern });
     head.createDiv({ cls: "vt-gr-topic-summary", text: topic.summary });

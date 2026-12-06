@@ -172,3 +172,31 @@ describe("語境意思 merge (1030 #3)", () => {
     expect(normalizeLearnerShard(raw).glosses).toEqual([{ id: "h1", path: "a.md", at: "2026-10-01T00:00:00.000Z", words: [{ w: "trade", zh: "換", en: "" }] }]);
   });
 });
+
+describe("grammarNote + answer time (規劃書 17)", () => {
+  const note = (at: string, text = "x") => ({ text, basedOn: at, at, day: "2026-12-06", count: 1 });
+
+  it("keeps ms / qtype on events and drops junk", () => {
+    const s = normalizeLearnerShard({
+      events: [
+        { id: "a", at: "2026-12-01T00:00:00Z", track: "grammar", focus: { kind: "grammar-objective", id: "t/o" }, result: "correct", ms: 1200, qtype: "choice" },
+        { id: "b", at: "2026-12-01T00:01:00Z", track: "grammar", focus: { kind: "grammar-objective", id: "t/o" }, result: "correct", ms: "x", qtype: 3 },
+      ],
+    });
+    expect(s.events[0]).toMatchObject({ ms: 1200, qtype: "choice" });
+    expect(s.events[1].ms).toBeUndefined();
+    expect(s.events[1].qtype).toBeUndefined();
+  });
+
+  it("normalizes, merges newer-wins, survives prune, shows in the fingerprint", () => {
+    expect(normalizeLearnerShard({ grammarNote: { text: "" } }).grammarNote).toBeUndefined();
+    const a = { ...emptyLearnerShard(), grammarNote: note("2026-12-06T10:00:00.000Z", "old") };
+    const b = { ...emptyLearnerShard(), grammarNote: note("2026-12-06T12:00:00.000Z", "new") };
+    expect(mergeLearner(a, b).grammarNote!.text).toBe("new");
+    expect(mergeLearner(b, a).grammarNote!.text).toBe("new");
+    expect(mergeLearner(a, emptyLearnerShard()).grammarNote!.text).toBe("old");
+    expect(pruneLearner(b, Date.parse("2026-12-07T00:00:00Z")).grammarNote!.text).toBe("new");
+    expect(learnerFingerprint(a)).not.toBe(learnerFingerprint(b));
+    expect(normalizeLearnerShard(JSON.parse(JSON.stringify(b))).grammarNote).toEqual(b.grammarNote);
+  });
+});

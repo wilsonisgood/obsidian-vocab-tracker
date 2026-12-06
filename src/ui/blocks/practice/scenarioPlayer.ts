@@ -3,6 +3,7 @@
 // skipping do through PlayerOptions.callbacks.
 import type { Component } from "obsidian";
 import { t } from "../../../core/i18n";
+import { AnswerTimer } from "../../../core/learner/answerPace";
 import { learnButton } from "../learnUi";
 import type { PlayerHandle, PlayerOptions, PlayerQuestion } from "./playerTypes";
 import {
@@ -21,6 +22,12 @@ export function mountScenarioPlayer(el: HTMLElement, opts: PlayerOptions, owner:
   let expanded = false;
   let emptyNotified = false;
   let dead = false;
+  // 作答時間: from the question showing to the tap; leaving the window spoils it.
+  const timer = new AnswerTimer();
+  owner.registerDomEvent(document, "visibilitychange", () => {
+    if (document.visibilityState === "hidden") timer.interrupt();
+  });
+  owner.registerDomEvent(window, "blur", () => timer.interrupt());
 
   const questions = () => opts.questions();
 
@@ -40,7 +47,8 @@ export function mountScenarioPlayer(el: HTMLElement, opts: PlayerOptions, owner:
     if (!r || !state.current) return;
     const q = state.current;
     state = r.state;
-    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted });
+    const ms = timer.stop(q.id, Date.now());
+    opts.callbacks.onAnswer({ question: q, optionId, correct: r.correct, hinted: state.hinted, ...(ms !== undefined ? { ms } : {}) });
     render();
   }
   function next(): void {
@@ -200,6 +208,7 @@ export function mountScenarioPlayer(el: HTMLElement, opts: PlayerOptions, owner:
     const hadFocus = root.contains(document.activeElement);
     root.empty();
     renderHistory(root);
+    if (state.current && state.phase === "asking") timer.start(state.current.id, Date.now());
     if (state.current && state.phase !== "empty") renderCurrent(root, state.current);
     else {
       root.createDiv({ cls: "vt-pr-empty", text: opts.emptyText?.() ?? t("practice.player.empty") });

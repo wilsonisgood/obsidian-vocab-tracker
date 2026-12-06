@@ -65,7 +65,7 @@ export interface ScenarioPracticeApi {
     q: PracticeQuestion,
     optionId: string,
     correct: boolean,
-    opts: { hinted: boolean; fromMistakes: boolean }
+    opts: { hinted: boolean; fromMistakes: boolean; ms?: number; qtype?: string }
   ): void;
   skip(q: PracticeQuestion): void;
   // 👎: retires the question, leaves the pool, resolves its mistake.

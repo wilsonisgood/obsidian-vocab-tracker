@@ -45,6 +45,9 @@ import { LearnStore } from "./src/services/learn/LearnStore";
 import { GrammarStore } from "./src/services/grammar/GrammarStore";
 import { LearnerStore } from "./src/services/learner/LearnerStore";
 import { GlossService } from "./src/services/learner/GlossService";
+import { GrammarNoteService } from "./src/services/grammar/GrammarNoteService";
+import { dueTopics } from "./src/core/grammar/progress";
+import { GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
 import { NoteGlossCache } from "./src/ui/word/noteGlossCache";
 import { NoteReviewPanels } from "./src/ui/reading/NoteReviewPanel";
 import { glossOf, type NoteGloss } from "./src/core/learner/gloss";
@@ -218,6 +221,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   grammarVisuals!: VisualService;
   scenario!: ScenarioService;
   learnerModel!: LearnerModel;
+  grammarNote!: GrammarNoteService;
   families!: FamilyService;
   emoji!: EmojiService;
   // 第十九波 D2b (1016 #9–#13): daily diary.
@@ -357,14 +361,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       notes: this.notes,
       anchors: this.anchors,
       // 學習夥伴 (規劃書 15 §7.3): what the buddy knows about the learner.
-      buddyContext: async (taskId) => {
-        const latest = await this.report?.latest();
-        const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
-        const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
-        // 最近討論只在「聊聊最近讀的」與自己輸入／點建議話題時附上。
-        const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
-        return buddyContext(this.learnerModel.snapshot(), md, recent);
-      },
+      buddyContext: (taskId) => this.buddyBackground(taskId),
       // 隨機分享最近讀的: paragraphs discussed and words touched in the last two weeks.
       shareMaterial: async () => {
         await this.loadLearner();
@@ -478,6 +475,21 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       level: () => this.store.settings.learner?.level ?? "",
     });
     setProfileDeps({ learnerModel: this.learnerModel });
+    // 規劃書 17 §1.6: Buddy 的話 on the grammar map.
+    this.grammarNote = new GrammarNoteService({
+      ai,
+      learner: {
+        ensureLoaded: () => this.loadLearner(),
+        learnEvents: () => this.learner.learnEvents(),
+        grammarNote: () => this.learner.grammarNote(),
+        setGrammarNote: (n) => this.learner.setGrammarNote(n),
+      },
+      aiReady: () => this.ai.status() === "ready",
+      background: () => this.buddyBackground("grammar.recentNote"),
+      topicTitle: (id) => topicById(id)?.title ?? id,
+      answerOf: (qid) => this.grammar.question(qid)?.answer,
+      dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id) => this.grammar.progress(id), new Date()).map((t) => t.title),
+    });
     this.families = new FamilyService({
       ai,
       vocab: this.store,
@@ -945,6 +957,17 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     // Last: the steps above can still announce changes (stopped answers).
     await this.exporter?.flush();
     this.exporter?.dispose();
+  }
+
+  // 學習夥伴 (規劃書 15 §7.3): what Buddy knows about the learner. The
+  // recent discussions only go with 「聊聊最近讀的」 and the learner's own
+  // questions / suggested topics.
+  private async buddyBackground(taskId: string): Promise<string> {
+    const latest = await this.report?.latest();
+    const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
+    const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
+    const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
+    return buddyContext(this.learnerModel.snapshot(), md, recent);
   }
 
   // Memoized: startup and the weekly report (its ready()) both wait on it.

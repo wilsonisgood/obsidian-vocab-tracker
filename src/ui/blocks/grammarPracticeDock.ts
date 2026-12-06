@@ -101,7 +101,7 @@ class PracticeDock {
             this.done.add(a.question.id);
             this.answers.push({ id: a.question.id, correct: a.correct });
             const q = byId.get(a.question.id);
-            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false });
+            if (q) api.answer(q, a.optionId, a.correct, { hinted: a.hinted, fromMistakes: false, ms: a.ms, qtype: a.question.kind });
           },
           onSkip: (pq) => {
             this.done.add(pq.id);

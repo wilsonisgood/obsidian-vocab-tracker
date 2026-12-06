@@ -25,6 +25,11 @@ export interface LearnEvent {
   given?: string;
   errorTag?: string;
   questionId?: string;
+  // 作答時間 (規劃書 17 §2.13): ms from the question appearing to the
+  // answer; left out when it doesn't count (left the app, too long…).
+  ms?: number;
+  // The player's question kind (choice, find-error, paraphrase…).
+  qtype?: string;
 }
 
 export type PoolRemoveReason = "answered" | "skipped" | "retired" | "filtered";
@@ -112,6 +117,18 @@ export interface LearnerShard {
   wordCefr?: WordCefr[];
   // 1030 #3; absent in older files.
   glosses?: ParagraphGloss[];
+  // 規劃書 17 §1.6; absent until the first one is written.
+  grammarNote?: GrammarNote;
+}
+
+// Buddy's note on the latest grammar practice (grammar.recentNote). One
+// per learner; across devices the newer `at` wins.
+export interface GrammarNote {
+  text: string;
+  basedOn: string; // ISO time of the newest answer it looked at
+  at: string; // ISO, when it was written
+  day: string; // local YYYY-MM-DD of `at`
+  count: number; // notes written that day (cap: 3)
 }
 
 export const TRACKS: readonly Track[] = ["grammar", "poly", "vocab", "mix", "para"];
