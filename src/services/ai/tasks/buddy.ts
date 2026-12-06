@@ -154,7 +154,7 @@ export const BUDDY_TASKS = [buddyShare, buddyGrammar, buddyWriting, buddyReview,
 // ── 對話整理的「這次的收穫」 (buddy.digest) ──
 
 export interface BuddyDigestInput {
-  // digestConversation(): 你／夥伴 lines of the groups being tidied.
+  // digestConversation(): 你／Buddy lines of the groups being tidied.
   conversation: string;
 }
 
@@ -164,7 +164,7 @@ export const BUDDY_DIGEST_PROMPT = `你在幫學生整理一段英文學習對�
 規則：
 1. topics：2 到 3 個這段對話聊到的主題（英文單字、專有名詞或簡短中文），給標題用。
 2. corrections：學生自己寫的英文有哪些句子可以更自然；yours 引用原句，better 是更自然的寫法，why 用幾個關鍵詞說明原因（如「過去式、介系詞」）。學生沒寫英文就給空陣列，不要編造。
-3. understandings：夥伴請學生說出理解的字或段落；subject 是那個字，yours 是學生的理解，ok 表示大致正確，feedback 一句補充。沒有就給空陣列。
+3. understandings：Buddy（學習夥伴）請學生說出理解的字或段落；subject 是那個字，yours 是學生的理解，ok 表示大致正確，feedback 一句補充。沒有就給空陣列。
 4. words：對話中聊到的英文單字（原形、小寫），最多 12 個。
 5. 只根據對話內容，沒有的就給空陣列，不要編造。`;
 

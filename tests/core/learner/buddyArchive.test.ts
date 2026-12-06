@@ -59,9 +59,9 @@ describe("entries", () => {
     ];
     const e = buildEntries(pairs, undefined, labelOf);
     expect(e.map((x) => x.you)).toEqual([
-      "（夥伴挑了 **supplement**）",
+      "（Buddy 挑了 **supplement**）",
       "補給品？",
-      "（夥伴挑了〈Ellis Island〉那段 · 略過）",
+      "（Buddy 挑了〈Ellis Island〉那段 · 略過）",
       "（點了「聊聊文法怎麼學」）",
     ]);
     expect(e.map((x) => x.skipped)).toEqual([false, false, true, false]);
@@ -73,7 +73,7 @@ describe("entries", () => {
     expect(buildEntries(p, user("n", 9, 6, { taskId: "buddy.plan" }), labelOf)[0].skipped).toBe(true);
     expect(buildEntries(p, user("n", 9, 6, { question: "answer" }), labelOf)[0].skipped).toBe(false);
     expect(buildEntries(p, undefined, labelOf)[0].skipped).toBe(false);
-    expect(buildEntries([pair(user("1", 9, 5, { taskId: "buddy.share" }), "x")], undefined, labelOf)[0].you).toBe("（夥伴邀他聊聊最近讀了什麼）");
+    expect(buildEntries([pair(user("1", 9, 5, { taskId: "buddy.share" }), "x")], undefined, labelOf)[0].you).toBe("（Buddy 邀他聊聊最近讀了什麼）");
   });
 
   it("the digest never sees a skipped pick's question", () => {
@@ -129,9 +129,9 @@ describe("note", () => {
     const c = conversationCallout(entries);
     expect(c.split("\n")[0]).toBe("> [!quote]- 完整對話（2 則）");
     expect(c.split("\n").every((l) => l === ">" || l.startsWith("> "))).toBe(true);
-    expect(c).toContain("> **你**（09:05）：（夥伴挑了 **displace**）");
+    expect(c).toContain("> **你**（09:05）：（Buddy 挑了 **displace**）");
     expect(c).toContain("> **你**（09:06）：我覺得是取代");
-    expect(c).toContain("> **夥伴**：\n> \n".replace("> \n", ">\n") + "> 很接近！");
+    expect(c).toContain("> **Buddy**：\n> \n".replace("> \n", ">\n") + "> 很接近！");
   });
 
   it("renders 這次的收穫 with links, and the section header", () => {
@@ -158,7 +158,7 @@ describe("note", () => {
 
   it("a new day note has frontmatter and the day title", () => {
     const md = renderDayNote("2026-10-28", ["displace"], "## sec\n", NOW);
-    expect(md.startsWith('---\nvocab-tracker: ai-note\nvocab-tracker-id: "buddy-day-2026-10-28"\ndate: 2026-10-28\nwords: ["displace"]\n---\n# 學習夥伴 · 10/28\n\n## sec')).toBe(true);
+    expect(md.startsWith('---\nvocab-tracker: ai-note\nvocab-tracker-id: "buddy-day-2026-10-28"\ndate: 2026-10-28\nwords: ["displace"]\n---\n# Buddy · 10/28\n\n## sec')).toBe(true);
   });
 
   it("appends a second batch in order, unions words, never twice", () => {
@@ -182,8 +182,8 @@ describe("quote in the full conversation", () => {
     const c = conversationCallout(e);
     expect(c).toContain("> > 出自〈Cooking〉");
     expect(c).toContain("> > She wore an **apron**.");
-    expect(c.indexOf("> > 出自")).toBeGreaterThan(c.indexOf("（夥伴挑了 **apron**）"));
-    expect(c.indexOf("> > 出自")).toBeLessThan(c.indexOf("**夥伴**"));
+    expect(c.indexOf("> > 出自")).toBeGreaterThan(c.indexOf("（Buddy 挑了 **apron**）"));
+    expect(c.indexOf("> > 出自")).toBeLessThan(c.indexOf("**Buddy**"));
   });
   it("a bare word shows word and meaning; a skipped pick shows no quote", () => {
     const bare = conversationCallout(buildEntries([share({ kind: "word", word: "apron", meaning: "圍裙" })], undefined, labelOf));

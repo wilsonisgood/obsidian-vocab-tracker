@@ -44,8 +44,8 @@ export interface ArchiveEntry {
 
 function pickedText(subject: string | undefined, skipped: boolean): string {
   const tail = skipped ? " · 略過" : "";
-  if (!subject) return "（夥伴邀他聊聊最近讀了什麼）";
-  return subject.startsWith("〈") ? `（夥伴挑了${subject}那段${tail}）` : `（夥伴挑了 **${subject}**${tail}）`;
+  if (!subject) return "（Buddy 邀他聊聊最近讀了什麼）";
+  return subject.startsWith("〈") ? `（Buddy 挑了${subject}那段${tail}）` : `（Buddy 挑了 **${subject}**${tail}）`;
 }
 
 // The pick as a quote: 出自 line, then the paragraph with the word in bold.
@@ -84,7 +84,7 @@ export function digestConversation(entries: readonly ArchiveEntry[]): string {
   return entries
     .map((e) => {
       const lines = [`你：${e.you}`];
-      if (!e.skipped) lines.push(`夥伴：${clip(e.answer, ANSWER_FOR_AI_MAX)}`);
+      if (!e.skipped) lines.push(`Buddy：${clip(e.answer, ANSWER_FOR_AI_MAX)}`);
       return lines.join("\n");
     })
     .join("\n\n");
@@ -144,7 +144,7 @@ export function conversationCallout(entries: readonly ArchiveEntry[]): string {
     const time = hhmm(e.at);
     lines.push("", `**你**${time ? `（${time}）` : ""}：${e.you}`);
     if (e.quote && !e.skipped) lines.push("", ...e.quote);
-    if (!e.skipped) lines.push("", e.answer.includes("\n") ? `**夥伴**：\n\n${e.answer}` : `**夥伴**：${e.answer}`);
+    if (!e.skipped) lines.push("", e.answer.includes("\n") ? `**Buddy**：\n\n${e.answer}` : `**Buddy**：${e.answer}`);
   }
   return lines.join("\n").split("\n").map((l) => (l ? `> ${l}` : ">")).join("\n");
 }
@@ -210,7 +210,7 @@ function frontmatter(day: string, words: readonly string[]): string {
 }
 
 export function renderDayNote(day: string, words: readonly string[], section: string, now: Date): string {
-  return `${frontmatter(day, words)}\n# 學習夥伴 · ${mdOf(now.toISOString())}\n\n${section}`.replace(/\n+$/, "\n");
+  return `${frontmatter(day, words)}\n# Buddy · ${mdOf(now.toISOString())}\n\n${section}`.replace(/\n+$/, "\n");
 }
 
 const WORDS_LINE = /^words: (\[.*\])\s*$/m;

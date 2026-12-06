@@ -1152,7 +1152,7 @@ export const zhTW: Record<keyof typeof en, string> = {
   "ai.task.buddy.level": "我最近走到哪了",
   "ai.task.buddy.reading": "找點東西來讀",
   "ai.task.buddy.plan": "聊聊接下來怎麼學",
-  "buddy.title": "學習夥伴",
+  "buddy.title": "Buddy",
   "buddy.new": "新對話",
   "buddy.placeholder": "想聊什麼都可以，例如：我寫的這句自然嗎？",
   "buddy.untitled": "新的對話",
@@ -1166,5 +1166,5 @@ export const zhTW: Record<keyof typeof en, string> = {
   "buddy.nearFull.body": "再一則就會把前 8 則整理進討論串，對話裡只留最新兩則。",
   "buddy.nearFull.ok": "知道了",
   "buddy.archived": "內容已整理進討論串：{path}",
-  "command.buddy.open": "和學習夥伴聊聊",
+  "command.buddy.open": "和 Buddy 聊聊",
 };

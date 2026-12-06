@@ -2174,7 +2174,7 @@ var en = {
   "ai.task.buddy.level": "Where am I now?",
   "ai.task.buddy.reading": "Find something to read",
   "ai.task.buddy.plan": "Plan the next few weeks",
-  "buddy.title": "Learning buddy",
+  "buddy.title": "Buddy",
   "buddy.new": "New chat",
   "buddy.placeholder": "Chat about anything, e.g. does this sentence sound natural?",
   "buddy.untitled": "New chat",
@@ -2188,7 +2188,7 @@ var en = {
   "buddy.nearFull.body": "One more and the first 8 questions will be tidied into the discussions folder, leaving only the latest two in this chat.",
   "buddy.nearFull.ok": "Got it",
   "buddy.archived": "Tidied into the discussions folder: {path}",
-  "command.buddy.open": "Chat with your learning buddy"
+  "command.buddy.open": "Chat with Buddy"
 };
 
 // src/core/i18n/zh-TW.ts
@@ -3297,7 +3297,7 @@ var zhTW = {
   "ai.task.buddy.level": "\u6211\u6700\u8FD1\u8D70\u5230\u54EA\u4E86",
   "ai.task.buddy.reading": "\u627E\u9EDE\u6771\u897F\u4F86\u8B80",
   "ai.task.buddy.plan": "\u804A\u804A\u63A5\u4E0B\u4F86\u600E\u9EBC\u5B78",
-  "buddy.title": "\u5B78\u7FD2\u5925\u4F34",
+  "buddy.title": "Buddy",
   "buddy.new": "\u65B0\u5C0D\u8A71",
   "buddy.placeholder": "\u60F3\u804A\u4EC0\u9EBC\u90FD\u53EF\u4EE5\uFF0C\u4F8B\u5982\uFF1A\u6211\u5BEB\u7684\u9019\u53E5\u81EA\u7136\u55CE\uFF1F",
   "buddy.untitled": "\u65B0\u7684\u5C0D\u8A71",
@@ -3311,7 +3311,7 @@ var zhTW = {
   "buddy.nearFull.body": "\u518D\u4E00\u5247\u5C31\u6703\u628A\u524D 8 \u5247\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF0C\u5C0D\u8A71\u88E1\u53EA\u7559\u6700\u65B0\u5169\u5247\u3002",
   "buddy.nearFull.ok": "\u77E5\u9053\u4E86",
   "buddy.archived": "\u5167\u5BB9\u5DF2\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF1A{path}",
-  "command.buddy.open": "\u548C\u5B78\u7FD2\u5925\u4F34\u804A\u804A"
+  "command.buddy.open": "\u548C Buddy \u804A\u804A"
 };
 
 // src/core/i18n/index.ts
@@ -32113,7 +32113,7 @@ var BUDDY_DIGEST_PROMPT = `\u4F60\u5728\u5E6B\u5B78\u751F\u6574\u7406\u4E00\u6BB
 \u898F\u5247\uFF1A
 1. topics\uFF1A2 \u5230 3 \u500B\u9019\u6BB5\u5C0D\u8A71\u804A\u5230\u7684\u4E3B\u984C\uFF08\u82F1\u6587\u55AE\u5B57\u3001\u5C08\u6709\u540D\u8A5E\u6216\u7C21\u77ED\u4E2D\u6587\uFF09\uFF0C\u7D66\u6A19\u984C\u7528\u3002
 2. corrections\uFF1A\u5B78\u751F\u81EA\u5DF1\u5BEB\u7684\u82F1\u6587\u6709\u54EA\u4E9B\u53E5\u5B50\u53EF\u4EE5\u66F4\u81EA\u7136\uFF1Byours \u5F15\u7528\u539F\u53E5\uFF0Cbetter \u662F\u66F4\u81EA\u7136\u7684\u5BEB\u6CD5\uFF0Cwhy \u7528\u5E7E\u500B\u95DC\u9375\u8A5E\u8AAA\u660E\u539F\u56E0\uFF08\u5982\u300C\u904E\u53BB\u5F0F\u3001\u4ECB\u7CFB\u8A5E\u300D\uFF09\u3002\u5B78\u751F\u6C92\u5BEB\u82F1\u6587\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002
-3. understandings\uFF1A\u5925\u4F34\u8ACB\u5B78\u751F\u8AAA\u51FA\u7406\u89E3\u7684\u5B57\u6216\u6BB5\u843D\uFF1Bsubject \u662F\u90A3\u500B\u5B57\uFF0Cyours \u662F\u5B78\u751F\u7684\u7406\u89E3\uFF0Cok \u8868\u793A\u5927\u81F4\u6B63\u78BA\uFF0Cfeedback \u4E00\u53E5\u88DC\u5145\u3002\u6C92\u6709\u5C31\u7D66\u7A7A\u9663\u5217\u3002
+3. understandings\uFF1ABuddy\uFF08\u5B78\u7FD2\u5925\u4F34\uFF09\u8ACB\u5B78\u751F\u8AAA\u51FA\u7406\u89E3\u7684\u5B57\u6216\u6BB5\u843D\uFF1Bsubject \u662F\u90A3\u500B\u5B57\uFF0Cyours \u662F\u5B78\u751F\u7684\u7406\u89E3\uFF0Cok \u8868\u793A\u5927\u81F4\u6B63\u78BA\uFF0Cfeedback \u4E00\u53E5\u88DC\u5145\u3002\u6C92\u6709\u5C31\u7D66\u7A7A\u9663\u5217\u3002
 4. words\uFF1A\u5C0D\u8A71\u4E2D\u804A\u5230\u7684\u82F1\u6587\u55AE\u5B57\uFF08\u539F\u5F62\u3001\u5C0F\u5BEB\uFF09\uFF0C\u6700\u591A 12 \u500B\u3002
 5. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
 var buddyDigest = {
@@ -41476,8 +41476,8 @@ function turnKind(turn) {
 }
 function pickedText(subject, skipped) {
   const tail = skipped ? " \xB7 \u7565\u904E" : "";
-  if (!subject) return "\uFF08\u5925\u4F34\u9080\u4ED6\u804A\u804A\u6700\u8FD1\u8B80\u4E86\u4EC0\u9EBC\uFF09";
-  return subject.startsWith("\u3008") ? `\uFF08\u5925\u4F34\u6311\u4E86${subject}\u90A3\u6BB5${tail}\uFF09` : `\uFF08\u5925\u4F34\u6311\u4E86 **${subject}**${tail}\uFF09`;
+  if (!subject) return "\uFF08Buddy \u9080\u4ED6\u804A\u804A\u6700\u8FD1\u8B80\u4E86\u4EC0\u9EBC\uFF09";
+  return subject.startsWith("\u3008") ? `\uFF08Buddy \u6311\u4E86${subject}\u90A3\u6BB5${tail}\uFF09` : `\uFF08Buddy \u6311\u4E86 **${subject}**${tail}\uFF09`;
 }
 function quoteLines(turn) {
   const card2 = quoteCard(turn.shareSource);
@@ -41505,7 +41505,7 @@ function buildEntries(pairs, next, labelOf) {
 function digestConversation(entries) {
   return entries.map((e) => {
     const lines4 = [`\u4F60\uFF1A${e.you}`];
-    if (!e.skipped) lines4.push(`\u5925\u4F34\uFF1A${clip(e.answer, ANSWER_FOR_AI_MAX)}`);
+    if (!e.skipped) lines4.push(`Buddy\uFF1A${clip(e.answer, ANSWER_FOR_AI_MAX)}`);
     return lines4.join("\n");
   }).join("\n\n");
 }
@@ -41549,9 +41549,9 @@ function conversationCallout(entries) {
     const time = hhmm(e.at);
     lines4.push("", `**\u4F60**${time ? `\uFF08${time}\uFF09` : ""}\uFF1A${e.you}`);
     if (e.quote && !e.skipped) lines4.push("", ...e.quote);
-    if (!e.skipped) lines4.push("", e.answer.includes("\n") ? `**\u5925\u4F34**\uFF1A
+    if (!e.skipped) lines4.push("", e.answer.includes("\n") ? `**Buddy**\uFF1A
 
-${e.answer}` : `**\u5925\u4F34**\uFF1A${e.answer}`);
+${e.answer}` : `**Buddy**\uFF1A${e.answer}`);
   }
   return lines4.join("\n").split("\n").map((l4) => l4 ? `> ${l4}` : ">").join("\n");
 }
@@ -41602,7 +41602,7 @@ function frontmatter2(day, words) {
 }
 function renderDayNote(day, words, section4, now2) {
   return `${frontmatter2(day, words)}
-# \u5B78\u7FD2\u5925\u4F34 \xB7 ${mdOf(now2.toISOString())}
+# Buddy \xB7 ${mdOf(now2.toISOString())}
 
 ${section4}`.replace(/\n+$/, "\n");
 }
