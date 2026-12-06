@@ -27,6 +27,7 @@ import { guardReadingClicks, learnButton } from "./learnUi";
 import { mountMistakeRedo, type MountPlayer } from "./practice/grammarTab";
 import { filterForTopics, groupMistakes, mistakeCount, stageFilter } from "./practice/grammarTabModel";
 import type { PlayerHandle } from "./practice/playerTypes";
+import { GoalPage, type GoalPageDeps } from "../goals/GoalPage";
 
 // ── vocab-grammar code block (規劃書 17 M1, was 第十五波 M) ────────
 //
@@ -76,6 +77,13 @@ export interface GrammarMapDeps {
     note: GrammarMapNote;
     aiReady(): boolean;
     // Calls `fn` when the learner data or the note changes; returns the off.
+    onChange(fn: () => void): () => void;
+  };
+  // 規劃書 17 M2: the 我的目標 tab. Without it the map has no tabs.
+  goals?: {
+    page: GoalPageDeps;
+    // A goal another screen asked to show (GoalService.takeFocus).
+    takeFocus(): string | null;
     onChange(fn: () => void): () => void;
   };
   // This device's storage for the card memory; defaults to localStorage.
@@ -138,6 +146,7 @@ class GrammarMapBlock extends MarkdownRenderChild {
   private redoTag: ErrorTag | null = null;
   private redo: PlayerHandle | null = null;
   private redoHost: HTMLElement | null = null;
+  private goalPage: GoalPage | null = null;
 
   constructor(
     containerEl: HTMLElement,
@@ -188,6 +197,10 @@ class GrammarMapBlock extends MarkdownRenderChild {
     this.register(events.on("grammar:reloaded", refresh));
     if (this.deps.api) this.register(this.deps.api.events.on("pool:change", refresh));
     if (this.deps.recent) this.register(this.deps.recent.onChange(refresh));
+    if (this.deps.goals) {
+      this.goalPage = new GoalPage(this.deps.goals.page);
+      this.register(this.deps.goals.onChange(refresh));
+    }
     this.register(() => {
       this.disposed = true;
       this.closeRedo();
@@ -223,13 +236,41 @@ class GrammarMapBlock extends MarkdownRenderChild {
     const now = this.deps.now?.() ?? new Date();
     const statuses = topicStatuses(GRAMMAR_TOPICS, grammar.attempts(), (id) => grammar.progress(id), now);
     const statusOf = (id: string): GrammarTopicStatus => statuses.get(id) ?? "new";
-    const memory = this.loadMemory();
+    let memory = this.loadMemory();
+    const focus = this.deps.goals?.takeFocus();
+    if (focus) {
+      memory = { ...memory, tab: "goals", goal: focus };
+      this.memory = memory;
+      this.store.save(memoryKey(this.sourcePath), JSON.stringify(memory));
+    }
 
     this.redoHost?.detach();
     this.root.empty();
 
     const head = this.root.createDiv({ cls: "vt-gr-head" });
     head.createDiv({ cls: "vt-gr-title", text: t("grammar.map.title") });
+    const onGoals = !!this.goalPage && memory.tab === "goals";
+    if (this.goalPage) {
+      const tabs = head.createDiv({ cls: "vt-gr-tabs", attr: { role: "tablist" } });
+      const tab = (key: "skills" | "goals", label: string) => {
+        const on = (key === "goals") === onGoals;
+        const b = tabs.createEl("button", { cls: "vt-gr-tab", text: label, attr: { type: "button", role: "tab", "aria-selected": String(on) } });
+        b.addEventListener("click", () => {
+          if (!on) this.saveMemory({ ...memory, tab: key });
+        });
+      };
+      tab("skills", t("grammar.map.tab.skills"));
+      tab("goals", t("grammar.map.tab.goals"));
+    }
+    if (onGoals && this.goalPage) {
+      this.goalPage.render(
+        this.root,
+        memory.goal,
+        (id) => this.saveMemory({ ...this.loadMemory(), tab: "goals", goal: id }),
+        () => this.render()
+      );
+      return;
+    }
 
     if (this.deps.recent) {
       const sessions = recentSessions(this.deps.recent.events());

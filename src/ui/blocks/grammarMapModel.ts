@@ -53,6 +53,9 @@ export interface RouteMemory {
   stage: Record<string, number>;
   // 最近練習 expanded.
   recentOpen: boolean;
+  // 規劃書 17 M2: the tab shown, and the goal picked on 我的目標.
+  tab?: "skills" | "goals";
+  goal?: string;
 }
 
 export function memoryKey(notePath: string): string {
@@ -78,7 +81,10 @@ export function parseRouteMemory(raw: string | null | undefined): RouteMemory | 
       if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage[id] = n;
     }
   }
-  return { open, stage, recentOpen: o.recentOpen === true };
+  const m: RouteMemory = { open, stage, recentOpen: o.recentOpen === true };
+  if (o.tab === "goals") m.tab = "goals";
+  if (typeof o.goal === "string" && o.goal) m.goal = o.goal;
+  return m;
 }
 
 // What the map starts with when the note has no memory yet: everything

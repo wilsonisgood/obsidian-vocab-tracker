@@ -7,6 +7,8 @@ import { clozeParts } from "../../core/text/cloze";
 // store.
 
 export interface QueueFilter {
+  // 規劃書 17: only these entries (one goal's words).
+  ids?: string[];
   // Vault path prefix, e.g. "eng/" — only words captured from notes under it.
   source?: string;
   // Cloze needs an example sentence that actually contains the word;
@@ -87,6 +89,7 @@ function addedMs(entry: VocabEntry): number {
 export function matchesFilter(entry: VocabEntry, filter: QueueFilter): boolean {
   if (entry.deletedAt) return false;
   if (filter.requireLiked && entry.liked !== true) return false;
+  if (filter.ids && !filter.ids.includes(entry.id)) return false;
   if (filter.source && !(entry.source?.path ?? "").startsWith(filter.source)) return false;
   if (filter.mode === "cloze" && !clozeParts(entry.example, entry.word)) return false;
   if (filter.levels && filter.levels.length > 0) {

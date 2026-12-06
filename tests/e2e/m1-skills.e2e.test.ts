@@ -5,7 +5,7 @@ import { screenshotPath } from "./lib/launcher";
 import { endSession, startSession, type E2eSession } from "./lib/setup";
 
 let s: E2eSession;
-beforeAll(async () => { s = await startSession(9365); }, 150000);
+beforeAll(async () => { s = await startSession(9366); }, 150000);
 afterAll(async () => { await endSession(s); });
 
 it("map: transparent card heads, ring follows new answers; 混合 tab renders without errors", async () => {

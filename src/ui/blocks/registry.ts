@@ -11,7 +11,11 @@ import { renderGrammarMap, type GrammarMapDeps } from "./grammarMap";
 import { renderGrammarPractice, type GrammarPracticeDeps } from "./grammarPractice";
 import { renderGrammarTopic, type GrammarTopicDeps } from "./grammarTopic";
 import { renderPractice } from "./practice";
-import { grammarTab } from "./practice/grammarTab";
+import { grammarTab, type GoalPractice } from "./practice/grammarTab";
+import { grammarSkills } from "../../core/goals/model";
+import type { GoalPageDeps } from "../goals/GoalPage";
+import { AdjustGoalModal, ConfirmGoalDeleteModal, NewGoalModal } from "../goals/GoalModal";
+import { missingTopicIds } from "../../core/goals/progress";
 import { mixTab } from "./practice/mixTab";
 import { paraTab } from "./practice/paraTab";
 import { polyTab } from "./practice/polyTab";
@@ -78,6 +82,82 @@ function grammarMapDeps(plugin: VocabTrackerPlugin): GrammarMapDeps {
         return () => offs.forEach((off) => off());
       },
     },
+    goals: {
+      page: goalPageDeps(plugin),
+      takeFocus: () => plugin.goals.takeFocus(),
+      onChange: (fn) => {
+        const offs = [
+          plugin.learner.events.on("goal:change", fn),
+          plugin.goals.events.on("goal:focus", fn),
+          plugin.goals.events.on("goal:personalizing", fn),
+          plugin.store.events.on("data:changed", fn),
+        ];
+        return () => offs.forEach((off) => off());
+      },
+    },
+  };
+}
+
+// 規劃書 17 M2: what the goal page needs (it never sees the plugin).
+export function goalPageDeps(plugin: VocabTrackerPlugin): GoalPageDeps {
+  return {
+    goals: plugin.goals,
+    providers: () => plugin.goalProviders(),
+    originOf: (id) => plugin.store.entries.find((e) => e.id === id)?.origin,
+    openTopic: (id) => void plugin.grammarPages.open(id),
+    openWord: (id) => void plugin.openWordPage(id),
+    practice: (goalId) => {
+      const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
+      plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
+      void plugin.openPracticeTab("grammar");
+    },
+    reviewVocab: (goalId) => {
+      plugin.learner.setFilter("vocab", { status: ["all"], goal: [goalId] });
+      void plugin.openPracticeTab("vocab");
+    },
+    openNewGoal: (onCreated) => new NewGoalModal(plugin.app, plugin.goalModalDeps(), onCreated).open(),
+    openAdjust: (goal) => new AdjustGoalModal(plugin.app, plugin.goalModalDeps(), goal).open(),
+    confirmDelete: (goal, onYes) => new ConfirmGoalDeleteModal(plugin.app, goal, onYes).open(),
+    memory: {
+      load: (key) => {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      },
+      save: (key, value) => {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch {
+          // private mode / quota: not remembered
+        }
+      },
+    },
+  };
+}
+
+// 規劃書 17 §2.12: 練還缺的 — the goal's own lane, its missing topics.
+function goalPractice(plugin: VocabTrackerPlugin, goalId: string): GoalPractice | undefined {
+  const goal = plugin.goals.get(goalId);
+  if (!goal) return undefined;
+  const providers = () => plugin.goalProviders();
+  const topicIds = () => {
+    const g = plugin.goals.get(goalId);
+    return g ? grammarSkills(g).map((x) => x.skill.topicId) : [];
+  };
+  return {
+    goalId,
+    title: goal.title.zh || goal.text,
+    api: plugin.goalQuestions(goalId),
+    all: topicIds,
+    missing: () => {
+      const g = plugin.goals.get(goalId);
+      return g ? missingTopicIds(g, providers()) : [];
+    },
+    status: (id) => plugin.topicStatusMap().get(id) ?? "new",
+    objectives: (id) => providers().grammar.objectives({ kind: "grammar", topicId: id, why: "", level: "precise" }),
+    back: () => void plugin.openGoal(goalId),
   };
 }
 
@@ -205,6 +285,7 @@ function practiceHost(plugin: VocabTrackerPlugin): PracticeHost {
           ),
         ],
         aiStatus: () => plugin.ai.status(),
+        goalPractice: (goalId) => goalPractice(plugin, goalId),
       }),
       polyTab({
         api: plugin.scenario,

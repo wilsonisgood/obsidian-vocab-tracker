@@ -23,6 +23,8 @@ import type {
   WordTouch,
 } from "../../core/model/learner";
 import { isCefrTier } from "../../core/wordlists/cefr";
+import type { GoalRecord } from "../../core/goals/model";
+import { mergeGoals, normalizeGoal } from "../../core/goals/normalize";
 import { mergeRecords } from "../learn/learnMerge";
 
 // Multi-device merge for store/learner.json (規劃書 12 §1). Events are
@@ -308,8 +310,9 @@ function newerNote(a: GrammarNote | undefined, b: GrammarNote | undefined): Gram
   return ms(b.at) > ms(a.at) ? b : a;
 }
 
-function withNote(shard: LearnerShard, note: GrammarNote | undefined): LearnerShard {
+function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[]): LearnerShard {
   if (note) shard.grammarNote = note;
+  if (goals?.length) shard.goals = goals;
   return shard;
 }
 
@@ -341,7 +344,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  }, normalizeGrammarNote(s.grammarNote));
+  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -371,7 +374,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  }, newerNote(local.grammarNote, remote.grammarNote));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -389,6 +392,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const c of shard.wordCefr ?? []) rows.push(`c|${c.id}|${c.level}|${c.at}`);
   for (const g of shard.glosses ?? []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
+  for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
   return rows.sort().join("\n");
 }
 
@@ -408,7 +412,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  }, shard.grammarNote);
+  }, shard.grammarNote, shard.goals);
 }
 
 // Questions that no live pool item and no open mistake points at go once

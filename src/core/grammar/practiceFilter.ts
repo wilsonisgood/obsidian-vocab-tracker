@@ -19,6 +19,10 @@ export interface GrammarFilter {
   // 關卡 ids ("time/3") of the chosen routes. A route with none of its
   // stages listed counts whole.
   steps?: string[];
+  // 規劃書 17 M2 「練還缺的」: practising one goal (its id). The tab then
+  // shows the goal bar and uses the goal's own pool; routes / topics above
+  // are kept for when the learner goes back to normal practice.
+  goal?: string;
 }
 
 const STAGES: readonly GrammarStage[] = [1, 2, 3];
@@ -31,6 +35,7 @@ export function parseGrammarFilter(v: unknown): GrammarFilter {
     for (const t of o.topics) if (typeof t === "string" && t && !topics.includes(t)) topics.push(t);
   }
   const f: GrammarFilter = { stages, topics };
+  if (typeof o.goal === "string" && o.goal) f.goal = o.goal;
   // Older M1 builds stored one `route` + a 0-based `step`.
   const rawRoutes: unknown[] = Array.isArray(o.routes) ? o.routes : typeof o.route === "string" ? [o.route] : [];
   const routes: string[] = [];

@@ -15,6 +15,18 @@ import type { ScenarioRequest, VocabRef } from "./mixTypes";
 
 export const RECENT_DAYS = 7;
 
+// 規劃書 17 §2.9 「複習這些單字」: the value key "goal" picks one goal's
+// words. The plugin registers where goals come from (the model stays pure
+// for tests that don't register one).
+export interface VocabGoalSource {
+  options(): { id: string; label: string }[];
+  wordIds(goalId: string): string[];
+}
+let goalSource: VocabGoalSource | null = null;
+export function setVocabGoalSource(s: VocabGoalSource | null): void {
+  goalSource = s;
+}
+
 export interface VocabFilterOptions {
   levels: string[];
   pos: string[];
@@ -73,6 +85,8 @@ export function vocabGroups(opts: VocabFilterOptions): FilterGroup[] {
   if (opts.pos.length > 0) groups.push(mk("pos", "practice.vocab.pos", opts.pos, true));
   // One prefix at a time: QueueFilter.source is a single path prefix.
   if (opts.folders.length > 0) groups.push(mk("folder", "practice.vocab.folder", opts.folders, false));
+  const goals = goalSource?.options() ?? [];
+  if (goals.length > 0) groups.push({ id: "goal", label: t("practice.vocab.goal"), multi: false, options: goals });
   return groups;
 }
 
@@ -111,6 +125,8 @@ export function toQueueFilter(value: FilterValue, now: Date): Partial<QueueFilte
   if (pos.length > 0) out.pos = pos;
   const folder = selectedIds(value, "folder")[0];
   if (folder) out.source = folder;
+  const goal = selectedIds(value, "goal")[0];
+  if (goal && goalSource) out.ids = goalSource.wordIds(goal);
   if (selectedIds(value, "added")[0] === "recent") {
     out.addedSince = new Date(now.getTime() - RECENT_DAYS * 24 * 60 * 60 * 1000).toISOString();
   }

@@ -49,6 +49,9 @@ export interface GrammarQuestionsInput {
   words: string[];
   avoidStems: string[];
   sentences?: { path: string; sentence: string }[];
+  // 規劃書 17 §2.5: a goal's practice asks for scenes about the goal.
+  // Absent = the request is exactly as before.
+  sceneHint?: string;
 }
 
 // What the AI writes for one question; QuestionService adds the ids.
@@ -187,6 +190,7 @@ export const PREVIOUS_BLOCK_TEMPLATE = `〔上一段〕
 {{lines}}`;
 export const SENTENCES_BLOCK_TEMPLATE = `〔讀者讀過的句子〕
 {{sentences}}`;
+export const SCENE_HINT_BLOCK_TEMPLATE = `〔情境〕情境要和「{{hint}}」有關。`;
 export const KNOWN_BLOCK_TEMPLATE = `〔已學過的文法〕{{titles}}`;
 export const WORDS_BLOCK_TEMPLATE = `〔已學單字〕{{words}}`;
 export const AVOID_BLOCK_TEMPLATE = `〔避免重複〕已經出過的題幹：
@@ -461,6 +465,7 @@ export const grammarQuestions: AiTask<GrammarQuestionsInput, GrammarScenarioDraf
       known.length ? renderTemplate(KNOWN_BLOCK_TEMPLATE, { titles: known.join("、") }) : "",
       words.length ? renderTemplate(WORDS_BLOCK_TEMPLATE, { words: words.join(", ") }) : "",
       avoid.length ? renderTemplate(AVOID_BLOCK_TEMPLATE, { stems: avoid.map((s) => `- ${s}`).join("\n") }) : "",
+      input.sceneHint?.trim() ? renderTemplate(SCENE_HINT_BLOCK_TEMPLATE, { hint: input.sceneHint.trim().slice(0, 80) }) : "",
       sentences.length
         ? renderTemplate(SENTENCES_BLOCK_TEMPLATE, { sentences: sentences.map((x, i) => `${i + 1}. ${x.sentence}`).join("\n") })
         : "",
