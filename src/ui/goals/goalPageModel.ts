@@ -77,6 +77,7 @@ export interface GrammarRowView {
   after?: string;
   status: SkillStatus;
   objectives: { stable: number; total: number };
+  practiced: { answered: number; correct: number };
   estimate: Estimate;
 }
 
@@ -93,6 +94,7 @@ export function grammarRows(goal: GoalRecord, p: GoalProviders): { strengthen: G
       why: skill.why,
       status,
       objectives: p.grammar.objectives(skill),
+      practiced: p.grammar.practiced(skill),
       estimate: p.grammar.estimate(skill),
     };
     if (skill.before) row.before = skill.before;

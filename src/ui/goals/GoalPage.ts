@@ -338,7 +338,12 @@ export class GoalPage {
         : r.status === "due"
           ? t("goal.row.due", { r: rangeText(r.estimate) })
           : t("goal.row.progress", { m: r.objectives.stable, n: r.objectives.total, r: rangeText(r.estimate) });
-    det.createSpan({ cls: "vt-gr-small", text: note });
+    // 累積題數 (使用者回饋 2026-12-06): every answer on the topic, wherever it
+    // was practised, so progress shows even before a key point turns steady.
+    const done = r.practiced.answered
+      ? t("goal.row.practiced", { n: r.practiced.answered, c: r.practiced.correct })
+      : t("goal.row.notPracticed");
+    det.createSpan({ cls: "vt-gr-small", text: `${done} · ${note}` });
     const btns = det.createDiv({ cls: "vt-gr-btn-row" });
     learnButton(btns, { label: t("goal.row.openTopic"), icon: "book-open", ghost: true, onClick: () => this.deps.openTopic(r.topicId) });
   }

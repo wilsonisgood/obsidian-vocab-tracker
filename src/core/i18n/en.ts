@@ -791,6 +791,8 @@ export const en = {
   "goal.row.mastered": "Mastered",
   "goal.row.due": "Time to review · about {r} questions",
   "goal.row.progress": "{m}/{n} key points steady · about {r} more questions",
+  "goal.row.practiced": "{n} answered so far ({c} right)",
+  "goal.row.notPracticed": "Not practised yet",
   "goal.row.openTopic": "Open topic",
   "goal.mod.vocab": "Words & phrases",
   "goal.mod.vocab.sum": "In your list {m}/{n} · familiar {k}",

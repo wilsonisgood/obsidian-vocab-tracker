@@ -39,6 +39,10 @@ export function grammarGoalProvider(deps: GrammarProviderDeps): GrammarSkillProv
       const stats = objectiveStats(topic, deps.attempts(skill.topicId));
       return { stable: stats.filter((s) => isMastered([s])).length, total: stats.length };
     },
+    practiced(skill: GrammarSkill) {
+      const mine = deps.attempts(skill.topicId);
+      return { answered: mine.length, correct: mine.filter((a) => a.correct).length };
+    },
     estimate(skill: GrammarSkill): Estimate {
       const status = deps.statusOf(skill.topicId);
       if (status === "mastered") return { lo: 0, hi: 0 };
