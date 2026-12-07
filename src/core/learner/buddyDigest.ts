@@ -18,6 +18,8 @@ export interface Digest {
   corrections: DigestCorrection[];
   understandings: DigestUnderstanding[];
   words: string[];
+  // 規劃書 18 P2: ids picked from the knowledge-point list; absent when none.
+  knowledge?: string[];
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
@@ -59,7 +61,8 @@ export function parseDigest(text: string): Digest | null {
     const yours = str(u.yours);
     if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str(u.feedback) });
   }
-  return { topics: strings(raw.topics, 3), corrections, understandings, words: strings(raw.words, 20) };
+  const knowledge = strings(raw.knowledge, 12);
+  return { topics: strings(raw.topics, 3), corrections, understandings, words: strings(raw.words, 20), ...(knowledge.length ? { knowledge } : {}) };
 }
 
 export function digestIsEmpty(d: Digest): boolean {

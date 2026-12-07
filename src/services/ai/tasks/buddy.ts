@@ -1,3 +1,4 @@
+import type { I18nKey } from "../../../core/i18n";
 import { renderTemplate } from "../../../core/text/template";
 import type { AiResult } from "../providers/types";
 import { composeRequest } from "./compose";
@@ -21,6 +22,12 @@ export interface BuddyInput {
   // The note paragraph a picked word came from.
   sourceTitle?: string;
   sourceParagraph?: string;
+  // 規劃書 18 P2: formatQuestion() of the practice question being asked about.
+  practice?: string;
+  // navPromptList() of where 〔帶你去〕 may send the learner.
+  nav?: string;
+  // The 〔這輪可以加一點：X〕 hint; set only when the program decided to.
+  surprise?: string;
 }
 
 export const BUDDY_BASE_PROMPT = `你是學生的英文學習夥伴，陪他聊英文怎麼學、看他寫的英文、一起想接下來可以怎麼走。
@@ -35,12 +42,19 @@ ${WARM_TONE}
 5. 學生貼上自己寫的英文時，這是他的練習，不是要被評分：先說做得好的地方，再用原句舉例說哪裡可以更自然、為什麼。
 6. 如果上一輪是你把他最近讀過的一段文字或一個字丟給他、請他說說理解，他接著的回覆就是他的理解：先溫暖地肯定他抓到的部分，再自然地補充或修正，順便帶一個道地的用法或例句，不要像在打分數。
 7. 每次回答的最後，另起一行輸出三個可以接著聊的話題，格式固定為：〔接著聊〕話題一｜話題二｜話題三
-   每個話題 14 個中文字以內，輕鬆有趣、適合當按鈕文字、跟這一輪的內容相關；這一行是給介面用的，正文裡不要提到它。`;
+   每個話題 14 個中文字以內，輕鬆有趣、適合當按鈕文字、跟這一輪的內容相關；這一行是給介面用的，正文裡不要提到它。
+8. 帶你去：只有輸入裡有〔可以去的地方〕清單時才用。你建議他去練習某個地方時，才自然地帶（不是每次），在正文後另起一行輸出：〔帶你去〕id｜id，最多 3 個，id 只能照抄清單裡的，不能自己編。正文裡不要提到這一行。
+9. 表情：可以順手挑一個符合當下氣氛的 emoji（答對了 🎉、說累了 🍵、聊詩 📜），另起一行輸出：〔表情〕🍵，只放一個 emoji；覺得不需要就不要給。
+10. 小驚喜：只有輸入裡有〔這輪可以加一點：X〕時才加，放在正文最後一小段，照提示的種類和要求；其他時候絕對不加。
+11. 標記行都放在正文後面，順序固定：〔表情〕→〔帶你去〕→〔接著聊〕，〔接著聊〕永遠是最後一行。`;
 
 const SELECTION_HEADER = `{{#selection}}〔選取的文字〕
 {{selection}}
 
 {{/selection}}`;
+
+// The question being asked about may not be answered yet.
+const Q_RULE = `請看〔這一題〕。如果狀態是「還沒作答」，只給提示，不給答案，也不要把選項排除到只剩一個；已作答後才完整講解。\n`;
 
 const EXTRA = `{{#question}}〔學生補充〕
 {{question}}
@@ -93,9 +107,36 @@ ${EXTRA}`,
 {{question}}
 
 接著前面的對話回答。`,
+
+  "q.extend": `任務：這題還能怎麼延伸
+${Q_RULE}針對〔這一題〕的重點，帶他往外延伸一兩步（相關的用法、類似的句型、容易一起搞混的地方），舉具體例子。
+${EXTRA}`,
+
+  "q.why": `任務：為什麼這樣錯
+${Q_RULE}說明〔這一題〕的錯誤選項或他的答案為什麼不對、正確的想法是什麼；還沒作答時，只給思考方向的提示，不說哪個選項對。
+${EXTRA}`,
+
+  "q.more": `任務：換個情境再出一題
+${Q_RULE}依〔這一題〕考的重點，換一個不同的情境出一題新的小題目（附選項或請他自己造句），先不要給答案，等他回答。
+${EXTRA}`,
+
+  "q.common": `任務：這個用法常見嗎
+${Q_RULE}說明〔這一題〕裡的字或用法在日常英文有多常見、什麼場合用（口語或書面、有沒有更常聽到的說法），簡短有例句。
+${EXTRA}`,
 } as const;
 
 export type BuddyKind = keyof typeof BUDDY_TEMPLATES;
+
+// Blocks around the task text: the practice question first, then the
+// go-to list and the surprise hint after it.
+function withBlocks(user: string, input: BuddyInput): string {
+  const before = input.practice?.trim() ? `〔這一題〕\n${input.practice.trim()}\n\n` : "";
+  const after = [
+    input.nav?.trim() ? `〔可以去的地方〕\n${input.nav.trim()}` : "",
+    input.surprise?.trim() ?? "",
+  ].filter(Boolean);
+  return before + user + (after.length ? `\n\n${after.join("\n\n")}` : "");
+}
 
 function buddyTask(id: BuddyKind, label?: AiTask<BuddyInput>["label"]): AiTask<BuddyInput, string> {
   const task: AiTask<BuddyInput, string> = {
@@ -118,10 +159,11 @@ function buddyTask(id: BuddyKind, label?: AiTask<BuddyInput>["label"]): AiTask<B
         writing: id === "review" ? [input.question?.trim(), input.selection?.trim()].filter(Boolean).join("\n\n") : undefined,
       };
       // For review the text sits in 〔我寫的英文〕; don't repeat it twice.
-      const user =
+      const text =
         id === "review"
           ? renderTemplate(BUDDY_TEMPLATES.review, { writing: slots.writing })
           : renderTemplate(BUDDY_TEMPLATES[id], slots);
+      const user = withBlocks(text, input);
       return composeRequest({
         base: BUDDY_BASE_PROMPT,
         cached: input.context.trim() ? [`〔學習者背景〕\n${input.context.trim()}`] : [],
@@ -149,13 +191,25 @@ export const buddyPlan = buddyTask("plan", "ai.task.buddy.plan");
 // No label: free typing from the composer.
 export const buddyCustom = buddyTask("custom");
 
-export const BUDDY_TASKS = [buddyShare, buddyGrammar, buddyWriting, buddyReview, buddyLevel, buddyReading, buddyPlan, buddyCustom];
+// 規劃書 18 P2 問這一題: the four quick questions on a practice question.
+export const buddyQExtend = buddyTask("q.extend", "ai.task.buddy.q.extend" as I18nKey); // key added by the integration (i18n)
+export const buddyQWhy = buddyTask("q.why", "ai.task.buddy.q.why" as I18nKey); // key added by the integration (i18n)
+export const buddyQMore = buddyTask("q.more", "ai.task.buddy.q.more" as I18nKey); // key added by the integration (i18n)
+export const buddyQCommon = buddyTask("q.common", "ai.task.buddy.q.common" as I18nKey); // key added by the integration (i18n)
+
+export const BUDDY_TASKS = [
+  buddyShare, buddyGrammar, buddyWriting, buddyReview, buddyLevel, buddyReading, buddyPlan, buddyCustom,
+  buddyQExtend, buddyQWhy, buddyQMore, buddyQCommon,
+];
 
 // ── 對話整理的「這次的收穫」 (buddy.digest) ──
 
 export interface BuddyDigestInput {
   // digestConversation(): 你／Buddy lines of the groups being tidied.
   conversation: string;
+  // 規劃書 18 P2: the knowledge points it may pick from (`id — label` lines);
+  // without it the knowledge column is left out.
+  refs?: string;
 }
 
 export const BUDDY_DIGEST_PROMPT = `你在幫學生整理一段英文學習對話的收穫。對話裡「（…）」括號的內容是介面按鈕的說明，不是學生說的話。
@@ -168,6 +222,10 @@ export const BUDDY_DIGEST_PROMPT = `你在幫學生整理一段英文學習對�
 4. words：對話中聊到的英文單字（原形、小寫），最多 12 個。
 5. 只根據對話內容，沒有的就給空陣列，不要編造。`;
 
+// Appended when the plugin hands over a knowledge-point list.
+export const BUDDY_DIGEST_KNOWLEDGE = `
+6. 另外多一欄 "knowledge":["…"]（加在 JSON 最後）：這段對話碰到〔知識點清單〕裡的哪些知識點，只能照抄清單裡的 id，最多 8 個；沒碰到就給空陣列，不要自己編 id。`;
+
 export const buddyDigest: AiTask<BuddyDigestInput, string> = {
   id: "buddy.digest",
   version: 1,
@@ -176,10 +234,10 @@ export const buddyDigest: AiTask<BuddyDigestInput, string> = {
   maxTokens: 1500,
   build(input, ctx) {
     return composeRequest({
-      base: BUDDY_DIGEST_PROMPT,
+      base: input.refs?.trim() ? BUDDY_DIGEST_PROMPT + BUDDY_DIGEST_KNOWLEDGE : BUDDY_DIGEST_PROMPT,
       profile: ctx.profile,
       history: [],
-      user: `〔對話〕\n${input.conversation}`,
+      user: `〔對話〕\n${input.conversation}` + (input.refs?.trim() ? `\n\n〔知識點清單〕\n${input.refs.trim()}` : ""),
       tier: "fast",
       maxTokens: 1500,
     });

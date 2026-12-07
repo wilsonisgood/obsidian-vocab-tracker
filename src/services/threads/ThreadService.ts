@@ -1,6 +1,6 @@
 import { t } from "../../core/i18n";
 import type { VocabEntry } from "../../core/model/entry";
-import { findTurnPair, liveTurns, wordThreadId, type Anchor, type ShareSource, type Thread, type Turn } from "../../core/model/thread";
+import { findTurnPair, liveTurns, wordThreadId, type Anchor, type ShareSource, type SurpriseKind, type Thread, type Turn, type TurnContext } from "../../core/model/thread";
 import type { NoteReaderPort, StoragePort } from "../../core/ports";
 import { mergeThreads, settleStaleTurns, threadsFingerprint } from "../../core/store/threads";
 import { TypedEmitter } from "../../core/events";
@@ -27,6 +27,10 @@ import { digestIsEmpty, parseDigest, type Digest } from "../../core/learner/budd
 import { answeredPairs, ARCHIVE_TAKE, ARCHIVE_TRIGGER, localDay } from "../../core/learner/buddyGroups";
 import { parseSuggestions } from "../../core/learner/buddySuggestions";
 import { parseEmoji, parseGoTo } from "../../core/learner/buddyMarkers";
+import { navPromptList, type NavTarget } from "../../core/buddy/navTargets";
+import { formatQuestion } from "../../core/buddy/questionBlock";
+import type { TopicLogEntry } from "../../core/learner/topicLog";
+import type { FocusRef } from "../../core/model/learner";
 import { pickShare, pickShareStyle, rememberShare, shareBrief, shareSource, shareSourceOf, shareSubject, type ShareItem } from "../../core/learner/sharePick";
 import { addPin, pinText, removePin } from "./pin";
 import { findWordSource, wordInput } from "./wordInput";
@@ -96,6 +100,24 @@ export interface ThreadServiceDeps {
     // Is the word in the learner's list.
     isSavedWord?: (word: string) => boolean;
   };
+  // 規劃書 18 P2: where 〔帶你去〕 may send the learner (read per question).
+  navTargets?: () => readonly NavTarget[];
+  // The learner's words this round, so it can tell whether they sound tired;
+  // a value means this answer gets a surprise of that kind. Pure: the "shown"
+  // bookkeeping is onSurpriseShown.
+  surpriseHint?: (text: string) => { kind: SurpriseKind; hint: string } | null;
+  // A done answer carried a surprise (record surpriseAt).
+  onSurpriseShown?: (kind: SurpriseKind) => void;
+  // The goals in progress, written onto the question's context.
+  activeGoals?: () => { goalId: string; stageId?: string }[];
+  // 喜歡／少一點 on a surprise.
+  onSurpriseVote?: (kind: SurpriseKind, verdict: "like" | "less") => void;
+  // 整理時碰到的知識點 (§6.2 ②).
+  saveTopicLog?: (e: TopicLogEntry) => void;
+  // The knowledge points the digest may pick from, as `id — label` lines.
+  digestRefs?: () => string;
+  // A picked id → its FocusRef; null when it is not a real one.
+  validRef?: (id: string) => FocusRef | null;
 }
 
 export interface AskParams {
@@ -111,6 +133,9 @@ export interface AskParams {
   subjectEntryId?: string;
   shareSubject?: string;
   shareSource?: ShareSource;
+  // 規劃書 18 P2: buddy only.
+  ctx?: TurnContext;
+  surprise?: SurpriseKind;
 }
 
 export interface WordAsk {
@@ -136,6 +161,7 @@ export interface BuddyAsk {
   taskId: string;
   question?: string;
   selection?: string;
+  ctx?: TurnContext;
 }
 
 function defaultId(now: Date): string {
@@ -276,6 +302,7 @@ export class ThreadService {
     if (p.subjectEntryId) user.subjectEntryId = p.subjectEntryId;
     if (p.shareSubject) user.shareSubject = p.shareSubject;
     if (p.shareSource) user.shareSource = p.shareSource;
+    if (p.ctx) user.ctx = p.ctx;
     const answer: Turn = {
       id: this.newId(),
       role: "assistant",
@@ -316,6 +343,10 @@ export class ThreadService {
         if (goTo.length) answer.goTo = goTo;
         const emoji = parseEmoji(r.text);
         if (emoji) answer.emoji = emoji;
+        if (p.surprise) {
+          answer.surprise = p.surprise;
+          this.deps.onSurpriseShown?.(p.surprise);
+        }
       }
     } catch (e) {
       if (this.disposed) return;
@@ -381,7 +412,7 @@ export class ThreadService {
   async retryWord(entry: VocabEntry, turnId: string): Promise<void> {
     const question = this.dropFailedRound(this.wordThread(entry.id), turnId);
     if (!question?.taskId) return;
-    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection });
+    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection, ...(question.ctx ? { ctx: question.ctx } : {}) });
   }
 
   // Tombstones an answer and the question before it; returns the question.
@@ -432,19 +463,50 @@ export class ThreadService {
       console.error("Vocab Tracker: buddy context failed", e);
     }
     const share = req.taskId === "buddy.share" ? await this.pickShareBrief() : undefined;
+    const ctx = this.withGoals(req.ctx);
+    const targets = this.deps.navTargets?.() ?? [];
+    // No surprise while the learner is working on a practice question.
+    const surprise = ctx?.question ? null : this.deps.surpriseHint?.(`${req.question ?? ""}\n${req.selection ?? ""}`.trim()) ?? null;
     await this.ask({
       threadId: id,
       anchor: { kind: "buddy" },
       taskId: req.taskId,
-      input: { context, question: req.question, selection: req.selection, ...(share ? { share: share.brief, shareStyle: share.style, ...share.source } : {}) },
+      input: {
+        context, question: req.question, selection: req.selection,
+        ...(share ? { share: share.brief, shareStyle: share.style, ...share.source } : {}),
+        ...(ctx?.question ? { practice: formatQuestion(ctx.question) } : {}),
+        ...(targets.length ? { nav: navPromptList(targets) } : {}),
+        ...(surprise ? { surprise: surprise.hint } : {}),
+      },
       display: this.displayFor(req),
       question: req.question,
       selection: req.selection,
       ...(share?.subject ? { shareSubject: share.subject } : {}),
       ...(share?.card ? { shareSource: share.card } : {}),
+      ...(ctx ? { ctx } : {}),
+      ...(surprise ? { surprise: surprise.kind } : {}),
     });
     void this.archiveBuddy(id).catch((e) => console.error("Vocab Tracker: buddy archive failed", e));
     return id;
+  }
+
+  // The context with the goals in progress filled in (when the caller left them out).
+  private withGoals(ctx: TurnContext | undefined): TurnContext | undefined {
+    if (!ctx) return undefined;
+    if (ctx.goals) return ctx;
+    const goals = this.deps.activeGoals?.();
+    return goals?.length ? { ...ctx, goals } : ctx;
+  }
+
+  // 喜歡／少一點 on an answer's surprise.
+  setSurpriseVerdict(threadId: string, turnId: string, verdict: "like" | "less"): void {
+    const thread = this.get(threadId);
+    const turn = thread?.turns.find((x) => x.id === turnId && !x.deletedAt);
+    if (!thread || !turn || turn.role !== "assistant" || !turn.surprise) return;
+    turn.surpriseVerdict = verdict;
+    turn.updatedAt = this.nowIso();
+    this.changed(thread);
+    this.deps.onSurpriseVote?.(turn.surprise, verdict);
   }
 
   private async pickShareBrief(): Promise<{ brief: string; style?: string; subject?: string; source?: { sourceTitle: string; sourceParagraph: string }; card?: ShareSource }> {
@@ -483,6 +545,7 @@ export class ThreadService {
     };
     const entries = buildEntries(batch, pairs[ARCHIVE_TAKE]?.user, labelOf);
     const digest = await this.digestOf(entries, cfg);
+    const refs = this.knowledgeRefs(batch, digest);
     const words = digest?.words.length ? digest.words : fallbackWords(entries, cfg.isSavedWord ?? (() => false));
     const section = renderBatchSection({ threadId, start, entries, digest, words, now, wordLink: cfg.wordLink });
 
@@ -500,6 +563,9 @@ export class ThreadService {
       await cfg.create(path, renderDayNote(day, words, section, now));
       cfg.onSaved?.(path);
     }
+    if (this.deps.saveTopicLog && (refs.refs.length || refs.topics.length)) {
+      this.deps.saveTopicLog({ at: this.nowIso(), threadId, start, notePath: path, ...refs });
+    }
     // Only after the note is safe are the eight groups tombstoned.
     const stamp = this.nowIso();
     for (const p of batch) {
@@ -512,11 +578,38 @@ export class ThreadService {
     this.changed(thread);
   }
 
+  // The knowledge points the eight groups touched: the questions asked about
+  // plus what the digest picked (only ids validRef accepts).
+  private knowledgeRefs(batch: ReturnType<typeof answeredPairs>, digest: Digest | null): { refs: FocusRef[]; topics: string[] } {
+    const refs: FocusRef[] = [];
+    const add = (r: FocusRef) => {
+      if (!refs.some((x) => x.kind === r.kind && x.id === r.id)) refs.push(r);
+    };
+    for (const p of batch) {
+      const f = p.user.ctx?.question?.focus;
+      if (f) add(f);
+    }
+    const topics: string[] = [];
+    for (const id of digest?.knowledge ?? []) {
+      const r = this.deps.validRef?.(id);
+      if (!r) continue;
+      add(r);
+      if (!topics.includes(id)) topics.push(id);
+    }
+    return { refs, topics };
+  }
+
   // The AI's 這次的收穫; null when it is off or fails (the note then lists words only).
   private async digestOf(entries: Parameters<typeof digestConversation>[0], cfg: NonNullable<ThreadServiceDeps["buddyArchive"]>): Promise<Digest | null> {
     if (!cfg.digestReady?.()) return null;
+    let refsText = "";
     try {
-      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries) }, []);
+      refsText = this.deps.digestRefs?.() ?? "";
+    } catch (e) {
+      console.error("Vocab Tracker: digest refs failed", e);
+    }
+    try {
+      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries), ...(refsText ? { refs: refsText } : {}) }, []);
       const r = await this.deps.ai.complete(request, { threadId: `digest:${this.newId()}` });
       const d = parseDigest(r.text);
       return d && !digestIsEmpty(d) ? d : null;

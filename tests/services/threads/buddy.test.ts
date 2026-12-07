@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ShareItem } from "../../../src/core/learner/sharePick";
 import type { AskEvent } from "../../../src/core/model/learner";
+import type { NavTarget } from "../../../src/core/buddy/navTargets";
 import { VocabStore } from "../../../src/core/store/VocabStore";
 import { ThreadService } from "../../../src/services/threads/ThreadService";
 import { MemoryStorage } from "../ai/fakes";
@@ -231,5 +232,98 @@ describe("buddy archive (oldest 8 of 10 live groups, one note a day)", () => {
     expect([...files.values()][0]).toBe(before);
     expect(saved).toHaveLength(1);
     expect(live(threads, id)).toEqual(["q8", "q9"]);
+  });
+});
+
+describe("buddy P2 context, surprise, topic log", () => {
+  const q = { source: "player" as const, kind: "grammar", text: "He ___ home.", options: ["go", "goes"], answered: false, focus: { kind: "grammar-objective" as const, id: "t/o" } };
+
+  it("stores ctx (goals filled in) on the user turn and puts the question in the prompt without the answer", async () => {
+    const { threads, ai } = setup(undefined, undefined, { activeGoals: () => [{ goalId: "g1", stageId: "s1" }] });
+    const id = (await threads.askBuddy(null, { taskId: "buddy.q.why", ctx: { via: "orb", page: "practice", question: { ...q, tag: "文法 · 三單" } } })) as string;
+    expect(threads.get(id)?.turns[0].ctx).toMatchObject({ via: "orb", page: "practice", goals: [{ goalId: "g1", stageId: "s1" }] });
+    const sent = render(ai.requests[0]);
+    expect(sent).toContain("〔這一題〕");
+    expect(sent).toContain("題目：He ___ home.");
+    expect(sent).toContain("還沒作答");
+    expect(sent).not.toContain("正確答案");
+    await threads.askBuddy(id, { taskId: "buddy.q.why", ctx: { via: "orb", question: { ...q, answered: true, answer: "goes", given: "go", correct: false } } });
+    expect(render(ai.requests[1])).toContain("正確答案：goes");
+  });
+
+  it("puts the nav list in and only the nav ids listed come back as markers", async () => {
+    const targets: NavTarget[] = [{ id: "practice:grammar", label: "文法練習", hint: "" }];
+    const { threads, ai } = setup(async () => result("去練習吧\n〔表情〕🎉\n〔帶你去〕practice:grammar\n〔接著聊〕a｜b｜c"), undefined, { navTargets: () => targets });
+    const id = (await threads.askBuddy(null, { taskId: "buddy.custom", question: "q" })) as string;
+    expect(render(ai.requests[0])).toContain("practice:grammar — 文法練習");
+    expect(threads.get(id)?.turns[1]).toMatchObject({ goTo: ["practice:grammar"], emoji: "🎉" });
+  });
+
+  it("a surpriseHint gives the prompt the hint and marks the answer; setSurpriseVerdict records the vote", async () => {
+    const votes: string[] = [];
+    const shown: string[] = [];
+    const seen: string[] = [];
+    const { threads, ai } = setup(undefined, undefined, {
+      surpriseHint: (text) => (seen.push(text), { kind: "poem", hint: "〔這輪可以加一點：詩詞〕" }),
+      onSurpriseShown: (k) => shown.push(k),
+      onSurpriseVote: (k, v) => votes.push(`${k}:${v}`),
+    });
+    const id = (await threads.askBuddy(null, { taskId: "buddy.custom", question: "我好累" })) as string;
+    expect(seen[0]).toContain("我好累");
+    expect(render(ai.requests[0])).toContain("〔這輪可以加一點：詩詞〕");
+    const answer = threads.get(id)!.turns[1];
+    expect(answer.surprise).toBe("poem");
+    expect(shown).toEqual(["poem"]);
+    threads.setSurpriseVerdict(id, answer.id, "like");
+    expect(threads.get(id)!.turns[1].surpriseVerdict).toBe("like");
+    expect(votes).toEqual(["poem:like"]);
+    // a turn without a surprise ignores the vote
+    threads.setSurpriseVerdict(id, threads.get(id)!.turns[0].id, "less");
+    expect(votes).toHaveLength(1);
+  });
+
+  it("no surpriseHint result: nothing in the prompt, nothing on the turn", async () => {
+    const { threads, ai } = setup(undefined, undefined, { surpriseHint: () => null });
+    const id = (await threads.askBuddy(null, { taskId: "buddy.custom", question: "q" })) as string;
+    expect(ai.requests[0].messages.at(-1)?.content).not.toContain("〔這輪可以加一點");
+    expect(threads.get(id)!.turns[1].surprise).toBeUndefined();
+  });
+
+  it("no surprise while asking about a practice question", async () => {
+    const { threads } = setup(undefined, undefined, { surpriseHint: () => ({ kind: "joke", hint: "x" }) });
+    const id = (await threads.askBuddy(null, { taskId: "buddy.q.extend", ctx: { via: "orb", question: q } })) as string;
+    expect(threads.get(id)!.turns[1].surprise).toBeUndefined();
+  });
+
+  it("digest picks knowledge points; the 8 groups' question foci + valid picks reach saveTopicLog", async () => {
+    const files = new Map<string, string>();
+    const saved: import("../../../src/core/learner/topicLog").TopicLogEntry[] = [];
+    let n = 0;
+    const { threads, ai } = setup(
+      async (req) => (JSON.stringify(req).includes("整理一段英文學習對話") ? result('{"topics":["T1"],"knowledge":["g:present","bogus"]}') : result("ok")),
+      undefined,
+      {
+        newId: () => `id${++n}`,
+        digestRefs: () => "g:present — 現在式",
+        validRef: (id) => (id === "g:present" ? { kind: "grammar-objective", id: "present/a" } : null),
+        saveTopicLog: (e) => saved.push(e),
+        buddyArchive: {
+          folder: () => "f", exists: (p) => files.has(p), create: async (p, c) => void files.set(p, c),
+          process: async (p, fn) => void files.set(p, fn(files.get(p) as string)), digestReady: () => true,
+        },
+      }
+    );
+    let id: string | null = null;
+    for (let i = 0; i < 10; i++) {
+      id = await threads.askBuddy(id, { taskId: "buddy.custom", question: `q${i}`, ...(i === 2 ? { ctx: { via: "orb" as const, question: q } } : {}) });
+    }
+    await new Promise((r) => setTimeout(r, 5));
+    const digestReq = ai.requests.find((r) => JSON.stringify(r).includes("整理一段英文學習對話"));
+    expect(JSON.stringify(digestReq)).toContain("〔知識點清單〕");
+    expect(JSON.stringify(digestReq)).toContain("g:present — 現在式");
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({ threadId: id, start: 0, topics: ["g:present"] });
+    expect(saved[0].refs).toEqual([{ kind: "grammar-objective", id: "t/o" }, { kind: "grammar-objective", id: "present/a" }]);
+    expect(saved[0].notePath).toMatch(/^f\//);
   });
 });

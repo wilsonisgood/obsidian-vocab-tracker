@@ -2,6 +2,7 @@ import type { CefrTier } from "../wordlists/cefr";
 import type { PracticeQuestion } from "./practice";
 import type { GoalRecord } from "../goals/model";
 import type { PlacementResult } from "../learner/placement";
+import type { TopicLogEntry } from "../learner/topicLog";
 import type { SurpriseKind } from "./thread";
 // Learner layer (規劃書 12 §1): one LearnEvent per answered question; mastery
 // and weaknesses are computed from events, never stored. Pool and mistake
@@ -128,6 +129,8 @@ export interface LearnerShard {
   placement?: PlacementResult;
   // 規劃書 18 P2; absent until the first 喜歡／少一點 vote.
   buddyPrefs?: BuddyPrefs;
+  // 規劃書 18 P2 §6.2 ②; absent until the first tidy-up with knowledge points.
+  topicLog?: TopicLogEntry[];
 }
 
 export interface SurpriseVote {

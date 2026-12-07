@@ -30,6 +30,8 @@ import type { GoalRecord } from "../../core/goals/model";
 import { mergeGoals, normalizeGoal } from "../../core/goals/normalize";
 import type { PlacementAnswer, PlacementCounts, PlacementResult, PlacementTier } from "../../core/learner/placement";
 import { PLACEMENT_TIERS } from "../../core/learner/placement";
+import type { TopicLogEntry } from "../../core/learner/topicLog";
+import { mergeTopicLog } from "../../core/learner/topicLog";
 import { mergeRecords } from "../learn/learnMerge";
 
 // Multi-device merge for store/learner.json (規劃書 12 §1). Events are
@@ -373,7 +375,21 @@ export function mergeBuddyPrefs(a: BuddyPrefs | undefined, b: BuddyPrefs | undef
   return at ? { surpriseAt: at, votes } : { votes };
 }
 
-function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs): LearnerShard {
+export function normalizeTopicLog(raw: unknown): TopicLogEntry[] {
+  const out: TopicLogEntry[] = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj(r) || !isIso(r.at) || !str(r.threadId) || typeof r.start !== "number" || !Number.isFinite(r.start)) continue;
+    const refs = (Array.isArray(r.refs) ? r.refs : []).flatMap((f) =>
+      isObj(f) && FOCUS_KINDS.includes(f.kind as never) && str(f.id) ? [{ kind: f.kind as never, id: f.id }] : []
+    );
+    const topics = (Array.isArray(r.topics) ? r.topics : []).filter(str);
+    out.push({ at: r.at, threadId: r.threadId, start: r.start, ...(str(r.notePath) ? { notePath: r.notePath } : {}), refs, topics });
+  }
+  return mergeTopicLog(out, []);
+}
+
+function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs, topicLog?: TopicLogEntry[]): LearnerShard {
+  if (topicLog?.length) shard.topicLog = topicLog;
   if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
   if (goals?.length) shard.goals = goals;
@@ -409,7 +425,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement), normalizeBuddyPrefs(s.buddyPrefs));
+  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement), normalizeBuddyPrefs(s.buddyPrefs), normalizeTopicLog(s.topicLog));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -439,7 +455,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog(local.topicLog ?? [], remote.topicLog ?? []));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -459,6 +475,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
   if (shard.buddyPrefs) rows.push(`B|${shard.buddyPrefs.surpriseAt ?? ""}|${shard.buddyPrefs.votes.map((v) => v.at).join(",")}`);
+  for (const t of shard.topicLog ?? []) rows.push(`T|${t.threadId}|${t.start}|${t.at}`);
   if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
@@ -479,7 +496,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog);
 }
 
 // Questions that no live pool item and no open mistake points at go once

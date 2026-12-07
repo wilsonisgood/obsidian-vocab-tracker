@@ -1,4 +1,5 @@
 import { TypedEmitter } from "../../core/events";
+import { mergeTopicLog, type TopicLogEntry } from "../../core/learner/topicLog";
 import type { BuddyPrefs } from "../../core/model/learner";
 import type { PlacementResult } from "../../core/learner/placement";
 import type { GoalRecord } from "../../core/goals/model";
@@ -352,6 +353,17 @@ export class LearnerStore {
   setBuddyPrefs(p: BuddyPrefs): void {
     this.data.buddyPrefs = p;
     this.events.emit("buddyPrefs:change", p);
+    this.scheduleWrite();
+  }
+
+  // ── 知識點紀錄 (規劃書 18 P2 §6.2 ②) ──────────────────────────
+
+  topicLog(): readonly TopicLogEntry[] {
+    return this.data.topicLog ?? [];
+  }
+
+  addTopicLog(e: TopicLogEntry): void {
+    this.data.topicLog = mergeTopicLog(this.data.topicLog ?? [], [e]);
     this.scheduleWrite();
   }
 
