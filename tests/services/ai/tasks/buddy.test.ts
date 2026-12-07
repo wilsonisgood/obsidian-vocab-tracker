@@ -14,6 +14,7 @@ describe("buddy tasks", () => {
     const reg = defaultTaskRegistry();
     expect(BUDDY_TASKS.map((t) => t.id)).toEqual([
       "buddy.share", "buddy.grammar", "buddy.writing", "buddy.review", "buddy.level", "buddy.reading", "buddy.plan", "buddy.custom",
+      "buddy.q.extend", "buddy.q.why", "buddy.q.more", "buddy.q.common",
     ]);
     for (const t of BUDDY_TASKS) {
       expect(reg.get(t.id)).toBe(t);
@@ -21,7 +22,7 @@ describe("buddy tasks", () => {
       expect(t.tier).toBe("smart");
       expect(t.maxTokens).toBe(4096);
     }
-    expect(reg.forSurface("buddy").filter((t) => t.label)).toHaveLength(7);
+    expect(reg.forSurface("buddy").filter((t) => t.label)).toHaveLength(11);
     expect(buddyCustom.label).toBeUndefined();
   });
 
@@ -57,5 +58,27 @@ describe("buddy tasks", () => {
     expect(keys.length).toBeGreaterThan(5);
     for (const k of keys) for (const w of FORBIDDEN) expect((zhTW as Record<string, string>)[k]).not.toContain(w);
     for (const k of keys) expect(k in en).toBe(true);
+  });
+
+  it("puts the question, nav list and surprise hint in the user message", () => {
+    const req = buddyCustom.build({ context: "", question: "hi", practice: "題目：He ___ home.", nav: "page:buddy — Buddy（聊天）", surprise: "〔這輪可以加一點：詩詞〕" }, ctx);
+    const user = req.messages.at(-1)?.content ?? "";
+    expect(user.indexOf("〔這一題〕")).toBeLessThan(user.indexOf("〔學生說〕"));
+    expect(user).toContain("〔可以去的地方〕\npage:buddy");
+    expect(user).toContain("〔這輪可以加一點：詩詞〕");
+    const plain = buddyCustom.build({ context: "", question: "hi" }, ctx).messages.at(-1)?.content ?? "";
+    expect(plain).not.toMatch(/〔這一題〕|〔可以去的地方〕|〔這輪可以加一點/);
+  });
+
+  it("question tasks say: no answer before answering", () => {
+    for (const t of BUDDY_TASKS.filter((x) => x.id.startsWith("buddy.q."))) {
+      const user = t.build({ context: "", practice: "題目：x" }, ctx).messages.at(-1)?.content ?? "";
+      expect(user).toContain("還沒作答");
+      expect(user).toContain("不給答案");
+    }
+  });
+
+  it("the base prompt covers go-to, emoji, surprise and marker order", () => {
+    for (const k of ["〔帶你去〕", "〔表情〕", "〔這輪可以加一點：X〕", "〔表情〕→〔帶你去〕→〔接著聊〕"]) expect(BUDDY_BASE_PROMPT).toContain(k);
   });
 });
