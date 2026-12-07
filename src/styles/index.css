@@ -31,6 +31,8 @@
 @import "./practice-mix.css";
 @import "./report.css";
 @import "./buddy.css";
+@import "./buddyShared.css";
+@import "./orb.css";
 @import "./noteReview.css";
 @import "../grammar-visual/styles.css";
 /* Last: its is-mobile / is-phone / is-tablet rules override the above. */
