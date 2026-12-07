@@ -25,6 +25,8 @@ import type {
 import { isCefrTier } from "../../core/wordlists/cefr";
 import type { GoalRecord } from "../../core/goals/model";
 import { mergeGoals, normalizeGoal } from "../../core/goals/normalize";
+import type { PlacementAnswer, PlacementCounts, PlacementResult, PlacementTier } from "../../core/learner/placement";
+import { PLACEMENT_TIERS } from "../../core/learner/placement";
 import { mergeRecords } from "../learn/learnMerge";
 
 // Multi-device merge for store/learner.json (規劃書 12 §1). Events are
@@ -310,9 +312,37 @@ function newerNote(a: GrammarNote | undefined, b: GrammarNote | undefined): Gram
   return ms(b.at) > ms(a.at) ? b : a;
 }
 
-function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[]): LearnerShard {
+const ANSWERS: readonly PlacementAnswer[] = ["known", "unsure", "unknown"];
+const pcount = (v: unknown): number => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : 0);
+
+export function normalizePlacement(raw: unknown): PlacementResult | undefined {
+  if (!isObj(raw) || !isIso(raw.at)) return undefined;
+  const vocab: PlacementResult["vocab"] = {};
+  if (isObj(raw.vocab)) {
+    for (const t of PLACEMENT_TIERS) {
+      const c = raw.vocab[t];
+      if (isObj(c)) vocab[t as PlacementTier] = { known: pcount(c.known), unsure: pcount(c.unsure), unknown: pcount(c.unknown) } as PlacementCounts;
+    }
+  }
+  const words = Array.isArray(raw.knownWords) ? raw.knownWords.filter(str).map((w) => w.toLowerCase()) : [];
+  const grammar: PlacementResult["grammar"] = [];
+  for (const g of Array.isArray(raw.grammar) ? raw.grammar : []) {
+    if (isObj(g) && str(g.stageId) && ANSWERS.includes(g.answer as PlacementAnswer)) grammar.push({ stageId: g.stageId, answer: g.answer as PlacementAnswer });
+  }
+  return { at: raw.at, vocab, knownWords: [...new Set(words)], grammar };
+}
+
+// The newer `at` wins, but the words known on either device stay known.
+export function mergePlacement(a: PlacementResult | undefined, b: PlacementResult | undefined): PlacementResult | undefined {
+  if (!a || !b) return a ?? b;
+  const [win, lose] = ms(b.at) > ms(a.at) ? [b, a] : [a, b];
+  return { ...win, knownWords: [...new Set([...win.knownWords, ...lose.knownWords].map((w) => w.toLowerCase()))] };
+}
+
+function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult): LearnerShard {
   if (note) shard.grammarNote = note;
   if (goals?.length) shard.goals = goals;
+  if (placement) shard.placement = placement;
   return shard;
 }
 
@@ -344,7 +374,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []));
+  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -374,7 +404,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -393,6 +423,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const g of shard.glosses ?? []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
+  if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
 
@@ -412,7 +443,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  }, shard.grammarNote, shard.goals);
+  }, shard.grammarNote, shard.goals, shard.placement);
 }
 
 // Questions that no live pool item and no open mistake points at go once

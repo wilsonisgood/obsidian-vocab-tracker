@@ -5,6 +5,7 @@ import type { PracticeQuestion } from "../../../src/core/model/practice";
 import { addToPool, removeFromPool } from "../../../src/core/practice/pool";
 import { recordWrong } from "../../../src/core/practice/mistakes";
 import { LEARNER_SHARD, LearnerStore } from "../../../src/services/learner/LearnerStore";
+import { emptyLearnerShard, learnerFingerprint, mergeLearner, normalizeLearnerShard } from "../../../src/services/learner/learnerMerge";
 import { MemoryStorage } from "../ai/fakes";
 
 const F = { kind: "word" as const, id: "w" };
@@ -168,5 +169,36 @@ describe("LearnerStore reading log", () => {
     store.recordDiaryPick({ kind: "place", key: "kyoto", day: "2026-10-17" });
     expect(store.diaryPicks()).toHaveLength(1);
     expect(store.diaryPicks()[0].key).toBe("kyoto");
+  });
+});
+
+describe("placement", () => {
+  const P = (at: string, knownWords: string[]) => ({ at, vocab: { A1: { known: 1, unsure: 0, unknown: 0 } }, knownWords, grammar: [{ stageId: "time/1", answer: "known" as const }] });
+
+  it("is stored, emitted and read back from disk", async () => {
+    const { storage, store } = setup();
+    await store.ensureLoaded();
+    const seen: unknown[] = [];
+    store.events.on("placement:change", (p) => seen.push(p));
+    expect(store.placement()).toBeUndefined();
+    store.setPlacement(P("2026-12-01T00:00:00.000Z", ["go"]));
+    expect(seen).toHaveLength(1);
+    await store.flush();
+    const again = new LearnerStore({ storage });
+    await again.ensureLoaded();
+    expect(again.placement()!.knownWords).toEqual(["go"]);
+  });
+
+  it("merges: newer at wins, known words are unioned; bad data is dropped", () => {
+    const a = { ...emptyLearnerShard(), placement: P("2026-12-01T00:00:00.000Z", ["go", "Run"]) };
+    const b = { ...emptyLearnerShard(), placement: P("2026-12-05T00:00:00.000Z", ["eat", "run"]) };
+    const m = mergeLearner(a, b).placement!;
+    expect(m.at).toBe("2026-12-05T00:00:00.000Z");
+    expect([...m.knownWords].sort()).toEqual(["eat", "go", "run"]);
+    expect(mergeLearner(a, emptyLearnerShard()).placement!.at).toBe(a.placement.at);
+    expect(learnerFingerprint(mergeLearner(a, b))).not.toBe(learnerFingerprint(a));
+    expect(normalizeLearnerShard({ placement: { at: "bad" } }).placement).toBeUndefined();
+    expect(normalizeLearnerShard({ placement: { at: "2026-12-01T00:00:00Z", vocab: { A1: { known: -1 }, X: {} }, knownWords: [1, "Go"], grammar: [{ stageId: "a", answer: "x" }, { stageId: "b", answer: "unsure" }] } }).placement)
+      .toEqual({ at: "2026-12-01T00:00:00Z", vocab: { A1: { known: 0, unsure: 0, unknown: 0 } }, knownWords: ["go"], grammar: [{ stageId: "b", answer: "unsure" }] });
   });
 });

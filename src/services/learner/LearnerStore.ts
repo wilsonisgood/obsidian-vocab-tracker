@@ -1,4 +1,5 @@
 import { TypedEmitter } from "../../core/events";
+import type { PlacementResult } from "../../core/learner/placement";
 import type { GoalRecord } from "../../core/goals/model";
 import { migrateGrammar } from "../../core/learner/migrateGrammar";
 import type { GrammarAttempt, GrammarQuestion } from "../../core/model/grammar";
@@ -36,6 +37,7 @@ export interface LearnerEvents {
   "gloss:change": ParagraphGloss;
   "note:change": GrammarNote;
   "goal:change": GoalRecord;
+  "placement:change": PlacementResult;
   // The in-memory data was replaced by a merge with the disk copy (sync).
   "learner:reloaded": void;
 }
@@ -324,6 +326,18 @@ export class LearnerStore {
   upsertGoal(g: GoalRecord): void {
     this.upsert((this.data.goals ??= []), g);
     this.events.emit("goal:change", g);
+    this.scheduleWrite();
+  }
+
+  // ── 起點檢測 (規劃書 18) ────────────────────────────────────────
+
+  placement(): PlacementResult | undefined {
+    return this.data.placement;
+  }
+
+  setPlacement(p: PlacementResult): void {
+    this.data.placement = p;
+    this.events.emit("placement:change", p);
     this.scheduleWrite();
   }
 

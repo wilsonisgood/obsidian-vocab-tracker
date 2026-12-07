@@ -1,4 +1,4 @@
-import type { GoalMark, GoalRecord, GoalSentence, GoalSkill, GoalWriting, GrammarLevel } from "./model";
+import type { GoalMark, GoalRecord, GoalSentence, GoalSkill, GoalStage, GoalWriting, GrammarLevel, StageFeedback, StagePractice } from "./model";
 
 // learner.json `goals` read back defensively, and merged across devices:
 // union by id, the newer updatedAt wins (a tombstone too). Pure.
@@ -30,6 +30,34 @@ function skill(raw: unknown): GoalSkill | null {
     return s;
   }
   return null;
+}
+
+const FEEDBACKS: readonly StageFeedback[] = ["tooMuch", "right", "tooLittle"];
+const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter(str) : []);
+
+function practice(raw: unknown): StagePractice | null {
+  if (!isObj(raw)) return null;
+  if (raw.kind === "vocab") return { kind: "vocab", words: strs(raw.words) };
+  if (raw.kind === "poly") return { kind: "poly", senseIds: strs(raw.senseIds) };
+  if (raw.kind === "grammar") return { kind: "grammar", topicIds: strs(raw.topicIds) };
+  if (raw.kind === "work" && str(raw.prompt)) return { kind: "work", prompt: raw.prompt };
+  return null;
+}
+
+function stage(raw: unknown): GoalStage | null {
+  if (!isObj(raw) || !str(raw.id) || typeof raw.round !== "number" || !Number.isInteger(raw.round) || raw.round < 1) return null;
+  const practices: StagePractice[] = [];
+  for (const p of Array.isArray(raw.practices) ? raw.practices : []) {
+    const one = practice(p);
+    if (one) practices.push(one);
+  }
+  const days = typeof raw.days === "number" && Number.isFinite(raw.days) && raw.days >= 1 ? Math.round(raw.days) : 7;
+  const s: GoalStage = { id: raw.id, round: raw.round, title: text(raw.title), canDo: text(raw.canDo), days, practices };
+  if (isIso(raw.startedAt)) s.startedAt = raw.startedAt;
+  if (isIso(raw.doneAt)) s.doneAt = raw.doneAt;
+  if (FEEDBACKS.includes(raw.feedback as StageFeedback)) s.feedback = raw.feedback as StageFeedback;
+  if (typeof raw.extraDays === "number" && Number.isFinite(raw.extraDays) && raw.extraDays > 0) s.extraDays = Math.round(raw.extraDays);
+  return s;
 }
 
 export function normalizeGoal(raw: unknown): GoalRecord | null {
@@ -76,6 +104,20 @@ export function normalizeGoal(raw: unknown): GoalRecord | null {
     }
     g.writings = w;
   }
+  if (Array.isArray(raw.stages)) {
+    const seen = new Set<string>();
+    const list: GoalStage[] = [];
+    for (const x of raw.stages) {
+      const one = stage(x);
+      if (!one || seen.has(one.id)) continue;
+      seen.add(one.id);
+      list.push(one);
+    }
+    if (list.length) g.stages = list;
+  }
+  if (str(raw.stagesNote)) g.stagesNote = raw.stagesNote.slice(0, 200);
+  if (isIso(raw.pausedAt)) g.pausedAt = raw.pausedAt;
+  if (typeof raw.share === "number" && Number.isFinite(raw.share) && raw.share >= 1 && raw.share <= 100) g.share = raw.share;
   return g;
 }
 

@@ -1,6 +1,7 @@
 import type { CefrTier } from "../wordlists/cefr";
 import type { PracticeQuestion } from "./practice";
 import type { GoalRecord } from "../goals/model";
+import type { PlacementResult } from "../learner/placement";
 // Learner layer (規劃書 12 §1): one LearnEvent per answered question; mastery
 // and weaknesses are computed from events, never stored. Pool and mistake
 // records live beside them in store/learner.json.
@@ -122,6 +123,8 @@ export interface LearnerShard {
   grammarNote?: GrammarNote;
   // 規劃書 17 M2 我的目標; absent until the first goal.
   goals?: GoalRecord[];
+  // 規劃書 18 起點檢測; absent until taken.
+  placement?: PlacementResult;
 }
 
 // Buddy's note on the latest grammar practice (grammar.recentNote). One
