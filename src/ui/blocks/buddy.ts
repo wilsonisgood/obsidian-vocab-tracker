@@ -29,7 +29,6 @@ const TITLE_CHARS = 30;
 const WARN_KEY = "buddy-nearfull-day";
 
 // 規劃書 18 P2: strings pending i18n.
-const L = { avatar: "B", like: "🙂 喜歡", less: "少一點" };
 
 // 「第一個問題前 30 字」 — a quick-action question shows its button label.
 export function buddyThreadTitle(thread: Thread): string {
@@ -139,7 +138,7 @@ class BuddyBlock extends MarkdownRenderChild {
 
   // 「B」 until the buddy has answered with an emoji; then the newest one.
   private renderAvatar(): void {
-    this.avatarEl?.setText(latestEmoji(this.plugin.threads.get(this.threadId)) ?? L.avatar);
+    this.avatarEl?.setText(latestEmoji(this.plugin.threads.get(this.threadId)) ?? t("buddy.avatar"));
   }
 
   // Goal + stage + 今天 3 件事. Redrawn with the list (every buddy thread
@@ -411,7 +410,7 @@ class BuddyBlock extends MarkdownRenderChild {
   private voteRow(turn: Turn): HTMLElement {
     const row = createDiv({ cls: "vt-buddy-vote" });
     const btns = new Map<"like" | "less", HTMLButtonElement>();
-    for (const [verdict, label] of [["like", L.like], ["less", L.less]] as const) {
+    for (const [verdict, label] of [["like", t("buddy.surprise.like")], ["less", t("buddy.surprise.less")]] as const) {
       const b = row.createEl("button", { cls: "vt-buddy-vote-btn", text: label, attr: { type: "button" } });
       btns.set(verdict, b);
       b.toggleClass("is-picked", turn.surpriseVerdict === verdict);

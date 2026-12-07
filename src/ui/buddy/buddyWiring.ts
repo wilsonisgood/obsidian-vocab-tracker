@@ -1,4 +1,5 @@
 import type VocabTrackerPlugin from "../../../main";
+import { t } from "../../core/i18n";
 import { Platform, type WorkspaceLeaf } from "obsidian";
 import { topicById } from "../../core/grammar/catalog";
 import { actualDailyMinutes, minutesReminder, todayThings, type TodayProviders } from "../../core/goals/today";
@@ -37,11 +38,8 @@ const L = {
     polysemy: "一字多義地圖",
     buddy: "和 Buddy 聊天",
   } satisfies Record<EntryFileId, string>,
-  practice: { grammar: "文法練習", poly: "多義字練習", vocab: "單字練習", mix: "綜合練習", para: "段落練習" } satisfies Record<Track, string>,
   goal: "我的目標",
   topic: "文法主題",
-  stage: (n: number, title: string) => `階段 ${n}：${title}`,
-  day: (d: number, n: number) => `第 ${d}／${n} 天`,
 };
 
 const TRACKS: readonly Track[] = ["grammar", "poly", "vocab", "mix", "para"];
@@ -57,7 +55,7 @@ export class BuddyWiring {
   navTargets(): NavTarget[] {
     const p = this.plugin;
     const out: NavTarget[] = ENTRY_FILES.map((d) => ({ id: `page:${d.id}`, label: d.name, hint: L.hint[d.id] }));
-    for (const tr of TRACKS) out.push({ id: `practice:${tr}`, label: L.practice[tr], hint: "" });
+    for (const tr of TRACKS) out.push({ id: `practice:${tr}`, label: t(`buddy.nav.practice.${tr}` as const), hint: "" });
     const goals = activeStagedGoals(p.learner?.goals() ?? []);
     for (const g of goals) {
       const title = g.title.zh || g.text;
@@ -114,7 +112,7 @@ export class BuddyWiring {
       goals: active.map((g) => {
         const s = currentStage(g);
         const n = s ? (g.stages?.indexOf(s) ?? 0) + 1 : 0;
-        return { title: g.title.zh || g.text, stage: s ? L.stage(n, s.title) : undefined, day: s ? L.day(stageDay(s, now), stageLength(s)) : undefined };
+        return { title: g.title.zh || g.text, stage: s ? t("buddy.nav.stage", { n, title: s.title }) : undefined, day: s ? t("buddy.nav.day", { d: stageDay(s, now), n: stageLength(s) }) : undefined };
       }),
       today: todayThings(goals, this.todayProviders(now)),
       reminder: active.length ? minutesReminder(p.store.settings.learner?.dailyMinutes ?? 15, this.actualMinutes(now)) : null,

@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { setLocale } from "../../../src/core/i18n";
 import { questionCardModel } from "../../../src/ui/buddy/turnDecor";
+
+beforeEach(() => setLocale("zh-TW"));
 
 describe("questionCardModel", () => {
   it("unanswered shows only the stem", () => {

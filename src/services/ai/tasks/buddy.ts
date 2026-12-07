@@ -192,10 +192,10 @@ export const buddyPlan = buddyTask("plan", "ai.task.buddy.plan");
 export const buddyCustom = buddyTask("custom");
 
 // 規劃書 18 P2 問這一題: the four quick questions on a practice question.
-export const buddyQExtend = buddyTask("q.extend", "ai.task.buddy.q.extend" as I18nKey); // key added by the integration (i18n)
-export const buddyQWhy = buddyTask("q.why", "ai.task.buddy.q.why" as I18nKey); // key added by the integration (i18n)
-export const buddyQMore = buddyTask("q.more", "ai.task.buddy.q.more" as I18nKey); // key added by the integration (i18n)
-export const buddyQCommon = buddyTask("q.common", "ai.task.buddy.q.common" as I18nKey); // key added by the integration (i18n)
+export const buddyQExtend = buddyTask("q.extend", "ai.task.buddy.q.extend");
+export const buddyQWhy = buddyTask("q.why", "ai.task.buddy.q.why");
+export const buddyQMore = buddyTask("q.more", "ai.task.buddy.q.more");
+export const buddyQCommon = buddyTask("q.common", "ai.task.buddy.q.common");
 
 export const BUDDY_TASKS = [
   buddyShare, buddyGrammar, buddyWriting, buddyReview, buddyLevel, buddyReading, buddyPlan, buddyCustom,

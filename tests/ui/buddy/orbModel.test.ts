@@ -60,7 +60,7 @@ describe("face and badge", () => {
     expect(orbFace(th([{ role: "assistant", emoji: "😄" }, { role: "assistant", emoji: "🤔", deletedAt: "x" }]))).toBe("😄");
   });
   it("counts open items", () => {
-    const mk = (done: boolean) => ({ kind: "review" as const, label: "", done, go: "" });
+    const mk = (done: boolean) => ({ kind: "review" as const, n: 0, done, go: "" });
     expect(badgeCount([mk(true), mk(false), mk(false)])).toBe(2);
     expect(badgeCount([mk(true)])).toBe(0);
   });

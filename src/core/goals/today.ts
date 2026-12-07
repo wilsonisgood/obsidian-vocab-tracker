@@ -20,35 +20,31 @@ export interface TodayProviders {
 
 export interface TodayItem {
   kind: "review" | "newWords" | "grammar";
-  label: string;
+  // Count shown in the label (due cards / new words / questions); the UI
+  // turns kind + n into text.
+  n: number;
   done: boolean;
   // A NavTarget id.
   go: string;
 }
 
-const L = {
-  review: (n: number) => (n > 0 ? `複習 ${n} 張` : "今天的複習清完了"),
-  newWords: (n: number) => `今天的 ${n} 個新字`,
-  grammar: `文法 ${TODAY_GRAMMAR_TARGET} 題`,
-};
-
 export function todayThings(goals: readonly GoalRecord[], p: TodayProviders): TodayItem[] {
   const due = p.dueCards();
   // Nothing due when asked: the reviews are cleared (or there were none).
-  const items: TodayItem[] = [{ kind: "review", label: L.review(due), done: due <= 0, go: "page:flashcards" }];
+  const items: TodayItem[] = [{ kind: "review", n: due, done: due <= 0, go: "page:flashcards" }];
   const active = activeStagedGoals(goals);
   if (!active.length) return items;
 
   const words: string[] = [];
   for (const g of active) for (const w of p.addedToday(g.id)) if (!words.includes(w)) words.push(w);
   if (words.length) {
-    items.push({ kind: "newWords", label: L.newWords(words.length), done: words.every((w) => p.wordState(w) === "studied"), go: "page:flashcards" });
+    items.push({ kind: "newWords", n: words.length, done: words.every((w) => p.wordState(w) === "studied"), go: "page:flashcards" });
   }
 
   for (const g of active) {
     const ids = goalTopicIds(g);
     if (!ids.length || !currentStage(g)) continue;
-    items.push({ kind: "grammar", label: L.grammar, done: p.grammarAnsweredToday(ids) >= TODAY_GRAMMAR_TARGET, go: `goal:${g.id}` });
+    items.push({ kind: "grammar", n: TODAY_GRAMMAR_TARGET, done: p.grammarAnsweredToday(ids) >= TODAY_GRAMMAR_TARGET, go: `goal:${g.id}` });
     break;
   }
   return items.slice(0, 3);

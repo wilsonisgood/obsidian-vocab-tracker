@@ -1,17 +1,15 @@
 import type { TodayItem } from "../../core/goals/today";
+import { t } from "../../core/i18n";
 import { learnButton } from "../blocks/learnUi";
 
 // 規劃書 18 P2: the one-line goal + stage strip with 今天 3 件事 chips under
 // it, shown on the Buddy page and in the orb popover.
 
-const L = {
-  today: "今天",
-  noGoal: "還沒有進行中的目標",
-  more: "你最近每天練得比設定的多，要不要調高每日分鐘？",
-  less: "你最近每天練得比設定的少，要不要調低每日分鐘？",
-  settings: "去設定",
-  done: "已完成",
-};
+export function todayLabel(it: TodayItem): string {
+  if (it.kind === "review") return it.n > 0 ? t("buddy.today.review", { n: it.n }) : t("buddy.today.reviewDone");
+  if (it.kind === "newWords") return t("buddy.today.newWords", { n: it.n });
+  return t("buddy.today.grammar", { n: it.n });
+}
 
 export interface StageBarView {
   goals: { title: string; stage?: string; day?: string }[];
@@ -28,7 +26,7 @@ export function renderStageBar(el: HTMLElement, view: StageBarView, deps: StageB
   el.empty();
   el.addClass("vt-buddy-stagebar");
   const goals = el.createDiv({ cls: "vt-buddy-stagebar-goals" });
-  if (!view.goals.length) goals.createSpan({ cls: "vt-buddy-stagebar-empty", text: L.noGoal });
+  if (!view.goals.length) goals.createSpan({ cls: "vt-buddy-stagebar-empty", text: t("buddy.stage.noGoal") });
   for (const g of view.goals) {
     const row = goals.createDiv({ cls: "vt-buddy-stagebar-goal" });
     row.createSpan({ cls: "vt-buddy-stagebar-title", text: g.title });
@@ -37,20 +35,21 @@ export function renderStageBar(el: HTMLElement, view: StageBarView, deps: StageB
   }
   if (view.today.length) {
     const chips = el.createDiv({ cls: "vt-buddy-stagebar-today" });
-    chips.createSpan({ cls: "vt-buddy-stagebar-label", text: L.today });
+    chips.createSpan({ cls: "vt-buddy-stagebar-label", text: t("buddy.stage.today") });
     for (const it of view.today) {
+      const label = todayLabel(it);
       const chip = chips.createEl("button", {
         cls: `vt-buddy-chip${it.done ? " is-done" : ""}`,
-        attr: { type: "button", ...(it.done ? { "aria-label": `${it.label}（${L.done}）` } : {}) },
+        attr: { type: "button", ...(it.done ? { "aria-label": `${label}（${t("buddy.stage.done")}）` } : {}) },
       });
       chip.createSpan({ cls: "vt-buddy-chip-box", text: it.done ? "✓" : "" });
-      chip.createSpan({ text: it.label });
+      chip.createSpan({ text: label });
       chip.addEventListener("click", () => deps.go(it.go));
     }
   }
   if (view.reminder) {
     const r = el.createDiv({ cls: "vt-buddy-stagebar-reminder" });
-    r.createSpan({ text: view.reminder === "more" ? L.more : L.less });
-    learnButton(r, { label: L.settings, ghost: true, onClick: () => deps.openSettings() });
+    r.createSpan({ text: view.reminder === "more" ? t("buddy.stage.more") : t("buddy.stage.less") });
+    learnButton(r, { label: t("buddy.stage.settings"), ghost: true, onClick: () => deps.openSettings() });
   }
 }

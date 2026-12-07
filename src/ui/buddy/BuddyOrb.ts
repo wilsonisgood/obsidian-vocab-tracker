@@ -1,4 +1,5 @@
 import { Component, type App, type WorkspaceLeaf } from "obsidian";
+import { t } from "../../core/i18n";
 import type { NavTarget } from "../../core/buddy/navTargets";
 import type { TurnContext } from "../../core/model/thread";
 import type { AiService } from "../../services/ai/AiService";
@@ -14,7 +15,6 @@ import type { StageBarView } from "./stageBar";
 // either edge, click it to open a small chat. Main window only (popout
 // windows are not handled yet).
 
-const L = { label: "Buddy" };
 const BADGE_REFRESH_MS = 60_000;
 
 export interface OrbDeps {
@@ -53,7 +53,7 @@ export class BuddyOrb extends Component {
   }
 
   onload(): void {
-    this.el = document.body.createEl("button", { cls: "vt vt-orb", attr: { type: "button", "aria-label": L.label } });
+    this.el = document.body.createEl("button", { cls: "vt vt-orb", attr: { type: "button", "aria-label": t("buddy.orb.title") } });
     this.faceEl = this.el.createSpan({ cls: "vt-orb-face", text: "B" });
     this.dotEl = this.el.createSpan({ cls: "vt-orb-dot" });
     this.el.hide();

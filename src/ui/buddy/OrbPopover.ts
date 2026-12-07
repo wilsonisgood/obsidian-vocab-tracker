@@ -1,4 +1,5 @@
 import { Component, type App } from "obsidian";
+import { t } from "../../core/i18n";
 import type { NavTarget } from "../../core/buddy/navTargets";
 import type { QuestionRef, TurnContext } from "../../core/model/thread";
 import type { AiService } from "../../services/ai/AiService";
@@ -13,19 +14,12 @@ import type { PopoverBox } from "./orbModel";
 // 規劃書 18 P2 §4.2: the small chat window the orb opens (a bottom sheet on
 // mobile). The same Buddy conversation as the Buddy page.
 
-const L = {
-  title: "Buddy",
-  expand: "⤢ 展開",
-  close: "關閉",
-  about: "📌 關於這一題",
-  placeholder: "問 Buddy 這一題…",
-  quick: [
-    { taskId: "buddy.q.extend", text: "這題還能怎麼延伸" },
-    { taskId: "buddy.q.why", text: "為什麼這樣錯" },
-    { taskId: "buddy.q.more", text: "換個情境再出一題" },
-    { taskId: "buddy.q.common", text: "這個用法常見嗎" },
-  ],
-};
+const QUICK = [
+  { taskId: "buddy.q.extend", key: "buddy.orb.q.extend" },
+  { taskId: "buddy.q.why", key: "buddy.orb.q.why" },
+  { taskId: "buddy.q.more", key: "buddy.orb.q.more" },
+  { taskId: "buddy.q.common", key: "buddy.orb.q.common" },
+] as const;
 
 export type OrbChatState = ReturnType<typeof createChatUiState>;
 
@@ -56,7 +50,7 @@ export class OrbPopover extends Component {
 
   constructor(private o: OrbPopoverOptions) {
     super();
-    this.el = createDiv({ cls: "vt vt-orb-pop", attr: { role: "dialog", "aria-label": L.title } });
+    this.el = createDiv({ cls: "vt vt-orb-pop", attr: { role: "dialog", "aria-label": t("buddy.orb.title") } });
   }
 
   onload(): void {
@@ -64,10 +58,10 @@ export class OrbPopover extends Component {
     this.register(() => this.el.remove());
     const head = this.el.createDiv({ cls: "vt-orb-pop-head" });
     head.createSpan({ cls: "vt-orb-av", text: "B" });
-    head.createEl("b", { text: L.title });
-    const expand = head.createEl("button", { cls: "vt-orb-icon-btn", text: L.expand, attr: { type: "button" } });
+    head.createEl("b", { text: t("buddy.orb.title") });
+    const expand = head.createEl("button", { cls: "vt-orb-icon-btn", text: t("buddy.orb.expand"), attr: { type: "button" } });
     expand.addEventListener("click", () => this.o.onExpand());
-    const close = head.createEl("button", { cls: "vt-orb-icon-btn", text: "✕", attr: { type: "button", "aria-label": L.close } });
+    const close = head.createEl("button", { cls: "vt-orb-icon-btn", text: "✕", attr: { type: "button", "aria-label": t("buddy.orb.close") } });
     close.addEventListener("click", () => this.o.onClose());
     this.barEl = this.el.createDiv();
     this.cardEl = this.el.createDiv({ cls: "vt-orb-card-host" });
@@ -85,7 +79,7 @@ export class OrbPopover extends Component {
         sourcePath: "",
         quickTasks: () => [],
         attachSelection: false,
-        placeholder: L.placeholder,
+        placeholder: t("buddy.orb.placeholder"),
         state: this.o.chatState,
         send: (req) => this.send(req),
         retry: (turnId) => this.o.threads.retryBuddy(this.o.threadId, turnId),
@@ -117,14 +111,15 @@ export class OrbPopover extends Component {
     const m = questionCardModel(q);
     const card = this.cardEl.createDiv({ cls: "vt-orb-card" });
     const top = card.createDiv({ cls: "vt-orb-card-top" });
-    top.createSpan({ text: L.about });
+    top.createSpan({ text: t("buddy.orb.about") });
     top.createSpan({ text: [m.tag, m.status].filter(Boolean).join(" · ") });
     const body = card.createDiv({ cls: "vt-orb-card-q", text: m.text });
     if (m.result?.given) body.createDiv({ cls: "vt-orb-card-sub", text: `${m.result.given}${m.result.correct === false && m.result.answer ? ` → ${m.result.answer}` : ""}` });
     const chips = card.createDiv({ cls: "vt-orb-chips" });
-    for (const c of L.quick) {
-      const b = chips.createEl("button", { cls: "vt-orb-chip", text: c.text, attr: { type: "button" } });
-      b.addEventListener("click", () => void this.send({ taskId: c.taskId, question: c.text }));
+    for (const c of QUICK) {
+      const text = t(c.key);
+      const b = chips.createEl("button", { cls: "vt-orb-chip", text, attr: { type: "button" } });
+      b.addEventListener("click", () => void this.send({ taskId: c.taskId, question: text }));
     }
   }
 
