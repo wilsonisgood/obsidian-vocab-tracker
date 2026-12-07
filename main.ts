@@ -92,6 +92,9 @@ import { VerbUsageService } from "./src/services/learn/VerbUsageService";
 import { TriviaService } from "./src/services/learn/TriviaService";
 import { MorphemeService } from "./src/services/learn/MorphemeService";
 import { SelectionTracker } from "./src/ui/chat/SelectionTracker";
+import { BuddyWiring } from "./src/ui/buddy/buddyWiring";
+import { BuddyOrb } from "./src/ui/buddy/BuddyOrb";
+import { setBuddyPageHooks } from "./src/ui/buddy/pageHooks";
 import { ObsidianWordlists, inFolder } from "./src/platform/ObsidianWordlists";
 import { WordlistService } from "./src/services/wordlists/WordlistService";
 import { resolveWordlistSettings, tagColor, tagEnabled, type WordlistSettings } from "./src/core/model/wordlists";
@@ -218,6 +221,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   threads!: ThreadService;
   // Per-device state (not synced), e.g. the day the 「再一則滿十則」 hint showed.
   device!: ObsidianDeviceState;
+  buddyWiring!: BuddyWiring;
   learn!: LearnStore;
   // 文法學習 (Wave 15): progress/questions store, topic pages, AI question maker.
   grammar!: GrammarStore;
@@ -372,6 +376,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       mode: () => resolveAnchorSettings(this.store.settings).mode,
     });
     this.device = new ObsidianDeviceState(this.app);
+    this.buddyWiring = new BuddyWiring(this);
     this.threads = new ThreadService({
       storage: this.storage,
       store: this.store,
@@ -418,6 +423,15 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         },
       },
       onAsked: (e) => this.learner?.recordAsk(e),
+      // 規劃書 18 P2: 帶你去、小驚喜、整理時的知識點.
+      navTargets: () => this.buddyWiring.navTargets(),
+      surpriseHint: (text) => this.buddyWiring.surpriseHint(text),
+      onSurpriseShown: (k) => this.buddyWiring.onSurpriseShown(k),
+      onSurpriseVote: (k, v) => this.buddyWiring.onSurpriseVote(k, v),
+      activeGoals: () => this.buddyWiring.activeGoals(),
+      saveTopicLog: (e) => this.learner?.addTopicLog(e),
+      digestRefs: () => this.buddyWiring.digestRefs(),
+      validRef: (id) => this.buddyWiring.validRef(id),
       onDiscussed: (anchor, ok) => void this.glosses?.afterDiscussion(anchor, ok),
     });
 
@@ -529,7 +543,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         context: async () => ({
           ...(await this.planContext("goal.stages")),
           dailyMinutes: this.store.settings.learner?.dailyMinutes ?? 15,
-          actualMinutes: null,
+          actualMinutes: this.buddyWiring.actualMinutes(),
         }),
       },
     });
@@ -704,6 +718,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
 
     this.selection = new SelectionTracker(this.app);
     this.registerDomEvent(document, "selectionchange", () => this.selection.update());
+    // 規劃書 18 P2: the Buddy page's hooks and the floating orb.
+    setBuddyPageHooks(this.buddyWiring.pageHooks());
     // §4.3: back in the foreground (iOS resumes the app instead of
     // restarting it), pick up threads / learn / reviews another device
     // synced meanwhile — that sync doesn't fire onExternalSettingsChange
@@ -1041,6 +1057,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       const dnaTimer = window.setTimeout(() => this.morphemes.startAuto(), DNA_AUTO_START_DELAY_MS);
       this.register(() => window.clearTimeout(dnaTimer));
     });
+    // 規劃書 18 P2: the floating orb — last, it reads files/ai on its first refresh.
+    this.addChild(new BuddyOrb(this.buddyWiring.orbDeps()));
   }
 
   // So a debounced write (VocabStore's 500ms coalescing) isn't lost if
@@ -1048,6 +1066,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   async onunload() {
     // Stop any 🔊 playback and release cached recordings.
     disposePronouncer();
+    setBuddyPageHooks(null);
     this.unloaded = true;
     // Any pending undoable delete (row.ts's 10 秒復原窗) sends now, before
     // the services it would write to go away.

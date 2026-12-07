@@ -53,6 +53,14 @@ export const learnerSection: SettingsSection = {
         d.setValue(String(profile().dailyMinutes ?? 15)).onChange((v) => void update((p) => (p.dailyMinutes = Number(v))));
       });
 
+    new Setting(el)
+      .setName(t("settings.learner.surprise.name"))
+      .setDesc(t("settings.learner.surprise.desc"))
+      .addDropdown((d) => {
+        for (const m of ["off", "sometimes", "often"] as const) d.addOption(m, t(`settings.learner.surprise.${m}` as I18nKey));
+        d.setValue(profile().surprise ?? "sometimes").onChange((v) => void update((p) => (p.surprise = v as "off" | "sometimes" | "often")));
+      });
+
     // 1101 互動語言: follow the level, or pick a step on the slider.
     const stepName = (i: number) => t(`settings.learner.english.${ENGLISH_STEPS[i]}` as I18nKey);
     let slider: Setting | null = null;

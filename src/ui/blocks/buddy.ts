@@ -438,6 +438,6 @@ class BuddyBlock extends MarkdownRenderChild {
     this.maybeWarnNinth();
     this.following = true;
     this.awaitingTurn = true;
-    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question });
+    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question, ctx: { via: "page", page: "buddy" } });
   }
 }

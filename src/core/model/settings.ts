@@ -103,6 +103,8 @@ export interface LearnerProfile extends SectionStamp {
   extra: string;
   // 規劃書 18: minutes a day the learner wants to practise (10/15/20); read with `?? 15`.
   dailyMinutes?: number;
+  // 規劃書 18 P2: how often buddy adds a little surprise; read with `?? "sometimes"`.
+  surprise?: "off" | "sometimes" | "often";
 }
 
 export type UiLocaleSetting = "auto" | "en" | "zh-TW";
