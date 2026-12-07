@@ -1,3 +1,5 @@
+import { effectiveDailyWords } from "../../core/buddy/care";
+import type { CareState } from "../../core/model/learner";
 import { goalOrigin, type GoalRecord } from "../../core/goals/model";
 import { activeStagedGoals, addedTodayFor, currentStage, newWordsPerDay, pickStageWords, splitQuota, type WordStageState } from "../../core/goals/stages";
 import type { VocabEntry } from "../../core/model/entry";
@@ -13,6 +15,8 @@ export interface StageWordFeederDeps {
   wordState(word: string): WordStageState;
   dailyMinutes(): number;
   addWord(w: AddGoalWord): Promise<unknown>;
+  // 規劃書 18 P3 照顧心態: a lighter load or a holiday the learner agreed to.
+  care?: () => CareState | undefined;
   clock?: () => Date;
 }
 
@@ -28,7 +32,7 @@ export class StageWordFeeder {
     try {
       const now = (this.deps.clock ?? (() => new Date()))();
       const active = activeStagedGoals(this.deps.goals());
-      const quota = splitQuota(newWordsPerDay(this.deps.dailyMinutes()), active);
+      const quota = splitQuota(effectiveDailyWords(newWordsPerDay(this.deps.dailyMinutes()), this.deps.care?.(), now), active);
       for (const goal of active) {
         const stage = currentStage(goal);
         if (!stage?.startedAt) continue;

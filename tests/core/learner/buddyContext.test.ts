@@ -52,3 +52,25 @@ describe("buddyContext", () => {
     expect(reportSection(report, "不存在")).toBe("");
   });
 });
+
+describe("buddyContext memory (規劃書 18 P3)", () => {
+  const memory = {
+    notes: [
+      { kind: "likes" as const, text: "喜歡詩詞", at: "2026-12-02T00:00:00Z" },
+      { kind: "motivation" as const, text: "明年要去日本旅行", at: "2026-12-01T00:00:00Z" },
+      { kind: "likes" as const, text: "喜歡貓", at: "2026-12-03T00:00:00Z" },
+    ],
+    updatedAt: "2026-12-03T00:00:00Z",
+  };
+  it("adds a 〔記得的事〕 block grouped by kind", () => {
+    const c = buddyContext(snap, undefined, [], memory);
+    expect(c).toContain("〔記得的事〕");
+    expect(c).toContain("學習動機：明年要去日本旅行");
+    expect(c).toContain("喜歡的話題：喜歡詩詞；喜歡貓");
+    expect(c).not.toContain("壓力");
+  });
+  it("leaves the block out when there is nothing remembered", () => {
+    expect(buddyContext(snap)).not.toContain("記得的事");
+    expect(buddyContext(empty, undefined, [], { notes: [], updatedAt: "x" })).toBe("");
+  });
+});

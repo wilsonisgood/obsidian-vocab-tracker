@@ -326,4 +326,29 @@ describe("buddy P2 context, surprise, topic log", () => {
     expect(saved[0].refs).toEqual([{ kind: "grammar-objective", id: "t/o" }, { kind: "grammar-objective", id: "present/a" }]);
     expect(saved[0].notePath).toMatch(/^f\//);
   });
+
+  it("digest memory reaches saveMemory (規劃書 18 P3 長期記憶)", async () => {
+    const files = new Map<string, string>();
+    const got: { kind: string; text: string }[][] = [];
+    let n = 0;
+    const { threads } = setup(
+      async (req) =>
+        JSON.stringify(req).includes("整理一段英文學習對話")
+          ? result('{"topics":[],"memory":[{"kind":"motivation","text":"為了明年的日本旅行"},{"kind":"bogus","text":"x"}]}')
+          : result("ok"),
+      undefined,
+      {
+        newId: () => `id${++n}`,
+        saveMemory: (m) => got.push(m),
+        buddyArchive: {
+          folder: () => "f", exists: (p) => files.has(p), create: async (p, c) => void files.set(p, c),
+          process: async (p, fn) => void files.set(p, fn(files.get(p) as string)), digestReady: () => true,
+        },
+      }
+    );
+    let id: string | null = null;
+    for (let i = 0; i < 10; i++) id = await threads.askBuddy(id, { taskId: "buddy.custom", question: `q${i}` });
+    await new Promise((r) => setTimeout(r, 5));
+    expect(got).toEqual([[{ kind: "motivation", text: "為了明年的日本旅行" }]]);
+  });
 });

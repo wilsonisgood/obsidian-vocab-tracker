@@ -1,6 +1,7 @@
 // 規劃書 18 P2: when buddy may add a little surprise (joke / quote / poem /
 // song) to an answer, and which kind. The program decides; the prompt only
 // carries the hint. Pure.
+import type { Song } from "./songs";
 import type { SurpriseVote } from "../model/learner";
 import type { SurpriseKind } from "../model/thread";
 import { localDay } from "../learner/buddyGroups";
@@ -66,10 +67,11 @@ const KIND_GUIDE: Record<SurpriseKind, string> = {
   song: "歌曲：只給曲名、歌手和推薦原因，歌詞最多引一句短句；不要編造不存在的歌。",
 };
 
-export function surpriseHintText(kind: SurpriseKind, tired: boolean): string {
+// `song`: for kind "song", the one picked from the built-in list (pickSong).
+export function surpriseHintText(kind: SurpriseKind, tired: boolean, song?: Pick<Song, "title" | "artist" | "why">): string {
   const lines = [
     `〔這輪可以加一點：${KIND_LABEL[kind]}〕`,
-    KIND_GUIDE[kind],
+    kind === "song" && song ? `從這首挑：${song.title} — ${song.artist}（${song.why}）。只用這一首，給曲名、歌手和推薦原因，不要放歌詞。` : KIND_GUIDE[kind],
     "放在正文最後一小段，簡短自然；名言詩句要附出處，不確定出處就不寫出處。",
   ];
   if (tired) lines.push("他說有點累，挑溫暖、安慰的內容，不要開玩笑。");
