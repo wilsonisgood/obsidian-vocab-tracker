@@ -2,7 +2,7 @@ import { MarkdownRenderChild, setIcon, type MarkdownPostProcessorContext } from 
 import type VocabTrackerPlugin from "../../../main";
 import { t } from "../../core/i18n";
 import { liveTurns, type Thread } from "../../core/model/thread";
-import { defaultExpandedKeys, groupByDay, isGroupCollapsed, localDay, shouldWarnNinth, tidiedUp, todayCount, userQuestionCount, type DayGroup } from "../../core/learner/buddyGroups";
+import { defaultExpandedKeys, groupByDay, isGroupCollapsed, localDay, shouldWarnNinth, tidiedUp, canTidyNow, todayCount, userQuestionCount, type DayGroup } from "../../core/learner/buddyGroups";
 import { latestSuggestions, pickTwo } from "../../core/learner/buddySuggestions";
 import type { QuickItem } from "../chat/quickTasks";
 import { ROTATION_MS, rotationPaused, rotationWindow } from "../../core/learner/quickRotation";
@@ -121,6 +121,7 @@ class BuddyBlock extends MarkdownRenderChild {
       if (th.id === this.threadId) {
         this.renderAvatar();
         this.chat?.refreshQuick();
+        if (this.root.hasClass("is-notebook")) this.notebook?.refresh();
         // Eight groups were tidied away: the page would be left on empty space.
         if (tidiedUp(this.archivedSeen, th.archivedCount)) this.scrollToEnd();
         this.archivedSeen = th.archivedCount ?? 0;
@@ -148,8 +149,15 @@ class BuddyBlock extends MarkdownRenderChild {
         this.root.toggleClass("is-notebook", notebook);
         tabs.querySelectorAll("button").forEach((x, i) => x.setAttr("aria-pressed", String((i === 1) === notebook)));
         if (!notebook) return;
-        const deps = buddyPageHooks()?.notebook?.();
-        if (!deps) return;
+        const base = buddyPageHooks()?.notebook?.();
+        if (!base) return;
+        const deps = {
+          ...base,
+          tidy: {
+            can: () => canTidyNow(this.plugin.threads.get(this.threadId)),
+            run: () => this.plugin.threads.tidyBuddyNow(this.threadId),
+          },
+        };
         if (!this.notebook) this.notebook = mountNotebook(this.notebookEl, deps);
         else this.notebook.refresh();
       });
@@ -189,6 +197,7 @@ class BuddyBlock extends MarkdownRenderChild {
   private open(id: string): void {
     if (id === this.threadId) return;
     this.threadId = id;
+    this.notebook?.refresh();
     this.renderList();
     this.renderAvatar();
     this.mountChat();

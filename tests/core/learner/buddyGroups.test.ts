@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   answeredPairs,
+  canTidyNow,
   defaultExpandedKeys,
   groupByDay,
   isGroupCollapsed,
@@ -96,5 +97,14 @@ describe("list title count and scrolling after a tidy-up", () => {
     expect(tidiedUp(8, 16)).toBe(true);
     expect(tidiedUp(8, 8)).toBe(false);
     expect(tidiedUp(undefined, undefined)).toBe(false);
+  });
+});
+
+describe("canTidyNow", () => {
+  const th = (n: number): Thread => ({ turns: Array.from({ length: n }, (_, i) => [user(`u${i}`, "q"), ai(`a${i}`, "a")]).flat() } as unknown as Thread);
+  it("needs 4 answered groups", () => {
+    expect(canTidyNow(undefined)).toBe(false);
+    expect(canTidyNow(th(3))).toBe(false);
+    expect(canTidyNow(th(4))).toBe(true);
   });
 });

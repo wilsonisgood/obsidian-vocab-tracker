@@ -33,3 +33,8 @@
 .vt-nb-stage.is-current > span:first-child { font-weight: 600; }
 .vt-nb-stage-cards { color: var(--vt-muted); font-size: var(--font-ui-smaller); }
 .vt-nb-dayrow a { font-size: var(--font-ui-smaller); }
+
+/* 現在整理 (18b U4) */
+.vt-nb-tidy { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vt-nb-tidy-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.vt-nb-empty-title { display: block; margin-top: 8px; }

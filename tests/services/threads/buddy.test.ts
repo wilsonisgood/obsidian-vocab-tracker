@@ -220,6 +220,36 @@ describe("buddy archive (oldest 8 of 10 live groups, one note a day)", () => {
     expect(threads.get(id)?.archivedCount).toBeUndefined();
   });
 
+  it("tidyBuddyNow: under 4 groups does nothing", async () => {
+    const { threads, files } = withArchive();
+    const id = await fill(threads, null, 0, 3);
+    expect(await threads.tidyBuddyNow(id)).toBe(0);
+    expect(files.size).toBe(0);
+    expect(live(threads, id)).toEqual(["q0", "q1", "q2"]);
+    expect(threads.get(id)?.archivedCount).toBeUndefined();
+  });
+
+  it("tidyBuddyNow: 6 groups -> tidies 4, keeps 2, and auto-tidy continues from there", async () => {
+    const { threads, files, saved } = withArchive();
+    const id = await fill(threads, null, 0, 6);
+    expect(await threads.tidyBuddyNow(id)).toBe(4);
+    expect(live(threads, id)).toEqual(["q4", "q5"]);
+    expect(threads.get(id)?.archivedCount).toBe(4);
+    expect(saved).toHaveLength(1);
+    expect([...files.values()][0]).toContain("：q3");
+    await fill(threads, id, 6, 14);
+    expect(threads.get(id)?.archivedCount).toBe(12);
+    expect(live(threads, id)).toEqual(["q12", "q13"]);
+  });
+
+  it("tidyBuddyNow: a note that can't be written throws and tombstones nothing", async () => {
+    const { threads } = withArchive({ fail: true });
+    const id = await fill(threads, null, 0, 6);
+    await expect(threads.tidyBuddyNow(id)).rejects.toThrow("disk full");
+    expect(live(threads, id)).toHaveLength(6);
+    expect(threads.get(id)?.archivedCount).toBeUndefined();
+  });
+
   it("a batch already in the note isn't written twice, yet the chat is tidied", async () => {
     const { threads, files, saved } = withArchive();
     const id = await fill(threads, null, 0, 10);

@@ -77,6 +77,8 @@ export function tidiedUp(before: number | undefined, after: number | undefined):
 
 export const ARCHIVE_TRIGGER = 10;
 export const ARCHIVE_TAKE = 8;
+export const MANUAL_TIDY_MIN = 4;
+export const TIDY_KEEP = 2;
 export const WARN_AT = ARCHIVE_TRIGGER - 1;
 
 export function userQuestionCount(thread: Thread | undefined): number {
@@ -100,4 +102,9 @@ export function answeredPairs(thread: Thread | undefined): ArchivePair[] {
 // `questionNumber`: which question the one just sent is.
 export function shouldWarnNinth(questionNumber: number, lastWarnedDay: string | null, today: string): boolean {
   return questionNumber === WARN_AT && lastWarnedDay !== today;
+}
+
+// 現在整理 (18b U4): enough answered groups to tidy by hand.
+export function canTidyNow(thread: Thread | undefined): boolean {
+  return answeredPairs(thread).length >= MANUAL_TIDY_MIN;
 }
