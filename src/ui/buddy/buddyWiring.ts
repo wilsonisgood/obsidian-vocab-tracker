@@ -1,6 +1,6 @@
 import type VocabTrackerPlugin from "../../../main";
 import { t } from "../../core/i18n";
-import { Platform, type WorkspaceLeaf } from "obsidian";
+import { Platform, TFile, type WorkspaceLeaf } from "obsidian";
 import { topicById } from "../../core/grammar/catalog";
 import { actualDailyMinutes, minutesReminder, todayThings, type TodayProviders } from "../../core/goals/today";
 import { activeStagedGoals, currentStage, goalTopicIds, stageDay, stageLength } from "../../core/goals/stages";
@@ -8,6 +8,13 @@ import { goalOrigin } from "../../core/goals/model";
 import { localDayOf } from "../../core/learner/reading";
 import { looksTired, pickSurprise, surpriseHintText, type SurpriseMode } from "../../core/buddy/surprise";
 import type { NavTarget } from "../../core/buddy/navTargets";
+import { refKey } from "../../core/buddy/cards";
+import { batchHarvestText, batchLine } from "../../core/learner/buddyArchive";
+import type { NotebookDeps } from "./notebook";
+import { careSignals } from "../../core/buddy/care";
+import { pickSong } from "../../core/buddy/songs";
+import { appendMemory, surpriseVoteMemory } from "../../core/learner/buddyDigest";
+import { agreeReduce, careCardView, declineCare, startHoliday, type CareCardDeps } from "./careCard";
 import { senseById } from "../../core/poly/catalog";
 import type { FocusRef, Track } from "../../core/model/learner";
 import type { SurpriseKind } from "../../core/model/thread";
@@ -40,6 +47,7 @@ const L = {
   } satisfies Record<EntryFileId, string>,
   goal: "我的目標",
   topic: "文法主題",
+  practice: (n: number, ok: number) => `最近 ${n} 題答對 ${ok} 題`,
 };
 
 const TRACKS: readonly Track[] = ["grammar", "poly", "vocab", "mix", "para"];
@@ -47,6 +55,8 @@ const MAX_REFS = 60;
 
 export class BuddyWiring {
   private orbThread: string | null = null;
+  // 照顧心態: the welcome-back card is answered once per session.
+  private welcomed = false;
 
   constructor(private plugin: VocabTrackerPlugin) {}
 
@@ -108,6 +118,9 @@ export class BuddyWiring {
     const now = new Date();
     const goals = p.learner?.goals() ?? [];
     const active = activeStagedGoals(goals);
+    const dueCount = p.srs.queue().filter((e) => !isNewCard(e)).length;
+    const care = p.learner?.care();
+    const events = p.learner?.learnEvents() ?? [];
     const view: StageBarView = {
       goals: active.map((g) => {
         const s = currentStage(g);
@@ -117,7 +130,28 @@ export class BuddyWiring {
       today: todayThings(goals, this.todayProviders(now)),
       reminder: active.length ? minutesReminder(p.store.settings.learner?.dailyMinutes ?? 15, this.actualMinutes(now)) : null,
     };
+    if (p.learner) {
+      const card = careCardView({ signals: careSignals(events, dueCount, now), care, events, dueCount, now, welcomed: this.welcomed });
+      view.care = card;
+      view.careDeps = this.careDeps(card?.kind);
+    }
     return view;
+  }
+
+  // What the care card's buttons write. Each reads the care state afresh.
+  private careDeps(kind: "reduce" | "holiday" | "welcome" | undefined): CareCardDeps {
+    const l = this.plugin.learner;
+    return {
+      yes: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l.setCare(agreeReduce(l.care(), new Date()));
+      },
+      no: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l.setCare(declineCare(l.care(), new Date()));
+      },
+      holiday: (days) => l.setCare(startHoliday(l.care(), new Date(), days)),
+    };
   }
 
   actualMinutes(now = new Date()): number | null {
@@ -144,7 +178,8 @@ export class BuddyWiring {
     const prefs = p.learner?.buddyPrefs();
     const mode: SurpriseMode = p.store.settings.learner?.surprise ?? "sometimes";
     const kind = pickSurprise({ mode, lastAt: prefs?.surpriseAt, votes: prefs?.votes ?? [], signals: { firstToday: this.firstToday(now), tired }, now, random: Math.random });
-    return kind ? { kind, hint: surpriseHintText(kind, tired) } : null;
+    const song = kind === "song" ? pickSong(p.store.settings.learner?.level ?? "", Math.random) : undefined;
+    return kind ? { kind, hint: surpriseHintText(kind, tired, song) } : null;
   }
 
   onSurpriseShown(_kind: SurpriseKind): void {
@@ -157,6 +192,8 @@ export class BuddyWiring {
     const l = this.plugin.learner;
     const prefs = l.buddyPrefs();
     l.setBuddyPrefs({ ...prefs, votes: [...(prefs?.votes ?? []), { kind, verdict, at: new Date().toISOString() }] });
+    // 長期記憶: the vote also becomes one remembered line (「喜歡詩詞」).
+    l.setBuddyMemory(appendMemory(l.buddyMemory(), [surpriseVoteMemory(kind, verdict)], new Date()));
   }
 
   // ── 整理時的知識點 ─────────────────────────────────────────────
@@ -200,6 +237,85 @@ export class BuddyWiring {
     return this.refList().find((r) => r.id === id)?.ref ?? null;
   }
 
+  // ── 知識點卡 (規劃書 18 P3 §6.2 ③) ─────────────────────────────
+
+  // Readable name of a knowledge point key; the key itself when unknown.
+  knowledgeLabel(key: string): string {
+    const at = key.indexOf(":");
+    const kind = key.slice(0, at);
+    const id = key.slice(at + 1);
+    if (kind === "grammar" || kind === "grammar-objective") {
+      const [tid, oid] = id.split("/");
+      const topic = topicById(tid);
+      if (!topic) return key;
+      const o = oid ? topic.objectives?.find((x) => x.id === oid) : undefined;
+      return o ? `${topic.title}：${o.text}` : topic.title;
+    }
+    if (kind === "sense") {
+      const s = senseById(id);
+      return s ? `${s.word}：${s.zh}` : key;
+    }
+    if (kind === "word") return this.plugin.store.entries.find((e) => e.id === id && !e.deletedAt)?.word ?? key;
+    return key;
+  }
+
+  // 「最近 8 題答對 6 題」 for one card; undefined when it has no answers.
+  practiceStatus(key: string): string | undefined {
+    const l = this.plugin.learner;
+    if (!l) return undefined;
+    const recent = l.learnEvents().filter((e) => refKey(e.focus) === key).slice(-8);
+    if (!recent.length) return undefined;
+    return L.practice(recent.length, recent.filter((e) => e.result === "correct").length);
+  }
+
+  practiceKey(key: string): void {
+    const p = this.plugin;
+    const at = key.indexOf(":");
+    const kind = key.slice(0, at);
+    const id = key.slice(at + 1);
+    if (kind === "sense") {
+      const word = senseById(id)?.word;
+      if (word) p.learner.setFilter("poly", { words: [word], levels: [], excluded: [] });
+      void p.openPracticeTab("poly");
+    } else if (kind === "word") void p.openPracticeTab("vocab");
+    else void p.openPracticeTab("grammar");
+  }
+
+  // The daily note's 「這次的收穫」 of one tidied batch.
+  async readNoteSection(path: string, threadId: string, start: number): Promise<string | undefined> {
+    const md = await this.plugin.readNote(path);
+    return md ? batchHarvestText(md, threadId, start) : undefined;
+  }
+
+  async openNoteAt(path: string, threadId: string, start: number): Promise<void> {
+    const p = this.plugin;
+    const file = p.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof TFile)) return;
+    const md = await p.readNote(path);
+    const line = md ? batchLine(md, threadId, start) : -1;
+    const leaf = p.app.workspace.getLeaf(false);
+    await leaf.openFile(file, line >= 0 ? { eState: { line } } : undefined);
+  }
+
+  notebookDeps(): NotebookDeps {
+    const p = this.plugin;
+    const cs = p.cardService;
+    return {
+      cards: () => cs.views(),
+      goals: () => p.learner.goals(),
+      log: () => p.learner.topicLog(),
+      practiceStatus: (key) => this.practiceStatus(key),
+      openNote: (e) => {
+        if (e.notePath) void this.openNoteAt(e.notePath, e.threadId, e.start);
+      },
+      practice: (key) => this.practiceKey(key),
+      rename: (key, title) => cs.rename(key, title),
+      hide: (key, hidden) => cs.hide(key, hidden),
+      merge: (from, into) => cs.merge(from, into),
+      label: (key) => this.knowledgeLabel(key),
+    };
+  }
+
   // ── Buddy 頁 ──────────────────────────────────────────────────
 
   pageHooks(): BuddyPageHooks {
@@ -208,6 +324,7 @@ export class BuddyWiring {
       navTargets: () => this.navTargets(),
       go: (id) => this.go(id),
       openSettings: () => this.openSettings(),
+      notebook: () => this.notebookDeps(),
       voteSurprise: (threadId, turnId, verdict) => this.plugin.threads.setSurpriseVerdict(threadId, turnId, verdict),
     };
   }

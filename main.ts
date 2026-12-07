@@ -83,6 +83,11 @@ import { resolveDiarySettings, resolveReportSettings } from "./src/core/model/se
 import { ReportService } from "./src/services/report/ReportService";
 import { previousWeek } from "./src/core/learner/period";
 import { buddyContext } from "./src/core/learner/buddyContext";
+import { appendMemory } from "./src/core/learner/buddyDigest";
+import { cardsOfStage } from "./src/core/buddy/cards";
+import { CardService } from "./src/services/buddy/CardService";
+import { GoalAdjust } from "./src/services/goals/GoalAdjust";
+import { buildStageView } from "./src/ui/goals/stageView";
 import { findWordSource } from "./src/services/threads/wordInput";
 import { attachWordSources, collectShareItems, type WordSourceText } from "./src/core/learner/sharePick";
 import { recentDiscussions } from "./src/core/learner/recentDiscussions";
@@ -222,6 +227,9 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   // Per-device state (not synced), e.g. the day the 「再一則滿十則」 hint showed.
   device!: ObsidianDeviceState;
   buddyWiring!: BuddyWiring;
+  // 規劃書 18 P3: 知識點卡 and 跟 Buddy 改目標.
+  cardService!: CardService;
+  goalAdjust!: GoalAdjust;
   learn!: LearnStore;
   // 文法學習 (Wave 15): progress/questions store, topic pages, AI question maker.
   grammar!: GrammarStore;
@@ -433,6 +441,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       digestRefs: () => this.buddyWiring.digestRefs(),
       validRef: (id) => this.buddyWiring.validRef(id),
       onDiscussed: (anchor, ok) => void this.glosses?.afterDiscussion(anchor, ok),
+      // 長期記憶 (規劃書 18 P3 §5.3).
+      saveMemory: (n) => this.learner?.setBuddyMemory(appendMemory(this.learner.buddyMemory(), n, new Date())),
     });
 
     // M7: word families, verb usage and trivia. learn.json loads lazily,
@@ -522,6 +532,20 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       answerOf: (qid) => this.grammar.question(qid)?.answer,
       dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id) => this.grammar.progress(id), new Date()).map((t) => t.title),
     });
+    // 規劃書 18 P3 §6.2 ③: 知識點卡. 「你現在的理解」 is rewritten in the
+    // background once 3 new harvests have piled up.
+    this.cardService = new CardService({
+      ai,
+      learner: this.learner,
+      goals: () => this.learner.goals(),
+      label: (key) => this.buddyWiring.knowledgeLabel(key),
+      aiReady: () => this.ai.status() === "ready",
+      readNoteSection: (path, threadId, start) => this.buddyWiring.readNoteSection(path, threadId, start),
+    });
+    const rewriteCards = () => {
+      if (this.cardService.views().some((c) => c.needsRewrite)) void this.cardService.rewriteDue().catch((e) => console.error("Vocab Tracker: rewriting knowledge cards failed", e));
+    };
+    this.register(this.learner.events.on("topicLog:change", rewriteCards));
     // 規劃書 17 M2: 我的目標.
     this.goals = new GoalService({
       ai,
@@ -533,6 +557,16 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
       planContext: async () => ({ ...(await this.planContext("goal.plan")), pace: paceLines(answerPace(this.learner.learnEvents())) }),
+      // 階段小結: what the learner practised and which knowledge points came up.
+      recapContext: async (goalId, stageId) => {
+        const g = this.learner.goals().find((x) => x.id === goalId);
+        const sv = g ? buildStageView(g, this.stageProviders(), new Date()) : null;
+        const practices = (sv?.stages.find((s) => s.id === stageId)?.practices ?? []).map((p) => `${p.label}（${p.done}/${p.total}）`).join("\n");
+        const cards = cardsOfStage(this.cardService.views(), goalId, stageId)
+          .map((c) => c.title + (c.understanding ? `：${c.understanding}` : ""))
+          .join("\n");
+        return { practices, cards, background: await this.buddyBackground("goal.recap") };
+      },
       difficulty: (id) => topicById(id)?.difficulty,
       order: (id) => GRAMMAR_TOPICS.findIndex((t) => t.id === id),
       topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
@@ -547,6 +581,14 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         }),
       },
     });
+    // 規劃書 18 P3 §6: 跟 Buddy 改目標 (only stages that have not started).
+    this.goalAdjust = new GoalAdjust({
+      ai,
+      store: { ensureLoaded: () => this.loadLearner(), goals: () => this.learner.goals(), upsertGoal: (g) => this.learner.upsertGoal(g) },
+      aiReady: () => this.ai.status() === "ready",
+      catalog: () => catalogPromptList(),
+      hasTopic: (id) => !!topicById(id),
+    });
     // 規劃書 18 P1: each day a small batch of the current stage's words goes into the vocab list.
     const feeder = new StageWordFeeder({
       goals: () => this.learner.goals(),
@@ -554,6 +596,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       wordState: this.stageWordState(),
       dailyMinutes: () => this.store.settings.learner?.dailyMinutes ?? 15,
       addWord: (w) => this.addGoalWord(w, { quiet: true }),
+      care: () => this.learner.care(),
     });
     const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
     this.app.workspace.onLayoutReady(feed);
@@ -1092,7 +1135,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
     const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
-    return buddyContext(this.learnerModel.snapshot(), md, recent);
+    return buddyContext(this.learnerModel.snapshot(), md, recent, this.learner?.buddyMemory());
   }
 
   // What goal.plan / goal.stages need to know about the learner.

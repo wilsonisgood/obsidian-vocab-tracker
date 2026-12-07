@@ -33,6 +33,8 @@
 @import "./buddy.css";
 @import "./buddyShared.css";
 @import "./orb.css";
+@import "./notebook.css";
+@import "./care.css";
 @import "./noteReview.css";
 @import "../grammar-visual/styles.css";
 /* Last: its is-mobile / is-phone / is-tablet rules override the above. */

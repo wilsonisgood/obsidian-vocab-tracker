@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   appendBatch,
+  batchHarvestText,
+  batchLine,
   archiveFileName,
   archiveNoteId,
   archivePath,
@@ -190,5 +192,20 @@ describe("quote in the full conversation", () => {
     expect(bare).toContain("> > **apron**（圍裙）");
     const skipped = conversationCallout(buildEntries([share({ kind: "word", word: "apron", meaning: "圍裙" })], user("n", 9, 6, { taskId: "buddy.plan" }), labelOf));
     expect(skipped).not.toContain("圍裙");
+  });
+});
+
+describe("batchHarvestText / batchLine (knowledge cards)", () => {
+  const note = ["# Buddy", "", "## 10:00 · 第 1–8 則", batchMarker("t1", 0), "", "### 這次的收穫", "", "**你的理解**", "- a：b ✓", "", "> [!quote]- 完整對話", "", "## 11:00 · 第 9–16 則", batchMarker("t1", 8), "", "> x"].join("\n");
+  it("takes the harvest text up to the conversation callout", () => {
+    expect(batchHarvestText(note, "t1", 0)).toBe("**你的理解**\n- a：b ✓");
+  });
+  it("undefined when the batch has no harvest or is gone", () => {
+    expect(batchHarvestText(note, "t1", 8)).toBeUndefined();
+    expect(batchHarvestText(note, "t2", 0)).toBeUndefined();
+  });
+  it("finds the section line, -1 when gone", () => {
+    expect(batchLine(note, "t1", 0)).toBe(2);
+    expect(batchLine(note, "t9", 0)).toBe(-1);
   });
 });

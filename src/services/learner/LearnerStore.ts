@@ -42,6 +42,7 @@ export interface LearnerEvents {
   "goal:change": GoalRecord;
   "placement:change": PlacementResult;
   "buddyPrefs:change": BuddyPrefs;
+  "topicLog:change": TopicLogEntry;
   "topicCard:change": TopicCard;
   "buddyMemory:change": BuddyMemory;
   "care:change": CareState;
@@ -369,6 +370,7 @@ export class LearnerStore {
   addTopicLog(e: TopicLogEntry): void {
     this.data.topicLog = mergeTopicLog(this.data.topicLog ?? [], [e]);
     this.scheduleWrite();
+    this.events.emit("topicLog:change", e);
   }
 
   // ── 知識點卡、長期記憶、照顧心態 (規劃書 18 P3) ────────────────

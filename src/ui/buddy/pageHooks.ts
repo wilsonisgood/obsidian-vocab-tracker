@@ -1,6 +1,7 @@
 import type { NavTarget } from "../../core/buddy/navTargets";
 import type { Thread, Turn } from "../../core/model/thread";
 import type { StageBarView } from "./stageBar";
+import type { NotebookDeps } from "./notebook";
 
 // 規劃書 18 P2: what the Buddy page cannot reach by itself (navigation, the
 // stage bar's data, the 喜歡／少一點 vote). main.ts installs these; with none
@@ -10,6 +11,8 @@ export interface BuddyPageHooks {
   navTargets(): readonly NavTarget[];
   go(id: string): void;
   openSettings(): void;
+  // 規劃書 18 P3: the 整理 tab.
+  notebook?(): NotebookDeps;
   voteSurprise(threadId: string, turnId: string, verdict: "like" | "less"): void;
 }
 
