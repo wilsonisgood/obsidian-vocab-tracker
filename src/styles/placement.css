@@ -1,0 +1,22 @@
+/* 規劃書 18 起點檢測 */
+.vt-placement-modal { max-width: 460px; }
+.vt-placement { display: flex; flex-direction: column; gap: 12px; }
+.vt-placement-intro { color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; }
+.vt-placement-head { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--font-ui-small); color: var(--text-muted); }
+.vt-placement-bar { height: 4px; border-radius: 2px; background: var(--background-modifier-border); overflow: hidden; }
+.vt-placement-bar-fill { height: 100%; background: var(--interactive-accent); transition: width 0.2s ease; }
+.vt-placement-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px; border-radius: var(--radius-m); background: var(--background-secondary); text-align: center; }
+.vt-placement-q { color: var(--text-muted); font-size: var(--font-ui-small); }
+.vt-placement-word { font-size: 2em; font-weight: 600; word-break: break-word; }
+.vt-placement-gtitle { font-size: 1.2em; font-weight: 600; }
+.vt-placement-example { font-size: var(--font-ui-medium); color: var(--text-normal); }
+.vt-placement-note { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.vt-placement-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vt-placement-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; height: auto; padding: 10px 6px; cursor: pointer; }
+.vt-placement-opt.is-known { border-color: var(--interactive-accent); }
+.vt-placement-key { font-size: var(--font-ui-smaller); color: var(--text-faint); }
+.vt-placement-foot { display: flex; justify-content: flex-end; }
+.vt-placement-foot .vt-btn { min-height: 44px; }
+.vt-placement-done-title { font-size: 1.2em; font-weight: 600; }
+.vt-placement-summary { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--radius-m); background: var(--background-secondary); }
+@media (max-width: 480px) { .vt-placement-opts { gap: 6px; } .vt-placement-word { font-size: 1.7em; } }
