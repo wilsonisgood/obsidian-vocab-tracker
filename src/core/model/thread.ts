@@ -65,8 +65,11 @@ export interface QuestionRef {
 // 規劃書 18 §6.2 ①: what was known when the question was asked.
 export interface TurnContext {
   via: "orb" | "page";
-  // EntryFileId (or a view type) the learner was on.
+  // Where the learner was: an OrbPage key (18b: note path or `view:<type>`;
+  // P2/P3 turns stored an EntryFileId here).
   page?: string;
+  // 18b U2: that page described for the prompt (「文法主題頁：現在完成式」).
+  place?: string;
   question?: QuestionRef;
   // Active staged goals then.
   goals?: { goalId: string; stageId?: string }[];
