@@ -60,3 +60,22 @@ describe("vocab filter: one goal's words (複習這些單字)", () => {
     expect(vocabGroups({ levels: [], pos: [], folders: [] }).some((x) => x.id === "goal")).toBe(false);
   });
 });
+
+import { buddyText, planFailText, STAGE_TEXT } from "../../../src/ui/goals/goalPageModel";
+
+describe("stage planning text", () => {
+  it("one line per failure reason; rejected uses its message", () => {
+    expect(planFailText({ ok: true })).toBeNull();
+    expect(planFailText({ ok: false, reason: "ai-off" })).toBe(STAGE_TEXT.aiOff);
+    expect(planFailText({ ok: false, reason: "no-placement" })).toBe(STAGE_TEXT.noPlacement);
+    expect(planFailText({ ok: false, reason: "too-many-active" })).toBe(STAGE_TEXT.tooManyActive);
+    expect(planFailText({ ok: false, reason: "rejected", message: "階段太多" })).toBe("階段太多");
+    expect(planFailText({ ok: false, reason: "rejected" })).toBe(STAGE_TEXT.rejected);
+    expect(planFailText({ ok: false, reason: "error", message: "boom" })).toBe(STAGE_TEXT.error);
+  });
+  it("stagesNote wins over buddy", () => {
+    expect(buddyText({ stagesNote: "新", buddy: "舊" })).toBe("新");
+    expect(buddyText({ buddy: "舊" })).toBe("舊");
+    expect(buddyText({})).toBeUndefined();
+  });
+});

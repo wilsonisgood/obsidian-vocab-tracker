@@ -3,13 +3,18 @@ import { t, type I18nKey } from "../../core/i18n";
 import type { GoalRecord } from "../../core/goals/model";
 import { goalSummary, rangeText, skillColor, ROUND_SIZE, type GoalSummary } from "../../core/goals/progress";
 import type { GoalProviders } from "../../core/goals/providers";
+import type { StageFeedback } from "../../core/goals/model";
+import type { StagePort, StageProviders } from "../../core/goals/stages";
 import type { GoalService } from "../../services/goals/GoalService";
 import { learnButton } from "../blocks/learnUi";
+import { buildStageView, type GoalStagesView, type PracticeView, type StageView } from "./stageView";
 import {
   goalUiKey,
   grammarRows,
   parseGoalUi,
+  buddyText,
   pickGoal,
+  planFailText,
   sampleSegments,
   vocabRows,
   type GoalModuleKey,
@@ -44,6 +49,13 @@ export interface GoalPageDeps {
   openNewGoal(onCreated: (goalId: string) => void): void;
   openAdjust(goal: GoalRecord): void;
   confirmDelete(goal: GoalRecord, onYes: () => void): void;
+  // 規劃書 18 P1: stages, their progress, the placement, and 去練.
+  stages: StagePort;
+  stageProviders(): StageProviders;
+  hasPlacement(): boolean;
+  startPlacement(onDone: () => void): void;
+  openPoly(senseIds: string[]): void;
+  practiceStage(goalId: string): void;
   memory: { load(key: string): string | null; save(key: string, value: string): void };
 }
 
@@ -67,12 +79,42 @@ function ring(parent: HTMLElement, m: number, n: number, label: string): void {
   el.createSpan({ cls: "vt-gr-ring-text", text: `${m}/${n}`, attr: { "aria-hidden": "true" } });
 }
 
+// New strings; i18n keys are wired by the integration step.
+const L = {
+  stagesTitle: "階段",
+  learnAble: (s: string) => `學完能：${s}`,
+  go: "去練",
+  done: "完成",
+  plan: "排成幾個階段（約一週一個）",
+  planning: "Buddy 正在排階段…",
+  planNext: "排下一輪",
+  roundDone: "這一輪都做完了，要排下一輪嗎？",
+  stageDone: "這個階段完成",
+  howMuch: "這週的量：",
+  tooMuch: "太多",
+  right: "剛好",
+  tooLittle: "太少",
+  extend: "延長 2 天",
+  pause: "暫停",
+  paused: "暫停中",
+  resume: "恢復",
+  resumeFail: "已經有三個目標在進行，先暫停一個",
+  current: "目前",
+  noPractice: "這個階段還沒有練習",
+} as const;
+
 const statusKey = (s: string) => `goal.status.${s}` as I18nKey;
 
 export class GoalPage {
   // Rows opened this time the page is up (not remembered, §2.9).
   private openRows = new Set<string>();
   private replanning = false;
+  // Stage UI state (not remembered): sections flipped from their default,
+  // stages asking for 這週的量, goals being planned, one-line notices.
+  private flipped = new Set<string>();
+  private askFeedback = new Set<string>();
+  private planning = new Set<string>();
+  private notice = new Map<string, string>();
 
   constructor(private deps: GoalPageDeps) {}
 
@@ -101,17 +143,26 @@ export class GoalPage {
     };
 
     this.renderTitle(page, goal, sum, rerender);
+    const sv = buildStageView(goal, this.deps.stageProviders(), new Date());
+    if (sv) {
+      // Staged goals: the grammar and vocabulary live inside the stages.
+      this.renderStages(page, goal, sv, rerender);
+      this.renderSample(page, goal, mem, saveMem);
+      this.renderStageActions(page, goal, sv, rerender);
+      return;
+    }
     this.renderSample(page, goal, mem, saveMem);
     this.renderGrammar(page, goal, sum, providers, mem, saveMem, rerender);
     this.renderVocab(page, goal, sum, providers, mem, saveMem, rerender);
-    this.renderActions(page, goal, sum);
+    this.renderActions(page, goal, sum, rerender);
   }
 
   // ── Buddy ─────────────────────────────────────────────────────
 
   private renderBuddy(page: HTMLElement, goal: GoalRecord): void {
     const busy = this.deps.goals.isPersonalizing(goal.id);
-    if (!goal.buddy && !busy) {
+    const said = buddyText(goal);
+    if (!said && !busy) {
       if (goal.source === "ai" && !this.deps.goals.aiReady()) page.createDiv({ cls: "vt-gr-note", text: t("goal.buddy.aiOff") });
       return;
     }
@@ -119,7 +170,7 @@ export class GoalPage {
     box.createSpan({ cls: "vt-gr-buddy-av", text: "✦", attr: { "aria-hidden": "true" } });
     const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
     tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
-    tx.createEl("p", { text: goal.buddy ?? t("goal.buddy.writing") });
+    tx.createEl("p", { text: said ?? t("goal.buddy.writing") });
     const foot = [t("goal.buddy.about", { title: goal.title.zh || goal.text })];
     if (goal.basis?.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("、") }));
     if (busy) foot.push(t("goal.buddy.rewriting"));
@@ -437,7 +488,7 @@ export class GoalPage {
 
   // ── Action row ────────────────────────────────────────────────
 
-  private renderActions(page: HTMLElement, goal: GoalRecord, sum: GoalSummary): void {
+  private renderActions(page: HTMLElement, goal: GoalRecord, sum: GoalSummary, rerender: () => void): void {
     const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions" });
     const k = sum.grammar.missing.length;
     if (k) {
@@ -449,5 +500,159 @@ export class GoalPage {
     learnButton(row, { label: t("goal.write.button"), icon: "pencil", cta: allDone, onClick: () => this.deps.write(goal.id) });
     if (allDone) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.practice.allDone") });
     if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
+    // 規劃書 18: a goal without stages can be cut into them.
+    if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.planning });
+    else learnButton(row, { label: L.plan, icon: "list-ordered", ghost: true, onClick: () => this.runPlan(goal.id, true, rerender) });
+    this.noticeLine(row, goal.id);
+  }
+
+  // ── Stages (規劃書 18 P1) ─────────────────────────────────────
+
+  private isBusy(goalId: string): boolean {
+    return this.planning.has(goalId) || this.deps.stages.isPlanning(goalId);
+  }
+
+  private noticeLine(parent: HTMLElement, goalId: string): void {
+    const n = this.notice.get(goalId);
+    if (n) parent.createSpan({ cls: "vt-gr-small vt-goal-stage-notice", attr: { role: "status" }, text: n });
+  }
+
+  // first = planStages (needs the placement); else planNextRound.
+  private runPlan(goalId: string, first: boolean, rerender: () => void): void {
+    const go = () => {
+      this.planning.add(goalId);
+      this.notice.delete(goalId);
+      rerender();
+      const run = first ? this.deps.stages.planStages(goalId) : this.deps.stages.planNextRound(goalId);
+      void run
+        .then((o) => {
+          const msg = planFailText(o);
+          if (msg) this.notice.set(goalId, msg);
+        })
+        .catch((err: unknown) => {
+          console.error("Vocab Tracker: couldn't plan stages", err);
+          this.notice.set(goalId, planFailText({ ok: false, reason: "error" })!);
+        })
+        .finally(() => {
+          this.planning.delete(goalId);
+          rerender();
+        });
+    };
+    if (first && !this.deps.hasPlacement()) this.deps.startPlacement(go);
+    else go();
+  }
+
+  private renderStages(page: HTMLElement, goal: GoalRecord, sv: GoalStagesView, rerender: () => void): void {
+    const box = page.createDiv({ cls: ["vt-goal-stages", sv.paused ? "is-paused" : ""] });
+    box.createDiv({ cls: "vt-goal-grp", text: L.stagesTitle });
+    for (const st of sv.stages) {
+      const key = `${goal.id}/${st.id}`;
+      const open = (st.state === "current") !== this.flipped.has(key);
+      const el = box.createDiv({ cls: ["vt-goal-stage", `is-${st.state}`, open ? "is-open" : "is-folded"] });
+      const h = el.createEl("button", { cls: "vt-goal-stage-head", attr: { type: "button", "aria-expanded": String(open) } });
+      h.createSpan({ cls: "vt-goal-stage-mark", text: st.state === "done" ? "✓" : st.state === "current" ? "●" : "○", attr: { "aria-hidden": "true" } });
+      const tx = h.createSpan({ cls: "vt-goal-stage-tx" });
+      tx.createEl("b", { text: st.title });
+      tx.createSpan({ cls: "vt-gr-small", text: L.learnAble(st.canDo) });
+      if (st.dayText) h.createSpan({ cls: "vt-goal-stage-day", text: st.dayText });
+      h.createSpan({ cls: "vt-gr-chev", text: "▶", attr: { "aria-hidden": "true" } });
+      h.addEventListener("click", () => {
+        if (this.flipped.has(key)) this.flipped.delete(key);
+        else this.flipped.add(key);
+        rerender();
+      });
+      if (!open) continue;
+      const body = el.createDiv({ cls: "vt-goal-stage-body" });
+      if (!st.practices.length) body.createSpan({ cls: "vt-gr-small", text: L.noPractice });
+      for (const pv of st.practices) this.renderPractice(body, goal, pv);
+    }
+  }
+
+  private renderPractice(body: HTMLElement, goal: GoalRecord, pv: PracticeView): void {
+    const row = body.createDiv({ cls: ["vt-goal-practice", `is-${pv.kind}`, pv.total > 0 && pv.done >= pv.total ? "is-done" : ""] });
+    const top = row.createDiv({ cls: "vt-goal-practice-top" });
+    top.createSpan({ cls: "vt-goal-practice-label", text: pv.label });
+    top.createSpan({ cls: "vt-goal-practice-num", text: `${pv.done}/${pv.total}` });
+    const bar = row.createDiv({ cls: "vt-goal-practice-bar", attr: { role: "img", "aria-label": `${pv.done}/${pv.total}` } });
+    bar.createDiv({ cls: "vt-goal-practice-fill", attr: { style: `width: ${Math.round(pv.ratio * 100)}%` } });
+    const go = (): void => {
+      if (pv.kind === "vocab") this.deps.reviewVocab(goal.id);
+      else if (pv.kind === "grammar") this.deps.practiceStage(goal.id);
+      else if (pv.kind === "poly") this.deps.openPoly(pv.senseIds ?? []);
+      else this.deps.write(goal.id);
+    };
+    learnButton(top, { label: L.go, icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+  }
+
+  private renderStageActions(page: HTMLElement, goal: GoalRecord, sv: GoalStagesView, rerender: () => void): void {
+    const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions vt-goal-stage-actions" });
+    if (sv.paused) {
+      row.createSpan({ cls: "vt-goal-stage-paused", text: L.paused });
+      learnButton(row, {
+        label: L.resume,
+        icon: "play",
+        cta: true,
+        onClick: () => {
+          if (this.deps.stages.resume(goal.id)) this.notice.delete(goal.id);
+          else this.notice.set(goal.id, L.resumeFail);
+          rerender();
+        },
+      });
+      this.noticeLine(row, goal.id);
+      return;
+    }
+    const cur: StageView | undefined = sv.stages.find((s) => s.id === sv.currentId);
+    if (sv.roundDone) {
+      row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.roundDone });
+      if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.planning });
+      else learnButton(row, { label: L.planNext, icon: "list-ordered", cta: true, onClick: () => this.runPlan(goal.id, false, rerender) });
+    } else if (cur) {
+      if (this.askFeedback.has(cur.id)) {
+        row.createSpan({ cls: "vt-gr-small", text: L.howMuch });
+        const pick = (fb: StageFeedback, label: string, cta: boolean) =>
+          learnButton(row, {
+            label,
+            cta,
+            onClick: () => {
+              this.askFeedback.delete(cur.id);
+              this.notice.delete(goal.id);
+              this.deps.stages.completeStage(goal.id, cur.id, fb);
+              rerender();
+            },
+          });
+        pick("tooMuch", L.tooMuch, false);
+        pick("right", L.right, true);
+        pick("tooLittle", L.tooLittle, false);
+      } else if (cur.canComplete) {
+        learnButton(row, {
+          label: L.stageDone,
+          icon: "check",
+          cta: true,
+          onClick: () => {
+            this.askFeedback.add(cur.id);
+            rerender();
+          },
+        });
+      }
+      learnButton(row, {
+        label: L.extend,
+        icon: "calendar-plus",
+        ghost: true,
+        onClick: () => {
+          this.deps.stages.extendStage(goal.id, cur.id, 2);
+          rerender();
+        },
+      });
+    }
+    learnButton(row, {
+      label: L.pause,
+      icon: "pause",
+      ghost: true,
+      onClick: () => {
+        this.deps.stages.pause(goal.id);
+        rerender();
+      },
+    });
+    this.noticeLine(row, goal.id);
   }
 }
