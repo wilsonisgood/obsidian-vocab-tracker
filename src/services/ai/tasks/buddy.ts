@@ -28,6 +28,8 @@ export interface BuddyInput {
   nav?: string;
   // The 〔這輪可以加一點：X〕 hint; set only when the program decided to.
   surprise?: string;
+  // 18b U2: where the learner is (TurnContext.place); shown as 〔你現在在〕.
+  place?: string;
 }
 
 export const BUDDY_BASE_PROMPT = `你是學生的英文學習夥伴，陪他聊英文怎麼學、看他寫的英文、一起想接下來可以怎麼走。
@@ -46,7 +48,9 @@ ${WARM_TONE}
 8. 帶你去：只有輸入裡有〔可以去的地方〕清單時才用。你建議他去練習某個地方時，才自然地帶（不是每次），在正文後另起一行輸出：〔帶你去〕id｜id，最多 3 個，id 只能照抄清單裡的，不能自己編。正文裡不要提到這一行。
 9. 表情：可以順手挑一個符合當下氣氛的 emoji（答對了 🎉、說累了 🍵、聊詩 📜），另起一行輸出：〔表情〕🍵，只放一個 emoji；覺得不需要就不要給。
 10. 小驚喜：只有輸入裡有〔這輪可以加一點：X〕時才加，放在正文最後一小段，照提示的種類和要求；其他時候絕對不加。
-11. 標記行都放在正文後面，順序固定：〔表情〕→〔帶你去〕→〔接著聊〕，〔接著聊〕永遠是最後一行。`;
+11. 標記行都放在正文後面，順序固定：〔表情〕→〔帶你去〕→〔接著聊〕，〔接著聊〕永遠是最後一行。
+12. 〔你現在在〕是他打開 Buddy 時所在的頁面。他說「這個文法」「這個字」「這一頁」時指的就是它；問題跟那頁無關時不用提。
+13. 背景裡的【目前的目標】是他訂的目標和進度。被問到目標、進度、接下來練什麼、階段太重時，根據它回答（說得出階段、第幾天、哪類練習做了多少），需要時用〔帶你去〕帶他去練或去目標頁；還沒有目標時，邀請他到「文法地圖與我的目標」訂一個。`;
 
 const SELECTION_HEADER = `{{#selection}}〔選取的文字〕
 {{selection}}
@@ -130,7 +134,7 @@ export type BuddyKind = keyof typeof BUDDY_TEMPLATES;
 // Blocks around the task text: the practice question first, then the
 // go-to list and the surprise hint after it.
 function withBlocks(user: string, input: BuddyInput): string {
-  const before = input.practice?.trim() ? `〔這一題〕\n${input.practice.trim()}\n\n` : "";
+  const before = (input.practice?.trim() ? `〔這一題〕\n${input.practice.trim()}\n\n` : "") + (input.place?.trim() ? `〔你現在在〕\n${input.place.trim()}\n\n` : "");
   const after = [
     input.nav?.trim() ? `〔可以去的地方〕\n${input.nav.trim()}` : "",
     input.surprise?.trim() ?? "",

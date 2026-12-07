@@ -18,6 +18,11 @@ const empty: BuddySnapshot = {
 const report = `---\nverdict: keep\n---\n## 本週概況\n\n略\n\n## 程度建議\n\n**維持 B1**\n\n## 給你的建議\n\n- 多讀短文\n\n## 詳細分析\n\n### 文法\n\n現在完成式常錯\n\n## 附錄\n\n不要放`;
 
 describe("buddyContext", () => {
+  it("adds the goals block after the summary only when given", () => {
+    const c = buddyContext(snap, undefined, [], undefined, "【目前的目標】\n還沒有訂目標");
+    expect(c.indexOf("【學習紀錄摘要】")).toBeLessThan(c.indexOf("【目前的目標】"));
+    expect(buddyContext(snap)).not.toContain("目前的目標");
+  });
   it("summarises the snapshot without a report", () => {
     const c = buddyContext(snap);
     expect(c).toContain("B1");

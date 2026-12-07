@@ -478,6 +478,7 @@ export class ThreadService {
         context, question: req.question, selection: req.selection,
         ...(share ? { share: share.brief, shareStyle: share.style, ...share.source } : {}),
         ...(ctx?.question ? { practice: formatQuestion(ctx.question) } : {}),
+        ...(ctx?.place ? { place: ctx.place } : {}),
         ...(targets.length ? { nav: navPromptList(targets) } : {}),
         ...(surprise ? { surprise: surprise.hint } : {}),
       },

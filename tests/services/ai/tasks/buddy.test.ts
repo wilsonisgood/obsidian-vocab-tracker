@@ -70,6 +70,14 @@ describe("buddy tasks", () => {
     expect(plain).not.toMatch(/〔這一題〕|〔可以去的地方〕|〔這輪可以加一點/);
   });
 
+  it("adds 〔你現在在〕 only when a place is given", () => {
+    const withPlace = buddyCustom.build({ context: "", question: "hi", place: "單字頁：went" }, ctx).messages.at(-1)?.content ?? "";
+    expect(withPlace).toContain("〔你現在在〕\n單字頁：went");
+    expect(withPlace.indexOf("〔你現在在〕")).toBeLessThan(withPlace.indexOf("〔學生說〕"));
+    const plain = buddyCustom.build({ context: "", question: "hi" }, ctx).messages.at(-1)?.content ?? "";
+    expect(plain).not.toContain("〔你現在在〕");
+  });
+
   it("question tasks say: no answer before answering", () => {
     for (const t of BUDDY_TASKS.filter((x) => x.id.startsWith("buddy.q."))) {
       const user = t.build({ context: "", practice: "題目：x" }, ctx).messages.at(-1)?.content ?? "";

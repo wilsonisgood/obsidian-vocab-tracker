@@ -1135,7 +1135,13 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
     const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
-    return buddyContext(this.learnerModel.snapshot(), md, recent, this.learner?.buddyMemory());
+    let goals = "";
+    try {
+      goals = this.buddyWiring.goalsContext();
+    } catch (e) {
+      console.error("Vocab Tracker: goals context failed", e);
+    }
+    return buddyContext(this.learnerModel.snapshot(), md, recent, this.learner?.buddyMemory(), goals);
   }
 
   // What goal.plan / goal.stages need to know about the learner.
