@@ -10,6 +10,8 @@
 // same-sense: `text` marks the target word as [[word]]; pick-word: like
 // choice, the options are English words; paraphrase: `text` is a plain
 // sentence, the options are sentences (pick the one that means the same).
+import type { FocusRef } from "../../../core/model/learner";
+
 export type PlayerKind = "choice" | "find-error" | "which-sense" | "pick-word" | "same-sense" | "paraphrase";
 
 export interface PlayerLine {
@@ -43,6 +45,8 @@ export interface PlayerQuestion {
   hints?: Record<string, string>;
   // Small label over the question, e.g. 「文法 · 現在完成式」.
   tag?: string;
+  // 規劃書 18 P2: what the question is about (grammar-objective / sense / word).
+  focus?: FocusRef;
 }
 
 export interface PlayerAnswer {

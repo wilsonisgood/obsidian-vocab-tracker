@@ -28,3 +28,40 @@ describe("goals in learner.json", () => {
     expect(normalizeLearnerShard(JSON.parse(JSON.stringify(a))).goals).toEqual(a.goals);
   });
 });
+
+describe("stages in goals", () => {
+  const base = () => g("s", "2026-12-02T00:00:00.000Z");
+  it("round-trips stages, pausedAt, share, stagesNote", () => {
+    const one = {
+      ...base(),
+      stagesNote: "加油",
+      pausedAt: "2026-12-03T00:00:00.000Z",
+      share: 40,
+      stages: [{ id: "r1s1", round: 1, title: "我的一天", canDo: "說早上", days: 7, extraDays: 2, startedAt: "2026-12-02T00:00:00.000Z", feedback: "right" as const, practices: [
+        { kind: "vocab" as const, words: ["go"] }, { kind: "poly" as const, senseIds: ["get.arrive"] }, { kind: "grammar" as const, topicIds: ["t"] }, { kind: "work" as const, prompt: "寫" },
+      ] }],
+    };
+    expect(normalizeGoal(JSON.parse(JSON.stringify(one)))).toEqual(one);
+  });
+
+  it("drops bad practices and stages, duplicate ids, bad share", () => {
+    const out = normalizeGoal({
+      ...base(), share: 150,
+      stages: [
+        { id: "r1s1", round: 1, title: "a", days: 7, practices: [{ kind: "vocab", words: ["a", "", 3, "b"] }, { kind: "work" }, { kind: "??" }, "x", { kind: "poly", senseIds: "nope" }] },
+        { id: "r1s1", round: 1, title: "dup", practices: [] },
+        { id: "", round: 1 }, { id: "x", round: 0 }, null,
+      ],
+    })!;
+    expect(out.share).toBeUndefined();
+    expect(out.stages).toHaveLength(1);
+    expect(out.stages![0].practices).toEqual([{ kind: "vocab", words: ["a", "b"] }, { kind: "poly", senseIds: [] }]);
+    expect(normalizeGoal({ ...base(), share: 1 })!.share).toBe(1);
+  });
+
+  it("an old goal without stages stays that way", () => {
+    const out = normalizeGoal(JSON.parse(JSON.stringify(base())))!;
+    expect(out.stages).toBeUndefined();
+    expect(normalizeGoal({ ...base(), stages: [] })!.stages).toBeUndefined();
+  });
+});

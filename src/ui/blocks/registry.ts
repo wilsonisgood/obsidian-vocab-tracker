@@ -13,10 +13,11 @@ import { renderGrammarPractice, type GrammarPracticeDeps } from "./grammarPracti
 import { renderGrammarTopic, type GrammarTopicDeps } from "./grammarTopic";
 import { renderPractice } from "./practice";
 import { grammarTab, type GoalPractice } from "./practice/grammarTab";
-import { grammarSkills } from "../../core/goals/model";
 import type { GoalPageDeps } from "../goals/GoalPage";
 import { AdjustGoalModal, ConfirmGoalDeleteModal, NewGoalModal } from "../goals/GoalModal";
-import { missingTopicIds } from "../../core/goals/progress";
+import { goalTopicIds } from "../../core/goals/stages";
+import { PlacementModal } from "../goals/PlacementModal";
+import { polyWord, senseById } from "../../core/poly/catalog";
 import { mixTab } from "./practice/mixTab";
 import { paraTab } from "./practice/paraTab";
 import { polyTab } from "./practice/polyTab";
@@ -92,6 +93,8 @@ function grammarMapDeps(plugin: VocabTrackerPlugin): GrammarMapDeps {
           plugin.learner.events.on("goal:change", fn),
           plugin.goals.events.on("goal:focus", fn),
           plugin.goals.events.on("goal:personalizing", fn),
+          plugin.goals.events.on("goal:planning", fn),
+          plugin.goals.events.on("goal:recapping", fn),
           plugin.store.events.on("data:changed", fn),
         ];
         return () => offs.forEach((off) => off());
@@ -112,6 +115,37 @@ export function goalPageDeps(plugin: VocabTrackerPlugin): GoalPageDeps {
       const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
       plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
       void plugin.openPracticeTab("grammar");
+    },
+    practiceStage: (goalId) => {
+      const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
+      plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
+      void plugin.openPracticeTab("grammar");
+    },
+    stages: plugin.goals,
+    adjustChat: {
+      ready: () => plugin.goalAdjust.ready(),
+      propose: (id, say) => plugin.goalAdjust.propose(id, say),
+      apply: (id, c) => plugin.goalAdjust.apply(id, c),
+    },
+    stageProviders: () => plugin.stageProviders(),
+    hasPlacement: () => !!plugin.learner.placement(),
+    startPlacement: (onDone) => {
+      const known = () => new Set(plugin.store.entries.filter((e) => !e.deletedAt).map((e) => e.word.trim().toLowerCase()));
+      new PlacementModal(
+        plugin.app,
+        { inList: (w) => known().has(w.trim().toLowerCase()), save: (r) => plugin.learner.setPlacement(r) },
+        () => onDone()
+      ).open();
+    },
+    openPoly: (senseIds) => {
+      const words: string[] = [];
+      for (const id of senseIds) {
+        const w = senseById(id)?.word;
+        if (w && !words.includes(w)) words.push(w);
+      }
+      const excluded = words.flatMap((w) => (polyWord(w)?.senses ?? []).map((x) => x.id).filter((id) => !senseIds.includes(id)));
+      plugin.learner.setFilter("poly", { words, levels: [], excluded });
+      void plugin.openPracticeTab("poly");
     },
     write: (goalId) => void plugin.openGoalWrite(goalId),
     reviewVocab: (goalId) => {
@@ -147,7 +181,7 @@ function goalPractice(plugin: VocabTrackerPlugin, goalId: string): GoalPractice 
   const providers = () => plugin.goalProviders();
   const topicIds = () => {
     const g = plugin.goals.get(goalId);
-    return g ? grammarSkills(g).map((x) => x.skill.topicId) : [];
+    return g ? goalTopicIds(g) : [];
   };
   return {
     goalId,
@@ -156,7 +190,9 @@ function goalPractice(plugin: VocabTrackerPlugin, goalId: string): GoalPractice 
     all: topicIds,
     missing: () => {
       const g = plugin.goals.get(goalId);
-      return g ? missingTopicIds(g, providers()) : [];
+      if (!g) return [];
+      const st = plugin.topicStatusMap();
+      return goalTopicIds(g).filter((id) => (st.get(id) ?? "new") !== "mastered");
     },
     status: (id) => plugin.topicStatusMap().get(id) ?? "new",
     objectives: (id) => providers().grammar.objectives({ kind: "grammar", topicId: id, why: "", level: "precise" }),

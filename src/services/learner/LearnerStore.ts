@@ -1,4 +1,7 @@
 import { TypedEmitter } from "../../core/events";
+import { mergeTopicLog, type TopicLogEntry } from "../../core/learner/topicLog";
+import type { BuddyMemory, BuddyPrefs, CareState, TopicCard } from "../../core/model/learner";
+import type { PlacementResult } from "../../core/learner/placement";
 import type { GoalRecord } from "../../core/goals/model";
 import { migrateGrammar } from "../../core/learner/migrateGrammar";
 import type { GrammarAttempt, GrammarQuestion } from "../../core/model/grammar";
@@ -15,6 +18,7 @@ import {
   emptyLearnerShard,
   learnerFingerprint,
   mergeLearner,
+  mergeTopicCards,
   normalizeLearnerShard,
   pruneLearner,
   sortEvents,
@@ -36,6 +40,12 @@ export interface LearnerEvents {
   "gloss:change": ParagraphGloss;
   "note:change": GrammarNote;
   "goal:change": GoalRecord;
+  "placement:change": PlacementResult;
+  "buddyPrefs:change": BuddyPrefs;
+  "topicLog:change": TopicLogEntry;
+  "topicCard:change": TopicCard;
+  "buddyMemory:change": BuddyMemory;
+  "care:change": CareState;
   // The in-memory data was replaced by a merge with the disk copy (sync).
   "learner:reloaded": void;
 }
@@ -324,6 +334,74 @@ export class LearnerStore {
   upsertGoal(g: GoalRecord): void {
     this.upsert((this.data.goals ??= []), g);
     this.events.emit("goal:change", g);
+    this.scheduleWrite();
+  }
+
+  // ── 起點檢測 (規劃書 18) ────────────────────────────────────────
+
+  placement(): PlacementResult | undefined {
+    return this.data.placement;
+  }
+
+  setPlacement(p: PlacementResult): void {
+    this.data.placement = p;
+    this.events.emit("placement:change", p);
+    this.scheduleWrite();
+  }
+
+  // ── 驚喜偏好 (規劃書 18 P2) ───────────────────────────────────
+
+  buddyPrefs(): BuddyPrefs | undefined {
+    return this.data.buddyPrefs;
+  }
+
+  setBuddyPrefs(p: BuddyPrefs): void {
+    this.data.buddyPrefs = p;
+    this.events.emit("buddyPrefs:change", p);
+    this.scheduleWrite();
+  }
+
+  // ── 知識點紀錄 (規劃書 18 P2 §6.2 ②) ──────────────────────────
+
+  topicLog(): readonly TopicLogEntry[] {
+    return this.data.topicLog ?? [];
+  }
+
+  addTopicLog(e: TopicLogEntry): void {
+    this.data.topicLog = mergeTopicLog(this.data.topicLog ?? [], [e]);
+    this.scheduleWrite();
+    this.events.emit("topicLog:change", e);
+  }
+
+  // ── 知識點卡、長期記憶、照顧心態 (規劃書 18 P3) ────────────────
+
+  topicCards(): readonly TopicCard[] {
+    return this.data.topicCards ?? [];
+  }
+
+  upsertTopicCard(c: TopicCard): void {
+    this.data.topicCards = mergeTopicCards(this.data.topicCards ?? [], [c]);
+    this.events.emit("topicCard:change", c);
+    this.scheduleWrite();
+  }
+
+  buddyMemory(): BuddyMemory | undefined {
+    return this.data.buddyMemory;
+  }
+
+  setBuddyMemory(m: BuddyMemory): void {
+    this.data.buddyMemory = m;
+    this.events.emit("buddyMemory:change", m);
+    this.scheduleWrite();
+  }
+
+  care(): CareState | undefined {
+    return this.data.care;
+  }
+
+  setCare(c: CareState): void {
+    this.data.care = c;
+    this.events.emit("care:change", c);
     this.scheduleWrite();
   }
 

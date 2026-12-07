@@ -2,14 +2,18 @@ import { MarkdownRenderChild, setIcon, type MarkdownPostProcessorContext } from 
 import type VocabTrackerPlugin from "../../../main";
 import { t } from "../../core/i18n";
 import { liveTurns, type Thread } from "../../core/model/thread";
-import { defaultExpandedKeys, groupByDay, isGroupCollapsed, localDay, shouldWarnNinth, tidiedUp, todayCount, userQuestionCount, type DayGroup } from "../../core/learner/buddyGroups";
+import { defaultExpandedKeys, groupByDay, isGroupCollapsed, localDay, shouldWarnNinth, tidiedUp, canTidyNow, todayCount, userQuestionCount, type DayGroup } from "../../core/learner/buddyGroups";
 import { latestSuggestions, pickTwo } from "../../core/learner/buddySuggestions";
 import type { QuickItem } from "../chat/quickTasks";
 import { ROTATION_MS, rotationPaused, rotationWindow } from "../../core/learner/quickRotation";
 import { buddyCustom, buddyGrammar, buddyPlan, buddyReading, buddyReview, buddyShare, buddyLevel, buddyWriting } from "../../services/ai/tasks/buddy";
 import { BuddyNearFullModal } from "./BuddyNearFullModal";
 import { isScrollableOverflow, SCROLLER_SELECTOR, shouldFollow, showSinkButton, SINK_RETRY_MS, sinkSearch } from "./scrollBottom";
-import { quoteCard } from "../../core/learner/sharePick";
+import { buddyTurnPreface, goToRow } from "../buddy/turnDecor";
+import { renderStageBar } from "../buddy/stageBar";
+import { buddyPageHooks, latestEmoji } from "../buddy/pageHooks";
+import { mountNotebook } from "../buddy/notebook";
+import type { Turn } from "../../core/model/thread";
 import { ChatPanel, createChatUiState, type ChatPanelOptions, type ChatSend } from "../chat/ChatPanel";
 import { openPluginSettings } from "../kit/openSettings";
 import { guardReadingClicks } from "./learnUi";
@@ -54,6 +58,11 @@ class BuddyBlock extends MarkdownRenderChild {
   private hovering = false;
   // 建議話題：目前顯示的兩個，以及它們是從哪一組挑的。
   private listBtn!: HTMLButtonElement;
+  private avatarEl!: HTMLElement;
+  private stageEl!: HTMLElement;
+  // 規劃書 18 P3: the 整理 tab (knowledge cards), mounted the first time it opens.
+  private notebookEl!: HTMLElement;
+  private notebook: { refresh(): void } | null = null;
   private archivedSeen = 0;
   private picked: string[] = [];
   private pickedFrom = "";
@@ -79,16 +88,23 @@ class BuddyBlock extends MarkdownRenderChild {
 
     const head = this.root.createDiv({ cls: "vt-buddy-head" });
     const title = head.createSpan({ cls: "vt-buddy-title" });
-    setIcon(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
+    this.avatarEl = title.createSpan({ cls: "vt-buddy-avatar" });
+    this.renderAvatar();
     title.createSpan({ text: t("buddy.title") });
     const listBtn = (this.listBtn = head.createEl("button", { cls: "vt-chip vt-buddy-list-toggle", text: t("buddy.list"), attr: { type: "button" } }));
     listBtn.addEventListener("click", () => this.root.toggleClass("is-list-open", !this.root.hasClass("is-list-open")));
     const newBtn = head.createEl("button", { cls: "vt-chip vt-buddy-new", text: t("buddy.new") });
     newBtn.addEventListener("click", () => this.startNew());
 
+    this.stageEl = this.root.createDiv({ cls: "vt-buddy-stage" });
+    this.renderStage();
+
+    const tabs = buddyPageHooks()?.notebook ? this.root.createDiv({ cls: "vt-buddy-tabs", attr: { role: "group" } }) : null;
     const body = this.root.createDiv({ cls: "vt-buddy-body" });
     this.chatHost = body.createDiv({ cls: "vt-buddy-chat" });
     this.listEl = body.createDiv({ cls: "vt-buddy-list" });
+    this.notebookEl = this.root.createDiv({ cls: "vt-buddy-notebook" });
+    if (tabs) this.setupTabs(tabs);
 
     this.registerDomEvent(this.chatHost, "mouseover", (e) => {
       this.hovering = e.target instanceof Element && !!e.target.closest(".vt-chat-quick");
@@ -101,22 +117,76 @@ class BuddyBlock extends MarkdownRenderChild {
     this.register(this.plugin.threads.events.on("thread:upsert", (th) => {
       if (th.anchor.kind !== "buddy") return;
       this.renderList();
+      this.renderStage();
       if (th.id === this.threadId) {
+        this.renderAvatar();
         this.chat?.refreshQuick();
+        if (this.root.hasClass("is-notebook")) this.notebook?.refresh();
         // Eight groups were tidied away: the page would be left on empty space.
         if (tidiedUp(this.archivedSeen, th.archivedCount)) this.scrollToEnd();
         this.archivedSeen = th.archivedCount ?? 0;
       }
     }));
-    this.register(this.plugin.threads.events.on("threads:reloaded", () => this.renderList()));
+    this.register(this.plugin.threads.events.on("threads:reloaded", () => {
+      this.renderList();
+      this.renderAvatar();
+    }));
     this.onFollowEvents();
 
     void this.plugin.threads.ensureLoaded().then(() => {
       if (this.disposed) return;
       this.threadId = this.listed()[0]?.id ?? this.plugin.threads.newBuddyThreadId();
       this.renderList();
+      this.renderAvatar();
       this.mountChat();
     });
+  }
+
+  private setupTabs(tabs: HTMLElement): void {
+    const mk = (label: string, notebook: boolean) => {
+      const b = tabs.createEl("button", { cls: "vt-buddy-tab", text: label, attr: { type: "button", "aria-pressed": String(notebook === this.root.hasClass("is-notebook")) } });
+      b.addEventListener("click", () => {
+        this.root.toggleClass("is-notebook", notebook);
+        tabs.querySelectorAll("button").forEach((x, i) => x.setAttr("aria-pressed", String((i === 1) === notebook)));
+        if (!notebook) return;
+        const base = buddyPageHooks()?.notebook?.();
+        if (!base) return;
+        const deps = {
+          ...base,
+          tidy: {
+            can: () => canTidyNow(this.plugin.threads.get(this.threadId)),
+            run: () => this.plugin.threads.tidyBuddyNow(this.threadId),
+          },
+        };
+        if (!this.notebook) this.notebook = mountNotebook(this.notebookEl, deps);
+        else this.notebook.refresh();
+      });
+    };
+    mk(t("buddy.notebook.tabChat"), false);
+    mk(t("buddy.notebook.tabNotebook"), true);
+    const learner = this.plugin.learner;
+    if (!learner) return;
+    const refresh = () => this.notebook?.refresh();
+    this.register(learner.events.on("topicCard:change", refresh));
+    this.register(learner.events.on("topicLog:change", refresh));
+    this.register(learner.events.on("learner:reloaded", refresh));
+    this.register(learner.events.on("care:change", () => this.renderStage()));
+  }
+
+  // 「B」 until the buddy has answered with an emoji; then the newest one.
+  private renderAvatar(): void {
+    this.avatarEl?.setText(latestEmoji(this.plugin.threads.get(this.threadId)) ?? t("buddy.avatar"));
+  }
+
+  // Goal + stage + 今天 3 件事. Redrawn with the list (every buddy thread
+  // change); learner/goal changes show on the next one or on reopening.
+  private renderStage(): void {
+    const hooks = buddyPageHooks();
+    if (!this.stageEl) return;
+    this.stageEl.empty();
+    this.stageEl.toggleClass("is-hidden", !hooks);
+    if (!hooks) return;
+    renderStageBar(this.stageEl, hooks.stageBar(), { go: (id) => hooks.go(id), openSettings: () => hooks.openSettings() });
   }
 
   // Conversations worth listing: not deleted, at least one live question.
@@ -127,7 +197,9 @@ class BuddyBlock extends MarkdownRenderChild {
   private open(id: string): void {
     if (id === this.threadId) return;
     this.threadId = id;
+    this.notebook?.refresh();
     this.renderList();
+    this.renderAvatar();
     this.mountChat();
   }
 
@@ -342,7 +414,8 @@ class BuddyBlock extends MarkdownRenderChild {
       state: this.chatState,
       send: (req) => this.send(req),
       retry: (turnId) => this.plugin.threads.retryBuddy(this.threadId, turnId),
-      turnPreface: (turn) => this.quoteCardEl(turn),
+      turnPreface: (turn) => buddyTurnPreface(turn),
+      turnFooter: (turn) => this.turnFooter(turn),
       onOpenSettings: () => openPluginSettings(this.plugin.app, this.plugin.manifest.id),
     };
     this.chat = this.addChild(new ChatPanel(this.chatHost, opts));
@@ -359,24 +432,32 @@ class BuddyBlock extends MarkdownRenderChild {
     new BuddyNearFullModal(this.plugin.app).open();
   }
 
-  // 聊聊最近讀的: the picked word or paragraph, quoted above the buddy's question.
-  private quoteCardEl(turn: Thread["turns"][number]): HTMLElement | null {
-    const card = quoteCard(turn.shareSource);
-    if (!card) return null;
-    const el = createDiv({ cls: "vt-buddy-quote" });
-    if (card.heading) el.createDiv({ cls: "vt-buddy-quote-head", text: card.heading });
-    if (card.wordLine) {
-      const line = el.createDiv({ cls: "vt-buddy-quote-body" });
-      line.createEl("strong", { text: card.wordLine.word });
-      if (card.wordLine.meaning) line.createSpan({ text: `\u3000${card.wordLine.meaning}` });
-      return el;
+  // 〔帶你去〕 buttons and the 喜歡／少一點 vote under an answer.
+  private turnFooter(turn: Turn): HTMLElement | null {
+    const hooks = buddyPageHooks();
+    if (!hooks) return null;
+    const go = goToRow(turn, { targets: () => hooks.navTargets(), go: (id) => hooks.go(id) });
+    const vote = turn.role === "assistant" && turn.status === "done" && turn.surprise ? this.voteRow(turn) : null;
+    if (!go && !vote) return null;
+    const wrap = createDiv({ cls: "vt-buddy-footer" });
+    if (go) wrap.appendChild(go);
+    if (vote) wrap.appendChild(vote);
+    return wrap;
+  }
+
+  private voteRow(turn: Turn): HTMLElement {
+    const row = createDiv({ cls: "vt-buddy-vote" });
+    const btns = new Map<"like" | "less", HTMLButtonElement>();
+    for (const [verdict, label] of [["like", t("buddy.surprise.like")], ["less", t("buddy.surprise.less")]] as const) {
+      const b = row.createEl("button", { cls: "vt-buddy-vote-btn", text: label, attr: { type: "button" } });
+      btns.set(verdict, b);
+      b.toggleClass("is-picked", turn.surpriseVerdict === verdict);
+      b.addEventListener("click", () => {
+        buddyPageHooks()?.voteSurprise(this.threadId, turn.id, verdict);
+        for (const [v, el] of btns) el.toggleClass("is-picked", v === verdict);
+      });
     }
-    const body = el.createDiv({ cls: "vt-buddy-quote-body" });
-    for (const seg of card.body) {
-      if (seg.hit) body.createEl("mark", { text: seg.text });
-      else body.appendText(seg.text);
-    }
-    return el;
+    return row;
   }
 
   private async send(req: ChatSend): Promise<void> {
@@ -394,6 +475,6 @@ class BuddyBlock extends MarkdownRenderChild {
     this.maybeWarnNinth();
     this.following = true;
     this.awaitingTurn = true;
-    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question });
+    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question, ctx: { via: "page", page: "buddy" } });
   }
 }

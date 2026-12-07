@@ -1,3 +1,4 @@
+import { t } from "../../core/i18n";
 import { grammarSkills, vocabSkills, type GoalRecord, type GoalSentence, type GrammarLevel, type SkillStatus } from "../../core/goals/model";
 import type { Estimate, GoalProviders, VocabState } from "../../core/goals/providers";
 
@@ -141,3 +142,33 @@ export function sameRouteTopics(goal: GoalRecord, routeTopicsOf: (topicId: strin
   for (const id of have) for (const t of routeTopicsOf(id)) if (!have.has(t) && !out.includes(t)) out.push(t);
   return out;
 }
+
+// ── Stage planning (規劃書 18 P1) ────────────────────────────────
+
+export const STAGE_TEXT = {
+  get aiOff() { return t("goal.stage.text.aiOff"); },
+  get noPlacement() { return t("goal.stage.text.noPlacement"); },
+  get tooManyActive() { return t("goal.stage.text.tooManyActive"); },
+  get rejected() { return t("goal.stage.text.rejected"); },
+  get error() { return t("goal.stage.text.error"); },
+};
+
+// One line for a failed plan; null when it worked.
+export function planFailText(o: { ok: true } | { ok: false; reason: "ai-off" | "no-placement" | "too-many-active" | "rejected" | "error"; message?: string }): string | null {
+  if (o.ok) return null;
+  switch (o.reason) {
+    case "ai-off":
+      return STAGE_TEXT.aiOff;
+    case "no-placement":
+      return STAGE_TEXT.noPlacement;
+    case "too-many-active":
+      return STAGE_TEXT.tooManyActive;
+    case "rejected":
+      return o.message || STAGE_TEXT.rejected;
+    default:
+      return STAGE_TEXT.error;
+  }
+}
+
+// Buddy's words: the latest round's note wins over the original one.
+export const buddyText = (g: { stagesNote?: string; buddy?: string }): string | undefined => g.stagesNote || g.buddy || undefined;

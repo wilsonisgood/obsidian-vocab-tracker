@@ -1,3 +1,4 @@
+import { stripMarkers } from "./buddyMarkers";
 import { liveTurns, type Thread } from "../model/thread";
 
 // 〔接著聊〕話題一｜話題二｜話題三 — the last line of a buddy answer: three
@@ -6,9 +7,6 @@ import { liveTurns, type Thread } from "../model/thread";
 export const SUGGESTION_MARK = "〔接著聊〕";
 export const SUGGESTION_MAX_CHARS = 14;
 const MAX_SUGGESTIONS = 3;
-
-// The marker line and everything after it (the model puts it last).
-const LINE_RE = /(?:^|\n)[ \t]*〔接著聊〕[^\n]*(?:\n[\s\S]*)?$/;
 
 export function parseSuggestions(text: string): string[] {
   const m = /〔接著聊〕([^\n]*)/.exec(text);
@@ -23,15 +21,8 @@ export function parseSuggestions(text: string): string[] {
   return out;
 }
 
-// The answer without its suggestion line. While streaming, a half-written
-// marker ("〔接", "〔接著聊〕話題") at the very end is hidden too.
-export function stripSuggestions(text: string): string {
-  if (!text.includes("〔")) return text;
-  let out = text.replace(LINE_RE, "");
-  const tail = /(?:^|\n)[ \t]*(〔(?:接(?:著(?:聊)?)?)?)$/.exec(out);
-  if (tail) out = out.slice(0, out.length - tail[0].length);
-  return out === text ? text : out.replace(/\s+$/, "");
-}
+// Kept for the old call sites; the real work is in buddyMarkers.
+export const stripSuggestions = stripMarkers;
 
 // The newest finished answer's suggestions; [] when it has none.
 export function latestSuggestions(thread: Thread | undefined): string[] {

@@ -125,6 +125,27 @@ export function batchMarker(threadId: string, start: number): string {
   return `<!-- buddy-batch:${threadId}:${start} -->`;
 }
 
+// 規劃書 18 P3 (knowledge cards): the 「這次的收穫」 text of one batch in a day
+// note, and the line its section starts on. undefined / -1 when the marker is gone.
+export function batchHarvestText(note: string, threadId: string, start: number): string | undefined {
+  const marker = batchMarker(threadId, start);
+  const at = note.indexOf(marker);
+  if (at < 0) return undefined;
+  let rest = note.slice(at + marker.length);
+  const next = rest.search(/\n## /);
+  if (next >= 0) rest = rest.slice(0, next);
+  const h = rest.indexOf("### 這次的收穫");
+  if (h < 0) return undefined;
+  const body = rest.slice(h + "### 這次的收穫".length);
+  const end = body.search(/\n>/);
+  return (end >= 0 ? body.slice(0, end) : body).trim() || undefined;
+}
+
+export function batchLine(note: string, threadId: string, start: number): number {
+  const at = note.indexOf(batchMarker(threadId, start));
+  return at < 0 ? -1 : Math.max(0, note.slice(0, at).split("\n").length - 2);
+}
+
 export type WordLink = (word: string) => string | null;
 
 function link(word: string, wordLink: WordLink | undefined): string {

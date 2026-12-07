@@ -1,4 +1,5 @@
 import type { VocabSkill } from "../goals/model";
+import type { WordStageState } from "../goals/stages";
 import type { VocabSkillProvider, VocabState } from "../goals/providers";
 import type { VocabEntry } from "../model/entry";
 import { SrsState } from "../model/srs";
@@ -28,5 +29,17 @@ export function vocabGoalProvider(entries: () => readonly VocabEntry[]): VocabSk
       const s = e.srs;
       return s && s.state === SrsState.Review && s.stability >= MATURE_STABILITY_DAYS ? "mature" : "learning";
     },
+  };
+}
+
+// 規劃書 18: a word's state for stage progress. known = 起點檢測認得;
+// none = not in the list; added = listed, never reviewed; studied = reviewed.
+export function wordStageStateOf(entries: () => readonly VocabEntry[], known: () => ReadonlySet<string>): (word: string) => WordStageState {
+  return (word) => {
+    const k = key(word);
+    if (known().has(k)) return "known";
+    const e = entries().find((x) => !x.deletedAt && key(x.word) === k);
+    if (!e || e.liked !== true) return "none";
+    return !e.srs || e.srs.state === SrsState.New ? "added" : "studied";
   };
 }

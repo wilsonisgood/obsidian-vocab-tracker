@@ -236,6 +236,11 @@ export class FakeWorkspace extends Events {
     this.activeFile = file;
     this.trigger("file-open", file);
   }
+  readonly rootSplit = {};
+  // BuddyOrb asks for the main area's newest leaf; the harness has none.
+  getMostRecentLeaf(): WorkspaceLeaf | null {
+    return null;
+  }
   get activeLeaf(): WorkspaceLeaf | null {
     return null;
   }

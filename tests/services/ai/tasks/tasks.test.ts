@@ -423,12 +423,20 @@ describe("task registry", () => {
       "grammar.recentNote",
       // 規劃書 17 M2: GoalService calls this.
       "goal.plan",
+      // 規劃書 18 P1: GoalService calls this.
+      "goal.stages",
+      // 規劃書 18 P3: GoalService calls this after a stage is done.
+      "goal.recap",
       // 規劃書 17 M3: GoalWriteService calls this.
       "write.grade",
       // 第十七波: the practice tabs call this directly.
       "practice.scenario",
       // 對話整理: ThreadService.archiveBuddy calls this directly.
       "buddy.digest",
+      // 規劃書 18 P3: GoalAdjust calls this directly.
+      "goal.adjust",
+      // 規劃書 18 P3: CardService calls this directly.
+      "buddy.card",
       // 換句話說: ScenarioService calls this directly.
       "practice.paraphrase",
       // 1030 #3: GlossService calls this after a discussion.

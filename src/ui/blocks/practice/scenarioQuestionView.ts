@@ -60,5 +60,6 @@ export function toPlayerQuestion(q: PracticeQuestion, labels: QuestionLabels = {
     ...(q.sentenceZh ? { sentenceZh: q.sentenceZh } : {}),
     ...(hints ? { hints } : {}),
     tag: questionTag(q, labels),
+    focus: q.focus,
   };
 }

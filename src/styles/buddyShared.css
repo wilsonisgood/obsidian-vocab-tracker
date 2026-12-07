@@ -1,0 +1,91 @@
+/* 規劃書 18 P2 — shared by the Buddy page and the orb: stage bar, turn decor. */
+.vt-buddy-stagebar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 2px;
+  font-size: var(--font-ui-small);
+}
+.vt-buddy-stagebar-goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.vt-buddy-stagebar-title {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.vt-buddy-stagebar-meta,
+.vt-buddy-stagebar-empty,
+.vt-buddy-stagebar-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.vt-buddy-stagebar-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.vt-buddy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+.vt-buddy-chip:hover {
+  border-color: var(--interactive-accent);
+}
+.vt-buddy-chip-box {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+  color: var(--text-faint);
+}
+.vt-buddy-chip.is-done {
+  color: var(--text-muted);
+}
+.vt-buddy-chip.is-done .vt-buddy-chip-box {
+  color: var(--interactive-accent);
+}
+.vt-buddy-stagebar-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.vt-buddy-qcard-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 2px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.vt-buddy-qcard-result.is-right .vt-buddy-qcard-verdict {
+  color: var(--color-green);
+}
+.vt-buddy-qcard-result.is-wrong .vt-buddy-qcard-verdict {
+  color: var(--color-red);
+}
+.vt-buddy-goto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 2px;
+}
+.vt-buddy-goto-btn {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}

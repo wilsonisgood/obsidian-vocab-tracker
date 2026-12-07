@@ -1,3 +1,4 @@
+import { BUDDY_MEMORY_KINDS, type BuddyMemory, type BuddyMemoryKind } from "../model/learner";
 import { PART_ADVICE, PART_ANALYSIS, PART_FOCUS, PART_LETTER, PART_LEVEL_TABLE, PART_OLD_ADVICE, PART_TRY, reportPart } from "./reportSections";
 
 // What the learning buddy knows about the learner (規劃書 15 §7). Pure: the
@@ -55,12 +56,29 @@ function snapshotLines(s: BuddySnapshot): string[] {
   return out;
 }
 
+const MEMORY_LABEL: Record<BuddyMemoryKind, string> = { motivation: "學習動機", likes: "喜歡的話題", surprise: "對小驚喜的喜好", stress: "壓力與感受" };
+
+function memoryLines(m: BuddyMemory | undefined): string[] {
+  if (!m) return [];
+  const out: string[] = [];
+  for (const kind of BUDDY_MEMORY_KINDS) {
+    const texts = m.notes.filter((n) => n.kind === kind).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).map((n) => n.text);
+    if (texts.length) out.push(`- ${MEMORY_LABEL[kind]}：${texts.join("；")}`);
+  }
+  return out;
+}
+
 // "" when there is nothing to say yet.
 // `recent`: recentDiscussions() lines — what the learner asked the AI lately.
-export function buddyContext(snapshot: BuddySnapshot, latestReport?: string, recent: readonly string[] = []): string {
+// `memory`: 規劃書 18 P3 長期記憶 notes (any order; shown oldest to newest).
+// `goals`: goalsContextText() — the 【目前的目標】 block; omitted by callers that do not need it.
+export function buddyContext(snapshot: BuddySnapshot, latestReport?: string, recent: readonly string[] = [], memory: BuddyMemory | undefined = undefined, goals?: string): string {
   const blocks: string[] = [];
+  const remembered = memoryLines(memory);
+  if (remembered.length) blocks.push(`〔記得的事〕\n${remembered.join("\n")}`);
   const lines = snapshotLines(snapshot);
   if (lines.length) blocks.push(`【學習紀錄摘要】\n${lines.join("\n")}`);
+  if (goals?.trim()) blocks.push(goals.trim());
   if (recent.length) blocks.push(`【最近跟 AI 討論過的內容（新到舊；問題、選取文字與段落原文，不含 AI 的回答）】\n${recent.join("\n")}`);
   if (latestReport?.trim()) {
     for (const name of BUDDY_REPORT_SECTIONS) {

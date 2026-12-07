@@ -52,6 +52,28 @@ export interface GoalWriting {
   score?: number;
 }
 
+// 規劃書 18 §2／§3-A: a goal's stages — about a week each, ≤ 5 per round.
+export type StagePractice =
+  | { kind: "vocab"; words: string[] } // CEFR-J lemmas, lowercase, in learning order
+  | { kind: "poly"; senseIds: string[] } // PolySense ids ("get.arrive")
+  | { kind: "grammar"; topicIds: string[] } // GrammarTopic ids
+  | { kind: "work"; prompt: string }; // 作品：寫寫看的題目
+export type StageFeedback = "tooMuch" | "right" | "tooLittle";
+export interface GoalStage {
+  id: string; // `r${round}s${n}`, never renumbered
+  round: number; // 1-based
+  title: string;
+  canDo: string;
+  days: number; // planned days, default 7
+  practices: StagePractice[];
+  startedAt?: string;
+  doneAt?: string;
+  feedback?: StageFeedback;
+  extraDays?: number;
+  // 規劃書 18 §3-G: Buddy's recap of this stage (<= 200 chars).
+  recap?: string;
+}
+
 export interface GoalRecord {
   // "preset:<id>" for a preset goal; random otherwise.
   id: string;
@@ -69,6 +91,14 @@ export interface GoalRecord {
   deletedAt?: string;
   // M3.
   writings?: GoalWriting[];
+  // 規劃書 18; absent = shown the old way.
+  stages?: GoalStage[];
+  // Buddy's words on the latest round (≤ 200 chars).
+  stagesNote?: string;
+  // ISO; paused.
+  pausedAt?: string;
+  // 1–100: this goal's share of the day; absent = even split.
+  share?: number;
 }
 
 export type SkillStatus = "new" | "learning" | "mastered" | "due";

@@ -54,7 +54,10 @@ import { goalLane, vocabSkills } from "./src/core/goals/model";
 import { setVocabGoalSource } from "./src/ui/blocks/practice/vocabFilterModel";
 import type { GoalProviders } from "./src/core/goals/providers";
 import { grammarGoalProvider } from "./src/core/grammar/goalProvider";
-import { vocabGoalProvider } from "./src/core/vocab/goalProvider";
+import { vocabGoalProvider, wordStageStateOf } from "./src/core/vocab/goalProvider";
+import { senseStageState } from "./src/core/poly/goalProvider";
+import type { StageProviders } from "./src/core/goals/stages";
+import { StageWordFeeder } from "./src/services/goals/StageWordFeeder";
 import { answerPace, paceLines } from "./src/core/learner/answerPace";
 import { dueTopics, topicStatuses } from "./src/core/grammar/progress";
 import { catalogPromptList, GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
@@ -80,6 +83,11 @@ import { resolveDiarySettings, resolveReportSettings } from "./src/core/model/se
 import { ReportService } from "./src/services/report/ReportService";
 import { previousWeek } from "./src/core/learner/period";
 import { buddyContext } from "./src/core/learner/buddyContext";
+import { appendMemory } from "./src/core/learner/buddyDigest";
+import { cardsOfStage } from "./src/core/buddy/cards";
+import { CardService } from "./src/services/buddy/CardService";
+import { GoalAdjust } from "./src/services/goals/GoalAdjust";
+import { buildStageView } from "./src/ui/goals/stageView";
 import { findWordSource } from "./src/services/threads/wordInput";
 import { attachWordSources, collectShareItems, type WordSourceText } from "./src/core/learner/sharePick";
 import { recentDiscussions } from "./src/core/learner/recentDiscussions";
@@ -89,6 +97,9 @@ import { VerbUsageService } from "./src/services/learn/VerbUsageService";
 import { TriviaService } from "./src/services/learn/TriviaService";
 import { MorphemeService } from "./src/services/learn/MorphemeService";
 import { SelectionTracker } from "./src/ui/chat/SelectionTracker";
+import { BuddyWiring } from "./src/ui/buddy/buddyWiring";
+import { BuddyOrb } from "./src/ui/buddy/BuddyOrb";
+import { setBuddyPageHooks } from "./src/ui/buddy/pageHooks";
 import { ObsidianWordlists, inFolder } from "./src/platform/ObsidianWordlists";
 import { WordlistService } from "./src/services/wordlists/WordlistService";
 import { resolveWordlistSettings, tagColor, tagEnabled, type WordlistSettings } from "./src/core/model/wordlists";
@@ -215,6 +226,10 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   threads!: ThreadService;
   // Per-device state (not synced), e.g. the day the 「再一則滿十則」 hint showed.
   device!: ObsidianDeviceState;
+  buddyWiring!: BuddyWiring;
+  // 規劃書 18 P3: 知識點卡 and 跟 Buddy 改目標.
+  cardService!: CardService;
+  goalAdjust!: GoalAdjust;
   learn!: LearnStore;
   // 文法學習 (Wave 15): progress/questions store, topic pages, AI question maker.
   grammar!: GrammarStore;
@@ -369,6 +384,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       mode: () => resolveAnchorSettings(this.store.settings).mode,
     });
     this.device = new ObsidianDeviceState(this.app);
+    this.buddyWiring = new BuddyWiring(this);
     this.threads = new ThreadService({
       storage: this.storage,
       store: this.store,
@@ -415,7 +431,18 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         },
       },
       onAsked: (e) => this.learner?.recordAsk(e),
+      // 規劃書 18 P2: 帶你去、小驚喜、整理時的知識點.
+      navTargets: () => this.buddyWiring.navTargets(),
+      surpriseHint: (text) => this.buddyWiring.surpriseHint(text),
+      onSurpriseShown: (k) => this.buddyWiring.onSurpriseShown(k),
+      onSurpriseVote: (k, v) => this.buddyWiring.onSurpriseVote(k, v),
+      activeGoals: () => this.buddyWiring.activeGoals(),
+      saveTopicLog: (e) => this.learner?.addTopicLog(e),
+      digestRefs: () => this.buddyWiring.digestRefs(),
+      validRef: (id) => this.buddyWiring.validRef(id),
       onDiscussed: (anchor, ok) => void this.glosses?.afterDiscussion(anchor, ok),
+      // 長期記憶 (規劃書 18 P3 §5.3).
+      saveMemory: (n) => this.learner?.setBuddyMemory(appendMemory(this.learner.buddyMemory(), n, new Date())),
     });
 
     // M7: word families, verb usage and trivia. learn.json loads lazily,
@@ -505,6 +532,20 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       answerOf: (qid) => this.grammar.question(qid)?.answer,
       dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id) => this.grammar.progress(id), new Date()).map((t) => t.title),
     });
+    // 規劃書 18 P3 §6.2 ③: 知識點卡. 「你現在的理解」 is rewritten in the
+    // background once 3 new harvests have piled up.
+    this.cardService = new CardService({
+      ai,
+      learner: this.learner,
+      goals: () => this.learner.goals(),
+      label: (key) => this.buddyWiring.knowledgeLabel(key),
+      aiReady: () => this.ai.status() === "ready",
+      readNoteSection: (path, threadId, start) => this.buddyWiring.readNoteSection(path, threadId, start),
+    });
+    const rewriteCards = () => {
+      if (this.cardService.views().some((c) => c.needsRewrite)) void this.cardService.rewriteDue().catch((e) => console.error("Vocab Tracker: rewriting knowledge cards failed", e));
+    };
+    this.register(this.learner.events.on("topicLog:change", rewriteCards));
     // 規劃書 17 M2: 我的目標.
     this.goals = new GoalService({
       ai,
@@ -515,22 +556,52 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       },
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
-      planContext: async () => {
-        const st = this.topicStatusMap();
-        const ids = (want: string) => [...st].filter(([, s]) => s === want).map(([id]) => id);
-        return {
-          level: this.store.settings.learner?.level ?? "",
-          catalog: catalogPromptList(),
-          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
-          background: await this.buddyBackground("goal.plan"),
-          pace: paceLines(answerPace(this.learner.learnEvents())),
-        };
+      planContext: async () => ({ ...(await this.planContext("goal.plan")), pace: paceLines(answerPace(this.learner.learnEvents())) }),
+      // 階段小結: what the learner practised and which knowledge points came up.
+      recapContext: async (goalId, stageId) => {
+        const g = this.learner.goals().find((x) => x.id === goalId);
+        const sv = g ? buildStageView(g, this.stageProviders(), new Date()) : null;
+        const practices = (sv?.stages.find((s) => s.id === stageId)?.practices ?? []).map((p) => `${p.label}（${p.done}/${p.total}）`).join("\n");
+        const cards = cardsOfStage(this.cardService.views(), goalId, stageId)
+          .map((c) => c.title + (c.understanding ? `：${c.understanding}` : ""))
+          .join("\n");
+        return { practices, cards, background: await this.buddyBackground("goal.recap") };
       },
       difficulty: (id) => topicById(id)?.difficulty,
       order: (id) => GRAMMAR_TOPICS.findIndex((t) => t.id === id),
       topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
       addWord: (w) => this.addGoalWord(w),
+      stagePlanner: {
+        placement: () => this.learner.placement(),
+        wordState: this.stageWordState(),
+        context: async () => ({
+          ...(await this.planContext("goal.stages")),
+          dailyMinutes: this.store.settings.learner?.dailyMinutes ?? 15,
+          actualMinutes: this.buddyWiring.actualMinutes(),
+        }),
+      },
     });
+    // 規劃書 18 P3 §6: 跟 Buddy 改目標 (only stages that have not started).
+    this.goalAdjust = new GoalAdjust({
+      ai,
+      store: { ensureLoaded: () => this.loadLearner(), goals: () => this.learner.goals(), upsertGoal: (g) => this.learner.upsertGoal(g) },
+      aiReady: () => this.ai.status() === "ready",
+      catalog: () => catalogPromptList(),
+      hasTopic: (id) => !!topicById(id),
+    });
+    // 規劃書 18 P1: each day a small batch of the current stage's words goes into the vocab list.
+    const feeder = new StageWordFeeder({
+      goals: () => this.learner.goals(),
+      entries: () => this.store.entries,
+      wordState: this.stageWordState(),
+      dailyMinutes: () => this.store.settings.learner?.dailyMinutes ?? 15,
+      addWord: (w) => this.addGoalWord(w, { quiet: true }),
+      care: () => this.learner.care(),
+    });
+    const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
+    this.app.workspace.onLayoutReady(feed);
+    this.registerInterval(window.setInterval(feed, 60 * 60 * 1000));
+    this.register(this.learner.events.on("goal:change", feed));
     this.goalWrite = new GoalWriteService({
       ai,
       aiReady: () => this.ai.status() === "ready",
@@ -690,6 +761,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
 
     this.selection = new SelectionTracker(this.app);
     this.registerDomEvent(document, "selectionchange", () => this.selection.update());
+    // 規劃書 18 P2: the Buddy page's hooks and the floating orb.
+    setBuddyPageHooks(this.buddyWiring.pageHooks());
     // §4.3: back in the foreground (iOS resumes the app instead of
     // restarting it), pick up threads / learn / reviews another device
     // synced meanwhile — that sync doesn't fire onExternalSettingsChange
@@ -1027,6 +1100,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       const dnaTimer = window.setTimeout(() => this.morphemes.startAuto(), DNA_AUTO_START_DELAY_MS);
       this.register(() => window.clearTimeout(dnaTimer));
     });
+    // 規劃書 18 P2: the floating orb — last, it reads files/ai on its first refresh.
+    this.addChild(new BuddyOrb(this.buddyWiring.orbDeps()));
   }
 
   // So a debounced write (VocabStore's 500ms coalescing) isn't lost if
@@ -1034,6 +1109,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   async onunload() {
     // Stop any 🔊 playback and release cached recordings.
     disposePronouncer();
+    setBuddyPageHooks(null);
     this.unloaded = true;
     // Any pending undoable delete (row.ts's 10 秒復原窗) sends now, before
     // the services it would write to go away.
@@ -1059,7 +1135,41 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     const md = latest ? ((await this.readNote(latest.path)) ?? "") : "";
     const wordOf = (id: string) => this.store.entries.find((e) => e.id === id)?.word;
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, new Date()) : [];
-    return buddyContext(this.learnerModel.snapshot(), md, recent);
+    let goals = "";
+    try {
+      goals = this.buddyWiring.goalsContext();
+    } catch (e) {
+      console.error("Vocab Tracker: goals context failed", e);
+    }
+    return buddyContext(this.learnerModel.snapshot(), md, recent, this.learner?.buddyMemory(), goals);
+  }
+
+  // What goal.plan / goal.stages need to know about the learner.
+  private async planContext(taskId: string) {
+    const st = this.topicStatusMap();
+    const ids = (want: string) => [...st].filter(([, s]) => s === want).map(([id]) => id);
+    return {
+      level: this.store.settings.learner?.level ?? "",
+      catalog: catalogPromptList(),
+      status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+      background: await this.buddyBackground(taskId),
+    };
+  }
+
+  private stageWordState() {
+    return wordStageStateOf(
+      () => this.store.entries,
+      () => new Set(this.learner.placement()?.knownWords ?? [])
+    );
+  }
+
+  // 規劃書 18: what the stage progress and the goal page read.
+  stageProviders(): StageProviders {
+    return {
+      grammar: this.goalProviders().grammar,
+      wordState: this.stageWordState(),
+      senseState: (id) => senseStageState(this.learnerModel.senseStats(id)),
+    };
   }
 
   // Grammar topic statuses right now (all 85).
@@ -1081,7 +1191,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   // created liked, with exam labels, the goal's example sentence and
   // `origin: goal:<id>`, then filled from the dictionary (the goal's
   // Chinese stays when the dictionary has none).
-  private async addGoalWord(w: AddGoalWord): Promise<VocabEntry | undefined> {
+  private async addGoalWord(w: AddGoalWord, opts?: { quiet?: boolean }): Promise<VocabEntry | undefined> {
     const k = w.word.trim().toLowerCase();
     const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
     if (existing) {
@@ -1090,7 +1200,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      new Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!opts?.quiet) new Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w.word.trim(), {
@@ -1102,7 +1212,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    new Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!opts?.quiet) new Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
 

@@ -35,7 +35,7 @@ __export(main_exports, {
   default: () => VocabTrackerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian77 = require("obsidian");
+var import_obsidian82 = require("obsidian");
 
 // src/core/text/wordRe.ts
 function escapeRe(s2) {
@@ -1322,6 +1322,14 @@ var en = {
   "settings.learner.level.name": "Level (CEFR)",
   "settings.learner.level.none": "Not set",
   "settings.learner.goal.name": "Goal",
+  "settings.learner.dailyMinutes.name": "Daily practice time",
+  "settings.learner.dailyMinutes.desc": "Sets how many new words a goal stage adds each day.",
+  "settings.learner.dailyMinutes.opt": "{n} min",
+  "settings.learner.surprise.name": "Buddy's little surprises",
+  "settings.learner.surprise.desc": "Now and then adds a joke, quote, poem or song after an answer.",
+  "settings.learner.surprise.off": "Off",
+  "settings.learner.surprise.sometimes": "Sometimes",
+  "settings.learner.surprise.often": "Often",
   "settings.learner.goal.general": "General reading",
   "settings.learner.goal.toefl": "TOEFL",
   "settings.learner.goal.toeic": "TOEIC",
@@ -1886,6 +1894,54 @@ var en = {
   "goal.delete.title": "Delete \u201C{title}\u201D?",
   "goal.delete.body": "Only the goal goes. Your answers, mistakes and the words you added stay.",
   "goal.delete.yes": "Delete",
+  "placement.title": "A quick look at where you are",
+  "placement.intro": `About 3 minutes, no pressure. No guessing: if you're not sure, tap "Not sure". Stop whenever you like.`,
+  "placement.wordQ": "Do you know this word?",
+  "placement.wordNote": "Words you know are remembered, not added to your flashcards.",
+  "placement.grammarQ": "How does this pattern feel?",
+  "placement.grammarNote": "Just a hint for planning your stages, not a mark of what you've learned.",
+  "placement.opt.word.known": "I know it",
+  "placement.opt.word.unsure": "Not sure",
+  "placement.opt.word.unknown": "Don't know it",
+  "placement.opt.grammar.known": "I use it",
+  "placement.opt.grammar.unsure": "I can read it",
+  "placement.opt.grammar.unknown": "Never seen it",
+  "placement.wordStage": "Words {tier}",
+  "placement.grammarStage": "Patterns",
+  "placement.stop": "That's enough, finish",
+  "placement.doneTitle": "All done, nice work",
+  "placement.doneLead": "Based on your answers, here's roughly where you are:",
+  "placement.tierLine": "{tier}: you know about {n} words (of {total})",
+  "placement.noVocab": "No words this time.",
+  "placement.next": "Great, let's plan the stages",
+  "goal.stage.title": "Stages",
+  "goal.stage.learnAble": "You'll be able to: {s}",
+  "goal.stage.go": "Practice",
+  "goal.stage.plan": "Split into stages (about one a week)",
+  "goal.stage.planning": "Buddy is planning the stages\u2026",
+  "goal.stage.planNext": "Plan the next round",
+  "goal.stage.roundDone": "This round is all done. Plan the next one?",
+  "goal.stage.stageDone": "Finish this stage",
+  "goal.stage.howMuch": "This week's amount:",
+  "goal.stage.tooMuch": "Too much",
+  "goal.stage.right": "Just right",
+  "goal.stage.tooLittle": "Too little",
+  "goal.stage.extend": "Add 2 days",
+  "goal.stage.pause": "Pause",
+  "goal.stage.paused": "Paused",
+  "goal.stage.resume": "Resume",
+  "goal.stage.resumeFail": "Three goals are already running. Pause one first",
+  "goal.stage.noPractice": "No practice in this stage yet",
+  "goal.stage.text.aiOff": "Turn on AI first so Buddy can plan the stages.",
+  "goal.stage.text.noPlacement": "Do a quick starting check first so Buddy knows where to begin.",
+  "goal.stage.text.tooManyActive": "Three goals are already running. Pause one first.",
+  "goal.stage.text.rejected": "That didn't work out. Try again in a bit.",
+  "goal.stage.text.error": "Something went wrong while planning. Try again in a bit.",
+  "goal.stage.label.vocab": "Words: {list}",
+  "goal.stage.label.poly": "Multi-meaning words: {list}",
+  "goal.stage.label.grammar": "Grammar: {list}",
+  "goal.stage.label.work": "Writing: {text}",
+  "goal.stage.day": "Day {day} of about {n}",
   "grammar.map.buddy.name": "Buddy",
   "grammar.map.buddy.aiOff": "Turn on AI and Buddy will look at what you practised lately and leave you a note here.",
   "grammar.map.buddy.failed": "Couldn't update \u2014 will try again next time",
@@ -2204,7 +2260,125 @@ var en = {
   "buddy.nearFull.body": "One more and the first 8 questions will be tidied into the discussions folder, leaving only the latest two in this chat.",
   "buddy.nearFull.ok": "Got it",
   "buddy.archived": "Tidied into the discussions folder: {path}",
-  "command.buddy.open": "Chat with Buddy"
+  "command.buddy.open": "Chat with Buddy",
+  "buddy.stage.today": "Today",
+  "buddy.stage.noGoal": "No goal in progress yet",
+  "buddy.stage.more": "You've been practicing more than your daily target lately. Want to raise it?",
+  "buddy.stage.less": "You've been practicing a bit less than your daily target lately. Want to lower it?",
+  "buddy.stage.settings": "Open settings",
+  "buddy.stage.done": "done",
+  "buddy.today.review": "Review {n} cards",
+  "buddy.today.reviewDone": "Today's reviews are done",
+  "buddy.today.newWords": "{n} new words today",
+  "buddy.today.grammar": "{n} grammar questions",
+  "buddy.turn.yours": "Your answer",
+  "buddy.turn.right": "Nice, correct",
+  "buddy.turn.wrong": "Not quite",
+  "buddy.turn.answer": "Answer",
+  "buddy.turn.notYet": "Not answered yet",
+  "buddy.turn.flashcard": "Flashcard",
+  "buddy.orb.title": "Buddy",
+  "buddy.orb.expand": "\u2922 Expand",
+  "buddy.orb.close": "Close",
+  "buddy.orb.about": "\u{1F4CC} About this question",
+  "buddy.orb.placeholder": "Ask Buddy about this one\u2026",
+  "buddy.orb.q.extend": "Take this question further",
+  "buddy.orb.q.why": "Why is this wrong?",
+  "buddy.orb.q.more": "Another one, new situation",
+  "buddy.orb.q.common": "Is this usage common?",
+  "buddy.orb.where": "On {place}",
+  "buddy.orb.hiddenNote": "Buddy also remembers your chats elsewhere",
+  "buddy.orb.seeAll": "See all chats \u203A",
+  "buddy.orb.hello": "On {place} \u2014 what shall we talk about?",
+  "buddy.orb.start.goalProgress": "How are my goals going?",
+  "buddy.orb.start.weekFocus": "What should I practice this week?",
+  "buddy.orb.start.stageHeavy": "This stage feels heavy",
+  "buddy.orb.start.topicRemember": "How do I remember this grammar?",
+  "buddy.orb.start.topicQuiz": "Give me a quick question",
+  "buddy.orb.start.topicGoal": "Does this relate to my goals?",
+  "buddy.orb.start.wordRemember": "How can I remember this word?",
+  "buddy.orb.start.wordSentence": "Show me a sentence with this word",
+  "buddy.orb.start.todayFirst": "Where do I start today?",
+  "buddy.orb.start.stuck": "Where have I been stuck lately?",
+  "buddy.place.galaxy": "Word galaxy",
+  "buddy.place.sidebar": "Word sidebar",
+  "buddy.surprise.like": "\u{1F642} Love it",
+  "buddy.surprise.less": "Less of this",
+  "buddy.avatar": "B",
+  "buddy.nav.practice.grammar": "Grammar practice",
+  "buddy.nav.practice.poly": "Polysemy practice",
+  "buddy.nav.practice.vocab": "Vocab practice",
+  "buddy.nav.practice.mix": "Mixed practice",
+  "buddy.nav.practice.para": "Paragraph practice",
+  "buddy.nav.stage": "Stage {n}: {title}",
+  "buddy.nav.day": "Day {d} of {n}",
+  "ai.task.buddy.q.extend": "Take this question further",
+  "ai.task.buddy.q.why": "Why is this wrong?",
+  "ai.task.buddy.q.more": "Another one, new situation",
+  "ai.task.buddy.q.common": "Is this usage common?",
+  "buddy.notebook.byTopic": "By topic",
+  "buddy.notebook.byGoal": "By goal",
+  "buddy.notebook.byDay": "By day",
+  "buddy.notebook.understanding": "What you understand now",
+  "buddy.notebook.notYet": "Not tidied up yet",
+  "buddy.notebook.harvest": "{n} takeaways",
+  "buddy.notebook.harvests": "Takeaways",
+  "buddy.notebook.practice": "Practice",
+  "buddy.notebook.practiceRecent": "{ok} of your last {n} correct",
+  "buddy.notebook.shared": "Shared",
+  "buddy.notebook.goPractice": "Practice",
+  "buddy.notebook.mergeRename": "Merge / rename",
+  "buddy.notebook.hide": "Hide",
+  "buddy.notebook.unhide": "Unhide",
+  "buddy.notebook.showHidden": "Show {n} hidden",
+  "buddy.notebook.hideHidden": "Collapse hidden",
+  "buddy.notebook.empty": "No knowledge cards yet. After you chat with Buddy and tidy up, the points you covered will collect here.",
+  "buddy.notebook.noGoalCards": "No knowledge points from this goal's stages have come up yet.",
+  "buddy.notebook.openNote": "Open daily note \u203A",
+  "buddy.notebook.today": "Today",
+  "buddy.notebook.nameLabel": "Name",
+  "buddy.notebook.mergeInto": "Merge into\u2026",
+  "buddy.notebook.mergePick": "Pick a card",
+  "buddy.notebook.ok": "OK",
+  "buddy.notebook.cancel": "Cancel",
+  "buddy.notebook.sameCard": "A card that shows up under two goals is the same card, not a copy.",
+  "buddy.notebook.dayNote": "These are your daily notes, kept as they are.",
+  "buddy.notebook.current": " (this week)",
+  "buddy.notebook.tabChat": "Chat",
+  "buddy.notebook.tabNotebook": "Notebook",
+  "buddy.notebook.emptyTitle": "Nothing tidied yet",
+  "buddy.notebook.emptyBody": "After 10 Q&As with Buddy, the oldest 8 are tidied into knowledge cards automatically. You can also tidy now to take a look.",
+  "buddy.notebook.tidyNow": "Tidy this chat now",
+  "buddy.notebook.tidyNeedMore": "This chat is still short \u2014 chat a bit more first",
+  "buddy.notebook.tidying": "Tidying\u2026",
+  "buddy.notebook.tidyDone": "Tidied {n} Q&As",
+  "buddy.notebook.tidyFailed": "Couldn't tidy; the chat is unchanged",
+  "buddy.care.reduce": "Halve new words this week?",
+  "buddy.care.reduceYes": "OK",
+  "buddy.care.reduceNo": "Keep as is",
+  "buddy.care.holidayLabel": "Want a break? Review only, no new words:",
+  "buddy.care.holidayDays": "{n}-day break",
+  "buddy.care.welcome": "Welcome back \u2014 just review {n} cards today",
+  "buddy.care.welcomeYes": "OK",
+  "buddy.care.holidayLink": "Want a break?",
+  "goal.recap.writing": "Buddy is writing this week's recap\u2026",
+  "goal.adjust.chat.placeholder": "Tell Buddy what to adjust, e.g. Stage 2 is too heavy",
+  "goal.adjust.chat.send": "Send",
+  "goal.adjust.chat.thinking": "Buddy is thinking\u2026",
+  "goal.adjust.chat.failed": "Couldn't work that out \u2014 try saying it again?",
+  "goal.adjust.chat.offline": "Turn on AI in settings to talk this over with Buddy.",
+  "goal.adjust.chat.yes": "OK",
+  "goal.adjust.chat.no": "Not now",
+  "goal.adjust.chat.noChange": "Nothing to change this time.",
+  "goal.adjust.chat.applied": "Done \u2014 it's updated.",
+  "goal.adjust.chat.nothing": "Those stages have already started, so I'll leave them alone.",
+  "goal.adjust.chat.stage": "Stage",
+  "goal.adjust.chat.title": "Title",
+  "goal.adjust.chat.canDo": "You'll be able to",
+  "goal.adjust.chat.days": "{n} days",
+  "goal.adjust.chat.addWords": "Add words",
+  "goal.adjust.chat.removeWords": "Remove",
+  "goal.adjust.chat.topics": "Grammar"
 };
 
 // src/core/i18n/zh-TW.ts
@@ -2462,6 +2636,14 @@ var zhTW = {
   "settings.learner.level.name": "\u7A0B\u5EA6\uFF08CEFR\uFF09",
   "settings.learner.level.none": "\u672A\u8A2D\u5B9A",
   "settings.learner.goal.name": "\u76EE\u6A19",
+  "settings.learner.dailyMinutes.name": "\u6BCF\u5929\u60F3\u7DF4\u591A\u4E45",
+  "settings.learner.dailyMinutes.desc": "\u7528\u4F86\u6C7A\u5B9A\u76EE\u6A19\u968E\u6BB5\u6BCF\u5929\u52A0\u5165\u5E7E\u500B\u65B0\u5B57\u3002",
+  "settings.learner.dailyMinutes.opt": "{n} \u5206\u9418",
+  "settings.learner.surprise.name": "Buddy \u7684\u5C0F\u9A5A\u559C",
+  "settings.learner.surprise.desc": "\u5076\u723E\u5728\u56DE\u7B54\u5F8C\u9762\u52A0\u4E00\u5247\u7B11\u8A71\u3001\u540D\u8A00\u3001\u8A69\u8A5E\u6216\u6B4C\u66F2\u3002",
+  "settings.learner.surprise.off": "\u95DC",
+  "settings.learner.surprise.sometimes": "\u5076\u723E",
+  "settings.learner.surprise.often": "\u5E38\u5E38",
   "settings.learner.goal.general": "\u4E00\u822C\u95B1\u8B80",
   "settings.learner.goal.toefl": "\u6258\u798F",
   "settings.learner.goal.toeic": "\u591A\u76CA",
@@ -3025,6 +3207,54 @@ var zhTW = {
   "goal.delete.title": "\u522A\u9664\u300C{title}\u300D\uFF1F",
   "goal.delete.body": "\u53EA\u6703\u522A\u6389\u9019\u500B\u76EE\u6A19\u3002\u7B54\u984C\u7D00\u9304\u3001\u932F\u984C\u548C\u5DF2\u52A0\u5165\u7684\u55AE\u5B57\u90FD\u6703\u4FDD\u7559\u3002",
   "goal.delete.yes": "\u522A\u9664",
+  "placement.title": "\u5148\u770B\u770B\u4F60\u73FE\u5728\u7684\u7A0B\u5EA6",
+  "placement.intro": "\u5927\u7D04 3 \u5206\u9418\uFF0C\u4E0D\u662F\u8003\u8A66\u3002\u4E0D\u7528\u731C\uFF0C\u4E0D\u78BA\u5B9A\u5C31\u6309\u300C\u4E0D\u78BA\u5B9A\u300D\uFF1B\u60F3\u505C\u96A8\u6642\u53EF\u4EE5\u7D50\u675F\u3002",
+  "placement.wordQ": "\u9019\u500B\u5B57\u4F60\u8A8D\u5F97\u55CE\uFF1F",
+  "placement.wordNote": "\u300C\u8A8D\u5F97\u300D\u7684\u5B57\u6703\u8A18\u8D77\u4F86\uFF0C\u4E0D\u6703\u653E\u9032\u55AE\u5B57\u5361\u3002",
+  "placement.grammarQ": "\u9019\u500B\u53E5\u578B\u4F60\u7684\u611F\u89BA\u662F\uFF1F",
+  "placement.grammarNote": "\u53EA\u662F\u7D66\u6211\u6392\u968E\u6BB5\u6642\u53C3\u8003\uFF0C\u4E0D\u7B97\u5B78\u6703\u3002",
+  "placement.opt.word.known": "\u8A8D\u5F97",
+  "placement.opt.word.unsure": "\u4E0D\u78BA\u5B9A",
+  "placement.opt.word.unknown": "\u4E0D\u8A8D\u5F97",
+  "placement.opt.grammar.known": "\u6703\u7528",
+  "placement.opt.grammar.unsure": "\u770B\u5F97\u61C2",
+  "placement.opt.grammar.unknown": "\u6C92\u770B\u904E",
+  "placement.wordStage": "\u55AE\u5B57 {tier}",
+  "placement.grammarStage": "\u53E5\u578B",
+  "placement.stop": "\u5148\u5230\u9019\u88E1\uFF0C\u7D50\u675F",
+  "placement.doneTitle": "\u597D\u4E86\uFF0C\u8F9B\u82E6\u4E86",
+  "placement.doneLead": "\u4F9D\u4F60\u7B54\u7684\u90E8\u5206\uFF0C\u5927\u6982\u7684\u72C0\u6CC1\u662F\uFF1A",
+  "placement.tierLine": "{tier}\uFF1A\u7D04\u8A8D\u5F97 {n} \u500B\u5B57\uFF08\u5171 {total} \u500B\uFF09",
+  "placement.noVocab": "\u9019\u6B21\u6C92\u6709\u505A\u55AE\u5B57\u3002",
+  "placement.next": "\u597D\uFF0C\u63A5\u8457\u6392\u968E\u6BB5",
+  "goal.stage.title": "\u968E\u6BB5",
+  "goal.stage.learnAble": "\u5B78\u5B8C\u80FD\uFF1A{s}",
+  "goal.stage.go": "\u53BB\u7DF4",
+  "goal.stage.plan": "\u6392\u6210\u5E7E\u500B\u968E\u6BB5\uFF08\u7D04\u4E00\u9031\u4E00\u500B\uFF09",
+  "goal.stage.planning": "Buddy \u6B63\u5728\u6392\u968E\u6BB5\u2026",
+  "goal.stage.planNext": "\u6392\u4E0B\u4E00\u8F2A",
+  "goal.stage.roundDone": "\u9019\u4E00\u8F2A\u90FD\u505A\u5B8C\u4E86\uFF0C\u8981\u6392\u4E0B\u4E00\u8F2A\u55CE\uFF1F",
+  "goal.stage.stageDone": "\u9019\u500B\u968E\u6BB5\u5B8C\u6210",
+  "goal.stage.howMuch": "\u9019\u9031\u7684\u91CF\uFF1A",
+  "goal.stage.tooMuch": "\u592A\u591A",
+  "goal.stage.right": "\u525B\u597D",
+  "goal.stage.tooLittle": "\u592A\u5C11",
+  "goal.stage.extend": "\u5EF6\u9577 2 \u5929",
+  "goal.stage.pause": "\u66AB\u505C",
+  "goal.stage.paused": "\u66AB\u505C\u4E2D",
+  "goal.stage.resume": "\u6062\u5FA9",
+  "goal.stage.resumeFail": "\u5DF2\u7D93\u6709\u4E09\u500B\u76EE\u6A19\u5728\u9032\u884C\uFF0C\u5148\u66AB\u505C\u4E00\u500B",
+  "goal.stage.noPractice": "\u9019\u500B\u968E\u6BB5\u9084\u6C92\u6709\u7DF4\u7FD2",
+  "goal.stage.text.aiOff": "\u8981\u5148\u6253\u958B AI\uFF0CBuddy \u624D\u80FD\u5E6B\u4F60\u6392\u968E\u6BB5\u3002",
+  "goal.stage.text.noPlacement": "\u5148\u505A\u4E00\u4E0B\u8D77\u9EDE\u6AA2\u6E2C\uFF0CBuddy \u624D\u77E5\u9053\u5F9E\u54EA\u88E1\u958B\u59CB\u3002",
+  "goal.stage.text.tooManyActive": "\u5DF2\u7D93\u6709\u4E09\u500B\u76EE\u6A19\u5728\u9032\u884C\uFF0C\u5148\u66AB\u505C\u4E00\u500B\u3002",
+  "goal.stage.text.rejected": "\u9019\u6B21\u6C92\u6392\u6210\uFF0C\u665A\u9EDE\u518D\u8A66\u4E00\u6B21\u3002",
+  "goal.stage.text.error": "\u6392\u968E\u6BB5\u6642\u51FA\u4E86\u9EDE\u554F\u984C\uFF0C\u665A\u9EDE\u518D\u8A66\u4E00\u6B21\u3002",
+  "goal.stage.label.vocab": "\u55AE\u5B57\uFF1A{list}",
+  "goal.stage.label.poly": "\u591A\u7FA9\u8A5E\uFF1A{list}",
+  "goal.stage.label.grammar": "\u6587\u6CD5\uFF1A{list}",
+  "goal.stage.label.work": "\u4F5C\u54C1\uFF1A{text}",
+  "goal.stage.day": "\u7B2C {day} \u5929 / \u7D04 {n} \u5929",
   "grammar.map.buddy.name": "Buddy",
   "grammar.map.buddy.aiOff": "\u958B\u555F AI \u5F8C\uFF0CBuddy \u6703\u5728\u9019\u88E1\u770B\u770B\u4F60\u6700\u8FD1\u7DF4\u4E86\u4EC0\u9EBC\uFF0C\u7559\u4E00\u6BB5\u8A71\u7D66\u4F60\u3002",
   "grammar.map.buddy.failed": "\u66F4\u65B0\u5931\u6557\uFF0C\u4E0B\u6B21\u518D\u8A66",
@@ -3343,7 +3573,125 @@ var zhTW = {
   "buddy.nearFull.body": "\u518D\u4E00\u5247\u5C31\u6703\u628A\u524D 8 \u5247\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF0C\u5C0D\u8A71\u88E1\u53EA\u7559\u6700\u65B0\u5169\u5247\u3002",
   "buddy.nearFull.ok": "\u77E5\u9053\u4E86",
   "buddy.archived": "\u5167\u5BB9\u5DF2\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF1A{path}",
-  "command.buddy.open": "\u548C Buddy \u804A\u804A"
+  "command.buddy.open": "\u548C Buddy \u804A\u804A",
+  "buddy.stage.today": "\u4ECA\u5929",
+  "buddy.stage.noGoal": "\u9084\u6C92\u6709\u9032\u884C\u4E2D\u7684\u76EE\u6A19",
+  "buddy.stage.more": "\u4F60\u6700\u8FD1\u6BCF\u5929\u7DF4\u5F97\u6BD4\u8A2D\u5B9A\u7684\u591A\uFF0C\u8981\u4E0D\u8981\u8ABF\u9AD8\u6BCF\u65E5\u5206\u9418\uFF1F",
+  "buddy.stage.less": "\u4F60\u6700\u8FD1\u6BCF\u5929\u7DF4\u5F97\u6BD4\u8A2D\u5B9A\u7684\u5C11\uFF0C\u8981\u4E0D\u8981\u8ABF\u4F4E\u6BCF\u65E5\u5206\u9418\uFF1F",
+  "buddy.stage.settings": "\u53BB\u8A2D\u5B9A",
+  "buddy.stage.done": "\u5DF2\u5B8C\u6210",
+  "buddy.today.review": "\u8907\u7FD2 {n} \u5F35",
+  "buddy.today.reviewDone": "\u4ECA\u5929\u7684\u8907\u7FD2\u6E05\u5B8C\u4E86",
+  "buddy.today.newWords": "\u4ECA\u5929\u7684 {n} \u500B\u65B0\u5B57",
+  "buddy.today.grammar": "\u6587\u6CD5 {n} \u984C",
+  "buddy.turn.yours": "\u4F60\u7684\u7B54\u6848",
+  "buddy.turn.right": "\u7B54\u5C0D",
+  "buddy.turn.wrong": "\u7B54\u932F",
+  "buddy.turn.answer": "\u6B63\u89E3",
+  "buddy.turn.notYet": "\u9084\u6C92\u4F5C\u7B54",
+  "buddy.turn.flashcard": "\u55AE\u5B57\u5361",
+  "buddy.orb.title": "Buddy",
+  "buddy.orb.expand": "\u2922 \u5C55\u958B",
+  "buddy.orb.close": "\u95DC\u9589",
+  "buddy.orb.about": "\u{1F4CC} \u95DC\u65BC\u9019\u4E00\u984C",
+  "buddy.orb.placeholder": "\u554F Buddy \u9019\u4E00\u984C\u2026",
+  "buddy.orb.q.extend": "\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38",
+  "buddy.orb.q.why": "\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F",
+  "buddy.orb.q.more": "\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C",
+  "buddy.orb.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE",
+  "buddy.orb.where": "\u5728 {place}",
+  "buddy.orb.hiddenNote": "Buddy \u4E5F\u8A18\u5F97\u4F60\u5728\u5176\u4ED6\u5730\u65B9\u804A\u7684",
+  "buddy.orb.seeAll": "\u770B\u5168\u90E8\u5C0D\u8A71 \u203A",
+  "buddy.orb.hello": "\u5728 {place}\uFF0C\u60F3\u804A\u4EC0\u9EBC\uFF1F",
+  "buddy.orb.start.goalProgress": "\u6211\u7684\u76EE\u6A19\u9032\u5EA6\u5982\u4F55\uFF1F",
+  "buddy.orb.start.weekFocus": "\u9019\u9031\u5148\u7DF4\u4EC0\u9EBC\uFF1F",
+  "buddy.orb.start.stageHeavy": "\u9019\u500B\u968E\u6BB5\u6709\u9EDE\u91CD",
+  "buddy.orb.start.topicRemember": "\u9019\u500B\u6587\u6CD5\u600E\u9EBC\u8A18\uFF1F",
+  "buddy.orb.start.topicQuiz": "\u51FA\u4E00\u984C\u8003\u8003\u6211",
+  "buddy.orb.start.topicGoal": "\u9019\u8DDF\u6211\u7684\u76EE\u6A19\u6709\u95DC\u55CE\uFF1F",
+  "buddy.orb.start.wordRemember": "\u9019\u500B\u5B57\u600E\u9EBC\u8A18\u6BD4\u8F03\u7262\uFF1F",
+  "buddy.orb.start.wordSentence": "\u7528\u9019\u500B\u5B57\u9020\u500B\u53E5\u7D66\u6211\u770B",
+  "buddy.orb.start.todayFirst": "\u4ECA\u5929 3 \u4EF6\u4E8B\u5F9E\u54EA\u958B\u59CB\uFF1F",
+  "buddy.orb.start.stuck": "\u6211\u6700\u8FD1\u54EA\u88E1\u6BD4\u8F03\u5361\uFF1F",
+  "buddy.place.galaxy": "\u55AE\u5B57\u661F\u7CFB",
+  "buddy.place.sidebar": "\u55AE\u5B57\u5074\u6B04",
+  "buddy.surprise.like": "\u{1F642} \u559C\u6B61",
+  "buddy.surprise.less": "\u5C11\u4E00\u9EDE",
+  "buddy.avatar": "B",
+  "buddy.nav.practice.grammar": "\u6587\u6CD5\u7DF4\u7FD2",
+  "buddy.nav.practice.poly": "\u591A\u7FA9\u5B57\u7DF4\u7FD2",
+  "buddy.nav.practice.vocab": "\u55AE\u5B57\u7DF4\u7FD2",
+  "buddy.nav.practice.mix": "\u7D9C\u5408\u7DF4\u7FD2",
+  "buddy.nav.practice.para": "\u6BB5\u843D\u7DF4\u7FD2",
+  "buddy.nav.stage": "\u968E\u6BB5 {n}\uFF1A{title}",
+  "buddy.nav.day": "\u7B2C {d}\uFF0F{n} \u5929",
+  "ai.task.buddy.q.extend": "\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38",
+  "ai.task.buddy.q.why": "\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F",
+  "ai.task.buddy.q.more": "\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C",
+  "ai.task.buddy.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE",
+  "buddy.notebook.byTopic": "\u4F9D\u77E5\u8B58\u9EDE",
+  "buddy.notebook.byGoal": "\u4F9D\u76EE\u6A19",
+  "buddy.notebook.byDay": "\u4F9D\u65E5\u671F",
+  "buddy.notebook.understanding": "\u4F60\u73FE\u5728\u7684\u7406\u89E3",
+  "buddy.notebook.notYet": "\u9084\u6C92\u6574\u7406",
+  "buddy.notebook.harvest": "{n} \u689D\u6536\u7A6B",
+  "buddy.notebook.harvests": "\u6536\u7A6B",
+  "buddy.notebook.practice": "\u7DF4\u7FD2\u72C0\u6CC1",
+  "buddy.notebook.practiceRecent": "\u6700\u8FD1 {n} \u984C\u7B54\u5C0D {ok} \u984C",
+  "buddy.notebook.shared": "\u5171\u901A",
+  "buddy.notebook.goPractice": "\u53BB\u7DF4",
+  "buddy.notebook.mergeRename": "\u5408\u4F75\uFF0F\u6539\u540D",
+  "buddy.notebook.hide": "\u96B1\u85CF",
+  "buddy.notebook.unhide": "\u53D6\u6D88\u96B1\u85CF",
+  "buddy.notebook.showHidden": "\u986F\u793A\u5DF2\u96B1\u85CF\u7684 {n} \u5F35",
+  "buddy.notebook.hideHidden": "\u6536\u8D77\u5DF2\u96B1\u85CF\u7684",
+  "buddy.notebook.empty": "\u9084\u6C92\u6709\u77E5\u8B58\u9EDE\u5361\u3002\u548C Buddy \u804A\u904E\u3001\u6574\u7406\u5B8C\u4E4B\u5F8C\uFF0C\u804A\u5230\u7684\u77E5\u8B58\u9EDE\u6703\u6536\u5728\u9019\u88E1\u3002",
+  "buddy.notebook.noGoalCards": "\u76EE\u6A19\u7684\u968E\u6BB5\u88E1\u9084\u6C92\u6709\u804A\u904E\u7684\u77E5\u8B58\u9EDE\u3002",
+  "buddy.notebook.openNote": "\u6253\u958B\u6BCF\u65E5\u7B46\u8A18 \u203A",
+  "buddy.notebook.today": "\u4ECA\u5929",
+  "buddy.notebook.nameLabel": "\u540D\u7A31",
+  "buddy.notebook.mergeInto": "\u5408\u4F75\u5230\u2026",
+  "buddy.notebook.mergePick": "\u9078\u4E00\u5F35\u5361",
+  "buddy.notebook.ok": "\u597D",
+  "buddy.notebook.cancel": "\u53D6\u6D88",
+  "buddy.notebook.sameCard": "\u540C\u4E00\u5F35\u5361\u51FA\u73FE\u5728\u5169\u500B\u76EE\u6A19\u4E0B\uFF0C\u662F\u540C\u4E00\u5F35\uFF0C\u4E0D\u662F\u8907\u88FD\u3002",
+  "buddy.notebook.dayNote": "\u9019\u5C31\u662F\u6BCF\u65E5\u7B46\u8A18\uFF0C\u539F\u6A23\u4FDD\u7559\u3002",
+  "buddy.notebook.current": "\uFF08\u9019\u9031\uFF09",
+  "buddy.notebook.tabChat": "\u5C0D\u8A71",
+  "buddy.notebook.tabNotebook": "\u6574\u7406",
+  "buddy.notebook.emptyTitle": "\u9084\u6C92\u6709\u6574\u7406\u904E\u7684\u5C0D\u8A71",
+  "buddy.notebook.emptyBody": "\u8DDF Buddy \u804A\u6EFF 10 \u7D44\uFF0C\u6700\u820A\u7684 8 \u7D44\u6703\u81EA\u52D5\u6574\u7406\u6210\u77E5\u8B58\u9EDE\u5361\u3002\u60F3\u5148\u770B\u770B\uFF0C\u4E5F\u53EF\u4EE5\u73FE\u5728\u6574\u7406\u3002",
+  "buddy.notebook.tidyNow": "\u73FE\u5728\u6574\u7406\u9019\u6BB5\u5C0D\u8A71",
+  "buddy.notebook.tidyNeedMore": "\u9019\u6BB5\u5C0D\u8A71\u9084\u592A\u77ED\uFF0C\u591A\u804A\u5E7E\u53E5\u518D\u6574\u7406",
+  "buddy.notebook.tidying": "\u6574\u7406\u4E2D\u2026",
+  "buddy.notebook.tidyDone": "\u6574\u7406\u597D\u4E86 {n} \u7D44\u554F\u7B54",
+  "buddy.notebook.tidyFailed": "\u6574\u7406\u5931\u6557\uFF0C\u5C0D\u8A71\u6C92\u6709\u8B8A\u52D5",
+  "buddy.care.reduce": "\u9019\u9031\u65B0\u5B57\u5148\u6E1B\u534A\uFF1F",
+  "buddy.care.reduceYes": "\u597D",
+  "buddy.care.reduceNo": "\u7DAD\u6301\u539F\u672C",
+  "buddy.care.holidayLabel": "\u60F3\u653E\u500B\u5047\u55CE\uFF1F\u53EA\u8907\u7FD2\u3001\u4E0D\u52A0\u65B0\u5B57\uFF1A",
+  "buddy.care.holidayDays": "\u653E\u5047 {n} \u5929",
+  "buddy.care.welcome": "\u6B61\u8FCE\u56DE\u4F86\uFF0C\u4ECA\u5929\u5148\u8907\u7FD2 {n} \u5F35\u5C31\u597D",
+  "buddy.care.welcomeYes": "\u597D",
+  "buddy.care.holidayLink": "\u60F3\u653E\u500B\u5047\uFF1F",
+  "goal.recap.writing": "Buddy \u6B63\u5728\u5BEB\u9019\u9031\u7684\u5C0F\u7D50\u2026",
+  "goal.adjust.chat.placeholder": "\u8DDF Buddy \u8AAA\u8AAA\u60F3\u600E\u9EBC\u8ABF\uFF0C\u4F8B\u5982\uFF1AStage 2 \u592A\u91CD\u4E86",
+  "goal.adjust.chat.send": "\u9001\u51FA",
+  "goal.adjust.chat.thinking": "Buddy \u6B63\u5728\u60F3\u2026",
+  "goal.adjust.chat.failed": "\u9019\u6B21\u6C92\u60F3\u51FA\u4F86\uFF0C\u518D\u8AAA\u4E00\u6B21\u770B\u770B\uFF1F",
+  "goal.adjust.chat.offline": "\u8981\u5148\u5728\u8A2D\u5B9A\u88E1\u958B\u555F AI\uFF0C\u624D\u80FD\u8DDF Buddy \u8A0E\u8AD6\u3002",
+  "goal.adjust.chat.yes": "\u597D",
+  "goal.adjust.chat.no": "\u5148\u4E0D\u8981",
+  "goal.adjust.chat.noChange": "\u9019\u6B21\u6C92\u6709\u8981\u6539\u7684\u5730\u65B9\u3002",
+  "goal.adjust.chat.applied": "\u5DF2\u7D93\u5E6B\u4F60\u6539\u597D\u4E86\u3002",
+  "goal.adjust.chat.nothing": "\u90A3\u4E9B\u968E\u6BB5\u5DF2\u7D93\u958B\u59CB\u4E86\uFF0C\u5148\u4E0D\u52D5\u5B83\u5011\u3002",
+  "goal.adjust.chat.stage": "\u968E\u6BB5",
+  "goal.adjust.chat.title": "\u540D\u7A31",
+  "goal.adjust.chat.canDo": "\u5B78\u5B8C\u80FD",
+  "goal.adjust.chat.days": "{n} \u5929",
+  "goal.adjust.chat.addWords": "\u52A0\u5B57",
+  "goal.adjust.chat.removeWords": "\u62FF\u6389",
+  "goal.adjust.chat.topics": "\u6587\u6CD5"
 };
 
 // src/core/i18n/index.ts
@@ -3589,14 +3937,14 @@ var Pronouncer = class {
       this.cache.set(url, hit);
       return hit;
     }
-    const clip5 = this.deps.createClip(url);
-    const c4 = { clip: clip5, ready: clip5.ready, timedOut: false, offs: [] };
+    const clip6 = this.deps.createClip(url);
+    const c4 = { clip: clip6, ready: clip6.ready, timedOut: false, offs: [] };
     c4.offs.push(
-      clip5.on("ready", () => {
+      clip6.on("ready", () => {
         c4.ready = true;
         c4.timedOut = false;
       }),
-      clip5.on("error", () => this.markFailed(url))
+      clip6.on("error", () => this.markFailed(url))
     );
     this.cache.set(url, c4);
     const max = (_a = this.deps.cacheSize) != null ? _a : DEFAULT_CACHE_SIZE;
@@ -3663,9 +4011,9 @@ var Pronouncer = class {
   playRecording(a2, url, word) {
     var _a;
     const c4 = this.entry(url);
-    const clip5 = c4.clip;
-    a2.clip = clip5;
-    if (clip5.ready) c4.ready = true;
+    const clip6 = c4.clip;
+    a2.clip = clip6;
+    if (clip6.ready) c4.ready = true;
     if (!c4.ready) this.setState(a2, "loading");
     let fellBack = false;
     const fallBack = () => {
@@ -3675,12 +4023,12 @@ var Pronouncer = class {
       a2.offs = [];
       if (a2.timer) clearTimeout(a2.timer);
       a2.timer = null;
-      clip5.pause();
+      clip6.pause();
       a2.clip = null;
       this.speakSynth(a2, word);
     };
     a2.offs.push(
-      clip5.on("playing", () => {
+      clip6.on("playing", () => {
         if (!this.live(a2) || fellBack) return;
         if (a2.timer) clearTimeout(a2.timer);
         a2.timer = null;
@@ -3688,13 +4036,13 @@ var Pronouncer = class {
         this.setState(a2, "playing");
         this.settle(a2, "recording");
       }),
-      clip5.on("ended", () => {
+      clip6.on("ended", () => {
         if (!this.live(a2) || fellBack) return;
         this.current = null;
         this.finish(a2, "recording");
       }),
       // markFailed (registered with the clip) has already run.
-      clip5.on("error", fallBack)
+      clip6.on("error", fallBack)
     );
     if (this.source === "auto" && !c4.ready) {
       const ms10 = (_a = this.deps.timeoutMs) != null ? _a : DEFAULT_TIMEOUT_MS;
@@ -3706,12 +4054,12 @@ var Pronouncer = class {
       }, ms10);
     }
     try {
-      clip5.rewind();
+      clip6.rewind();
     } catch (e) {
     }
     let started;
     try {
-      started = clip5.play();
+      started = clip6.play();
     } catch (e) {
       started = Promise.reject(e);
     }
@@ -4786,50 +5134,56 @@ function flushUndoables() {
   sharedQueue.flush();
 }
 
-// src/core/learner/buddySuggestions.ts
-var SUGGESTION_MAX_CHARS = 14;
-var MAX_SUGGESTIONS = 3;
-var LINE_RE = /(?:^|\n)[ \t]*〔接著聊〕[^\n]*(?:\n[\s\S]*)?$/;
-function parseSuggestions(text2) {
-  const m2 = /〔接著聊〕([^\n]*)/.exec(text2);
-  if (!m2) return [];
+// src/core/learner/buddyMarkers.ts
+var GOTO_MARK = "\u3014\u5E36\u4F60\u53BB\u3015";
+var EMOJI_MARK = "\u3014\u8868\u60C5\u3015";
+var MARKS = ["\u3014\u63A5\u8457\u804A\u3015", GOTO_MARK, EMOJI_MARK];
+var MAX_GOTO = 3;
+var MAX_EMOJI_UNITS = 8;
+function markLine(text2, mark) {
+  const m2 = new RegExp(`(?:^|\\n)[ \\t]*${mark}([^\\n]*)`).exec(text2);
+  return m2 ? m2[1] : void 0;
+}
+function parseGoTo(text2) {
+  const line2 = markLine(text2, GOTO_MARK);
+  if (line2 === void 0) return [];
   const out = [];
-  for (const raw of m2[1].split(/[｜|]/)) {
-    const s2 = raw.trim().replace(/^[\s\-•\d.、]+/, "").trim();
-    if (!s2 || [...s2].length > SUGGESTION_MAX_CHARS * 2 || out.includes(s2)) continue;
+  for (const raw of line2.split(/[｜|]/)) {
+    const s2 = raw.trim();
+    if (!s2 || out.includes(s2)) continue;
     out.push(s2);
-    if (out.length === MAX_SUGGESTIONS) break;
+    if (out.length === MAX_GOTO) break;
   }
   return out;
 }
-function stripSuggestions(text2) {
+var EMOJI_RE = /^\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?(?:‍\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?)*$/u;
+function parseEmoji(text2) {
+  const line2 = markLine(text2, EMOJI_MARK);
+  const s2 = line2 == null ? void 0 : line2.trim();
+  if (!s2 || s2.length > MAX_EMOJI_UNITS || !EMOJI_RE.test(s2)) return void 0;
+  return s2;
+}
+function isMarkerLine(line2) {
+  const t2 = line2.trim();
+  return MARKS.some((m2) => t2.startsWith(m2));
+}
+function isPartialMark(line2) {
+  const t2 = line2.trim();
+  return t2.length > 0 && MARKS.some((m2) => m2.startsWith(t2) && t2 !== m2);
+}
+function stripMarkers(text2) {
   if (!text2.includes("\u3014")) return text2;
-  let out = text2.replace(LINE_RE, "");
-  const tail = /(?:^|\n)[ \t]*(〔(?:接(?:著(?:聊)?)?)?)$/.exec(out);
-  if (tail) out = out.slice(0, out.length - tail[0].length);
-  return out === text2 ? text2 : out.replace(/\s+$/, "");
-}
-function latestSuggestions(thread) {
-  var _a;
-  const turns = liveTurns(thread);
-  for (let i = turns.length - 1; i >= 0; i--) {
-    const t2 = turns[i];
-    if (t2.role !== "assistant") continue;
-    return t2.status === "done" ? (_a = t2.suggestions) != null ? _a : [] : [];
+  const lines4 = text2.split("\n");
+  let removed = false;
+  while (lines4.length) {
+    const last2 = lines4[lines4.length - 1];
+    if (isMarkerLine(last2) || isPartialMark(last2)) {
+      lines4.pop();
+      removed = true;
+    } else if (!last2.trim()) lines4.pop();
+    else break;
   }
-  return [];
-}
-function pickTwo(pool, previous, random) {
-  if (pool.length <= 2) return [...pool];
-  const same = (a2) => a2.length === previous.length && a2.every((x3) => previous.includes(x3));
-  for (let tries = 0; tries < 8; tries++) {
-    const rest = [...pool];
-    const pick = [];
-    for (let k = 0; k < 2; k++) pick.push(rest.splice(Math.min(rest.length - 1, Math.floor(random() * rest.length)), 1)[0]);
-    if (!same(pick)) return pick;
-  }
-  const i = pool.indexOf(previous[0]);
-  return [pool[(i + 1) % pool.length], pool[(i + 2) % pool.length]];
+  return removed ? lines4.join("\n").replace(/\s+$/, "") : text2;
 }
 
 // src/core/grammar/catalog.ts
@@ -5643,12 +5997,12 @@ function build() {
     [2, STAGE2],
     [3, STAGE3]
   ];
-  for (const [stage, defs] of stages) {
+  for (const [stage2, defs] of stages) {
     defs.forEach((d, i) => {
       var _a, _b;
       out.push({
         id: d.id,
-        stage,
+        stage: stage2,
         order: (i + 1) * 10,
         difficulty: d.d,
         title: d.title,
@@ -6061,7 +6415,7 @@ var ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
 var MAIN = /* @__PURE__ */ new Map();
 for (const r of ROUTES) r.stages.forEach((s2, index2) => s2.topicIds.forEach((id2) => MAIN.set(id2, { route: r, stage: s2, index: index2 })));
 var STAGE_BY_ID = /* @__PURE__ */ new Map();
-for (const r of ROUTES) r.stages.forEach((stage, index2) => STAGE_BY_ID.set(stage.id, { route: r, stage, index: index2 }));
+for (const r of ROUTES) r.stages.forEach((stage2, index2) => STAGE_BY_ID.set(stage2.id, { route: r, stage: stage2, index: index2 }));
 function stageById(id2) {
   return STAGE_BY_ID.get(id2);
 }
@@ -6071,9 +6425,9 @@ function routeById(id2) {
 function routeOf(topicId) {
   return MAIN.get(topicId);
 }
-function stageTopics(stage) {
+function stageTopics(stage2) {
   var _a;
-  return [...stage.topicIds, ...(_a = stage.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
+  return [...stage2.topicIds, ...(_a = stage2.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
 }
 function routeTopicIds(r) {
   return [...new Set(r.stages.flatMap((s2) => {
@@ -6093,7 +6447,7 @@ function chipsLabel() {
   return t("grammar.chip.label");
 }
 function displayContent(content) {
-  return stripSuggestions(stripGrammarTrailer(content));
+  return stripMarkers(stripGrammarTrailer(content));
 }
 function grammarChips(turn) {
   var _a, _b;
@@ -6218,11 +6572,15 @@ var ChatPanel = class extends import_obsidian9.Component {
   get busy() {
     return this.opts.threads.isBusy(this.opts.threadId);
   }
+  shownTurns(thread) {
+    const turns = liveTurns(thread);
+    return this.opts.visibleTurns ? this.opts.visibleTurns(turns) : turns;
+  }
   // ── Meta line: 「比較 · 10/02 · 出自 ¶12」 ─────────────────────────
   renderMeta(thread) {
     var _a;
     this.metaEl.empty();
-    const turns = liveTurns(thread);
+    const turns = this.shownTurns(thread);
     if (!turns.length) return;
     const parts = [];
     const labels = /* @__PURE__ */ new Set();
@@ -6244,7 +6602,7 @@ var ChatPanel = class extends import_obsidian9.Component {
     this.renderTurns();
   }
   renderTurns() {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     const thread = this.thread;
     this.renderMeta(thread);
     if (this.turnsScope) this.removeChild(this.turnsScope);
@@ -6252,9 +6610,10 @@ var ChatPanel = class extends import_obsidian9.Component {
     this.streamBody = null;
     this.streamTurnId = null;
     this.turnsEl.empty();
-    const turns = liveTurns(thread);
+    const turns = this.shownTurns(thread);
     if (!turns.length) {
-      this.turnsEl.createDiv({ cls: "vt-chat-empty", text: t("chat.empty") });
+      if (this.opts.emptyState) this.opts.emptyState(this.turnsEl);
+      else this.turnsEl.createDiv({ cls: "vt-chat-empty", text: t("chat.empty") });
     }
     const blocks = [];
     for (let i = 0; i < turns.length; i++) {
@@ -6264,16 +6623,18 @@ var ChatPanel = class extends import_obsidian9.Component {
         continue;
       }
       const next = turns[i + 1];
-      const answer = (next == null ? void 0 : next.role) === "assistant" ? next : void 0;
-      const pairBusy = (answer == null ? void 0 : answer.status) === "streaming";
+      const answer2 = (next == null ? void 0 : next.role) === "assistant" ? next : void 0;
+      const pairBusy = (answer2 == null ? void 0 : answer2.status) === "streaming";
       const pair = createDiv({ cls: "vt-chat-pair" });
       blocks.push(pair);
       if (!pairBusy) pair.appendChild(this.deletePairButton(turn));
       pair.appendChild(this.userBubble(turn));
       const preface = (_b = (_a = this.opts).turnPreface) == null ? void 0 : _b.call(_a, turn);
       if (preface) pair.appendChild(preface);
-      if (answer) {
-        pair.appendChild(this.answerBubble(answer));
+      if (answer2) {
+        pair.appendChild(this.answerBubble(answer2));
+        const footer = (_d = (_c = this.opts).turnFooter) == null ? void 0 : _d.call(_c, answer2);
+        if (footer) pair.appendChild(footer);
         i++;
       }
     }
@@ -6282,7 +6643,7 @@ var ChatPanel = class extends import_obsidian9.Component {
     this.updateBusy();
     if (this.scrollOnNextRender) {
       this.scrollOnNextRender = false;
-      ((_c = this.input) != null ? _c : this.turnsEl).scrollIntoView({ block: "nearest" });
+      ((_e = this.input) != null ? _e : this.turnsEl).scrollIntoView({ block: "nearest" });
     }
   }
   // Delete belongs to the whole pair rather than the answer's action bar
@@ -6417,12 +6778,12 @@ var ChatPanel = class extends import_obsidian9.Component {
       return;
     }
     body.removeClass("vt-chat-waiting");
-    const seq = ++this.paintSeq;
+    const seq2 = ++this.paintSeq;
     if (this.streamScope) this.removeChild(this.streamScope);
     const scope = this.streamScope = this.addChild(new import_obsidian9.Component());
     const tmp = createDiv();
     void import_obsidian9.MarkdownRenderer.render(this.opts.app, text2, tmp, this.opts.sourcePath, scope).then(() => {
-      if (seq !== this.paintSeq || this.streamBody !== body) return;
+      if (seq2 !== this.paintSeq || this.streamBody !== body) return;
       body.replaceChildren(...Array.from(tmp.childNodes));
     });
   }
@@ -8041,16 +8402,16 @@ function lastTurnAt(thread) {
   const turns = liveTurns(thread);
   return turns.length ? turns[turns.length - 1].at : thread.createdAt;
 }
-function taskLabelKeys(thread, labelOf) {
+function taskLabelKeys(thread, labelOf2) {
   const out = [];
   for (const turn of liveTurns(thread)) {
     if (turn.role !== "user" || !turn.taskId) continue;
-    const label = labelOf(turn.taskId);
+    const label = labelOf2(turn.taskId);
     if (label && !out.includes(label)) out.push(label);
   }
   return out;
 }
-function paragraphRows(threads, content, labelOf) {
+function paragraphRows(threads, content, labelOf2) {
   const spans = content === null ? [] : splitParagraphSpans(content);
   const rows = [];
   for (const thread of threads) {
@@ -8059,7 +8420,7 @@ function paragraphRows(threads, content, labelOf) {
     const where = content === null ? null : resolveIn(content, anchor);
     const base2 = {
       threadId: thread.id,
-      labels: taskLabelKeys(thread, labelOf),
+      labels: taskLabelKeys(thread, labelOf2),
       count: questionCount(thread),
       lastAt: lastTurnAt(thread),
       createdAt: thread.createdAt,
@@ -8214,7 +8575,7 @@ var ParagraphThreadList = class extends import_obsidian14.Component {
   // Re-reads the note (paragraph positions, edits) and redraws the list.
   // Called by the sidebar when the note is modified.
   async refresh() {
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const threads = this.deps.threads.paragraphThreads(this.path);
     let content = null;
     if (threads.length) {
@@ -8224,7 +8585,7 @@ var ParagraphThreadList = class extends import_obsidian14.Component {
         content = null;
       }
     }
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     this.mine.clear();
     for (const th of threads) this.mine.add(th.id);
     this.draw(paragraphRows(threads, content, (id2) => this.deps.taskLabel(id2)));
@@ -8299,7 +8660,7 @@ var AllNotesThreadList = class extends import_obsidian14.Component {
     void threads.ensureLoaded().then(() => this.refresh());
   }
   async refresh() {
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const byPath = /* @__PURE__ */ new Map();
     for (const th of this.deps.threads.paragraphThreads()) {
       if (th.anchor.kind !== "paragraph" || !this.deps.exists(th.anchor.path)) continue;
@@ -8309,7 +8670,7 @@ var AllNotesThreadList = class extends import_obsidian14.Component {
     }
     const paths = [...byPath.keys()].sort((a2, b) => noteTitle(a2).localeCompare(noteTitle(b)));
     const contents = await Promise.all(paths.map((p) => this.deps.notes.read(p).catch(() => null)));
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     const groups = paths.map((path, i) => ({
       path,
       rows: paragraphRows(byPath.get(path), contents[i], (id2) => this.deps.taskLabel(id2))
@@ -8666,7 +9027,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   // 「開啟 討論串/<文章>.ai.md」 under the chat (design D5): only when the
   // article's note exists.
   async refreshAiNote() {
-    const seq = ++this.aiNoteSeq;
+    const seq2 = ++this.aiNoteSeq;
     const article = this.path;
     let note = null;
     if (article) {
@@ -8676,7 +9037,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
         console.error("Vocab Tracker: couldn't find the article's .ai.md", e);
       }
     }
-    if (!this.alive || seq !== this.aiNoteSeq) return;
+    if (!this.alive || seq2 !== this.aiNoteSeq) return;
     const el2 = this.aiNoteEl;
     el2.empty();
     if (!note) return;
@@ -8781,11 +9142,11 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   // ── Header, quote and notes from where the anchor resolves now ─────────
   async refreshStatus() {
     void this.refreshAiNote();
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const route2 = this.route;
     if (route2.name === "paragraph-draft") {
       const content = await this.readNote(route2.section.path);
-      if (!this.alive || seq !== this.seq || content === null) return;
+      if (!this.alive || seq2 !== this.seq || content === null) return;
       const n = paragraphNumberAt(splitParagraphSpans(content), route2.section.lineStart);
       this.titleEl.setText(t("paragraph.pane.title", { n }));
       return;
@@ -8796,7 +9157,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
     } catch (e) {
       console.error("Vocab Tracker: couldn't resolve a paragraph anchor", e);
     }
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     const anchor = this.anchor();
     if (!anchor) return;
     this.notesEl.empty();
@@ -9249,8 +9610,8 @@ function filterForTopics(ids) {
 }
 function stageFilter(routeId, step) {
   var _a;
-  const stage = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
-  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage ? [stage.id] : [] });
+  const stage2 = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
+  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage2 ? [stage2.id] : [] });
 }
 function recentSightingTopics(sightings, now2, days = SIGHTING_DAYS) {
   const since = now2.getTime() - days * 24 * 60 * 60 * 1e3;
@@ -9294,7 +9655,8 @@ function toPlayerQuestion(q) {
     explanation: q.explanation,
     ...q.distractors && Object.keys(q.distractors).length > 0 ? { optionNotes: q.distractors } : {},
     ...q.sentenceZh ? { sentenceZh: q.sentenceZh } : {},
-    tag: topic ? `${t("practice.grammar.tag")} \xB7 ${topic.title}` : t("practice.grammar.tag")
+    tag: topic ? `${t("practice.grammar.tag")} \xB7 ${topic.title}` : t("practice.grammar.tag"),
+    focus: { kind: "grammar-objective", id: q.objectiveId ? `${q.topicId}/${q.objectiveId}` : q.topicId }
   };
   if (q.type === "choice") {
     if (((_b = q.stem.match(/_{3,}/g)) != null ? _b : []).length !== 1) return null;
@@ -9555,12 +9917,12 @@ var GrammarSection = class extends import_obsidian17.Component {
       if (!routeToPractice(this.deps, row.topicId)) open();
     });
   }
-  drawRow(row, active2, select) {
+  drawRow(row, active3, select) {
     const el2 = this.el.createDiv({ cls: "vt-glist-row" });
     el2.setAttr("role", "button");
     el2.setAttr("tabindex", "0");
     el2.setAttr("data-entry-id", row.entryId);
-    el2.toggleClass("is-active", active2);
+    el2.toggleClass("is-active", active3);
     const open = () => select ? select(row.entryId) : this.actions.openWord(row.entryId);
     el2.addEventListener("click", open);
     el2.addEventListener("keydown", (e) => {
@@ -9976,8 +10338,8 @@ function posChipsIn(entries) {
   for (const e of entries) for (const pos of Object.keys(usagesOf(e))) present.add(pos);
   return POS_KEYS.filter((k) => present.has(k));
 }
-function filterByActivePos(entries, active2) {
-  return entries.filter((e) => Object.keys(usagesOf(e)).some((pos) => active2.has(pos)));
+function filterByActivePos(entries, active3) {
+  return entries.filter((e) => Object.keys(usagesOf(e)).some((pos) => active3.has(pos)));
 }
 function noteName(path) {
   var _a;
@@ -10187,8 +10549,8 @@ var VerbsBlock = class extends import_obsidian20.MarkdownRenderChild {
     const afterQuery = filterVerbs(learned, this.query);
     const chips2 = posChipsIn(afterQuery);
     this.renderPosChips(chips2);
-    const active2 = new Set(chips2.filter((p) => !this.dimmedPos.has(p)));
-    const shown = filterByActivePos(afterQuery, active2);
+    const active3 = new Set(chips2.filter((p) => !this.dimmedPos.has(p)));
+    const shown = filterByActivePos(afterQuery, active3);
     const prev = this.pickedId;
     this.pickedId = pickVerb(shown, this.pickedId);
     if (this.pickedId !== prev && mountedPages.has(this)) window.setTimeout(notifyPages, 0);
@@ -11037,7 +11399,7 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   }
   async loadNoteScope(file) {
     var _a, _b, _c, _d, _e;
-    const seq = ++this.noteScopeSeq;
+    const seq2 = ++this.noteScopeSeq;
     const hits = (_b = (_a = this.plugin.wordlists.cachedScan(file.path, file.stat.mtime)) == null ? void 0 : _a.hits) != null ? _b : [];
     let text2;
     try {
@@ -11045,7 +11407,7 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
     } catch (e) {
       text2 = null;
     }
-    if (seq !== this.noteScopeSeq) return;
+    if (seq2 !== this.noteScopeSeq) return;
     const inflections = resolveWordlistSettings(this.plugin.store.settings.wordlists).inflections;
     const ids = computeNoteScope(this.plugin.store.entries, hits, text2, inflections);
     for (const e of this.plugin.store.entries) {
@@ -11266,8 +11628,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   // open pane as is when its route didn't change.
   render() {
     var _a, _b;
-    const active2 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
-    const route2 = routeForActiveNote(this.router.current, active2, this.threadPath);
+    const active3 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
+    const route2 = routeForActiveNote(this.router.current, active3, this.threadPath);
     this.router.go(route2);
     if (this.pane && sameRoute(this.pane.route, this.router.current)) return;
     this.draw();
@@ -11957,14 +12319,14 @@ function constant_default(x3) {
 }
 
 // ../../../node_modules/d3-selection/src/selection/data.js
-function bindIndex(parent, group, enter, update, exit, data) {
+function bindIndex(parent, group, enter2, update, exit, data) {
   var i = 0, node, groupLength = group.length, dataLength = data.length;
   for (; i < dataLength; ++i) {
     if (node = group[i]) {
       node.__data__ = data[i];
       update[i] = node;
     } else {
-      enter[i] = new EnterNode(parent, data[i]);
+      enter2[i] = new EnterNode(parent, data[i]);
     }
   }
   for (; i < groupLength; ++i) {
@@ -11973,7 +12335,7 @@ function bindIndex(parent, group, enter, update, exit, data) {
     }
   }
 }
-function bindKey(parent, group, enter, update, exit, data, key7) {
+function bindKey(parent, group, enter2, update, exit, data, key7) {
   var i, node, nodeByKeyValue = /* @__PURE__ */ new Map(), groupLength = group.length, dataLength = data.length, keyValues = new Array(groupLength), keyValue;
   for (i = 0; i < groupLength; ++i) {
     if (node = group[i]) {
@@ -11992,7 +12354,7 @@ function bindKey(parent, group, enter, update, exit, data, key7) {
       node.__data__ = data[i];
       nodeByKeyValue.delete(keyValue);
     } else {
-      enter[i] = new EnterNode(parent, data[i]);
+      enter2[i] = new EnterNode(parent, data[i]);
     }
   }
   for (i = 0; i < groupLength; ++i) {
@@ -12008,8 +12370,8 @@ function data_default(value, key7) {
   if (!arguments.length) return Array.from(this, datum);
   var bind = key7 ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
   if (typeof value !== "function") value = constant_default(value);
-  for (var m2 = groups.length, update = new Array(m2), enter = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
-    var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
+  for (var m2 = groups.length, update = new Array(m2), enter2 = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
+    var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter2[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
     bind(parent, group, enterGroup, updateGroup, exitGroup, data, key7);
     for (var i0 = 0, i1 = 0, previous, next; i0 < dataLength; ++i0) {
       if (previous = enterGroup[i0]) {
@@ -12020,7 +12382,7 @@ function data_default(value, key7) {
     }
   }
   update = new Selection(update, parents);
-  update._enter = enter;
+  update._enter = enter2;
   update._exit = exit;
   return update;
 }
@@ -12035,12 +12397,12 @@ function exit_default() {
 
 // ../../../node_modules/d3-selection/src/selection/join.js
 function join_default(onenter, onupdate, onexit) {
-  var enter = this.enter(), update = this, exit = this.exit();
+  var enter2 = this.enter(), update = this, exit = this.exit();
   if (typeof onenter === "function") {
-    enter = onenter(enter);
-    if (enter) enter = enter.selection();
+    enter2 = onenter(enter2);
+    if (enter2) enter2 = enter2.selection();
   } else {
-    enter = enter.append(onenter + "");
+    enter2 = enter2.append(onenter + "");
   }
   if (onupdate != null) {
     update = onupdate(update);
@@ -12048,7 +12410,7 @@ function join_default(onenter, onupdate, onexit) {
   }
   if (onexit == null) exit.remove();
   else onexit(exit);
-  return enter && update ? enter.merge(update).order() : update;
+  return enter2 && update ? enter2.merge(update).order() : update;
 }
 
 // ../../../node_modules/d3-selection/src/selection/merge.js
@@ -12633,7 +12995,7 @@ function DragEvent(type, {
   subject,
   target,
   identifier,
-  active: active2,
+  active: active3,
   x: x3,
   y: y3,
   dx,
@@ -12646,7 +13008,7 @@ function DragEvent(type, {
     subject: { value: subject, enumerable: true, configurable: true },
     target: { value: target, enumerable: true, configurable: true },
     identifier: { value: identifier, enumerable: true, configurable: true },
-    active: { value: active2, enumerable: true, configurable: true },
+    active: { value: active3, enumerable: true, configurable: true },
     x: { value: x3, enumerable: true, configurable: true },
     y: { value: y3, enumerable: true, configurable: true },
     dx: { value: dx, enumerable: true, configurable: true },
@@ -12673,7 +13035,7 @@ function defaultTouchable() {
   return navigator.maxTouchPoints || "ontouchstart" in this;
 }
 function drag_default() {
-  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners = dispatch_default("start", "drag", "end"), active2 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
+  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners2 = dispatch_default("start", "drag", "end"), active3 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
   function drag(selection2) {
     selection2.on("mousedown.drag", mousedowned).filter(touchable).on("touchstart.drag", touchstarted).on("touchmove.drag", touchmoved, nonpassive).on("touchend.drag touchcancel.drag", touchended).style("touch-action", "none").style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
@@ -12736,12 +13098,12 @@ function drag_default() {
     }
   }
   function beforestart(that, container2, event, d, identifier, touch) {
-    var dispatch2 = listeners.copy(), p = pointer_default(touch || event, container2), dx, dy, s2;
+    var dispatch2 = listeners2.copy(), p = pointer_default(touch || event, container2), dx, dy, s2;
     if ((s2 = subject.call(that, new DragEvent("beforestart", {
       sourceEvent: event,
       target: drag,
       identifier,
-      active: active2,
+      active: active3,
       x: p[0],
       y: p[1],
       dx: 0,
@@ -12754,13 +13116,13 @@ function drag_default() {
       var p0 = p, n;
       switch (type) {
         case "start":
-          gestures[identifier] = gesture, n = active2++;
+          gestures[identifier] = gesture, n = active3++;
           break;
         case "end":
-          delete gestures[identifier], --active2;
+          delete gestures[identifier], --active3;
         // falls through
         case "drag":
-          p = pointer_default(touch2 || event2, container2), n = active2;
+          p = pointer_default(touch2 || event2, container2), n = active3;
           break;
       }
       dispatch2.call(
@@ -12795,8 +13157,8 @@ function drag_default() {
     return arguments.length ? (touchable = typeof _ === "function" ? _ : constant_default2(!!_), drag) : touchable;
   };
   drag.on = function() {
-    var value = listeners.on.apply(listeners, arguments);
-    return value === listeners ? drag : value;
+    var value = listeners2.on.apply(listeners2, arguments);
+    return value === listeners2 ? drag : value;
   };
   drag.clickDistance = function(_) {
     return arguments.length ? (clickDistance2 = (_ = +_) * _, drag) : Math.sqrt(clickDistance2);
@@ -13511,15 +13873,15 @@ function manyBody_default() {
     for (i = 0; i < n; ++i) node2 = nodes[i], strengths[node2.index] = +strength(node2, i, nodes);
   }
   function accumulate(quad) {
-    var strength2 = 0, q, c4, weight = 0, x3, y3, i;
+    var strength2 = 0, q, c4, weight2 = 0, x3, y3, i;
     if (quad.length) {
       for (x3 = y3 = i = 0; i < 4; ++i) {
         if ((q = quad[i]) && (c4 = Math.abs(q.value))) {
-          strength2 += q.value, weight += c4, x3 += c4 * q.x, y3 += c4 * q.y;
+          strength2 += q.value, weight2 += c4, x3 += c4 * q.x, y3 += c4 * q.y;
         }
       }
-      quad.x = x3 / weight;
-      quad.y = y3 / weight;
+      quad.x = x3 / weight2;
+      quad.y = y3 / weight2;
     } else {
       q = quad;
       q.x = q.data.x;
@@ -13751,7 +14113,7 @@ function create(node, id2, self) {
 
 // ../../../node_modules/d3-transition/src/interrupt.js
 function interrupt_default(node, name) {
-  var schedules = node.__transition, schedule, active2, empty2 = true, i;
+  var schedules = node.__transition, schedule, active3, empty2 = true, i;
   if (!schedules) return;
   name = name == null ? null : name + "";
   for (i in schedules) {
@@ -13759,10 +14121,10 @@ function interrupt_default(node, name) {
       empty2 = false;
       continue;
     }
-    active2 = schedule.state > STARTING && schedule.state < ENDING;
+    active3 = schedule.state > STARTING && schedule.state < ENDING;
     schedule.state = ENDED;
     schedule.timer.stop();
-    schedule.on.call(active2 ? "interrupt" : "cancel", node, node.__data__, schedule.index, schedule.group);
+    schedule.on.call(active3 ? "interrupt" : "cancel", node, node.__data__, schedule.index, schedule.group);
     delete schedules[i];
   }
   if (empty2) delete node.__transition;
@@ -15063,7 +15425,7 @@ function defaultConstrain(transform2, extent, translateExtent) {
   );
 }
 function zoom_default2() {
-  var filter2 = defaultFilter2, extent = defaultExtent, constrain = defaultConstrain, wheelDelta = defaultWheelDelta, touchable = defaultTouchable2, scaleExtent = [0, Infinity], translateExtent = [[-Infinity, -Infinity], [Infinity, Infinity]], duration = 250, interpolate = zoom_default, listeners = dispatch_default("start", "zoom", "end"), touchstarting, touchfirst, touchending, touchDelay = 500, wheelDelay = 150, clickDistance2 = 0, tapDistance = 10;
+  var filter2 = defaultFilter2, extent = defaultExtent, constrain = defaultConstrain, wheelDelta = defaultWheelDelta, touchable = defaultTouchable2, scaleExtent = [0, Infinity], translateExtent = [[-Infinity, -Infinity], [Infinity, Infinity]], duration = 250, interpolate = zoom_default, listeners2 = dispatch_default("start", "zoom", "end"), touchstarting, touchfirst, touchending, touchDelay = 500, wheelDelay = 150, clickDistance2 = 0, tapDistance = 10;
   function zoom(selection2) {
     selection2.property("__zoom", defaultTransform).on("wheel.zoom", wheeled, { passive: false }).on("mousedown.zoom", mousedowned).on("dblclick.zoom", dblclicked).filter(touchable).on("touchstart.zoom", touchstarted).on("touchmove.zoom", touchmoved).on("touchend.zoom touchcancel.zoom", touchended).style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
@@ -15175,7 +15537,7 @@ function zoom_default2() {
     },
     emit: function(type) {
       var d = select_default2(this.that).datum();
-      listeners.call(
+      listeners2.call(
         type,
         this.that,
         new ZoomEvent(type, {
@@ -15183,7 +15545,7 @@ function zoom_default2() {
           target: zoom,
           type,
           transform: this.that.__zoom,
-          dispatch: listeners
+          dispatch: listeners2
         }),
         d
       );
@@ -15333,8 +15695,8 @@ function zoom_default2() {
     return arguments.length ? (interpolate = _, zoom) : interpolate;
   };
   zoom.on = function() {
-    var value = listeners.on.apply(listeners, arguments);
-    return value === listeners ? zoom : value;
+    var value = listeners2.on.apply(listeners2, arguments);
+    return value === listeners2 ? zoom : value;
   };
   zoom.clickDistance = function(_) {
     return arguments.length ? (clickDistance2 = (_ = +_) * _, zoom) : Math.sqrt(clickDistance2);
@@ -15879,9 +16241,9 @@ function segmented(parent, opts) {
   if (opts.ariaLabel) el2.setAttr("aria-label", opts.ariaLabel);
   for (const opt of opts.options) {
     const btn = el2.createEl("button", { cls: "vt-seg-btn", text: opt.label, attr: { type: "button" } });
-    const active2 = opt.value === opts.value;
-    btn.setAttr("aria-pressed", String(active2));
-    btn.toggleClass("is-active", active2);
+    const active3 = opt.value === opts.value;
+    btn.setAttr("aria-pressed", String(active3));
+    btn.toggleClass("is-active", active3);
     btn.addEventListener("click", () => {
       if (opt.value !== opts.value) opts.onChange(opt.value);
     });
@@ -15916,9 +16278,9 @@ function findFamily(families, topic) {
 }
 var MemberLookup = class {
   constructor(entries) {
-    const live = entries.filter((e) => !e.deletedAt);
-    this.byId = new Map(live.map((e) => [e.id, e]));
-    this.index = new WordIndex(live);
+    const live2 = entries.filter((e) => !e.deletedAt);
+    this.byId = new Map(live2.map((e) => [e.id, e]));
+    this.index = new WordIndex(live2);
   }
   entry(m2) {
     var _a;
@@ -16350,9 +16712,9 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
     const topicsEl = bench.createDiv({ cls: "vt-gx-topics" });
     this.register(dragScroll(topicsEl));
     for (const topic of buildTopics(families)) this.renderTopicButton(topicsEl, topic, topic.id === selected.id);
-    const stage = bench.createDiv({ cls: "vt-gx-stage" });
-    this.renderGalaxyToolbar(stage, selected, entry);
-    const graphHost = stage.createDiv({ cls: "vt-gx-graph" });
+    const stage2 = bench.createDiv({ cls: "vt-gx-stage" });
+    this.renderGalaxyToolbar(stage2, selected, entry);
+    const graphHost = stage2.createDiv({ cls: "vt-gx-graph" });
     const sameFamily = this.galaxyGraphFamilyId === selected.id && this.galaxyGraph && this.galaxySvgEl;
     if (sameFamily) {
       graphHost.appendChild(this.galaxySvgEl);
@@ -16438,24 +16800,24 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
   }
   // #11：emoji 在左，右邊英文（上）／中文（下）兩行 — 兩個 span 包進一個直
   // 排的容器，CSS（vt-gx-topic-text）負責疊成兩行。
-  renderTopicButton(container, topic, active2) {
+  renderTopicButton(container, topic, active3) {
     const btn = container.createEl("button", { cls: "vt-gx-topic", attr: { type: "button" } });
-    btn.setAttr("aria-pressed", String(active2));
-    btn.toggleClass("is-active", active2);
+    btn.setAttr("aria-pressed", String(active3));
+    btn.toggleClass("is-active", active3);
     btn.createSpan({ cls: "vt-gx-topic-em", text: topic.emoji });
     const text2 = btn.createDiv({ cls: "vt-gx-topic-text" });
     text2.createSpan({ cls: "vt-gx-topic-name", text: topic.topic });
     text2.createSpan({ cls: "vt-gx-topic-zh", text: topic.label });
     btn.addEventListener("click", () => {
-      if (active2) return;
+      if (active3) return;
       this.selectedId = topic.id;
       this.galaxySelected = null;
       this.focusEntryId = void 0;
       this.render();
     });
   }
-  renderGalaxyToolbar(stage, selected, entry) {
-    const bar2 = stage.createDiv({ cls: "vt-gx-toolbar" });
+  renderGalaxyToolbar(stage2, selected, entry) {
+    const bar2 = stage2.createDiv({ cls: "vt-gx-toolbar" });
     this.register(dragScroll(bar2));
     const expanding = this.galaxyExpandCtrl.has(selected.id);
     const aiBtn = bar2.createEl("button", { cls: ["vt-gx-pill", "is-ai"], attr: { type: "button" }, text: expanding ? t("galaxy.stop") : t("galaxy.aiExpand") });
@@ -16848,13 +17210,13 @@ function svgEl(parent, tag, attrs, cls) {
 }
 function drawRadar(host, axes) {
   const box = host.createDiv({ cls: "vt-report-radar" });
-  const L = radarLayout(axes);
-  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
-  for (const ring2 of L.rings) svgEl(svg2, "polygon", { points: ring2 }, "vt-radar-ring");
-  L.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
-  svgEl(svg2, "polygon", { points: L.polygon }, "vt-radar-area");
-  L.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
-  for (const l4 of L.labels) {
+  const L2 = radarLayout(axes);
+  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L2.size} ${L2.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
+  for (const ring2 of L2.rings) svgEl(svg2, "polygon", { points: ring2 }, "vt-radar-ring");
+  L2.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L2.cx, y1: L2.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
+  svgEl(svg2, "polygon", { points: L2.polygon }, "vt-radar-area");
+  L2.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
+  for (const l4 of L2.labels) {
     const text2 = svgEl(svg2, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
     text2.textContent = l4.text;
   }
@@ -16911,6 +17273,8 @@ function cefrOf(word, extra) {
 }
 
 // src/core/model/learner.ts
+var BUDDY_MEMORY_KINDS = ["motivation", "likes", "surprise", "stress"];
+var MAX_MEMORY_PER_KIND = 5;
 var TRACKS = ["grammar", "poly", "vocab", "mix", "para"];
 var FOCUS_KINDS = ["grammar-objective", "sense", "word", "paragraph"];
 var LEARN_RESULTS = ["correct", "wrong", "skipped", "hinted", "retired"];
@@ -16990,9 +17354,9 @@ function headingContext(text2, line2, fallbackTitle = "") {
   return out;
 }
 function mergeVisit(a2, b) {
-  const newer = Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b : a2;
+  const newer2 = Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b : a2;
   return {
-    ...newer,
+    ...newer2,
     at: Date.parse(b.at) < Date.parse(a2.at) ? b.at : a2.at,
     updatedAt: Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b.updatedAt : a2.updatedAt,
     kinds: sortKinds([...a2.kinds, ...b.kinds])
@@ -17922,16 +18286,16 @@ function resolveDnaSelection(params, statsByType) {
 var DNA_FOCUS_TTL_MS = 1e4;
 function createDnaFocus(now2 = () => Date.now()) {
   let current;
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   return {
     request: () => current,
     onRequest(fn) {
-      listeners.add(fn);
-      return () => void listeners.delete(fn);
+      listeners2.add(fn);
+      return () => void listeners2.delete(fn);
     },
     focus(morphemeId) {
       current = { morphemeId, at: now2() };
-      for (const fn of listeners) fn();
+      for (const fn of listeners2) fn();
     }
   };
 }
@@ -17969,9 +18333,9 @@ function parseTimeline(text2) {
     if (!line2) continue;
     const i = line2.search(/[:：]/);
     if (i <= 0) continue;
-    const stage = line2.slice(0, i).trim();
+    const stage2 = line2.slice(0, i).trim();
     const form = line2.slice(i + 1).trim();
-    if (stage) out.push({ stage, form });
+    if (stage2) out.push({ stage: stage2, form });
   }
   return out;
 }
@@ -18295,9 +18659,9 @@ var DnaBlock = class extends import_obsidian31.MarkdownRenderChild {
     this.register(dragScroll(wrap));
     for (const chip2 of morphemeChips(stats)) {
       const btn = wrap.createEl("button", { cls: "vt-dna-chip", attr: { type: "button" } });
-      const active2 = chip2.id === cur.morpheme.id;
-      btn.toggleClass("is-active", active2);
-      btn.setAttr("aria-pressed", String(active2));
+      const active3 = chip2.id === cur.morpheme.id;
+      btn.toggleClass("is-active", active3);
+      btn.setAttr("aria-pressed", String(active3));
       btn.createSpan({ cls: "vt-dna-chip-form", text: chip2.form });
       btn.createSpan({ cls: "vt-dna-chip-meaning", text: `${chip2.meaningZh} \xB7 ${t("dna.chipLearned", { n: chip2.learnedCount })}` });
       btn.addEventListener("click", () => {
@@ -18333,10 +18697,10 @@ var DnaBlock = class extends import_obsidian31.MarkdownRenderChild {
       const section4 = main.createDiv({ cls: "vt-dna-section" });
       section4.createDiv({ cls: "vt-dna-label", text: t("dna.timelineLabel") });
       const ol = section4.createEl("ol", { cls: "vt-dna-tl" });
-      for (const stage of m2.timeline) {
+      for (const stage2 of m2.timeline) {
         const li = ol.createEl("li");
-        li.createDiv({ cls: "vt-dna-tl-stage", text: stage.stage });
-        li.createDiv({ cls: "vt-dna-tl-form", text: stage.form });
+        li.createDiv({ cls: "vt-dna-tl-stage", text: stage2.stage });
+        li.createDiv({ cls: "vt-dna-tl-form", text: stage2.form });
       }
     }
     if (m2.fact) {
@@ -18643,6 +19007,42 @@ function buildBatchRows(state, lookup) {
   return rows;
 }
 
+// src/ui/buddy/questionRegistry.ts
+var reports = /* @__PURE__ */ new WeakMap();
+var live = /* @__PURE__ */ new Set();
+var listeners = /* @__PURE__ */ new Set();
+var seq = 0;
+function emit() {
+  for (const fn of [...listeners]) fn();
+}
+function reportQuestion(el2, q) {
+  reports.set(el2, { q, seq: ++seq });
+  live.add(el2);
+  emit();
+}
+function clearQuestion(el2) {
+  reports.delete(el2);
+  live.delete(el2);
+  emit();
+}
+function currentQuestion(within) {
+  let best;
+  for (const el2 of [...live]) {
+    const r = reports.get(el2);
+    if (!r || !el2.isConnected) {
+      live.delete(el2);
+      continue;
+    }
+    if (!within.contains(el2)) continue;
+    if (!best || r.seq > best.seq) best = r;
+  }
+  return best == null ? void 0 : best.q;
+}
+function onQuestionChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
 // src/ui/blocks/wordHeader.ts
 var import_obsidian32 = require("obsidian");
 
@@ -18810,10 +19210,10 @@ function wordTarget(params, frontmatter3, sourcePath) {
 }
 function findTarget(entries, target) {
   var _a;
-  const live = entries.filter((e) => !e.deletedAt);
-  if (target.id) return live.find((e) => e.id === target.id);
+  const live2 = entries.filter((e) => !e.deletedAt);
+  if (target.id) return live2.find((e) => e.id === target.id);
   const word = (_a = target.word) == null ? void 0 : _a.trim().toLowerCase();
-  return word ? live.find((e) => e.word.toLowerCase() === word) : void 0;
+  return word ? live2.find((e) => e.word.toLowerCase() === word) : void 0;
 }
 function shortDay(d) {
   const pad9 = (n) => String(n).padStart(2, "0");
@@ -18856,8 +19256,8 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
     this.register(
       this.host.store.events.on("data:changed", () => {
         var _a2;
-        const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-        if (active2 && this.containerEl.contains(active2)) return;
+        const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+        if (active3 && this.containerEl.contains(active3)) return;
         this.render();
       })
     );
@@ -18867,8 +19267,8 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
           var _a2;
           const entry2 = findTarget(this.host.store.entries, this.target);
           if (!entry2 || meta.id !== entry2.id) return;
-          const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-          if (active2 && this.containerEl.contains(active2)) return;
+          const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+          if (active3 && this.containerEl.contains(active3)) return;
           this.render();
         })
       );
@@ -19219,7 +19619,25 @@ var FlashcardsBlock = class extends import_obsidian33.MarkdownRenderChild {
       if (this.opts.autoFocus) ((_a = this.root.querySelector("input")) != null ? _a : this.root).focus({ preventScroll: true });
     });
   }
+  // 規劃書 18 P2: tell the orb which card is on screen.
+  reportCurrent() {
+    const entry = this.phase === "card" ? this.current() : void 0;
+    if (!entry) {
+      clearQuestion(this.root);
+      return;
+    }
+    reportQuestion(this.root, {
+      source: "flashcard",
+      kind: "flashcard",
+      text: entry.word,
+      answered: this.flipped,
+      ...this.flipped ? { answer: zhOf(entry) } : {},
+      focus: { kind: "word", id: entry.id },
+      track: "vocab"
+    });
+  }
   onunload() {
+    clearQuestion(this.root);
     this.disposed = true;
     stopPronouncingIn(this.root);
   }
@@ -19356,6 +19774,7 @@ var FlashcardsBlock = class extends import_obsidian33.MarkdownRenderChild {
     this.root.empty();
     this.root.toggleClass("is-flipped", this.flipped);
     this.renderToolbar();
+    this.reportCurrent();
     if (this.phase === "card") this.renderCard();
     else if (this.phase === "empty") this.renderEmpty();
     else if (this.phase === "done") this.renderDone();
@@ -20013,9 +20432,9 @@ var GoalWriteBlock = class extends import_obsidian34.MarkdownRenderChild {
   }
   async render() {
     var _a;
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const text2 = await this.deps.read(this.path);
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     this.root.empty();
     if (text2 === null) {
       this.root.createDiv({ cls: "vt-gr-empty", text: t("goal.write.noNote") });
@@ -20042,9 +20461,9 @@ var GoalWriteBlock = class extends import_obsidian34.MarkdownRenderChild {
       text: t("goal.write.latest", { n: latest.no, score: latest.score, stamp: latest.stamp })
     });
     if (!latest.weak.length) return;
-    const practice = this.root.createDiv({ cls: "vt-gw-practice" });
-    practice.createDiv({ cls: "vt-gr-small", text: t("goal.write.practiceHead") });
-    const row = practice.createDiv({ cls: "vt-gr-btn-row" });
+    const practice2 = this.root.createDiv({ cls: "vt-gw-practice" });
+    practice2.createDiv({ cls: "vt-gr-small", text: t("goal.write.practiceHead") });
+    const row = practice2.createDiv({ cls: "vt-gr-btn-row" });
     for (const id2 of latest.weak) {
       const title = (_a = this.deps.topicTitle(id2)) != null ? _a : id2;
       learnButton(row, { label: t("goal.write.practice", { title }), icon: "play", ghost: true, onClick: () => this.deps.practice(id2) });
@@ -20153,14 +20572,14 @@ function parseRouteMemory(raw) {
   if (typeof v5 !== "object" || v5 === null || Array.isArray(v5)) return null;
   const o = v5;
   const open = Array.isArray(o.open) ? [...new Set(o.open.filter((x3) => typeof x3 === "string" && !!routeById(x3)))] : [];
-  const stage = {};
+  const stage2 = {};
   if (typeof o.stage === "object" && o.stage !== null) {
     for (const [id2, n] of Object.entries(o.stage)) {
       const r = routeById(id2);
-      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage[id2] = n;
+      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage2[id2] = n;
     }
   }
-  const m2 = { open, stage, recentOpen: o.recentOpen === true };
+  const m2 = { open, stage: stage2, recentOpen: o.recentOpen === true };
   if (o.tab === "goals") m2.tab = "goals";
   if (typeof o.goal === "string" && o.goal) m2.goal = o.goal;
   return m2;
@@ -20174,8 +20593,8 @@ function initialMemory(params, difficultyOf) {
   }
   return { open, stage: {}, recentOpen: false };
 }
-function stageState(stage, statusOf2) {
-  const st2 = stageTopics(stage).map((x3) => statusOf2(x3.id));
+function stageState(stage2, statusOf2) {
+  const st2 = stageTopics(stage2).map((x3) => statusOf2(x3.id));
   if (st2.length && st2.every((s2) => s2 === "mastered")) return "full";
   return st2.some((s2) => s2 !== "new") ? "part" : "none";
 }
@@ -20881,15 +21300,15 @@ function parseScenarioQuestion(raw, opts = {}) {
   const ref = resolveRef(raw, opts.refs);
   if (!ref) return null;
   let stem = str3(raw.stem);
-  let answer = str3(raw.answer);
+  let answer2 = str3(raw.answer);
   const explanation = str3(raw.explanation);
-  if (!stem || !answer || !explanation) return null;
+  if (!stem || !answer2 || !explanation) return null;
   const options = uniq(strList(raw.options));
   if (options.length < 3 || options.length > 4) return null;
-  if (!options.includes(answer)) {
-    const hit = options.find((o) => o.toLowerCase() === answer.toLowerCase());
+  if (!options.includes(answer2)) {
+    const hit = options.find((o) => o.toLowerCase() === answer2.toLowerCase());
     if (!hit) return null;
-    answer = hit;
+    answer2 = hit;
   }
   if (type === "choice") {
     const gaps = stem.match(GAP_RE);
@@ -20902,7 +21321,7 @@ function parseScenarioQuestion(raw, opts = {}) {
     if (!isFullSentence(stem)) return null;
   }
   const distractors = Object.fromEntries(
-    Object.entries(parseDistractors(raw.distractors)).filter(([k]) => k !== answer && options.includes(k))
+    Object.entries(parseDistractors(raw.distractors)).filter(([k]) => k !== answer2 && options.includes(k))
   );
   const q = {
     topicId: ref.topicId,
@@ -20910,7 +21329,7 @@ function parseScenarioQuestion(raw, opts = {}) {
     type,
     stem,
     options,
-    answer,
+    answer: answer2,
     explanation,
     errorTag: normalizeErrorTag(raw.errorTag)
   };
@@ -21688,8 +22107,8 @@ function pruneValue(value, groups) {
   return out;
 }
 function sameFilter(a2, b) {
-  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
-  return norm(a2) === norm(b);
+  const norm3 = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
+  return norm3(a2) === norm3(b);
 }
 
 // src/ui/blocks/practice/filterBar.ts
@@ -22250,6 +22669,88 @@ function mountMistakeRedo(host, o) {
 // src/ui/goals/GoalPage.ts
 var import_obsidian35 = require("obsidian");
 
+// src/ui/goals/adjustChat.ts
+function changeLines(c4) {
+  var _a, _b, _c;
+  const out = [];
+  if (c4.title) out.push(`${t("goal.adjust.chat.title")}\uFF1A${c4.title}`);
+  if (c4.canDo) out.push(`${t("goal.adjust.chat.canDo")}\uFF1A${c4.canDo}`);
+  if (c4.days !== void 0) out.push(t("goal.adjust.chat.days", { n: c4.days }));
+  if ((_a = c4.addWords) == null ? void 0 : _a.length) out.push(`${t("goal.adjust.chat.addWords")}\uFF1A${c4.addWords.join(", ")}`);
+  if ((_b = c4.removeWords) == null ? void 0 : _b.length) out.push(`${t("goal.adjust.chat.removeWords")}\uFF1A${c4.removeWords.join(", ")}`);
+  if ((_c = c4.topicIds) == null ? void 0 : _c.length) out.push(`${t("goal.adjust.chat.topics")}\uFF1A${c4.topicIds.join(", ")}`);
+  return out;
+}
+function mountAdjustChat(el2, deps) {
+  el2.addClass("vt-adjust");
+  let busy = false;
+  const render5 = () => {
+    el2.empty();
+    if (!deps.ready()) {
+      el2.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.offline") });
+      return;
+    }
+    const form = el2.createDiv({ cls: "vt-adjust-form" });
+    const input = form.createEl("input", { cls: "vt-adjust-input", attr: { type: "text", placeholder: t("goal.adjust.chat.placeholder") } });
+    const out = el2.createDiv({ cls: "vt-adjust-out" });
+    const send = learnButton(form, { label: t("goal.adjust.chat.send"), onClick: () => void submit() });
+    const submit = async () => {
+      const say = input.value.trim();
+      if (!say || busy) return;
+      busy = true;
+      send.disabled = true;
+      out.empty();
+      out.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.thinking") });
+      let p = null;
+      try {
+        p = await deps.propose(deps.goalId(), say);
+      } catch (e) {
+        console.error("Vocab Tracker: goal.adjust failed", e);
+      }
+      busy = false;
+      send.disabled = false;
+      out.empty();
+      if (!p) {
+        out.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.failed") });
+        return;
+      }
+      input.value = "";
+      showProposal(out, p);
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) void submit();
+    });
+  };
+  const showProposal = (out, p) => {
+    var _a, _b;
+    const card2 = out.createDiv({ cls: "vt-adjust-card" });
+    if (p.reply) card2.createDiv({ cls: "vt-adjust-reply", text: p.reply });
+    if (!p.changes.length) {
+      card2.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.noChange") });
+      return;
+    }
+    for (const c4 of p.changes) {
+      const box = card2.createDiv({ cls: "vt-adjust-change" });
+      box.createDiv({ cls: "vt-adjust-stage", text: (_b = (_a = deps.stageName) == null ? void 0 : _a.call(deps, c4.stageId)) != null ? _b : `${t("goal.adjust.chat.stage")} ${c4.stageId}` });
+      for (const line2 of changeLines(c4)) box.createDiv({ cls: "vt-adjust-line", text: line2 });
+    }
+    const row = card2.createDiv({ cls: "vt-adjust-actions" });
+    learnButton(row, {
+      label: t("goal.adjust.chat.yes"),
+      cta: true,
+      onClick: () => {
+        const r = deps.apply(deps.goalId(), p.changes);
+        out.empty();
+        out.createDiv({ cls: "vt-adjust-note", text: r.ok ? t("goal.adjust.chat.applied") : t("goal.adjust.chat.nothing") });
+        if (r.ok) deps.onApplied();
+      }
+    });
+    learnButton(row, { label: t("goal.adjust.chat.no"), ghost: true, onClick: () => out.empty() });
+  };
+  render5();
+  return { refresh: render5 };
+}
+
 // src/core/goals/progress.ts
 var ROUND_SIZE = 6;
 function roundsOf(q) {
@@ -22287,9 +22788,6 @@ function goalSummary(goal, p) {
     questions: questions2
   };
 }
-function missingTopicIds(goal, p) {
-  return goalSummary(goal, p).grammar.missing.map((i) => goal.skills[i].topicId);
-}
 function rangeText(e) {
   return e.lo === e.hi ? String(e.lo) : `${e.lo}\u2013${e.hi}`;
 }
@@ -22298,6 +22796,1013 @@ function skillColor(goal, skillIndex) {
   const order = goal.skills.map((s2, i) => s2.kind === "grammar" ? i : -1).filter((i) => i >= 0);
   const k = order.indexOf(skillIndex);
   return GOAL_COLORS[(k < 0 ? 0 : k) % GOAL_COLORS.length];
+}
+
+// src/core/poly/data.ts
+function w(word, category, senses, phrases = []) {
+  return { word, category, phrases, senses: senses.map(([id2, zh, example, cue, level]) => ({ id: id2, word, zh, example, cue, level })) };
+}
+var POLY_WORDS = [
+  w("of", "A", [
+    ["of.belong", "\u7684\uFF08\u6240\u5C6C\uFF09", "the roof of the house", "\u540D\u8A5E + of + \u540D\u8A5E\uFF08\u5F8C\u8005\u64C1\u6709\u524D\u8005\uFF09\uFF0C\u53EF\u63DB\u6210 's", 1],
+    ["of.part", "\u5176\u4E2D\u7684\uFF08\u90E8\u5206\uFF09", "one of my friends", "one\uFF0Fsome\uFF0Fmost\uFF0Feach + of + the \u6216\u4EE3\u540D\u8A5E\u8907\u6578", 1],
+    ["of.quantity", "\uFF08\u6578\u91CF\uFF0F\u5BB9\u5668\uFF09\u7684", "a cup of tea, a lot of", "\u55AE\u4F4D\u3001\u5BB9\u5668\u3001a lot\uFF0Fa number + of + \u540D\u8A5E", 1],
+    ["of.material", "\u7531\u2026\u69CB\u6210", "made of wood", "made of + \u6750\u6599\uFF08\u9084\u770B\u5F97\u51FA\u539F\u6A23\uFF09", 1],
+    ["of.about", "\u95DC\u65BC\uFF08\u807D\u8AAA\uFF0F\u60F3\u5230\uFF09", "hear of, think of", "hear\uFF0Fthink\uFF0Fspeak\uFF0Fdream + of", 2],
+    ["of.cause", "\u56E0\u70BA\uFF08\u6B7B\u56E0\uFF0F\u75C5\u56E0\uFF09", "die of cancer", "die of + \u75BE\u75C5\u3001\u98E2\u9913\u7B49", 2],
+    ["of.apposition", "\u5C31\u662F\uFF08\u540C\u4F4D\uFF09", "the city of Paris, the idea of moving", "the + \u985E\u5225\u540D\u8A5E + of + \u5C08\u6709\u540D\u8A5E\u6216 V-ing\uFF0C\u524D\u5F8C\u6307\u540C\u4E00\u4EF6\u4E8B", 2],
+    ["of.object", "\u5C0D\u2026\u7684\uFF08\u53D7\u8A5E\u95DC\u4FC2\uFF09", "fear of dogs, love of music", "\u60C5\u7DD2\u6216\u52D5\u4F5C\u540D\u8A5E\uFF08fear\uFF0Flove\uFF0Floss\uFF09+ of + \u5C0D\u8C61", 2],
+    ["of.remove", "\u53BB\u9664\u3001\u6C92\u6709", "free of charge, rob sb of", "free\uFF0Frid\uFF0Frob\uFF0Fshort + of", 3],
+    ["of.quality", "\u5177\u6709\u2026\u7279\u8CEA", "a man of courage", "a + \u4EBA + of + \u62BD\u8C61\u540D\u8A5E", 3]
+  ], ["be afraid of", "consist of", "instead of", "because of", "get rid of"]),
+  w("in", "A", [
+    ["in.place", "\u5728\u2026\u88E1\u9762", "in the box", "in + \u6709\u7BC4\u570D\u7684\u7A7A\u9593\uFF08\u623F\u9593\u3001\u76D2\u5B50\u3001\u57CE\u5E02\u3001\u570B\u5BB6\uFF09", 1],
+    ["in.period", "\u5728\uFF08\u6708\uFF0F\u5E74\uFF0F\u5B63\u7BC0\uFF0F\u6642\u6BB5\uFF09", "in May, in the morning", "in + \u6708\u4EFD\u3001\u5E74\u4EFD\u3001\u5B63\u7BC0\u3001the morning", 1],
+    ["in.medium", "\u7528\uFF08\u8A9E\u8A00\uFF0F\u6750\u6599\uFF09", "in English, in ink", "in + \u8A9E\u8A00\u3001\u58A8\u6C34\u3001\u984F\u8272\u3001\u8072\u97F3", 1],
+    ["in.after", "\u518D\u904E\u2026\uFF08\u672A\u4F86\uFF09", "I'll be back in two hours", "\u672A\u4F86\u5F0F + in + \u6642\u9593\u9577\u5EA6\uFF08\u5F9E\u73FE\u5728\u8D77\u7B97\uFF09", 2],
+    ["in.within", "\u5728\u2026\u4E4B\u5167\u5B8C\u6210", "finish it in a week", "\u5B8C\u6210\u67D0\u4E8B + in + \u6642\u9593\u9577\u5EA6\uFF08\u82B1\u591A\u4E45\u505A\u5B8C\uFF09", 2],
+    ["in.state", "\u8655\u65BC\uFF08\u72C0\u614B\uFF09", "in trouble, in love", "be + in + \u62BD\u8C61\u540D\u8A5E\uFF08trouble\u3001love\u3001a hurry\uFF09", 2],
+    ["in.wearing", "\u7A7F\u8457", "the girl in red", "\u4EBA + in + \u984F\u8272\u6216\u8863\u670D", 2],
+    ["in.field", "\u5728\uFF08\u9818\u57DF\uFF09", "a degree in physics", "degree\uFF0Fexperience\uFF0Finterest + in + \u5B78\u79D1", 2],
+    ["in.home", "\u5728\u5BB6\uFF0F\u9032\u4F86\uFF08\u526F\u8A5E\uFF09", "Is she in? Come in.", "\u53E5\u5C3E\u55AE\u7368\u7684 in\uFF0C\u524D\u9762\u662F be \u6216 come\uFF0Fgo \u7B49\u79FB\u52D5\u52D5\u8A5E", 2]
+  ], ["in time", "in fact", "in case", "give in", "fill in"]),
+  w("on", "A", [
+    ["on.surface", "\u5728\u2026\u4E0A\u9762\uFF08\u63A5\u89F8\uFF09", "on the table", "on + \u5E73\u9762\uFF08\u684C\u5B50\u3001\u5730\u677F\u3001\u5730\u9762\uFF09", 1],
+    ["on.attached", "\u9644\u8457\u5728", "a picture on the wall", "on + \u76F4\u7ACB\u9762\uFF08\u7246\u3001\u9580\u3001\u5929\u82B1\u677F\uFF09", 1],
+    ["on.day", "\u5728\uFF08\u67D0\u5929\uFF0F\u65E5\u671F\uFF09", "on Monday, on May 5", "on + \u661F\u671F\u3001\u65E5\u671F\u3001\u7279\u5B9A\u67D0\u5929", 1],
+    ["on.medium", "\u900F\u904E\uFF08\u5A92\u9AD4\uFF0F\u88DD\u7F6E\uFF09", "on TV, on the phone", "on + TV\uFF0Fthe radio\uFF0Fthe phone\uFF0Fthe internet", 1],
+    ["on.about", "\u95DC\u65BC\uFF08\u4E3B\u984C\u8F03\u5C08\u696D\uFF09", "a book on history", "\u66F8\u3001\u6F14\u8B1B\u3001\u6587\u7AE0 + on + \u5B78\u8853\u4E3B\u984C", 2],
+    ["on.continue", "\u7E7C\u7E8C\uFF08\u526F\u8A5E\uFF09", "go on, keep on", "go\uFF0Fkeep\uFF0Fcarry + on\uFF0C\u5F8C\u9762\u5E38\u63A5 V-ing \u6216 with", 2],
+    ["on.active", "\u958B\u8457\u3001\u4E0A\u6F14\u4E2D", "The light is on. What's on tonight?", "be + on\uFF0C\u4E3B\u8A5E\u662F\u71C8\u3001\u6A5F\u5668\u3001\u7BC0\u76EE", 2],
+    ["on.basis", "\u9760\u3001\u6839\u64DA", "live on rice, based on", "live\uFF0Fdepend\uFF0Frely\uFF0Fbased + on", 2],
+    ["on.burden", "\u7531\u2026\u8CA0\u64D4", "Dinner's on me.", "It's\uFF0FThis is + on + \u4EBA\uFF08\u8ACB\u5BA2\uFF09", 2],
+    ["on.upon", "\u4E00\u2026\u5C31", "on arrival", "\u53E5\u9996 on + \u52D5\u4F5C\u540D\u8A5E\u6216 V-ing\uFF08on arrival\u3001on hearing\uFF09", 3]
+  ], ["on time", "on purpose", "put on", "turn on", "on and off"]),
+  w("at", "A", [
+    ["at.point", "\u5728\uFF08\u5B9A\u9EDE\uFF09", "at the door, at school", "at + \u7576\u6210\u4E00\u500B\u9EDE\u7684\u5730\u9EDE\uFF08\u9580\u53E3\u3001\u8ECA\u7AD9\u3001\u5730\u5740\uFF09", 1],
+    ["at.time", "\u5728\uFF08\u6642\u523B\uFF09", "at 7, at night", "at + \u6642\u523B\u3001noon\uFF0Fnight", 1],
+    ["at.skill", "\u5C0D\u2026\uFF08\u64C5\u9577\u8207\u5426\uFF09", "good at math", "good\uFF0Fbad\uFF0Fgreat + at + \u540D\u8A5E\u6216 V-ing", 1],
+    ["at.target", "\u671D\u3001\u5C0D\u6E96", "look at, throw at", "look\uFF0Fpoint\uFF0Fthrow\uFF0Fshout + at + \u76EE\u6A19", 1],
+    ["at.rate", "\u4EE5\uFF08\u901F\u5EA6\uFF0F\u50F9\u683C\uFF09", "at 60 km/h, at a low price", "at + \u6578\u5B57 + \u55AE\u4F4D\uFF08\u901F\u5EA6\u3001\u50F9\u9322\u3001\u6EAB\u5EA6\uFF09", 2],
+    ["at.state", "\u8655\u65BC\uFF08\u6D3B\u52D5\uFF0F\u72C0\u614B\uFF09", "at work, at risk", "at + \u7121\u51A0\u8A5E\u540D\u8A5E\uFF08work\u3001war\u3001rest\u3001risk\uFF09", 2],
+    ["at.reaction", "\u56E0\u2026\uFF08\u53CD\u61C9\uFF09", "surprised at, laugh at", "surprised\uFF0Fshocked\uFF0Fangry\uFF0Flaugh + at + \u4E8B\u60C5", 2]
+  ], ["at least", "at once", "at all", "at first", "at last"]),
+  w("for", "A", [
+    ["for.recipient", "\u7D66\u3001\u70BA\u4E86\uFF08\u67D0\u4EBA\uFF09", "a gift for you", "\u6771\u897F + for + \u4EBA", 1],
+    ["for.purpose", "\u70BA\u4E86\uFF08\u76EE\u7684\uFF09", "go for a walk", "for + \u6D3B\u52D5\u540D\u8A5E\uFF08a walk\u3001lunch\u3001help\uFF09", 1],
+    ["for.duration", "\u6301\u7E8C\uFF08\u4E00\u6BB5\u6642\u9593\uFF09", "for three years", "for + \u6642\u9593\u9577\u5EA6\uFF0C\u5E38\u914D\u5B8C\u6210\u5F0F", 1],
+    ["for.exchange", "\u63DB\u53D6\u3001\u50F9\u9322\u3001\u539F\u56E0", "buy it for $5, thanks for", "\u91D1\u9322\u3001thank\uFF0Fpay\uFF0Fblame + for + \u4E8B\u7269", 1],
+    ["for.support", "\u652F\u6301\u3001\u8D0A\u6210", "vote for, Are you for it?", "vote\uFF0Fbe + for\uFF0C\u8DDF against \u76F8\u5C0D", 2],
+    ["for.destination", "\u524D\u5F80", "leave for Tokyo", "leave\uFF0Fhead\uFF0Fthe train + for + \u5730\u540D", 2],
+    ["for.considering", "\u4EE5\u2026\u800C\u8A00", "tall for his age", "\u5F62\u5BB9\u8A5E + for + \u5E74\u7D00\u6216\u8EAB\u5206\uFF08\u8DDF\u4E00\u822C\u6A19\u6E96\u6BD4\uFF09", 2],
+    ["for.represent", "\u4EE3\u8868", 'B for Bob, the word for "cat"', "\u5B57\u6BCD\u6216\u8A5E + for + \u540D\u7A31\uFF1Bthe word for\u2026", 2],
+    ["for.because", "\u56E0\u70BA\uFF08\u66F8\u9762\u9023\u63A5\u8A5E\uFF09", "..., for it was late", "\u9017\u865F\u5F8C\u7684 for + \u5B8C\u6574\u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3]
+  ], ["look for", "wait for", "for example", "for good", "care for"]),
+  w("to", "A", [
+    ["to.direction", "\u5230\u3001\u5F80", "go to school", "\u79FB\u52D5\u52D5\u8A5E + to + \u5730\u9EDE", 1],
+    ["to.recipient", "\u7D66\u3001\u5C0D", "give it to her, talk to", "give\uFF0Fsend\uFF0Ftalk\uFF0Fexplain + to + \u4EBA", 1],
+    ["to.until", "\u5230\uFF08\u7BC4\u570D\u7D42\u9EDE\uFF09", "from 9 to 5", "from A to B\uFF08\u6642\u9593\u3001\u6578\u5B57\u3001\u7BC4\u570D\uFF09", 1],
+    ["to.purpose", "\u70BA\u4E86\uFF08to V\uFF09", "I came to help.", "\u5B8C\u6574\u53E5\u5B50 + to + \u539F\u5F62\u52D5\u8A5E\uFF08\u8AAA\u660E\u76EE\u7684\uFF09", 1],
+    ["to.reaction", "\u4EE4\u2026\uFF08\u7D50\u679C\uFF09", "to my surprise", "to + \u6240\u6709\u683C + \u60C5\u7DD2\u540D\u8A5E\uFF0C\u5E38\u653E\u53E5\u9996", 2],
+    ["to.compare", "\u6BD4\u3001\u5C0D\u6BD4", "prefer A to B, 3 to 1", "prefer\uFF0Fsimilar\uFF0Fcompared + to\uFF1B\u6BD4\u5206 3 to 1", 2],
+    ["to.belonging", "\u5C6C\u65BC\u3001\u5C0D\u61C9", "the key to the door", "key\uFF0Fanswer\uFF0Fsolution + to + \u540D\u8A5E", 2],
+    ["to.clock", "\u5DEE\uFF08\u5E7E\u5206\uFF0C\u82F1\u5F0F\uFF09", "ten to five", "\u5206\u9418\u6578 + to + \u6574\u9EDE", 2]
+  ], ["look forward to", "used to", "get used to", "according to", "come to"]),
+  w("with", "A", [
+    ["with.together", "\u548C\u2026\u4E00\u8D77", "live with my parents", "\u4EBA + with + \u4EBA\uFF08\u4E00\u8D77\u505A\u4E8B\uFF09", 1],
+    ["with.tool", "\u7528\uFF08\u5DE5\u5177\uFF09", "cut with a knife", "\u52D5\u4F5C + with + \u5DE5\u5177", 1],
+    ["with.having", "\u6709\u3001\u5E36\u8457", "a girl with long hair", "\u540D\u8A5E + with + \u7279\u5FB5\uFF08\u982D\u9AEE\u3001\u7A97\u6236\uFF09", 1],
+    ["with.manner", "\u5E36\u8457\uFF08\u614B\u5EA6\uFF0F\u60C5\u7DD2\uFF09", "with care", "with + \u62BD\u8C61\u540D\u8A5E\uFF08care\u3001a smile\u3001ease\uFF09", 2],
+    ["with.cause", "\u56E0\u70BA\uFF08\u8EAB\u9AD4\u53CD\u61C9\uFF09", "shaking with cold", "\u8EAB\u9AD4\u53CD\u61C9\uFF08shake\uFF0Fcry\uFF0Fturn red\uFF09+ with + \u60C5\u7DD2\u6216\u51B7\u71B1", 2],
+    ["with.regarding", "\u5C0D\u65BC\u3001\u95DC\u65BC", "What's wrong with it?", "wrong\uFF0Fpatient\uFF0Fcareful\uFF0Fhappy + with", 2],
+    ["with.against", "\u8DDF\u2026\uFF08\u5C0D\u6297\uFF09", "argue with, fight with", "argue\uFF0Ffight\uFF0Fcompete + with", 2],
+    ["with.agree", "\u7406\u89E3\u3001\u7AD9\u5728\u540C\u4E00\u908A", "I'm with you.", "be + with + \u4EBA\uFF0C\u4E0D\u662F\u5BE6\u969B\u5728\u4E00\u8D77", 3]
+  ], ["deal with", "agree with", "be fed up with", "with regard to", "put up with"]),
+  w("by", "A", [
+    ["by.agent", "\u88AB\u3001\u7531\uFF08\u88AB\u52D5\uFF09", "written by her", "be + p.p. + by + \u505A\u7684\u4EBA", 1],
+    ["by.means", "\u642D\u3001\u900F\u904E", "by bus, by doing", "by + \u7121\u51A0\u8A5E\u4EA4\u901A\u5DE5\u5177\uFF0C\u6216 by + V-ing", 1],
+    ["by.near", "\u5728\u65C1\u908A", "by the window", "\u975C\u6B62\u7684\u4EBA\u6216\u7269 + by + \u5730\u9EDE\uFF08\u7A97\u3001\u6D77\u3001\u9580\uFF09", 1],
+    ["by.deadline", "\u6700\u665A\u5728\u2026\u4E4B\u524D", "by Friday", "by + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D will\uFF0Fmust\uFF0Fhave to", 2],
+    ["by.amount", "\u5DEE\u4E86\uFF08\u591A\u5C11\uFF09", "won by two points", "\u589E\u6E1B\u3001\u8F38\u8D0F + by + \u6578\u91CF", 2],
+    ["by.unit", "\u4EE5\u2026\u8A08\u3001\u9010\u4E00", "by the hour, one by one", "by the + \u55AE\u4F4D\uFF1Bone by one", 2],
+    ["by.past", "\u7D93\u904E\u3001\u9806\u9053", "walk by, drop by", "walk\uFF0Fgo\uFF0Fdrive\uFF0Fdrop + by", 2],
+    ["by.rule", "\u4F9D\u7167", "by law", "by + law\uFF0Fthe rules\uFF0Fthe book", 3]
+  ], ["by the way", "by accident", "by heart", "by yourself", "stand by"]),
+  w("from", "A", [
+    ["from.origin", "\u5F9E\uFF08\u5730\u9EDE\uFF09", "walk from home", "\u79FB\u52D5 + from + \u5730\u9EDE\uFF0C\u5E38\u914D to", 1],
+    ["from.source", "\u4F86\u81EA\uFF08\u51FA\u8EAB\uFF0F\u4F86\u6E90\uFF09", "a letter from Tom", "\u6771\u897F + from + \u4EBA\u6216\u5730\u65B9\uFF1Bbe from", 1],
+    ["from.start", "\u5F9E\uFF08\u6642\u9593\u8D77\u9EDE\uFF09", "from Monday", "from + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D to\uFF0Funtil\uFF0Fon", 1],
+    ["from.material", "\u7531\u2026\u88FD\u6210\uFF08\u770B\u4E0D\u51FA\u539F\u6599\uFF09", "made from grapes", "made from + \u539F\u6599\uFF08\u5DF2\u7D93\u770B\u4E0D\u51FA\u4F86\uFF09", 2],
+    ["from.cause", "\u7531\u65BC", "suffer from", "suffer\uFF0Fdie\uFF0Fresult + from", 2],
+    ["from.prevent", "\u9632\u6B62\u3001\u4F7F\u4E0D\u80FD", "stop sb from doing", "stop\uFF0Fkeep\uFF0Fprotect\uFF0Fprevent + \u4EBA + from", 2],
+    ["from.distinguish", "\u5340\u5206", "tell A from B", "tell\uFF0Fknow\uFF0Fdifferent + from", 2],
+    ["from.view", "\u5F9E\u2026\u770B\u4F86", "from my point of view", "from + \u67D0\u4EBA\u7684 point of view\uFF0Fperspective", 2]
+  ], ["apart from", "far from", "from now on", "hear from", "result from"]),
+  w("about", "A", [
+    ["about.topic", "\u95DC\u65BC", "a movie about cats", "\u52D5\u8A5E\u6216\u540D\u8A5E + about + \u4E3B\u984C", 1],
+    ["about.approx", "\u5927\u7D04", "about ten people", "about + \u6578\u5B57", 1],
+    ["about.suggest", "\u2026\u600E\u9EBC\u6A23\uFF08\u63D0\u8B70\uFF09", "How about tea?", "How\uFF0FWhat + about + \u540D\u8A5E\u6216 V-ing", 1],
+    ["about.ready", "\u5373\u5C07", "be about to leave", "be + about to + \u539F\u5F62\u52D5\u8A5E", 2],
+    ["about.around", "\u5230\u8655\u3001\u56DB\u5468", "walk about", "\u79FB\u52D5\u52D5\u8A5E + about\uFF0C\u6C92\u6709\u53D7\u8A5E\uFF08\u82F1\u5F0F\uFF09", 3]
+  ], ["talk about", "worry about", "care about", "bring about", "what about"]),
+  w("over", "A", [
+    ["over.above", "\u5728\u2026\u4E0A\u65B9\uFF08\u4E0D\u63A5\u89F8\uFF09", "a bridge over the river", "\u975C\u6B62 + over + \u7269\uFF08\u5728\u4E0A\u65B9\uFF0C\u6C92\u78B0\u5230\uFF09", 1],
+    ["over.across", "\u8D8A\u904E", "jump over the wall", "\u79FB\u52D5 + over + \u969C\u7919", 1],
+    ["over.more", "\u8D85\u904E", "over 18", "over + \u6578\u5B57\u6216\u5E74\u9F61", 1],
+    ["over.finished", "\u7D50\u675F", "The game is over.", "be + over\uFF0C\u4E3B\u8A5E\u662F\u6D3B\u52D5", 1],
+    ["over.during", "\u5728\u2026\u671F\u9593", "over the weekend", "over + \u4E00\u6BB5\u6642\u9593\uFF08the weekend\u3001the years\uFF09", 2],
+    ["over.about", "\u70BA\u4E86\uFF08\u722D\u57F7\uFF09", "argue over money", "argue\uFF0Ffight\uFF0Fworry + over + \u4E8B", 2],
+    ["over.covering", "\u904D\u53CA", "all over the world", "all over + \u5730\u65B9", 2],
+    ["over.via", "\u900F\u904E\uFF08\u96FB\u8A71\u7B49\uFF09", "over the phone", "over + the phone\uFF0Fthe radio\uFF0Fthe internet", 2],
+    ["over.again", "\u91CD\u4F86", "do it over", "do\uFF0Fstart + it over\uFF0C\u5728\u53E5\u5C3E", 2],
+    ["over.recover", "\u514B\u670D\u3001\u6062\u5FA9", "get over a cold", "get over + \u75C5\u3001\u5931\u6200\u3001\u9A5A\u5687", 2]
+  ], ["take over", "think over", "turn over", "over and over", "look over"]),
+  w("up", "A", [
+    ["up.direction", "\u5F80\u4E0A", "climb up", "\u79FB\u52D5 + up\uFF08+ \u6A13\u68AF\u3001\u5C71\uFF09", 1],
+    ["up.awake", "\u8D77\u5E8A\u3001\u9192\u8457", "get up, stay up", "get\uFF0Fwake\uFF0Fstay + up", 1],
+    ["up.increase", "\u589E\u52A0", "Prices went up.", "\u6578\u91CF\u4E3B\u8A5E\uFF08\u50F9\u683C\u3001\u6EAB\u5EA6\uFF09+ go\uFF0Fbe + up", 1],
+    ["up.complete", "\u5B8C\u5168\u3001\u505A\u5B8C", "eat up, use up", "\u52D5\u4F5C + up\uFF0C\u8868\u793A\u505A\u5B8C\uFF08eat\u3001use\u3001fill\uFF09", 2],
+    ["up.approach", "\u9760\u8FD1", "come up to me", "come\uFF0Fwalk + up to + \u4EBA", 2],
+    ["up.happening", "\u767C\u751F", "What's up? Something came up.", "What's up?\uFF1Bsomething came up", 2],
+    ["up.timeout", "\u6642\u9593\u5230", "Time's up.", "Time's up.", 2],
+    ["up.raise", "\u63D0\u51FA", "bring up a topic", "bring\uFF0Fcome + up + \u8A71\u984C", 2]
+  ], ["give up", "pick up", "set up", "make up", "look up"]),
+  w("out", "A", [
+    ["out.exit", "\u51FA\u53BB", "go out", "\u79FB\u52D5 + out\uFF08of + \u5730\u65B9\uFF09", 1],
+    ["out.away", "\u4E0D\u5728", "She's out.", "be + out\uFF0C\u4E3B\u8A5E\u662F\u4EBA", 1],
+    ["out.appear", "\u51FA\u73FE\u3001\u516C\u958B", "The sun came out.", "\u592A\u967D\u3001\u65B0\u66F8\u3001\u771F\u76F8 + come out", 2],
+    ["out.end", "\u7528\u5B8C\u3001\u8CE3\u5B8C", "run out, sold out", "run\uFF0Fsell + out\uFF1Bbe out of + \u6771\u897F", 2],
+    ["out.loud", "\u51FA\u8072", "read out loud", "read\uFF0Fsay\uFF0Flaugh + out loud", 2],
+    ["out.completely", "\u5FB9\u5E95", "tired out, clean out", "\u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E + out\uFF0C\u5F37\u8ABF\u5FB9\u5E95\uFF08tired out\uFF09", 2],
+    ["out.solve", "\u60F3\u51FA\u3001\u89E3\u51FA", "figure out, work out", "figure\uFF0Fwork\uFF0Ffind + out + \u7B54\u6848", 2],
+    ["out.extinguish", "\u7184\u6EC5", "The fire went out.", "\u706B\u6216\u71C8 + go out\uFF1Bput out", 2],
+    ["out.exclude", "\u6392\u9664", "leave out", "leave\uFF0Fcross\uFF0Frule + out", 2]
+  ], ["find out", "carry out", "point out", "stand out", "out of order"]),
+  w("off", "A", [
+    ["off.away", "\u96E2\u958B\u3001\u4E0B\uFF08\u8ECA\uFF09", "get off the bus", "get\uFF0Fgo + off + \u4EA4\u901A\u5DE5\u5177\u6216\u5730\u65B9", 1],
+    ["off.remove", "\u812B\u6389\u3001\u62FF\u6389", "take off your shoes", "take + \u8863\u7269 + off", 1],
+    ["off.switch", "\u95DC\u6389", "turn off", "turn\uFF0Fswitch + off + \u6A5F\u5668", 1],
+    ["off.discount", "\u6298\u6263", "20% off", "\u767E\u5206\u6BD4\u6216\u91D1\u984D + off", 1],
+    ["off.cancel", "\u53D6\u6D88", "call off", "call + off + \u6D3B\u52D5", 2],
+    ["off.rest", "\u4F11\u5047", "a day off", "a day\uFF0Ftime\uFF0Fa week + off", 2],
+    ["off.start", "\u51FA\u767C", "set off", "set\uFF0Fhead + off", 2],
+    ["off.distance", "\u8DDD\u96E2\uFF08\u7A7A\u9593\uFF0F\u6642\u9593\uFF09", "a week off", "\u8DDD\u96E2\u6216\u6642\u9593 + off\uFF0C\u8868\u793A\u9084\u6709\u591A\u9060", 3],
+    ["off.bad", "\u4E0D\u5C0D\u52C1\u3001\u58DE\u6389", "The milk is off.", "\u98DF\u7269 + be off", 3]
+  ], ["put off", "show off", "see off", "well off", "off and on"]),
+  w("through", "A", [
+    ["through.across", "\u7A7F\u904E", "through the tunnel", "\u79FB\u52D5 + through + \u96A7\u9053\u3001\u9580\u3001\u68EE\u6797", 1],
+    ["through.whole", "\u5F9E\u982D\u5230\u5C3E", "through the night", "through + the night\uFF0Fthe day \u7B49\u6642\u6BB5", 2],
+    ["through.means", "\u85C9\u7531", "through a friend", "through + \u4EBA\u6216\u7BA1\u9053\uFF08\u53D6\u5F97\u3001\u8A8D\u8B58\uFF09", 2],
+    ["through.until", "\u5230\uFF08\u542B\uFF09\uFF0C\u7F8E\u5F0F", "Monday through Friday", "\u661F\u671F\u6216\u6708\u4EFD + through + \u661F\u671F\u6216\u6708\u4EFD", 2],
+    ["through.experience", "\u7D93\u6B77", "go through a hard time", "go\uFF0Flive + through + \u56F0\u96E3", 2],
+    ["through.finish", "\u505A\u5B8C\u3001\u7D50\u675F", "I'm through with it.", "be + through\uFF08with\uFF09+ \u4E8B\u60C5", 3]
+  ], ["get through", "look through", "think through", "fall through", "see through"]),
+  w("get", "B", [
+    ["get.obtain", "\u5F97\u5230", "get a job", "get + \u540D\u8A5E\uFF08\u5DE5\u4F5C\u3001\u5206\u6578\u3001\u6A5F\u6703\uFF09", 1],
+    ["get.buy", "\u8CB7", "get some milk", "get + \u5546\u5E97\u88E1\u7684\u6771\u897F\uFF0C\u5E38\u914D some", 1],
+    ["get.receive", "\u6536\u5230", "get a message", "get + \u8A0A\u606F\u3001\u4FE1\u3001\u79AE\u7269\uFF08\u5225\u4EBA\u7D66\u7684\uFF09", 1],
+    ["get.become", "\u8B8A\u5F97", "get angry", "get + \u5F62\u5BB9\u8A5E\u6216\u6BD4\u8F03\u7D1A", 1],
+    ["get.arrive", "\u5230\u9054", "get home", "get + to + \u5730\u9EDE\uFF1Bget + here\uFF0Fhome\uFF0Fthere", 1],
+    ["get.understand", "\u61C2", "I don't get it.", "get + it\uFF0Fthe joke\uFF0Fthe point\uFF0C\u5E38\u7528\u5426\u5B9A", 2],
+    ["get.fetch", "\u53BB\u62FF", "Get me a chair.", "get + \u4EBA + \u6771\u897F\uFF08\u53BB\u62FF\u4F86\u7D66\uFF09", 2],
+    ["get.causative", "\u4F7F\u3001\u53EB\uFF08\u67D0\u4EBA\uFF0F\u67D0\u4E8B\uFF09", "get sb to help, get it fixed", "get + \u4EBA + to V\uFF1Bget + \u7269 + p.p.", 2],
+    ["get.passive", "\u88AB\uFF08get + p.p.\uFF09", "get hurt", "get + p.p.\uFF08\u610F\u5916\u3001\u7A81\u7136\u767C\u751F\uFF09", 2],
+    ["get.catch", "\u5F97\uFF08\u75C5\uFF09\u3001\u642D\uFF08\u8ECA\uFF09", "get a cold, get the bus", "get + \u75C5\u540D\uFF1Bget + the bus\uFF0Fa taxi", 2],
+    ["get.annoy", "\u60F9\u60F1", "It really gets me.", "\u4E8B\u60C5\u7576\u4E3B\u8A5E + get + \u4EBA\uFF08\u53E3\u8A9E\uFF09", 3]
+  ], ["get up", "get over", "get along", "get on", "get rid of"]),
+  w("take", "B", [
+    ["take.carry", "\u5E36\u8D70", "take an umbrella", "take + \u7269\uFF08+ with you\uFF0Fto \u5730\u9EDE\uFF09", 1],
+    ["take.grab", "\u62FF\u3001\u63E1", "take my hand", "take + \u624B\u6216\u6771\u897F\uFF08\u4F38\u624B\u62FF\uFF09", 1],
+    ["take.time", "\u82B1\uFF08\u6642\u9593\uFF09", "It takes ten minutes.", "It takes (\u4EBA) + \u6642\u9593 + to V", 1],
+    ["take.transport", "\u642D", "take a bus", "take + the bus\uFF0Fa taxi\uFF0Fthe train", 1],
+    ["take.action", "\u505A\uFF08\u52D5\u4F5C\uFF09", "take a shower, take a photo", "take a + \u52D5\u4F5C\u540D\u8A5E\uFF08shower\u3001photo\u3001walk\u3001break\uFF09", 1],
+    ["take.medicine", "\u670D\u7528", "take medicine", "take + \u85E5\u3001\u7DAD\u4ED6\u547D", 1],
+    ["take.course", "\u4FEE\u3001\u8003", "take a class, take a test", "take + class\uFF0Fcourse\uFF0Ftest", 1],
+    ["take.accept", "\u63A5\u53D7", "take advice, take cards", "take + advice\uFF0Fcards\uFF0Fa job\uFF0Fan offer", 2],
+    ["take.need", "\u9700\u8981", "It takes courage.", "It takes + \u80FD\u529B\u540D\u8A5E\uFF08courage\u3001patience\uFF09+ to V", 2],
+    ["take.view", "\u770B\u5F85\u3001\u627F\u53D7", "take it seriously", "take + it\uFF0Fsth + \u526F\u8A5E\uFF08seriously\u3001personally\uFF09", 2],
+    ["take.steal", "\u62FF\u8D70\u3001\u5077", "Someone took my bike.", "\u6C92\u7D93\u904E\u540C\u610F\u7684 take\uFF0C\u5E38\u898B Someone took\u2026", 2],
+    ["take.hold", "\u5BB9\u7D0D", "The car takes five.", "\u5BB9\u5668\u6216\u4EA4\u901A\u5DE5\u5177 + take + \u6578\u91CF", 3]
+  ], ["take off", "take after", "take up", "take over", "take in"]),
+  w("make", "B", [
+    ["make.create", "\u505A\u3001\u88FD\u9020", "make a cake", "make + \u5BE6\u9AD4\u6210\u54C1", 1],
+    ["make.cause", "\u4F7F\uFF08\u611F\u89BA\uFF0F\u72C0\u614B\uFF09", "make me happy", "make + \u4EBA + \u5F62\u5BB9\u8A5E", 1],
+    ["make.earn", "\u8CFA", "make money", "make + money \u6216\u91D1\u984D", 1],
+    ["make.action", "\u505A\uFF08\u52D5\u4F5C\u540D\u8A5E\uFF09", "make a decision, make a mistake", "make a + decision\uFF0Fmistake\uFF0Fcall\uFF0Fplan", 1],
+    ["make.prepare", "\u6E96\u5099\uFF08\u98EF\uFF0F\u5E8A\uFF09", "make dinner, make the bed", "make + \u9910\u9EDE\uFF1Bmake the bed", 1],
+    ["make.force", "\u8FEB\u4F7F", "make sb do", "make + \u4EBA + \u539F\u5F62\u52D5\u8A5E\uFF08\u88AB\u52D5\u662F be made to V\uFF09", 2],
+    ["make.total", "\u7B49\u65BC\u3001\u5408\u8A08", "2 and 2 make 4", "\u6578\u5B57 + make + \u6578\u5B57", 2],
+    ["make.reach", "\u8D95\u4E0A\u3001\u9054\u6210", "make it on time, make the team", "make it\uFF1Bmake + the team\uFF0Fthe deadline", 2],
+    ["make.become", "\u6703\u6210\u70BA", "She'll make a good teacher.", "\u4EBA + will make + a\uFF0Fan + \u89D2\u8272", 3],
+    ["make.judge", "\u7406\u89E3\u3001\u770B\u5F85", "What do you make of it?", "What do you make of + \u4E8B\u60C5\uFF1F", 3]
+  ], ["make up", "make out", "make sense", "make up for", "make sure"]),
+  w("have", "B", [
+    ["have.own", "\u6709", "have a car", "have + \u7269\u54C1\u3001\u5BB6\u4EBA\u3001\u7279\u5FB5", 1],
+    ["have.eat", "\u5403\u3001\u559D", "have lunch", "have + \u9910\u540D\u6216\u98DF\u7269", 1],
+    ["have.experience", "\u7D93\u6B77\u3001\u60A3", "have a good time, have a cold", "have + a good time\uFF0Fa problem\uFF0F\u75C5\u540D", 1],
+    ["have.must", "\u5FC5\u9808\uFF08have to\uFF09", "have to go", "have to + \u539F\u5F62\u52D5\u8A5E", 1],
+    ["have.perfect", "\u5DF2\u7D93\uFF08\u5B8C\u6210\u5F0F\uFF09", "I have finished.", "have + p.p.", 2],
+    ["have.causative", "\u8ACB\u4EBA\u505A", "have my hair cut", "have + \u7269 + p.p.\uFF1Bhave + \u4EBA + \u539F\u5F62\u52D5\u8A5E", 2],
+    ["have.action", "\u505A\u4E00\u4E0B", "have a look, have a try", "have a + look\uFF0Ftry\uFF0Ftalk\uFF0Frest", 2],
+    ["have.host", "\u8ACB\uFF08\u5BA2\u4EBA\uFF09\u4F86", "have friends over", "have + \u4EBA + over\uFF0Fround", 2],
+    ["have.birth", "\u751F", "have a baby", "have + a baby", 2],
+    ["have.allow", "\u5BB9\u8A31\uFF08\u591A\u7528\u5426\u5B9A\uFF09", "I won't have it.", "won't\uFF0Fcan't + have + it\uFF0Fthat", 3]
+  ], ["have got", "have to do with", "had better", "have on", "have a word"]),
+  w("do", "B", [
+    ["do.perform", "\u505A", "do homework", "do + homework\uFF0Fa job\uFF0Fsomething", 1],
+    ["do.aux", "\u52A9\u52D5\u8A5E\uFF08\u7591\u554F\uFF0F\u5426\u5B9A\uFF09", "Do you like it?", "\u53E5\u9996 Do\uFF0FDoes\uFF0FDid\uFF0C\u6216 don't\uFF0Fdoesn't", 1],
+    ["do.chore", "\u6574\u7406\u3001\u8655\u7406", "do the dishes", "do the + \u5BB6\u4E8B\u540D\u8A5E\uFF08dishes\u3001laundry\uFF09", 1],
+    ["do.emphasis", "\u771F\u7684\uFF08\u5F37\u8ABF\uFF09", "I do like it.", "\u80AF\u5B9A\u53E5\u88E1\u7684 do\uFF0Fdoes\uFF0Fdid + \u539F\u5F62\u52D5\u8A5E\uFF08\u91CD\u8B80\uFF09", 2],
+    ["do.substitute", "\u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", "So do I.", "So\uFF0FNeither + do + \u4E3B\u8A5E\uFF1B\u53E5\u5C3E do \u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", 2],
+    ["do.manage", "\u9032\u5C55\u3001\u8868\u73FE", "How are you doing? do well", "How + be + \u4EBA + doing\uFF1F\uFF1Bdo well\uFF0Fbadly", 2],
+    ["do.enough", "\u5920\u7528\u3001\u53EF\u4EE5", "That'll do.", "That will do.\uFF0FThat'll do.", 3]
+  ], ["do without", "do up", "have to do with", "do sb a favor", "could do with"]),
+  w("go", "B", [
+    ["go.move", "\u53BB", "go to work", "go + to + \u5730\u9EDE\uFF1Bgo + V-ing", 1],
+    ["go.leave", "\u96E2\u958B", "I have to go.", "have to\uFF0Fmust + go\uFF0C\u6C92\u6709\u76EE\u7684\u5730", 1],
+    ["go.future", "\u6253\u7B97\uFF08be going to\uFF09", "I'm going to call.", "be going to + \u539F\u5F62\u52D5\u8A5E", 1],
+    ["go.become", "\u8B8A\u6210\uFF08\u591A\u70BA\u8CA0\u9762\uFF09", "go bad, go crazy", "go + \u5F62\u5BB9\u8A5E\uFF08bad\u3001crazy\u3001bald\uFF09", 2],
+    ["go.progress", "\u9032\u884C\uFF08\u5F97\u5982\u4F55\uFF09", "How did it go?", "How did + \u4E8B\u60C5 + go\uFF1F\uFF1Bgo well", 2],
+    ["go.fit", "\u653E\u5728\u3001\u642D\u914D", "Where does this go?", "Where does + \u7269 + go\uFF1F\uFF1Bgo with + \u7269", 2],
+    ["go.disappear", "\u6D88\u5931", "My headache's gone.", "\u75BC\u75DB\u6216\u6771\u897F + be gone\uFF0Fgo", 2],
+    ["go.work", "\u904B\u8F49", "The car won't go.", "\u6A5F\u5668 + won't\uFF0Fdoesn't + go", 3],
+    ["go.say", "\u8AAA\uFF08\u53E3\u8A9E\uFF09\u3001\u767C\u51FA\u8072\u97F3", 'And he goes, "No way!"', "\u4EBA + goes + \u5F15\u865F\uFF08\u53E3\u8A9E\u8F49\u8FF0\uFF09\uFF1B\u52D5\u7269\u53EB\u8072", 3]
+  ], ["go on", "go out", "go over", "go through", "go off"]),
+  w("come", "B", [
+    ["come.move", "\u4F86", "Come here.", "come + here \u6216\u5230\u8AAA\u8A71\u8005\u7684\u4F4D\u7F6E", 1],
+    ["come.arrive", "\u5230\u4F86", "Spring has come.", "\u5B63\u7BC0\u3001\u65E5\u5B50\u3001\u6642\u523B + has come", 1],
+    ["come.from", "\u4F86\u81EA", "I come from Taipei.", "come from + \u5730\u65B9\u6216\u4F86\u6E90", 1],
+    ["come.become", "\u8B8A\u6210", "come true, come loose", "come + true\uFF0Floose\uFF0Fundone", 2],
+    ["come.available", "\u6709\uFF08\u6B3E\u5F0F\uFF09", "It comes in red.", "\u5546\u54C1 + come in + \u984F\u8272\u3001\u5C3A\u5BF8", 2],
+    ["come.rank", "\u540D\u5217", "come first", "come + first\uFF0Fsecond\uFF0Flast", 2],
+    ["come.reach", "\u9054\u5230\u3001\u7E3D\u8A08", "come to an agreement, The bill comes to $50.", "come to + an agreement\uFF0Fa decision\uFF1B\u5E33\u55AE come to + \u91D1\u984D", 2]
+  ], ["come up", "come across", "come out", "come up with", "how come"]),
+  w("give", "B", [
+    ["give.hand", "\u7D66", "give me the book", "give + \u4EBA + \u7269", 1],
+    ["give.do", "\u505A\u51FA\uFF08\u52D5\u4F5C\uFF09", "give a speech, give a smile", "give + a speech\uFF0Fa smile\uFF0Fa call\uFF0Fa hug", 1],
+    ["give.pay", "\u4ED8", "I'll give you $10 for it.", "give + \u4EBA + \u91D1\u984D + for + \u7269", 2],
+    ["give.host", "\u8209\u8FA6", "give a party", "give + a party\uFF0Fa concert", 2],
+    ["give.cause", "\u5E36\u4F86\uFF08\u611F\u89BA\uFF0F\u75C5\uFF09", "give me a headache", "\u7269 + give + \u4EBA + \u75C5\u75DB\u6216\u611F\u89BA", 2],
+    ["give.devote", "\u4ED8\u51FA", "give your time", "give + time\uFF0Fyour life\uFF0Feffort\uFF08+ to\uFF09", 2],
+    ["give.collapse", "\u584C\u3001\u6490\u4E0D\u4F4F", "The chair gave way.", "\u7269 + give way\uFF1B\u7E69\u5B50\u3001\u5730\u677F + give", 3]
+  ], ["give up", "give in", "give away", "give back", "give off"]),
+  w("put", "B", [
+    ["put.place", "\u653E", "put it on the desk", "put + \u7269 + \u5730\u9EDE\u4ECB\u7CFB\u8A5E", 1],
+    ["put.write", "\u5BEB\u4E0A", "Put your name here.", "put + \u540D\u5B57\u6216\u8CC7\u6599 + here\uFF0Fon the form", 2],
+    ["put.express", "\u8868\u9054", "to put it simply", "put + it + \u526F\u8A5E\uFF08simply\u3001another way\uFF09", 2],
+    ["put.state", "\u4F7F\u8655\u65BC", "put sb at ease, put sb in danger", "put + \u4EBA + at\uFF0Fin + \u72C0\u614B", 2],
+    ["put.invest", "\u6295\u5165", "put effort into", "put + \u6642\u9593\u3001\u7CBE\u529B\u3001\u9322 + into", 2],
+    ["put.rank", "\u628A\u2026\u6392\u5728", "put family first", "put + \u7269 + first\uFF0Fbefore", 2]
+  ], ["put on", "put off", "put up with", "put out", "put away"]),
+  w("set", "B", [
+    ["set.adjust", "\u8A2D\u5B9A", "set the alarm", "set + \u9B27\u9418\u3001\u6642\u9418\u3001\u6EAB\u5EA6", 1],
+    ["set.decide", "\u8A02\u5B9A", "set a date, set a goal", "set + a date\uFF0Fa goal\uFF0Fa price\uFF0Fa rule", 1],
+    ["set.sun", "\uFF08\u65E5\u6708\uFF09\u843D\u4E0B", "The sun sets.", "\u592A\u967D\u3001\u6708\u4EAE + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
+    ["set.group", "\u4E00\u7D44\uFF08\u540D\u8A5E\uFF09", "a set of keys", "a set of + \u8907\u6578\u540D\u8A5E", 1],
+    ["set.place", "\u653E\u4E0B", "set the box down", "set + \u7269 + down\uFF0Fon\uFF08\u5C0F\u5FC3\u653E\u4E0B\uFF09", 2],
+    ["set.table", "\u64FA\uFF08\u9910\u684C\uFF09", "set the table", "set the table", 2],
+    ["set.story", "\uFF08\u6545\u4E8B\uFF09\u80CC\u666F\u8A2D\u5728", "The story is set in Paris.", "\u6545\u4E8B\u6216\u96FB\u5F71 + be set in + \u6642\u7A7A", 2],
+    ["set.cause", "\u4F7F\uFF08\u958B\u59CB\u67D0\u72C0\u614B\uFF09", "set sb free, set fire to", "set + \u4EBA\u6216\u7269 + free\uFF0Fon fire\uFF1Bset fire to", 2],
+    ["set.ready", "\u6E96\u5099\u597D\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Are you all set?", "be (all) set\uFF08+ for\uFF09", 2],
+    ["set.record", "\u5275\uFF08\u7D00\u9304\uFF09", "set a record", "set a + record\uFF0Fan example", 2],
+    ["set.harden", "\u51DD\u56FA", "The jelly set.", "\u6DB2\u9AD4\u3001\u6C34\u6CE5 + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
+  ], ["set up", "set off", "set out", "set aside", "set back"]),
+  w("run", "B", [
+    ["run.move", "\u8DD1", "run fast", "\u4E3B\u8A5E\u662F\u4EBA\u6216\u52D5\u7269\uFF0C\u6C92\u6709\u53D7\u8A5E\u6216\u63A5\u5730\u9EDE", 1],
+    ["run.manage", "\u7D93\u71DF", "run a shop", "run + \u5E97\u3001\u516C\u53F8\u3001\u7D44\u7E54", 2],
+    ["run.operate", "\u904B\u8F49", "The engine is running.", "\u5F15\u64CE\u3001\u6A5F\u5668 + be running", 2],
+    ["run.flow", "\u6D41", "running water, My nose is running.", "\u6C34\u3001\u9F3B\u6C34\u3001\u984F\u6599 + run", 2],
+    ["run.service", "\uFF08\u73ED\u6B21\uFF09\u884C\u99DB", "Buses run every ten minutes.", "\u516C\u8ECA\u3001\u706B\u8ECA + run + \u983B\u7387", 2],
+    ["run.campaign", "\u7AF6\u9078", "run for president", "run for + \u8077\u4F4D", 2],
+    ["run.program", "\u57F7\u884C\uFF08\u7A0B\u5F0F\uFF09", "run the app", "run + \u7A0B\u5F0F\u3001\u6E2C\u8A66", 2],
+    ["run.extend", "\u5EF6\u4F38", "The road runs along the river.", "\u8DEF\u3001\u6CB3\u3001\u908A\u754C + run + along\uFF0Fthrough", 3],
+    ["run.last", "\u6301\u7E8C\u3001\u4E0A\u6F14", "The show ran for three years.", "\u8868\u6F14\u3001\u5408\u7D04 + run for + \u6642\u9593", 3],
+    ["run.become", "\u8B8A\u5F97\uFF08low / dry\uFF09", "run low on gas", "run + low\uFF0Fshort\uFF0Fdry", 3],
+    ["run.streak", "\u4E00\u9023\u4E32\uFF08\u540D\u8A5E\uFF09", "a run of bad luck", "a run of + \u540D\u8A5E", 3]
+  ], ["run out of", "run into", "run away", "run over", "in the long run"]),
+  w("keep", "B", [
+    ["keep.hold", "\u4FDD\u7559\u3001\u7559\u8457", "Keep the change.", "keep + \u7269\uFF08\u4E0D\u9084\u3001\u7559\u8457\uFF09", 1],
+    ["keep.store", "\u5B58\u653E", "keep it in the fridge", "keep + \u7269 + \u5730\u9EDE", 1],
+    ["keep.continue", "\u4E00\u76F4\uFF08\u505A\uFF09", "keep walking", "keep (on) + V-ing", 1],
+    ["keep.stay", "\u4FDD\u6301\uFF08\u72C0\u614B\uFF09", "keep quiet, keep warm", "keep + \u5F62\u5BB9\u8A5E\uFF1Bkeep + \u7269 + \u5F62\u5BB9\u8A5E", 1],
+    ["keep.promise", "\u9075\u5B88\u3001\u4FDD\u5B88", "keep a promise, keep a secret", "keep + a promise\uFF0Fa secret\uFF0Fyour word", 2],
+    ["keep.raise", "\u98FC\u990A", "keep chickens", "keep + \u52D5\u7269", 2],
+    ["keep.prevent", "\u4F7F\u4E0D\u80FD", "keep sb from sleeping", "keep + \u4EBA + from + V-ing", 2],
+    ["keep.record", "\u8A18\uFF08\u65E5\u8A18\uFF0F\u5E33\uFF09", "keep a diary", "keep + a diary\uFF0Frecords", 2],
+    ["keep.delay", "\u803D\u64F1", "What kept you?", "What kept + \u4EBA\uFF1F", 3],
+    ["keep.last", "\uFF08\u98DF\u7269\uFF09\u653E\u5F97\u4F4F", "Milk doesn't keep long.", "\u98DF\u7269 + keep\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
+  ], ["keep up", "keep on", "keep away", "keep an eye on", "keep in touch"]),
+  w("turn", "B", [
+    ["turn.rotate", "\u8F49\u52D5", "turn the key", "turn + \u9470\u5319\u3001\u9580\u628A\u3001\u982D", 1],
+    ["turn.direction", "\u8F49\u5F4E", "turn left", "turn + left\uFF0Fright\uFF0Faround", 1],
+    ["turn.switch", "\u958B\u3001\u95DC", "turn on, turn off", "turn + on\uFF0Foff\uFF0Fup\uFF0Fdown + \u6A5F\u5668", 1],
+    ["turn.page", "\u7FFB", "turn the page", "turn + the page(s)", 1],
+    ["turn.chance", "\u8F2A\u5230\uFF08\u540D\u8A5E\uFF09", "It's your turn.", "\u6240\u6709\u683C + turn\uFF1Btake turns", 1],
+    ["turn.become", "\u8B8A\u6210\u3001\u5230\uFF08\u5E74\u7D00\uFF09", "turn red, turn 18", "turn + \u984F\u8272\u5F62\u5BB9\u8A5E\u6216\u5E74\u7D00", 2],
+    ["turn.change", "\u628A\u2026\u8B8A\u6210", "turn water into ice", "turn + \u7269 + into + \u7269", 2],
+    ["turn.refuse", "\u62D2\u7D55", "turn down an offer", "turn down + \u9080\u8ACB\u3001\u63D0\u8B70", 2]
+  ], ["turn up", "turn out", "turn in", "turn around", "take turns"]),
+  w("break", "B", [
+    ["break.smash", "\u6253\u7834", "break a glass", "break + \u6613\u788E\u7269", 1],
+    ["break.damage", "\u5F04\u58DE", "break my phone", "break + \u6A5F\u5668\u3001\u73A9\u5177\uFF08\u58DE\u6389\uFF0C\u4E0D\u4E00\u5B9A\u788E\uFF09", 1],
+    ["break.injury", "\u9AA8\u6298", "break your arm", "break + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u9AA8\u982D\uFF09", 1],
+    ["break.rest", "\u4F11\u606F\uFF08\u540D\u8A5E\uFF09", "take a break", "take\uFF0Fhave a break", 1],
+    ["break.rule", "\u9055\u53CD", "break the law, break a promise", "break + the law\uFF0Fa rule\uFF0Fa promise", 2],
+    ["break.end", "\u6253\u7834\uFF08\u7D00\u9304\uFF0F\u6C89\u9ED8\uFF09", "break the record", "break + a record\uFF0Fthe silence\uFF0Fa habit", 2],
+    ["break.news", "\u544A\u77E5\uFF08\u58DE\u6D88\u606F\uFF09", "break the news", "break + the news\uFF08+ to \u4EBA\uFF09", 2],
+    ["break.start", "\uFF08\u5929\uFF09\u4EAE\u3001\uFF08\u66B4\u98A8\uFF09\u4F86", "Day breaks.", "day\uFF0Fdawn\uFF0Fa storm + break", 3],
+    ["break.money", "\u63DB\u958B\uFF08\u9214\u7968\uFF09", "break a $20 bill", "break + \u9214\u7968\u9762\u984D", 3],
+    ["break.chance", "\u597D\u904B\u3001\u6A5F\u6703\uFF08\u540D\u8A5E\uFF09", "a lucky break", "a + lucky\uFF0Fbig + break", 3]
+  ], ["break down", "break up", "break in", "break out", "break into"]),
+  w("hold", "B", [
+    ["hold.carry", "\u62FF\u8457", "hold a cup", "hold + \u7269\uFF08\u62FF\u5728\u624B\u88E1\uFF09", 1],
+    ["hold.hug", "\u62B1", "hold the baby", "hold + \u4EBA\uFF1Bhold hands", 1],
+    ["hold.contain", "\u5BB9\u7D0D", "The room holds 50.", "\u5BB9\u5668\u6216\u5834\u5730 + hold + \u6578\u91CF", 2],
+    ["hold.event", "\u8209\u8FA6", "hold a meeting", "hold + a meeting\uFF0Fa party\uFF0Fan election", 2],
+    ["hold.wait", "\u7B49\u4E00\u4E0B\uFF08\u96FB\u8A71\uFF09", "Hold on. Hold the line.", "Hold on.\uFF1Bhold the line", 2],
+    ["hold.keep", "\u4FDD\u6301\uFF08\u59FF\u52E2\uFF09", "Hold still.", "hold + still\uFF0Fyour breath", 2],
+    ["hold.position", "\u64D4\u4EFB\u3001\u6301\u6709", "hold a post, hold a record", "hold + \u8077\u4F4D\u3001\u7D00\u9304\u3001\u5B78\u4F4D", 3],
+    ["hold.believe", "\u8A8D\u70BA\uFF08\u66F8\u9762\uFF09", "Some hold that...", "\u4EBA + hold + that \u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3],
+    ["hold.true", "\u4ECD\u7136\u6210\u7ACB", "The rule still holds.", "\u898F\u5247\u6216\u8AAA\u6CD5 + hold (true)", 3]
+  ], ["hold on", "hold back", "hold up", "get hold of", "hold your breath"]),
+  w("bring", "B", [
+    ["bring.carry", "\u5E36\u4F86", "bring your lunch", "bring + \u7269\uFF08\u5230\u8AAA\u8A71\u8005\u9019\u88E1\uFF09", 1],
+    ["bring.cause", "\u5E36\u4F86\uFF08\u7D50\u679C\uFF09", "bring joy, bring change", "\u4E8B\u60C5 + bring + \u62BD\u8C61\u7D50\u679C\uFF08joy\u3001change\uFF09", 2],
+    ["bring.raise", "\u990A\u80B2\u3001\u63D0\u8D77\uFF08bring up\uFF09", "bring up a child, bring up a topic", "bring up + \u5C0F\u5B69\u6216\u8A71\u984C", 2],
+    ["bring.recall", "\u52FE\u8D77\uFF08\u56DE\u61B6\uFF09", "It brings back memories.", "bring back + memories", 2],
+    ["bring.force", "\u72E0\u4E0B\u5FC3\uFF08\u5426\u5B9A\uFF09", "I can't bring myself to say it.", "can't bring + oneself + to V", 3]
+  ], ["bring about", "bring out", "bring in", "bring down", "bring along"]),
+  w("look", "B", [
+    ["look.see", "\u770B", "look at the board", "look at + \u7269", 1],
+    ["look.seem", "\u770B\u8D77\u4F86", "You look tired.", "look + \u5F62\u5BB9\u8A5E\uFF1Blook like + \u540D\u8A5E", 1],
+    ["look.search", "\u627E", "look for my keys", "look for + \u7269", 1],
+    ["look.check", "\u67E5", "look it up, look into it", "look up\uFF0Flook into + \u8CC7\u6599\u3001\u554F\u984C", 2],
+    ["look.glance", "\u4E00\u773C\u3001\u5916\u8868\uFF08\u540D\u8A5E\uFF09", "take a look, her new look", "take\uFF0Fhave a look\uFF1B\u540D\u8A5E look\uFF08\u5916\u8868\uFF09", 2],
+    ["look.face", "\uFF08\u623F\u9593\uFF09\u671D\u5411", "The room looks onto the garden.", "\u623F\u9593\u6216\u7A97 + look onto\uFF0Fout on", 3]
+  ], ["look after", "look forward to", "look up to", "look out", "look down on"]),
+  w("catch", "B", [
+    ["catch.grab", "\u63A5\u4F4F", "catch the ball", "catch + \u4E1F\u904E\u4F86\u7684\u6771\u897F", 1],
+    ["catch.capture", "\u6293\u5230", "catch a thief", "catch + \u4EBA\u6216\u52D5\u7269\uFF08\u902E\u5230\uFF09", 1],
+    ["catch.transport", "\u8D95\u4E0A\uFF08\u8ECA\uFF09", "catch the bus", "catch + \u73ED\u6B21\uFF08bus\u3001train\u3001flight\uFF09", 1],
+    ["catch.illness", "\u67D3\u4E0A", "catch a cold", "catch + \u75C5\u540D\uFF08a cold\u3001the flu\uFF09", 2],
+    ["catch.hear", "\u807D\u6E05\u695A", "I didn't catch your name.", "didn't catch + \u8A71\u6216\u540D\u5B57", 2],
+    ["catch.discover", "\u649E\u898B", "caught cheating", "catch + \u4EBA + V-ing\uFF1Bbe caught + V-ing", 2],
+    ["catch.snag", "\u52FE\u4F4F\u3001\u593E\u4F4F", "caught on a nail", "get\uFF0Fbe caught + on\uFF0Fin + \u7269", 2],
+    ["catch.attention", "\u5438\u5F15", "catch my eye", "catch + your eye\uFF0Fattention", 2],
+    ["catch.fire", "\u8457\u706B", "catch fire", "catch fire\uFF08\u7121\u51A0\u8A5E\uFF09", 3],
+    ["catch.trick", "\u9677\u9631\u3001\u689D\u4EF6\uFF08\u540D\u8A5E\uFF09", "What's the catch?", "What's the catch?\uFF1Bthe catch is\u2026", 3]
+  ], ["catch up", "catch on", "catch sb off guard", "catch a glimpse", "catch your breath"]),
+  w("carry", "B", [
+    ["carry.hold", "\u642C\u3001\u63D0", "carry a bag", "carry + \u7269\uFF08\u908A\u8D70\u908A\u62FF\uFF09", 1],
+    ["carry.have", "\u96A8\u8EAB\u5E36", "carry cash", "carry + \u73FE\u91D1\u3001\u8B49\u4EF6\uFF08\u96A8\u8EAB\uFF09", 2],
+    ["carry.transport", "\u904B\u9001\u3001\u8F09", "The bus carries 40 people.", "\u4EA4\u901A\u5DE5\u5177 + carry + \u4E58\u5BA2\u6216\u8CA8", 2],
+    ["carry.stock", "\uFF08\u5E97\uFF09\u6709\u8CE3", "Do you carry batteries?", "\u5E97\u5BB6 + carry + \u5546\u54C1", 3],
+    ["carry.disease", "\u5E36\uFF08\u75C5\u539F\uFF09", "Mosquitoes carry disease.", "\u52D5\u7269 + carry + \u75BE\u75C5", 3],
+    ["carry.weight", "\u6709\u4EFD\u91CF", "His opinion carries weight.", "\u610F\u898B\u6216\u8A71 + carry weight", 3]
+  ], ["carry on", "carry out", "get carried away", "carry over"]),
+  w("pick", "B", [
+    ["pick.choose", "\u9078", "pick a number", "pick + \u4E00\u500B\uFF08\u865F\u78BC\u3001\u4EBA\u3001\u984F\u8272\uFF09", 1],
+    ["pick.flower", "\u6458", "pick apples", "pick + \u82B1\u3001\u6C34\u679C", 1],
+    ["pick.lift", "\u62FF\u8D77\uFF08pick up\uFF09", "pick up the phone", "pick up + \u7269\uFF08\u5F9E\u684C\u4E0A\u3001\u5730\u4E0A\uFF09", 1],
+    ["pick.collect", "\u63A5\uFF08\u4EBA\uFF09", "pick you up at six", "pick + \u4EBA + up\uFF08\u958B\u8ECA\u63A5\uFF09", 1],
+    ["pick.learn", "\u5B78\u6703\uFF08\u9806\u4FBF\uFF09", "pick up some French", "pick up + \u8A9E\u8A00\u3001\u6280\u80FD", 2],
+    ["pick.fight", "\u6311\u8D77", "pick a fight", "pick a + fight\uFF0Fquarrel", 2],
+    ["pick.lock", "\u64AC\u958B", "pick a lock", "pick + a lock", 3]
+  ], ["pick out", "pick on", "pick up on", "pick and choose"]),
+  w("work", "B", [
+    ["work.job", "\u5DE5\u4F5C", "work at a bank", "\u4EBA + work + at\uFF0Ffor\uFF0Fas", 1],
+    ["work.function", "\u904B\u4F5C", "The phone doesn't work.", "\u6A5F\u5668 + work\uFF0Fdoesn't work", 1],
+    ["work.effective", "\u6709\u6548\u3001\u884C\u5F97\u901A", "The plan worked.", "\u8A08\u756B\u6216\u65B9\u6CD5 + work", 2],
+    ["work.solve", "\u89E3\u6C7A\u3001\u7B97\u51FA\uFF08work out\uFF09", "work out the answer", "work out + \u7B54\u6848\u3001\u554F\u984C", 2],
+    ["work.exercise", "\u904B\u52D5\uFF08work out\uFF09", "I work out every day.", "\u4EBA + work out\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
+    ["work.creation", "\u4F5C\u54C1\uFF08\u540D\u8A5E\uFF09", "a work of art", "a work of + art\uFF1Bthe works of + \u4F5C\u8005", 2],
+    ["work.operate", "\u64CD\u4F5C", "work the machine", "work + \u6A5F\u5668\uFF08\u64CD\u4F5C\uFF09", 3]
+  ], ["work on", "work out", "work for", "at work", "work up"]),
+  w("play", "B", [
+    ["play.game", "\u73A9", "play games", "play + games \u6216\u904A\u6232\u540D\uFF08chess\uFF09", 1],
+    ["play.sport", "\u6253\u3001\u8E22\uFF08\u7403\uFF09", "play tennis", "play + \u7403\u985E\uFF08\u7121\u51A0\u8A5E\uFF09", 1],
+    ["play.instrument", "\u5F48\u3001\u62C9", "play the piano", "play + the + \u6A02\u5668", 1],
+    ["play.media", "\u64AD\u653E", "play a song", "play + \u6B4C\u3001\u5F71\u7247\u3001\u9304\u97F3", 1],
+    ["play.role", "\u626E\u6F14", "play the hero", "play + \u89D2\u8272\uFF08the hero\u3001a role\uFF09", 2],
+    ["play.part", "\u8D77\u4F5C\u7528", "play a part in", "play a part\uFF0Frole + in", 2],
+    ["play.drama", "\u6232\u5287\uFF08\u540D\u8A5E\uFF09", "a play by Shakespeare", "a play\uFF08\u53EF\u6578\u540D\u8A5E\uFF09", 2],
+    ["play.pretend", "\u88DD", "play dumb", "play + dumb\uFF0Fdead", 3]
+  ], ["play down", "play along", "play it safe", "play with"]),
+  w("stand", "B", [
+    ["stand.upright", "\u7AD9", "stand up", "\u4EBA + stand (up)", 1],
+    ["stand.tolerate", "\u5FCD\u53D7\uFF08\u5426\u5B9A\uFF09", "I can't stand it.", "can't stand + \u4EBA\u6216 V-ing", 2],
+    ["stand.represent", "\u4EE3\u8868\u3001\u652F\u6301\uFF08stand for\uFF09", "UN stands for...", "\u7E2E\u5BEB + stand for\uFF1Bstand for + \u50F9\u503C\u89C0", 2],
+    ["stand.view", "\u7ACB\u5834\uFF08\u540D\u8A5E\uFF09", "take a stand", "take a stand\uFF1B\u6240\u6709\u683C + stand on", 2],
+    ["stand.located", "\u4F4D\u65BC", "The church stands on a hill.", "\u5EFA\u7BC9 + stand + \u5730\u9EDE", 3],
+    ["stand.remain", "\u4ECD\u7136\u6709\u6548", "The offer still stands.", "\u63D0\u8B70\u6216\u7D00\u9304 + still stand(s)", 3],
+    ["stand.chance", "\u6709\uFF08\u6A5F\u6703\uFF09", "stand a chance", "stand a chance\uFF0C\u5E38\u7528\u5426\u5B9A", 3]
+  ], ["stand out", "stand by", "stand up for", "stand in for"]),
+  w("drop", "B", [
+    ["drop.fall", "\u6389\u843D", "The apple dropped.", "\u7269 + drop\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
+    ["drop.letfall", "\u5F04\u6389", "drop the cup", "\u4EBA + drop + \u7269", 1],
+    ["drop.bit", "\u4E00\u6EF4\uFF08\u540D\u8A5E\uFF09", "a drop of water", "a drop of + \u6DB2\u9AD4", 1],
+    ["drop.decrease", "\u4E0B\u964D", "Prices dropped.", "\u6578\u91CF\u4E3B\u8A5E + drop", 2],
+    ["drop.quit", "\u653E\u68C4\u3001\u9000\uFF08\u8AB2\uFF09", "drop a class", "drop + \u8AB2\u3001\u8A08\u756B", 2],
+    ["drop.deliver", "\u653E\u4E0B\u3001\u8F09\u5230", "drop me off", "drop + \u4EBA + off\uFF08+ at \u5730\u9EDE\uFF09", 2],
+    ["drop.visit", "\u9806\u9053\u62DC\u8A2A", "drop by", "drop by\uFF0Fdrop in", 2],
+    ["drop.mention", "\u4E0D\u7D93\u610F\u63D0\u5230", "drop a hint", "drop a + hint\uFF0Fname", 3]
+  ], ["drop out", "drop in", "drop off", "drop it"]),
+  w("pass", "B", [
+    ["pass.goby", "\u7D93\u904E", "pass the bank", "pass + \u5730\u9EDE\u6216\u4EBA\uFF08\u7D93\u904E\uFF09", 1],
+    ["pass.hand", "\u905E", "pass the salt", "pass + \u4EBA + \u7269\uFF08\u905E\uFF09", 1],
+    ["pass.exam", "\u901A\u904E\uFF08\u8003\u8A66\uFF09", "pass the test", "pass + a test\uFF0Fan exam", 1],
+    ["pass.time", "\u5EA6\u904E\u3001\uFF08\u6642\u9593\uFF09\u904E\u53BB", "Time passes quickly.", "\u6642\u9593 + pass\uFF1Bpass the time", 2],
+    ["pass.overtake", "\u8D85\uFF08\u8ECA\uFF09", "pass a truck", "\u8ECA + pass + \u8ECA", 2],
+    ["pass.decline", "\u4E0D\u8981\u4E86", "I'll pass.", "I'll pass.\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
+    ["pass.die", "\u904E\u4E16\uFF08pass away\uFF09", "He passed away.", "pass away", 2],
+    ["pass.ticket", "\u901A\u884C\u8B49\uFF08\u540D\u8A5E\uFF09", "a bus pass", "a + \u4EA4\u901A\u6216\u5165\u5834 + pass", 2],
+    ["pass.law", "\u901A\u904E\uFF08\u6CD5\u6848\uFF09", "pass a law", "\u8B70\u6703 + pass + \u6CD5\u6848", 3]
+  ], ["pass out", "pass on", "pass by", "pass down"]),
+  w("draw", "B", [
+    ["draw.picture", "\u756B", "draw a cat", "draw + \u5716\u50CF", 1],
+    ["draw.pull", "\u62C9", "draw the curtains", "draw + the curtains\uFF0Fa chair", 2],
+    ["draw.attract", "\u5438\u5F15", "draw a crowd", "draw + a crowd\uFF0Fattention", 2],
+    ["draw.conclude", "\u5F97\u51FA", "draw a conclusion", "draw a + conclusion\uFF0Flesson", 2],
+    ["draw.withdraw", "\u63D0\uFF08\u6B3E\uFF09\u3001\u62BD\u51FA", "draw money", "draw + money\uFF0Fa gun\uFF0Fa card", 3],
+    ["draw.tie", "\u5E73\u624B", "The game was a draw.", "\u6BD4\u8CFD + end in a draw\uFF1B\u540D\u8A5E draw", 3],
+    ["draw.lots", "\u62BD\u7C64", "draw lots", "draw lots\uFF0Fstraws", 3]
+  ], ["draw up", "draw on", "draw back", "draw attention to"]),
+  w("cut", "B", [
+    ["cut.slice", "\u5207", "cut the bread", "cut + \u98DF\u7269\u3001\u7D19", 1],
+    ["cut.injury", "\u5272\u50B7", "cut my finger", "cut + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u610F\u5916\uFF09", 1],
+    ["cut.hair", "\u526A", "cut your hair", "cut + hair\uFF1Bhave + hair + cut", 1],
+    ["cut.reduce", "\u524A\u6E1B", "cut costs", "cut + costs\uFF0Fprices\uFF0Fspending", 2],
+    ["cut.remove", "\u522A\u6389", "cut a scene", "cut + \u5834\u666F\u3001\u6BB5\u843D", 2],
+    ["cut.stop", "\u505C\u6B62\uFF08cut it out\uFF09", "Cut it out!", "Cut it out!", 3],
+    ["cut.skip", "\u8E7A\uFF08\u8AB2\uFF09", "cut class", "cut + class\uFF0Fschool", 3],
+    ["cut.share", "\u4E00\u4EFD\uFF08\u540D\u8A5E\uFF09", "my cut of the money", "\u6240\u6709\u683C + cut\uFF08of \u9322\uFF09", 3]
+  ], ["cut down", "cut off", "cut in", "cut back", "short cut"]),
+  w("raise", "B", [
+    ["raise.lift", "\u8209\u8D77", "raise your hand", "raise + your hand\uFF0Fa glass", 1],
+    ["raise.increase", "\u63D0\u9AD8", "raise prices", "raise + \u50F9\u683C\u3001\u85AA\u6C34\u3001\u7A0B\u5EA6", 2],
+    ["raise.child", "\u990A\u80B2", "raise three kids", "raise + \u5C0F\u5B69\u3001\u5BB6\u5EAD", 2],
+    ["raise.question", "\u63D0\u51FA", "raise a question", "raise + a question\uFF0Fan issue\uFF0Fa concern", 2],
+    ["raise.money", "\u52DF\uFF08\u6B3E\uFF09", "raise money", "raise + money\uFF0Ffunds", 2],
+    ["raise.awareness", "\u5F15\u8D77\uFF08\u610F\u8B58\uFF09", "raise awareness", "raise + awareness", 2],
+    ["raise.pay", "\u52A0\u85AA\uFF08\u540D\u8A5E\uFF09", "get a raise", "get\uFF0Fask for + a raise", 3]
+  ], []),
+  w("miss", "B", [
+    ["miss.target", "\u6C92\u6253\u4E2D", "miss the goal", "miss + \u76EE\u6A19\uFF08\u7403\u9580\u3001\u9776\uFF09", 1],
+    ["miss.transport", "\u932F\u904E", "miss the bus", "miss + \u73ED\u6B21\u3001\u7D04\u6703", 1],
+    ["miss.longing", "\u60F3\u5FF5", "I miss you.", "miss + \u4EBA\u6216\u5730\u65B9\uFF08\u60F3\u5FF5\uFF09", 1],
+    ["miss.notice", "\u6C92\u6CE8\u610F\u5230", "You can't miss it.", "can't miss it\uFF1Bmiss + \u7D30\u7BC0", 2],
+    ["miss.absent", "\u7F3A\uFF08\u8AB2\uFF0F\u73ED\uFF09", "miss school", "miss + school\uFF0Fwork\uFF0Fclass", 2],
+    ["miss.lack", "\u5C11\u4E86\uFF08missing\uFF09", "A page is missing.", "be missing\uFF1B\u7269 + is missing", 2],
+    ["miss.avoid", "\u907F\u958B", "narrowly missed the car", "narrowly\uFF0Fjust + missed + \u7269", 3]
+  ], ["miss out", "miss the point", "hit or miss"]),
+  w("cover", "B", [
+    ["cover.over", "\u84CB\u4F4F", "cover the pot", "cover + \u7269 + with", 1],
+    ["cover.front", "\u5C01\u9762\uFF08\u540D\u8A5E\uFF09", "the cover of the book", "the cover of + \u66F8\u3001\u96DC\u8A8C", 1],
+    ["cover.include", "\u6DB5\u84CB", "The test covers units 1\u20133.", "\u8003\u8A66\u6216\u8AB2\u7A0B + cover + \u5167\u5BB9", 2],
+    ["cover.report", "\u5831\u5C0E", "cover the election", "\u8A18\u8005\u6216\u5A92\u9AD4 + cover + \u4E8B\u4EF6", 2],
+    ["cover.pay", "\u652F\u4ED8", "cover the cost", "\u9322 + cover + the cost", 2],
+    ["cover.distance", "\u8D70\u5B8C\uFF08\u8DDD\u96E2\uFF09", "cover 10 km", "cover + \u8DDD\u96E2", 3],
+    ["cover.substitute", "\u4EE3\u73ED\u3001\u63A9\u8B77\uFF08cover for\uFF09", "cover for a coworker", "cover for + \u4EBA", 3],
+    ["cover.song", "\u7FFB\u5531", "a cover of the song", "a cover of + \u6B4C", 3]
+  ], ["cover up", "take cover", "under cover"]),
+  w("see", "B", [
+    ["see.vision", "\u770B\u5230", "I see a bird.", "see + \u7269\uFF08\u81EA\u7136\u770B\u5230\uFF09", 1],
+    ["see.understand", "\u61C2", "I see.", "I see.\uFF1Bsee what\uFF0Fwhy", 1],
+    ["see.consult", "\u770B\uFF08\u91AB\u751F\uFF09", "see a doctor", "see + a doctor\uFF0Fa dentist", 1],
+    ["see.meet", "\u898B\u9762", "See you tomorrow.", "see + \u4EBA + \u6642\u9593\uFF1BSee you", 2],
+    ["see.check", "\u67E5\u770B\u3001\u78BA\u8A8D", "I'll see if she's home.", "see + if\uFF0Fwhether", 2],
+    ["see.date", "\u4EA4\u5F80", "Are you seeing anyone?", "be seeing + \u4EBA\uFF08\u9032\u884C\u5F0F\uFF09", 2],
+    ["see.escort", "\u9001\uFF08\u4EBA\uFF09", "I'll see you out.", "see + \u4EBA + out\uFF0Foff\uFF0Fhome", 3],
+    ["see.witness", "\uFF08\u6642\u4EE3\uFF0F\u5730\u65B9\uFF09\u7D93\u6B77", "This city has seen two wars.", "\u5E74\u4EE3\u6216\u5730\u9EDE + have seen + \u4E8B\u4EF6", 3]
+  ], ["see off", "see to", "see through", "let me see", "see you"]),
+  w("fall", "B", [
+    ["fall.drop", "\u6389\u843D\u3001\u8DCC\u5012", "fall down", "\u4EBA\u6216\u7269 + fall (down\uFF0Foff)", 1],
+    ["fall.season", "\u79CB\u5929\uFF08\u7F8E\u5F0F\u540D\u8A5E\uFF09", "in the fall", "in (the) fall", 1],
+    ["fall.become", "\u8B8A\u6210\uFF08\u67D0\u72C0\u614B\uFF09", "fall asleep, fall ill", "fall + asleep\uFF0Fill\uFF0Fsilent", 2],
+    ["fall.decrease", "\u4E0B\u964D", "Prices fell.", "\u6578\u91CF\u4E3B\u8A5E + fall", 2],
+    ["fall.date", "\uFF08\u65E5\u671F\uFF09\u843D\u5728", "It falls on a Sunday.", "\u65E5\u5B50 + fall on + \u661F\u671F", 2],
+    ["fall.love", "\u611B\u4E0A", "fall in love", "fall in love\uFF08+ with\uFF09", 2]
+  ], ["fall behind", "fall apart", "fall for", "fall through", "fall out"]),
+  w("find", "B", [
+    ["find.locate", "\u627E\u5230", "find my keys", "find + \u907A\u5931\u7684\u7269", 1],
+    ["find.discover", "\u767C\u73FE\uFF08\u4E8B\u5BE6\uFF09", "I found that...", "find + that \u5B50\u53E5\uFF1Bfind out", 2],
+    ["find.consider", "\u89BA\u5F97", "I find it hard.", "find + it \u6216\u7269 + \u5F62\u5BB9\u8A5E", 2],
+    ["find.court", "\u5224\u6C7A", "be found guilty", "be found + guilty\uFF0Finnocent", 3]
+  ], ["find out", "find your way"]),
+  w("feel", "B", [
+    ["feel.emotion", "\u611F\u89BA\uFF08\u60C5\u7DD2\uFF09", "feel happy", "feel + \u60C5\u7DD2\u5F62\u5BB9\u8A5E", 1],
+    ["feel.touch", "\u6478\u8D77\u4F86", "It feels soft.", "\u7269 + feel(s) + \u5F62\u5BB9\u8A5E", 1],
+    ["feel.touchdo", "\u6478", "Feel the fabric.", "feel + \u7269\uFF08\u7528\u624B\u6478\uFF09", 2],
+    ["feel.think", "\u8A8D\u70BA", "I feel we should wait.", "feel + that \u5B50\u53E5", 2],
+    ["feel.want", "\u60F3\u8981\uFF08feel like\uFF09", "feel like pizza", "feel like + \u540D\u8A5E\u6216 V-ing", 2]
+  ], ["feel free", "feel for", "feel up to", "feel at home"]),
+  w("point", "C", [
+    ["point.score", "\u5206\u6578", "win by two points", "\u6578\u5B57 + points\uFF1Bwin by", 1],
+    ["point.decimal", "\u5C0F\u6578\u9EDE", "3.5 = three point five", "\u6578\u5B57 + point + \u6578\u5B57", 1],
+    ["point.gesture", "\u6307\uFF08\u52D5\u8A5E\uFF09", "point at the map", "point + at\uFF0Fto", 1],
+    ["point.idea", "\u91CD\u9EDE\u3001\u8AD6\u9EDE", "That's a good point.", "a good point\uFF1Bmake a point", 1],
+    ["point.moment", "\u6642\u523B\u3001\u5730\u6B65", "at that point", "at + this\uFF0Fthat\uFF0Fsome + point", 2],
+    ["point.purpose", "\u610F\u7FA9\u3001\u7528\u8655", "What's the point?", "What's the point (of)?\uFF1Bno point in V-ing", 2],
+    ["point.tip", "\u5C16\u7AEF", "the point of a knife", "the point of + \u5C16\u92B3\u7269", 2],
+    ["point.place", "\u5730\u9EDE", "a meeting point", "\u540D\u8A5E + point\uFF08meeting\u3001starting\uFF09", 2],
+    ["point.feature", "\u7279\u9EDE", "her strong point", "strong\uFF0Fweak + point", 2]
+  ], ["point out", "to the point", "on the point of", "point of view"]),
+  w("case", "C", [
+    ["case.box", "\u76D2\u3001\u7BB1", "a pencil case", "\u540D\u8A5E + case\uFF08pencil\u3001phone\uFF09", 1],
+    ["case.situation", "\u60C5\u6CC1", "in that case", "in that\uFF0Fthis\uFF0Fany + case", 1],
+    ["case.instance", "\u4F8B\u5B50", "a case of bad luck", "a case of + \u72C0\u6CC1", 2],
+    ["case.law", "\u6848\u4EF6", "a murder case", "\u72AF\u7F6A\u540D\u8A5E + case\uFF1Ba court case", 2],
+    ["case.justin", "\u4EE5\u9632\uFF08just in case\uFF09", "Take it just in case.", "just in case\uFF1Bin case + \u5B50\u53E5", 2],
+    ["case.medical", "\u75C5\u4F8B", "100 new cases", "\u6578\u5B57 + cases\uFF1Ba case of + \u75C5\u540D", 3],
+    ["case.argument", "\u7406\u7531\u3001\u8AD6\u8B49", "make a case for", "make a case for\uFF0Fagainst", 3]
+  ], []),
+  w("mind", "C", [
+    ["mind.brain", "\u982D\u8166\u3001\u5FC3\u601D", "a sharp mind", "\u5F62\u5BB9\u8A5E + mind", 1],
+    ["mind.opinion", "\u4E3B\u610F", "change my mind", "change\uFF0Fmake up + \u6240\u6709\u683C + mind", 1],
+    ["mind.object", "\u4ECB\u610F\uFF08\u52D5\u8A5E\uFF09", "Do you mind if...?", "Do you mind\uFF0FWould you mind + V-ing\uFF0Fif", 1],
+    ["mind.memory", "\u8A18\u4F4F", "keep in mind", "keep\uFF0Fbear + in mind", 2],
+    ["mind.care", "\u6CE8\u610F\uFF08\u52D5\u8A5E\uFF09", "Mind the gap.", "\u7948\u4F7F\u53E5 Mind + \u5371\u96AA\u7269", 2],
+    ["mind.look", "\u7167\u770B\uFF08\u82F1\u5F0F\u52D5\u8A5E\uFF09", "mind the kids", "mind + \u5C0F\u5B69\u3001\u5E97\uFF08\u7167\u770B\uFF09", 3]
+  ], ["make up your mind", "never mind", "out of your mind", "on my mind"]),
+  w("matter", "C", [
+    ["matter.issue", "\u4E8B\u60C5", "a private matter", "a + \u5F62\u5BB9\u8A5E + matter", 1],
+    ["matter.important", "\u8981\u7DCA\uFF08\u52D5\u8A5E\uFF09", "It doesn't matter.", "\u4E3B\u8A5E + matter(s)\uFF1BIt doesn't matter", 1],
+    ["matter.problem", "\u600E\u9EBC\u4E86", "What's the matter?", "What's the matter (with)?", 1],
+    ["matter.nomatter", "\u7121\u8AD6", "no matter what", "no matter + wh-", 2],
+    ["matter.only", "\u53EA\u662F\u2026\u7684\u554F\u984C", "a matter of time", "a matter of + time\uFF0Ftaste", 2],
+    ["matter.substance", "\u7269\u8CEA", "solid matter", "\u5F62\u5BB9\u8A5E + matter\uFF08\u79D1\u5B78\uFF09", 3]
+  ], ["as a matter of fact", "for that matter"]),
+  w("way", "C", [
+    ["way.route", "\u8DEF", "on my way home", "way + to\uFF0Fhome\uFF1Bon the way", 1],
+    ["way.method", "\u65B9\u6CD5", "a way to learn", "a way + to V \u6216 of V-ing", 1],
+    ["way.manner", "\u65B9\u5F0F\u3001\u6A23\u5B50", "the way she talks", "the way + \u5B50\u53E5", 2],
+    ["way.aspect", "\u65B9\u9762", "in some ways", "in + many\uFF0Fsome\uFF0Fa + way(s)", 2],
+    ["way.distance", "\u8DDD\u96E2", "a long way", "a long way (from)", 2],
+    ["way.nope", "\u4E0D\u53EF\u80FD\uFF08No way\uFF09", "No way!", "No way!", 2],
+    ["way.very", "\u9060\u9060\u5730\uFF08\u526F\u8A5E\uFF09", "way too much", "way + too \u6216\u5F62\u5BB9\u8A5E\u3001\u6BD4\u8F03\u7D1A", 3],
+    ["way.wish", "\u5982\u9858", "get your way", "get\uFF0Fhave + \u6240\u6709\u683C + way", 3]
+  ], ["by the way", "in the way", "on the way", "give way", "all the way"]),
+  w("order", "C", [
+    ["order.request", "\u9EDE\u9910\u3001\u8A02\u8CFC", "order a pizza", "order + \u98DF\u7269\u3001\u5546\u54C1\uFF1Bplace an order", 1],
+    ["order.sequence", "\u9806\u5E8F", "in alphabetical order", "in + \u5F62\u5BB9\u8A5E + order", 1],
+    ["order.purpose", "\u70BA\u4E86\uFF08in order to\uFF09", "in order to pass", "in order to\uFF0Fthat", 1],
+    ["order.command", "\u547D\u4EE4", "give an order", "give\uFF0Ffollow + orders", 2],
+    ["order.tidy", "\u6574\u9F4A", "put things in order", "put in order\uFF1Bin good order", 2],
+    ["order.working", "\u6B63\u5E38\u904B\u4F5C\uFF08out of order\uFF09", "The machine is out of order.", "out of order\uFF08\u6A5F\u5668\uFF09", 2],
+    ["order.peace", "\u79E9\u5E8F", "law and order", "law and order\uFF1Bkeep order", 3]
+  ], []),
+  w("deal", "C", [
+    ["deal.bargain", "\u5212\u7B97", "a good deal", "a good\uFF0Fgreat + deal\uFF08\u5212\u7B97\uFF09", 1],
+    ["deal.handle", "\u8655\u7406\uFF08deal with\uFF09", "deal with problems", "deal with + \u554F\u984C\u6216\u4EBA", 1],
+    ["deal.agreement", "\u4EA4\u6613\u3001\u5354\u8B70", "make a deal", "make\uFF0Fclose + a deal", 2],
+    ["deal.amount", "\u5927\u91CF\uFF08a great deal\uFF09", "a great deal of time", "a great\uFF0Fgood deal of + \u4E0D\u53EF\u6578\u540D\u8A5E", 2],
+    ["deal.big", "\u5927\u4E8B", "It's no big deal.", "big deal\uFF1Bno big deal", 2],
+    ["deal.cards", "\u767C\uFF08\u724C\uFF09", "deal the cards", "deal + cards", 3]
+  ], []),
+  w("state", "C", [
+    ["state.region", "\u5DDE", "the state of Texas", "the state of + \u5730\u540D\uFF1B\u5DDE\u540D", 1],
+    ["state.condition", "\u72C0\u614B", "in a bad state", "in a + \u5F62\u5BB9\u8A5E + state\uFF1Bstate of mind", 2],
+    ["state.say", "\u9673\u8FF0\uFF08\u52D5\u8A5E\uFF09", "state your name", "state + \u540D\u8A5E\u6216 that \u5B50\u53E5\uFF08\u6B63\u5F0F\uFF09", 2],
+    ["state.government", "\u570B\u5BB6\u3001\u653F\u5E9C", "state-owned", "the state\uFF1Bstate + \u540D\u8A5E\uFF08\u7576\u4FEE\u98FE\uFF09", 3]
+  ], []),
+  w("interest", "C", [
+    ["interest.curiosity", "\u8208\u8DA3", "an interest in music", "interest in + \u4E8B\u7269", 1],
+    ["interest.attract", "\u4F7F\u611F\u8208\u8DA3\uFF08\u52D5\u8A5E\uFF09", "It interests me.", "\u4E8B\u7269 + interest + \u4EBA", 2],
+    ["interest.money", "\u5229\u606F", "interest rate", "interest rate\uFF1Bpay interest", 2],
+    ["interest.benefit", "\u5229\u76CA", "in your best interest", "in + \u6240\u6709\u683C + (best) interest", 3]
+  ], []),
+  w("rest", "C", [
+    ["rest.relax", "\u4F11\u606F", "get some rest", "get\uFF0Ftake + rest", 1],
+    ["rest.remainder", "\u5176\u9918", "the rest of the day", "the rest of + \u540D\u8A5E", 1],
+    ["rest.lean", "\u9760\u3001\u64F1", "rest your head on", "rest + \u7269 + on", 3],
+    ["rest.peace", "\u5B89\u606F", "rest in peace", "rest in peace", 3]
+  ], []),
+  w("account", "C", [
+    ["account.bank", "\u5E33\u6236\u3001\u5E33\u865F", "a bank account", "bank\uFF0Femail + account", 1],
+    ["account.report", "\u63CF\u8FF0\u3001\u5831\u5C0E", "an account of the trip", "an account of + \u4E8B\u4EF6", 2],
+    ["account.consider", "\u8003\u616E\uFF08take into account\uFF09", "take it into account", "take + \u7269 + into account", 2],
+    ["account.explain", "\u89E3\u91CB\uFF08account for\uFF09", "That accounts for it.", "\u4E8B\u5BE6 + account for + \u73FE\u8C61", 2],
+    ["account.proportion", "\u5360\uFF08account for\uFF09", "accounts for 30%", "\u6578\u5B57\u4E3B\u8A5E + account for + \u6BD4\u4F8B", 3],
+    ["account.because", "\u7531\u65BC\uFF08on account of\uFF09", "on account of the rain", "on account of + \u540D\u8A5E", 3]
+  ], []),
+  w("charge", "C", [
+    ["charge.power", "\u5145\u96FB", "charge my phone", "charge + \u96FB\u6C60\u3001\u624B\u6A5F", 1],
+    ["charge.fee", "\u8CBB\u7528", "free of charge", "free of charge\uFF1Ba charge for", 2],
+    ["charge.ask", "\u6536\u8CBB\uFF08\u52D5\u8A5E\uFF09", "They charge $5.", "charge + \u4EBA + \u91D1\u984D + for", 2],
+    ["charge.responsible", "\u8CA0\u8CAC\uFF08in charge of\uFF09", "in charge of sales", "in charge of + \u4E8B", 2],
+    ["charge.accuse", "\u6307\u63A7", "charged with theft", "charge + \u4EBA + with + \u7F6A", 3],
+    ["charge.card", "\u8A18\u5E33\u3001\u5237\u5361", "Charge it to my card.", "charge + \u7269 + to + \u5E33\u6236", 3],
+    ["charge.rush", "\u885D\u5411", "The bull charged.", "\u4EBA\u6216\u52D5\u7269 + charge\uFF08+ at\uFF09", 3]
+  ], []),
+  w("figure", "C", [
+    ["figure.number", "\u6578\u5B57", "sales figures", "\u6578\u5B57\u4E3B\u984C + figures\uFF08sales\u3001official\uFF09", 2],
+    ["figure.body", "\u8EAB\u6750", "keep my figure", "\u6240\u6709\u683C + figure\uFF08\u8EAB\u6750\u8A9E\u5883\uFF09", 2],
+    ["figure.person", "\u4EBA\u7269", "a public figure", "\u5F62\u5BB9\u8A5E + figure\uFF08public\u3001key\uFF09", 2],
+    ["figure.solve", "\u60F3\u51FA\uFF08figure out\uFF09", "figure it out", "figure out + \u7B54\u6848", 2],
+    ["figure.diagram", "\u5716\uFF08Figure 3\uFF09", "see Figure 3", "Figure + \u6578\u5B57", 3],
+    ["figure.think", "\u8A8D\u70BA\uFF08\u53E3\u8A9E\uFF09", "I figured you'd be late.", "I figured + \u5B50\u53E5", 3]
+  ], []),
+  w("issue", "C", [
+    ["issue.problem", "\u554F\u984C", "I have an issue with...", "have an issue with", 2],
+    ["issue.topic", "\u8B70\u984C", "a political issue", "\u5F62\u5BB9\u8A5E + issue\uFF08political\u3001social\uFF09", 2],
+    ["issue.edition", "\uFF08\u520A\u7269\uFF09\u671F", "the latest issue", "the + \u5E8F\u6578\u6216 latest + issue\uFF08\u520A\u7269\u8A9E\u5883\uFF09", 2],
+    ["issue.give", "\u767C\u7D66\u3001\u767C\u5E03\uFF08\u52D5\u8A5E\uFF09", "issue passports, issue a warning", "issue + \u6587\u4EF6\u3001\u8B66\u544A", 3]
+  ], []),
+  w("face", "C", [
+    ["face.face", "\u81C9", "wash your face", "\u6240\u6709\u683C + face\uFF08\u8EAB\u9AD4\uFF09", 1],
+    ["face.direction", "\u9762\u5411\uFF08\u52D5\u8A5E\uFF09", "The house faces south.", "\u5EFA\u7BC9 + face + \u65B9\u4F4D", 2],
+    ["face.confront", "\u9762\u5C0D", "face the problem", "face + \u56F0\u96E3\u3001\u4E8B\u5BE6", 2],
+    ["face.expression", "\u9B3C\u81C9\u3001\u8868\u60C5", "make a face", "make\uFF0Fpull a face", 2],
+    ["face.dignity", "\u9762\u5B50", "lose face", "lose\uFF0Fsave face", 3],
+    ["face.surface", "\u8868\u9762\u3001\u9336\u9762", "the face of a clock", "the face of + \u6642\u9418\u3001\u61F8\u5D16", 3]
+  ], ["face to face", "face up to", "in the face of", "on the face of it"]),
+  w("present", "C", [
+    ["present.gift", "\u79AE\u7269", "a birthday present", "give\uFF0Fget a present", 1],
+    ["present.now", "\u73FE\u5728\uFF08\u540D\u8A5E\uFF09", "at present", "at present\uFF1Bthe present", 1],
+    ["present.here", "\u51FA\u5E2D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Ten people were present.", "be present\uFF08+ at\uFF09\uFF1B\u653E\u5728\u540D\u8A5E\u5F8C", 2],
+    ["present.current", "\u76EE\u524D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "the present situation", "the present + \u540D\u8A5E\uFF08\u653E\u5728\u540D\u8A5E\u524D\uFF09", 2],
+    ["present.show", "\u5448\u73FE\u3001\u5831\u544A\uFF08\u52D5\u8A5E\uFF09", "present your idea", "present + \u60F3\u6CD5\u3001\u5831\u544A\uFF08\u91CD\u97F3\u5728\u5F8C\uFF09", 2],
+    ["present.award", "\u9812\u767C\uFF08\u52D5\u8A5E\uFF09", "present an award", "present + \u4EBA + with + \u734E", 3]
+  ], []),
+  w("right", "D", [
+    ["right.correct", "\u5C0D\u7684", "the right answer", "be right\uFF1Bthe right + \u7B54\u6848", 1],
+    ["right.side", "\u53F3\u908A", "turn right", "turn right\uFF1Bon the right", 1],
+    ["right.immediately", "\u99AC\u4E0A", "right now, right away", "right + now\uFF0Faway", 1],
+    ["right.exactly", "\u6B63\u597D", "right here", "right + here\uFF0Fthere\uFF0Fbehind", 2],
+    ["right.suitable", "\u5408\u9069\u7684", "the right person", "the right + \u4EBA\u6216\u6642\u9593", 2],
+    ["right.legal", "\u6B0A\u5229\uFF08\u540D\u8A5E\uFF09", "human rights", "the right to V\uFF1Brights\uFF08\u8907\u6578\uFF09", 2],
+    ["right.okay", "\u597D\u3001\u5C0D\u5427\uFF08\u53E3\u8A9E\uFF09", "Right, let's go.", "\u53E5\u9996\u55AE\u7368 Right,\uFF1B\u53E5\u5C3E ..., right?", 2]
+  ], []),
+  w("light", "D", [
+    ["light.lamp", "\u5149\u3001\u71C8", "turn on the light", "turn on the light\uFF1Bthe light of", 1],
+    ["light.weight", "\u8F15\u7684", "a light bag", "light + \u53EF\u62FF\u7684\u6771\u897F", 1],
+    ["light.color", "\u6DFA\u8272\u7684", "light blue", "light + \u984F\u8272", 1],
+    ["light.traffic", "\u7D05\u7DA0\u71C8", "stop at the light", "at the (traffic) lights", 1],
+    ["light.amount", "\u5C11\u91CF\u7684", "light rain", "light + rain\uFF0Fbreakfast\uFF0Ftraffic", 2],
+    ["light.fire", "\u9EDE\u71C3\uFF08\u52D5\u8A5E\uFF09", "light a candle", "light + \u706B\u3001\u881F\u71ED", 2],
+    ["light.easy", "\u8F15\u9B06\u7684", "light reading", "light + reading\uFF0Fmusic", 3]
+  ], []),
+  w("kind", "D", [
+    ["kind.nice", "\u89AA\u5207\u7684", "You're so kind.", "be kind (to)\uFF1BIt's kind of you", 1],
+    ["kind.type", "\u7A2E\u985E", "what kind of music", "what\uFF0Fthis\uFF0Fall + kind(s) of + \u540D\u8A5E", 1],
+    ["kind.sortof", "\u6709\u9EDE\uFF08kind of\uFF09", "kind of tired", "kind of + \u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E\uFF08\u53E3\u8A9E\u526F\u8A5E\uFF09", 2]
+  ], []),
+  w("fine", "D", [
+    ["fine.ok", "\u597D\u3001\u6C92\u554F\u984C", "I'm fine.", "\u4EBA + be fine\uFF1BThat's fine", 1],
+    ["fine.weather", "\u6674\u6717", "a fine day", "fine + day\uFF0Fweather", 2],
+    ["fine.penalty", "\u7F70\u6B3E", "a parking fine", "a fine\uFF1Bpay a fine\uFF1Bget fined", 2],
+    ["fine.thin", "\u7D30\u7684", "fine hair", "fine + hair\uFF0Fline\uFF0Fsand", 3]
+  ], []),
+  w("mean", "D", [
+    ["mean.signify", "\u610F\u601D\u662F", "What does it mean?", "What does X mean?\uFF1BX means + \u610F\u601D", 1],
+    ["mean.intend", "\u6545\u610F\u3001\u6253\u7B97", "I didn't mean to.", "mean + to V", 2],
+    ["mean.unkind", "\u523B\u8584\u7684", "Don't be mean.", "be mean + to + \u4EBA", 2],
+    ["mean.important", "\u5C0D\u2026\u5F88\u91CD\u8981", "It means a lot to me.", "mean + a lot\uFF0Feverything + to", 2],
+    ["mean.average", "\u5E73\u5747\uFF08\u6578\u5B78\uFF09", "the mean score", "the mean + \u6578\u503C", 3]
+  ], []),
+  w("fair", "D", [
+    ["fair.just", "\u516C\u5E73\u7684", "That's not fair.", "be fair\uFF1Bfair + \u898F\u5247\u6216\u50F9\u683C", 1],
+    ["fair.event", "\u5C55\u89BD\u6703\u3001\u5E02\u96C6", "a book fair", "a + \u7A2E\u985E + fair\uFF08book\u3001job\uFF09", 2],
+    ["fair.average", "\u9084\u53EF\u4EE5\u7684", "a fair chance", "fair + chance\uFF0Famount\uFF08\u4E0D\u932F\u4F46\u666E\u901A\uFF09", 3],
+    ["fair.light", "\u767D\u7699\u7684\u3001\u91D1\u8272\u7684", "fair skin", "fair + skin\uFF0Fhair", 3]
+  ], []),
+  w("hard", "D", [
+    ["hard.solid", "\u786C\u7684", "a hard bed", "hard + \u7269\u9AD4", 1],
+    ["hard.difficult", "\u96E3\u7684", "a hard test", "hard + to V\uFF1Bhard + \u4EFB\u52D9", 1],
+    ["hard.effort", "\u52AA\u529B\u5730\uFF08\u526F\u8A5E\uFF09", "work hard", "\u52D5\u8A5E + hard\uFF08work\u3001study\uFF09", 1],
+    ["hard.strict", "\u56B4\u53B2\u7684\uFF08hard on\uFF09", "Don't be so hard on him.", "be hard on + \u4EBA", 2],
+    ["hard.heavy", "\u731B\u70C8\u5730\uFF08\u526F\u8A5E\uFF09", "It's raining hard.", "rain\uFF0Fhit + hard", 2]
+  ], []),
+  w("last", "D", [
+    ["last.final", "\u6700\u5F8C\u7684", "the last bus", "the last + \u540D\u8A5E\uFF08\u4E00\u4E32\u7684\u6700\u5F8C\uFF09", 1],
+    ["last.previous", "\u4E0A\u4E00\u500B", "last week", "last + \u6642\u9593\uFF08\u7121 the\uFF09", 1],
+    ["last.continue", "\u6301\u7E8C\uFF08\u52D5\u8A5E\uFF09", "The movie lasts two hours.", "\u4E8B\u60C5 + last + \u6642\u9593", 2],
+    ["last.unlikely", "\u6700\u4E0D\u53EF\u80FD\u7684", "the last person to lie", "the last + \u4EBA + to V", 3]
+  ], []),
+  w("just", "D", [
+    ["just.only", "\u53EA", "just one", "just + \u6578\u91CF\u6216\u540D\u8A5E", 1],
+    ["just.exactly", "\u6B63\u597D", "just like you", "just + like\uFF0Fas\uFF0Fwhat", 1],
+    ["just.recent", "\u525B\u525B", "I just ate.", "have + just + p.p.\uFF1Bjust + \u904E\u53BB\u5F0F", 1],
+    ["just.barely", "\u52C9\u5F37", "just made it", "just + \u52D5\u8A5E\uFF08made it\u3001enough\uFF09", 2],
+    ["just.emphasis", "\u771F\u7684\u3001\u7C21\u76F4", "It's just amazing.", "just + \u5F37\u70C8\u5F62\u5BB9\u8A5E", 2],
+    ["just.fair", "\u516C\u6B63\u7684", "a just decision", "just + \u540D\u8A5E\uFF08decision\u3001cause\uFF09", 3]
+  ], []),
+  w("still", "D", [
+    ["still.continue", "\u4ECD\u7136", "still raining", "\u4E3B\u8A5E + still + \u52D5\u8A5E\uFF08\u4ECD\u5728\u9032\u884C\uFF09", 1],
+    ["still.motionless", "\u975C\u6B62\u7684", "Sit still.", "sit\uFF0Fstand\uFF0Fkeep + still", 2],
+    ["still.however", "\u4E0D\u904E", "It's cheap. Still, I don't need it.", "\u53E5\u9996 Still,", 2],
+    ["still.more", "\u66F4\uFF08still better\uFF09", "still better", "still + \u6BD4\u8F03\u7D1A", 3]
+  ], []),
+  w("even", "D", [
+    ["even.emphasis", "\u751A\u81F3", "Even kids know that.", "even + \u540D\u8A5E\u6216\u52D5\u8A5E\uFF08\u51FA\u4E4E\u610F\u6599\uFF09", 1],
+    ["even.more", "\u66F4\uFF08even better\uFF09", "even better", "even + \u6BD4\u8F03\u7D1A", 2],
+    ["even.flat", "\u5E73\u7684", "an even surface", "even + \u8868\u9762", 2],
+    ["even.number", "\u5076\u6578", "an even number", "even + number", 2],
+    ["even.equal", "\u626F\u5E73", "Now we're even.", "be even", 3]
+  ], ["even if", "even though", "even so", "break even"]),
+  w("well", "D", [
+    ["well.good", "\u597D\u5730", "She sings well.", "\u52D5\u8A5E + well", 1],
+    ["well.healthy", "\u5065\u5EB7\u7684", "I'm not well.", "be\uFF0Ffeel + (not) well", 1],
+    ["well.filler", "\u55EF\uFF08\u53E3\u8A9E\uFF09", "Well, I think...", "\u53E5\u9996 Well,", 1],
+    ["well.thorough", "\u5145\u5206\u5730", "Shake well.", "\u52D5\u8A5E + well\uFF08shake\u3001cook\uFF0C\u5F37\u8ABF\u5145\u5206\uFF09", 2],
+    ["well.also", "\u4E5F\uFF08as well\uFF09", "I'll come as well.", "\u53E5\u5C3E as well", 2],
+    ["well.water", "\u4E95\uFF08\u540D\u8A5E\uFF09", "a deep well", "a well\uFF08\u540D\u8A5E\uFF09", 3]
+  ], []),
+  w("close", "D", [
+    ["close.shut", "\u95DC\uFF08\u52D5\u8A5E\uFF09", "close the door", "close + \u9580\u3001\u7A97\u3001\u5E97", 1],
+    ["close.near", "\u8FD1\u7684", "close to school", "close to + \u5730\u9EDE", 1],
+    ["close.intimate", "\u89AA\u5BC6\u7684", "a close friend", "close + friend\uFF0Ffamily", 2],
+    ["close.careful", "\u4ED4\u7D30\u7684", "take a close look", "close + look\uFF0Fattention", 2],
+    ["close.almost", "\u5DEE\u4E00\u9EDE\u3001\u52E2\u5747\u529B\u6575", "a close game", "close + game\uFF0Fcall\uFF1B\u6BD4\u5206\u63A5\u8FD1", 2],
+    ["close.end", "\u7D50\u675F\uFF08\u52D5\u8A5E\uFF09", "close the meeting", "close + a meeting\uFF0Fan account\uFF08\u6B63\u5F0F\uFF09", 3]
+  ], []),
+  w("free", "D", [
+    ["free.cost", "\u514D\u8CBB\u7684", "free tickets", "free + \u6771\u897F\uFF1Bfor free", 1],
+    ["free.available", "\u6709\u7A7A\u7684", "Are you free tonight?", "be free + \u6642\u9593", 1],
+    ["free.liberty", "\u81EA\u7531\u7684", "free to choose", "free to V", 1],
+    ["free.without", "\u4E0D\u542B", "sugar-free", "\u540D\u8A5E + -free", 2],
+    ["free.release", "\u91CB\u653E\uFF08\u52D5\u8A5E\uFF09", "free the bird", "free + \u4EBA\u6216\u52D5\u7269\uFF08\u52D5\u8A5E\uFF09", 2]
+  ], []),
+  w("as", "E", [
+    ["as.role", "\u4F5C\u70BA", "work as a nurse", "as + \u8077\u696D\u6216\u8EAB\u5206\u540D\u8A5E", 1],
+    ["as.compare", "\u8DDF\u2026\u4E00\u6A23\uFF08as\u2026as\uFF09", "as tall as me", "as + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E + as", 1],
+    ["as.when", "\u7576\u2026\u6642", "As I left, it rained.", "As + \u5B50\u53E5,\uFF08\u540C\u6642\u767C\u751F\u7684\u904E\u53BB\u4E8B\u4EF6\uFF09", 2],
+    ["as.because", "\u56E0\u70BA", "As it's late, let's go.", "As + \u5B50\u53E5,\uFF08\u539F\u56E0\uFF0C\u4E3B\u53E5\u662F\u7D50\u8AD6\uFF09", 2],
+    ["as.like", "\u6B63\u5982", "As I said, ...", "as + I said\uFF0Fyou know", 2],
+    ["as.proportion", "\u96A8\u8457", "As time passed, ...", "As + \u4E3B\u8A5E + \u8B8A\u5316\u52D5\u8A5E\uFF08passed\u3001grew\uFF09", 2],
+    ["as.though", "\u96D6\u7136\uFF08\u5012\u88DD\uFF09", "Tired as he was, he kept going.", "\u5F62\u5BB9\u8A5E + as + \u4E3B\u8A5E + be", 3]
+  ], []),
+  w("since", "E", [
+    ["since.time", "\u81EA\u5F9E", "since 2020", "since + \u6642\u9593\u9EDE\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
+    ["since.because", "\u65E2\u7136\u3001\u56E0\u70BA", "Since you're here, help me.", "Since + \u5B50\u53E5,\uFF08\u4E3B\u53E5\u662F\u8ACB\u6C42\u6216\u7D50\u8AD6\uFF09", 2]
+  ], []),
+  w("while", "E", [
+    ["while.during", "\u7576\u2026\u7684\u6642\u5019", "while I was cooking", "while + \u9032\u884C\u5F0F\u5B50\u53E5", 1],
+    ["while.period", "\u4E00\u6703\u5152\uFF08\u540D\u8A5E\uFF09", "wait a while", "a while\uFF1Bfor a while", 1],
+    ["while.contrast", "\u800C\uFF08\u5C0D\u6BD4\uFF09", "I like tea, while she likes coffee.", "\u5B50\u53E5, while + \u5C0D\u6BD4\u5B50\u53E5", 2],
+    ["while.although", "\u96D6\u7136", "While I agree, ...", "While + \u5B50\u53E5, \u4E3B\u53E5\uFF08\u8B93\u6B65\uFF09", 3]
+  ], []),
+  w("so", "E", [
+    ["so.very", "\u5F88", "so happy", "so + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E", 1],
+    ["so.therefore", "\u6240\u4EE5", "It rained, so we stayed.", "\u5B50\u53E5, so + \u7D50\u679C\u5B50\u53E5", 1],
+    ["so.filler", "\u90A3\u9EBC\uFF08\u958B\u8A71\u984C\uFF09", "So, what's next?", "\u53E5\u9996 So,", 1],
+    ["so.purpose", "\u4EE5\u4FBF\uFF08so that\uFF09", "so that we can see", "so (that) + \u4E3B\u8A5E + can\uFF0Fwill", 2],
+    ["so.substitute", "\u9019\u6A23\uFF08\u4EE3\u66FF\u5B50\u53E5\uFF09", "I think so.", "think\uFF0Fhope\uFF0Fguess + so", 2],
+    ["so.also", "\u4E5F\u662F\uFF08So do I\uFF09", "So do I.", "So + \u52A9\u52D5\u8A5E + \u4E3B\u8A5E", 2]
+  ], []),
+  w("that", "E", [
+    ["that.demonstrative", "\u90A3\u500B", "that book", "that + \u540D\u8A5E\uFF1B\u55AE\u7368\u7684 that", 1],
+    ["that.noun", "\uFF08\u540D\u8A5E\u5B50\u53E5\uFF0C\u5E38\u7701\u7565\uFF09", "I know that he's right.", "know\uFF0Fsay\uFF0Fthink + that + \u5B8C\u6574\u5B50\u53E5", 1],
+    ["that.relative", "\u95DC\u4FC2\u4EE3\u540D\u8A5E", "the book that I read", "\u540D\u8A5E + that + \u7F3A\u4E3B\u8A5E\u6216\u53D7\u8A5E\u7684\u5B50\u53E5", 2],
+    ["that.degree", "\u90A3\u9EBC\uFF08\u7A0B\u5EA6\uFF09", "It's not that bad.", "not that + \u5F62\u5BB9\u8A5E", 2],
+    ["that.result", "\u4EE5\u81F4\u65BC\uFF08so\u2026that\uFF09", "so tired that I slept", "so\uFF0Fsuch + \u2026 + that + \u5B50\u53E5", 2]
+  ], []),
+  w("like", "E", [
+    ["like.enjoy", "\u559C\u6B61", "I like it.", "\u4E3B\u8A5E + like + \u540D\u8A5E\u6216 V-ing", 1],
+    ["like.similar", "\u50CF", "like a bird", "be\uFF0Flook + like + \u540D\u8A5E\uFF1Blike a\u2026", 1],
+    ["like.want", "\u60F3\u8981\uFF08would like\uFF09", "I'd like tea.", "would like + \u540D\u8A5E\u6216 to V", 1],
+    ["like.example", "\u4F8B\u5982", "fruits like apples", "\u8907\u6578\u540D\u8A5E + like + \u4F8B\u5B50", 2],
+    ["like.asif", "\u597D\u50CF", "It looks like rain.", "look\uFF0Fseem\uFF0Fsound + like + \u5B50\u53E5", 2],
+    ["like.filler", "\u5C31\u662F\u2026\uFF08\u53E3\u8A9E\u586B\u5145\uFF09", "It was, like, huge.", "\u53E5\u4E2D , like,\uFF08\u53E3\u8A9E\uFF09", 3]
+  ], []),
+  w("once", "E", [
+    ["once.onetime", "\u4E00\u6B21", "once a week", "once + a + \u671F\u9593", 1],
+    ["once.past", "\u66FE\u7D93", "I once lived there.", "\u4E3B\u8A5E + once + \u904E\u53BB\u5F0F", 1],
+    ["once.assoon", "\u4E00\u65E6", "Once you start, ...", "Once + \u5B50\u53E5,\uFF08\u689D\u4EF6\uFF09", 2],
+    ["once.atonce", "\u7ACB\u523B\uFF08at once\uFF09", "Come at once.", "at once", 2]
+  ], []),
+  w("yet", "E", [
+    ["yet.notyet", "\u9084\uFF08\u6C92\uFF09", "not yet", "\u5426\u5B9A\u53E5 + yet\uFF08\u53E5\u5C3E\uFF09", 1],
+    ["yet.question", "\u5DF2\u7D93\u2026\u4E86\u55CE\uFF08\u7591\u554F\uFF09", "Have you eaten yet?", "\u7591\u554F\u53E5 + yet\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
+    ["yet.but", "\u7136\u800C", "simple yet effective", "\u5F62\u5BB9\u8A5E + yet + \u5F62\u5BB9\u8A5E\uFF1B, yet + \u5B50\u53E5", 2],
+    ["yet.more", "\u53C8\u4E00\u500B\u3001\u66F4", "yet another problem", "yet + another\uFF0Fagain\uFF0F\u6BD4\u8F03\u7D1A", 3]
+  ], [])
+];
+
+// src/core/poly/catalog.ts
+var POLY_CATEGORIES = ["A", "B", "C", "D", "E"];
+var byWord2 = new Map(POLY_WORDS.map((w2) => [w2.word, w2]));
+var bySense = new Map(POLY_WORDS.flatMap((w2) => w2.senses.map((s2) => [s2.id, s2])));
+function polyWord(word) {
+  return byWord2.get(word.trim().toLowerCase());
+}
+function senseById(id2) {
+  return bySense.get(id2);
+}
+function wordsInCategory(category) {
+  return POLY_WORDS.filter((w2) => w2.category === category);
+}
+var isLevel = (n) => n === 1 || n === 2 || n === 3;
+function parsePolyFilter(v5) {
+  const out = { words: [], levels: [], excluded: [] };
+  if (!v5 || typeof v5 !== "object") return out;
+  const o = v5;
+  if (Array.isArray(o.words)) {
+    out.words = [...new Set(o.words.filter((x3) => typeof x3 === "string" && byWord2.has(x3)))];
+  }
+  if (Array.isArray(o.levels)) out.levels = [...new Set(o.levels.filter(isLevel))].sort();
+  if (Array.isArray(o.excluded)) {
+    out.excluded = [...new Set(o.excluded.filter((x3) => typeof x3 === "string" && bySense.has(x3)))];
+  }
+  return out;
+}
+function sensesInFilter(f) {
+  var _a, _b;
+  const tested = [];
+  const reference = [];
+  const excluded = new Set(f.excluded);
+  for (const word of f.words) {
+    for (const s2 of (_b = (_a = polyWord(word)) == null ? void 0 : _a.senses) != null ? _b : []) {
+      const inLevel = f.levels.length === 0 || f.levels.includes(s2.level);
+      (inLevel && !excluded.has(s2.id) ? tested : reference).push(s2);
+    }
+  }
+  return { tested, reference };
+}
+
+// src/core/goals/stages.ts
+var MAX_ACTIVE_STAGED = 3;
+var MAX_STAGES_PER_ROUND = 5;
+var STAGE_DONE_RATIO = 0.8;
+var isStaged = (g) => {
+  var _a, _b;
+  return ((_b = (_a = g.stages) == null ? void 0 : _a.length) != null ? _b : 0) > 0;
+};
+var isActiveStaged = (g) => isStaged(g) && !g.pausedAt && !g.doneAt && !g.deletedAt;
+var activeStagedGoals = (goals) => goals.filter(isActiveStaged);
+function canActivate(goals, goalId) {
+  const active3 = activeStagedGoals(goals);
+  return active3.some((g) => g.id === goalId) || active3.length < MAX_ACTIVE_STAGED;
+}
+var currentStage = (g) => {
+  var _a;
+  return (_a = g.stages) == null ? void 0 : _a.find((s2) => !s2.doneAt);
+};
+function currentRound(g) {
+  var _a;
+  const cur = currentStage(g);
+  if (cur) return cur.round;
+  const list2 = (_a = g.stages) != null ? _a : [];
+  return list2.length ? list2[list2.length - 1].round : 0;
+}
+var roundDone = (g) => isStaged(g) && g.stages.every((s2) => !!s2.doneAt);
+function workDone(g, stage2) {
+  var _a;
+  if (!stage2.startedAt) return false;
+  const from = Date.parse(stage2.startedAt);
+  return ((_a = g.writings) != null ? _a : []).some((w2) => Date.parse(w2.at) >= from);
+}
+function stageProgress(g, stage2, p) {
+  const items = [];
+  for (const pr of stage2.practices) {
+    if (pr.kind === "vocab") {
+      const done = pr.words.filter((w2) => {
+        const s2 = p.wordState(w2);
+        return s2 === "known" || s2 === "studied";
+      }).length;
+      items.push({ kind: "vocab", done, total: pr.words.length });
+    } else if (pr.kind === "poly") {
+      items.push({ kind: "poly", done: pr.senseIds.filter((id2) => p.senseState(id2) === "mastered").length, total: pr.senseIds.length });
+    } else if (pr.kind === "grammar") {
+      const done = pr.topicIds.filter((topicId) => p.grammar.status({ kind: "grammar", topicId, why: "", level: "precise" }) === "mastered").length;
+      items.push({ kind: "grammar", done, total: pr.topicIds.length });
+    } else {
+      items.push({ kind: "work", done: workDone(g, stage2) ? 1 : 0, total: 1 });
+    }
+  }
+  const parts = items.map((i) => i.total > 0 ? i.done / i.total : 1);
+  const ratio = parts.length ? parts.reduce((a2, b) => a2 + b, 0) / parts.length : 0;
+  return { items, ratio };
+}
+var DAY_MS3 = 864e5;
+function stageDay(stage2, now2) {
+  if (!stage2.startedAt) return 1;
+  const start4 = new Date(stage2.startedAt);
+  const a2 = new Date(start4.getFullYear(), start4.getMonth(), start4.getDate()).getTime();
+  const b = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()).getTime();
+  return Math.max(1, Math.round((b - a2) / DAY_MS3) + 1);
+}
+var stageLength = (stage2) => {
+  var _a;
+  return stage2.days + ((_a = stage2.extraDays) != null ? _a : 0);
+};
+function newWordsPerDay(minutes) {
+  if (minutes === 10) return 5;
+  if (minutes === 15) return 8;
+  if (minutes === 20) return 12;
+  return Math.min(20, Math.max(3, Math.round(minutes * 0.55)));
+}
+function splitQuota(total2, goals) {
+  const out = /* @__PURE__ */ new Map();
+  if (!goals.length) return out;
+  const weights = goals.map((g) => {
+    var _a;
+    return (_a = g.share) != null ? _a : 0;
+  });
+  const given = weights.filter((w3) => w3 > 0);
+  const even = given.length ? given.reduce((a2, b) => a2 + b, 0) / given.length : 1;
+  const w2 = weights.map((x3) => x3 > 0 ? x3 : even);
+  const sum = w2.reduce((a2, b) => a2 + b, 0);
+  const raw = w2.map((x3) => total2 * x3 / sum);
+  const floor = raw.map(Math.floor);
+  let left = total2 - floor.reduce((a2, b) => a2 + b, 0);
+  const order = raw.map((r, i) => ({ i, f: r - Math.floor(r) })).sort((a2, b) => b.f - a2.f || a2.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    floor[i]++;
+    left--;
+  }
+  goals.forEach((g, i) => out.set(g.id, floor[i]));
+  return out;
+}
+var sameLocalDay = (a2, b) => a2.getFullYear() === b.getFullYear() && a2.getMonth() === b.getMonth() && a2.getDate() === b.getDate();
+function addedTodayFor(goalId, entries, now2) {
+  const origin = goalOrigin(goalId);
+  let n = 0;
+  for (const e of entries) {
+    if (e.origin !== origin || !e.createdAt) continue;
+    const at = new Date(e.createdAt);
+    if (!Number.isNaN(at.getTime()) && sameLocalDay(at, now2)) n++;
+  }
+  return n;
+}
+function pickStageWords(stage2, wordState, cap) {
+  const out = [];
+  for (const pr of stage2.practices) {
+    if (pr.kind !== "vocab") continue;
+    for (const w2 of pr.words) {
+      if (out.length >= cap) return out;
+      if (wordState(w2) === "none" && !out.includes(w2)) out.push(w2);
+    }
+  }
+  return out;
+}
+function goalTopicIds(g) {
+  var _a;
+  if (isStaged(g)) {
+    const cur = currentStage(g);
+    const ids = [];
+    for (const pr of (_a = cur == null ? void 0 : cur.practices) != null ? _a : []) if (pr.kind === "grammar") {
+      for (const t2 of pr.topicIds) if (!ids.includes(t2)) ids.push(t2);
+    }
+    return ids;
+  }
+  return grammarSkills(g).map((x3) => x3.skill.topicId);
+}
+
+// src/ui/goals/stageView.ts
+var PREVIEW_WORDS = 4;
+function labelOf(pr, p) {
+  if (pr.kind === "vocab") {
+    const head = pr.words.slice(0, PREVIEW_WORDS).join("\u3001");
+    return t("goal.stage.label.vocab", { list: `${head}${pr.words.length > PREVIEW_WORDS ? "\u2026" : ""}` });
+  }
+  if (pr.kind === "poly") {
+    const names = pr.senseIds.map((id2) => {
+      const s2 = senseById(id2);
+      return s2 ? `${s2.word}\uFF08${s2.zh}\uFF09` : id2;
+    });
+    return t("goal.stage.label.poly", { list: `${names.slice(0, 3).join("\u3001")}${names.length > 3 ? "\u2026" : ""}` });
+  }
+  if (pr.kind === "grammar") {
+    const names = pr.topicIds.map((topicId) => p.grammar.label({ kind: "grammar", topicId, why: "", level: "precise" }));
+    return t("goal.stage.label.grammar", { list: names.join("\u3001") });
+  }
+  return t("goal.stage.label.work", { text: pr.prompt });
+}
+var dayText = (stage2, now2) => t("goal.stage.day", { day: stageDay(stage2, now2), n: stageLength(stage2) });
+function buildStageView(goal, p, now2, isRecapping = () => false) {
+  var _a;
+  if (!isStaged(goal)) return null;
+  const cur = currentStage(goal);
+  const stages = goal.stages.map((s2) => {
+    const prog = stageProgress(goal, s2, p);
+    const state = s2.doneAt ? "done" : s2 === cur ? "current" : "future";
+    const practices = s2.practices.map((pr, i) => {
+      const it = prog.items[i];
+      const v5 = { kind: pr.kind, label: labelOf(pr, p), done: it.done, total: it.total, ratio: it.total > 0 ? Math.min(1, it.done / it.total) : 0 };
+      if (pr.kind === "poly") v5.senseIds = [...pr.senseIds];
+      return v5;
+    });
+    const view = {
+      id: s2.id,
+      title: s2.title,
+      canDo: s2.canDo,
+      state,
+      day: stageDay(s2, now2),
+      length: stageLength(s2),
+      practices,
+      ratio: prog.ratio,
+      canComplete: state === "current" && prog.ratio >= STAGE_DONE_RATIO,
+      recapping: state === "done" && !s2.recap && isRecapping(s2.id)
+    };
+    if (state === "done" && s2.recap) view.recap = s2.recap;
+    if (state === "current") view.dayText = dayText(s2, now2);
+    return view;
+  });
+  const out = { stages, paused: !!goal.pausedAt, roundDone: roundDone(goal), round: (_a = cur == null ? void 0 : cur.round) != null ? _a : goal.stages[goal.stages.length - 1].round };
+  if (cur) out.currentId = cur.id;
+  return out;
 }
 
 // src/ui/goals/goalPageModel.ts
@@ -22377,6 +23882,39 @@ function sameRouteTopics(goal, routeTopicsOf) {
   for (const id2 of have) for (const t2 of routeTopicsOf(id2)) if (!have.has(t2) && !out.includes(t2)) out.push(t2);
   return out;
 }
+var STAGE_TEXT = {
+  get aiOff() {
+    return t("goal.stage.text.aiOff");
+  },
+  get noPlacement() {
+    return t("goal.stage.text.noPlacement");
+  },
+  get tooManyActive() {
+    return t("goal.stage.text.tooManyActive");
+  },
+  get rejected() {
+    return t("goal.stage.text.rejected");
+  },
+  get error() {
+    return t("goal.stage.text.error");
+  }
+};
+function planFailText(o) {
+  if (o.ok) return null;
+  switch (o.reason) {
+    case "ai-off":
+      return STAGE_TEXT.aiOff;
+    case "no-placement":
+      return STAGE_TEXT.noPlacement;
+    case "too-many-active":
+      return STAGE_TEXT.tooManyActive;
+    case "rejected":
+      return o.message || STAGE_TEXT.rejected;
+    default:
+      return STAGE_TEXT.error;
+  }
+}
+var buddyText = (g) => g.stagesNote || g.buddy || void 0;
 
 // src/ui/goals/GoalPage.ts
 var SVG_NS2 = "http://www.w3.org/2000/svg";
@@ -22404,6 +23942,12 @@ var GoalPage = class {
     // Rows opened this time the page is up (not remembered, §2.9).
     this.openRows = /* @__PURE__ */ new Set();
     this.replanning = false;
+    // Stage UI state (not remembered): sections flipped from their default,
+    // stages asking for 這週的量, goals being planned, one-line notices.
+    this.flipped = /* @__PURE__ */ new Set();
+    this.askFeedback = /* @__PURE__ */ new Set();
+    this.planning = /* @__PURE__ */ new Set();
+    this.notice = /* @__PURE__ */ new Map();
   }
   // `selected`: the goal the tab remembers; `onSelect` stores a new pick.
   render(root2, selected, onSelect, rerender) {
@@ -22428,16 +23972,25 @@ var GoalPage = class {
       rerender();
     };
     this.renderTitle(page, goal, sum, rerender);
+    const sv = buildStageView(goal, this.deps.stageProviders(), /* @__PURE__ */ new Date(), (id3) => this.deps.goals.isRecapping(goal.id, id3));
+    if (sv) {
+      this.renderStages(page, goal, sv, rerender);
+      this.renderSample(page, goal, mem, saveMem);
+      this.renderStageActions(page, goal, sv, rerender);
+      this.renderAdjust(page, goal, rerender);
+      return;
+    }
     this.renderSample(page, goal, mem, saveMem);
     this.renderGrammar(page, goal, sum, providers, mem, saveMem, rerender);
     this.renderVocab(page, goal, sum, providers, mem, saveMem, rerender);
-    this.renderActions(page, goal, sum);
+    this.renderActions(page, goal, sum, rerender);
   }
   // ── Buddy ─────────────────────────────────────────────────────
   renderBuddy(page, goal) {
-    var _a, _b;
+    var _a;
     const busy = this.deps.goals.isPersonalizing(goal.id);
-    if (!goal.buddy && !busy) {
+    const said = buddyText(goal);
+    if (!said && !busy) {
       if (goal.source === "ai" && !this.deps.goals.aiReady()) page.createDiv({ cls: "vt-gr-note", text: t("goal.buddy.aiOff") });
       return;
     }
@@ -22445,9 +23998,9 @@ var GoalPage = class {
     box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
     const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
     tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
-    tx.createEl("p", { text: (_a = goal.buddy) != null ? _a : t("goal.buddy.writing") });
+    tx.createEl("p", { text: said != null ? said : t("goal.buddy.writing") });
     const foot = [t("goal.buddy.about", { title: goal.title.zh || goal.text })];
-    if ((_b = goal.basis) == null ? void 0 : _b.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("\u3001") }));
+    if ((_a = goal.basis) == null ? void 0 : _a.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("\u3001") }));
     if (busy) foot.push(t("goal.buddy.rewriting"));
     tx.createDiv({ cls: "vt-gr-small", text: foot.join(" \xB7 ") });
   }
@@ -22702,7 +24255,7 @@ var GoalPage = class {
     }
   }
   // ── Action row ────────────────────────────────────────────────
-  renderActions(page, goal, sum) {
+  renderActions(page, goal, sum, rerender) {
     const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions" });
     const k = sum.grammar.missing.length;
     if (k) {
@@ -22713,6 +24266,171 @@ var GoalPage = class {
     learnButton(row, { label: t("goal.write.button"), icon: "pencil", cta: allDone, onClick: () => this.deps.write(goal.id) });
     if (allDone) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.practice.allDone") });
     if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
+    if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+    else learnButton(row, { label: t("goal.stage.plan"), icon: "list-ordered", ghost: true, onClick: () => this.runPlan(goal.id, true, rerender) });
+    this.noticeLine(row, goal.id);
+  }
+  // ── Stages (規劃書 18 P1) ─────────────────────────────────────
+  isBusy(goalId) {
+    return this.planning.has(goalId) || this.deps.stages.isPlanning(goalId);
+  }
+  noticeLine(parent, goalId) {
+    const n = this.notice.get(goalId);
+    if (n) parent.createSpan({ cls: "vt-gr-small vt-goal-stage-notice", attr: { role: "status" }, text: n });
+  }
+  // first = planStages (needs the placement); else planNextRound.
+  runPlan(goalId, first, rerender) {
+    const go = () => {
+      this.planning.add(goalId);
+      this.notice.delete(goalId);
+      rerender();
+      const run = first ? this.deps.stages.planStages(goalId) : this.deps.stages.planNextRound(goalId);
+      void run.then((o) => {
+        const msg = planFailText(o);
+        if (msg) this.notice.set(goalId, msg);
+      }).catch((err) => {
+        console.error("Vocab Tracker: couldn't plan stages", err);
+        this.notice.set(goalId, planFailText({ ok: false, reason: "error" }));
+      }).finally(() => {
+        this.planning.delete(goalId);
+        rerender();
+      });
+    };
+    if (first && !this.deps.hasPlacement()) this.deps.startPlacement(go);
+    else go();
+  }
+  renderStages(page, goal, sv, rerender) {
+    var _a;
+    const box = page.createDiv({ cls: ["vt-goal-stages", sv.paused ? "is-paused" : ""] });
+    box.createDiv({ cls: "vt-goal-grp", text: t("goal.stage.title") });
+    for (const st2 of sv.stages) {
+      const key7 = `${goal.id}/${st2.id}`;
+      const open = st2.state === "current" !== this.flipped.has(key7);
+      const el2 = box.createDiv({ cls: ["vt-goal-stage", `is-${st2.state}`, open ? "is-open" : "is-folded"] });
+      const h = el2.createEl("button", { cls: "vt-goal-stage-head", attr: { type: "button", "aria-expanded": String(open) } });
+      h.createSpan({ cls: "vt-goal-stage-mark", text: st2.state === "done" ? "\u2713" : st2.state === "current" ? "\u25CF" : "\u25CB", attr: { "aria-hidden": "true" } });
+      const tx = h.createSpan({ cls: "vt-goal-stage-tx" });
+      tx.createEl("b", { text: st2.title });
+      tx.createSpan({ cls: "vt-gr-small", text: t("goal.stage.learnAble", { s: st2.canDo }) });
+      if (st2.dayText) h.createSpan({ cls: "vt-goal-stage-day", text: st2.dayText });
+      h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+      h.addEventListener("click", () => {
+        if (this.flipped.has(key7)) this.flipped.delete(key7);
+        else this.flipped.add(key7);
+        rerender();
+      });
+      if (!open) continue;
+      const body = el2.createDiv({ cls: "vt-goal-stage-body" });
+      if (!st2.practices.length) body.createSpan({ cls: "vt-gr-small", text: t("goal.stage.noPractice") });
+      for (const pv of st2.practices) this.renderPractice(body, goal, pv);
+      if (st2.recap || st2.recapping) {
+        const rc = body.createDiv({ cls: "vt-gr-buddy vt-goal-stage-recap" });
+        rc.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+        const rt = rc.createDiv({ cls: "vt-gr-buddy-tx" });
+        rt.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+        rt.createEl("p", { text: (_a = st2.recap) != null ? _a : t("goal.recap.writing"), attr: st2.recap ? {} : { role: "status" } });
+      }
+    }
+  }
+  renderPractice(body, goal, pv) {
+    const row = body.createDiv({ cls: ["vt-goal-practice", `is-${pv.kind}`, pv.total > 0 && pv.done >= pv.total ? "is-done" : ""] });
+    const top = row.createDiv({ cls: "vt-goal-practice-top" });
+    top.createSpan({ cls: "vt-goal-practice-label", text: pv.label });
+    top.createSpan({ cls: "vt-goal-practice-num", text: `${pv.done}/${pv.total}` });
+    const bar2 = row.createDiv({ cls: "vt-goal-practice-bar", attr: { role: "img", "aria-label": `${pv.done}/${pv.total}` } });
+    bar2.createDiv({ cls: "vt-goal-practice-fill", attr: { style: `width: ${Math.round(pv.ratio * 100)}%` } });
+    const go = () => {
+      var _a;
+      if (pv.kind === "vocab") this.deps.reviewVocab(goal.id);
+      else if (pv.kind === "grammar") this.deps.practiceStage(goal.id);
+      else if (pv.kind === "poly") this.deps.openPoly((_a = pv.senseIds) != null ? _a : []);
+      else this.deps.write(goal.id);
+    };
+    learnButton(top, { label: t("goal.stage.go"), icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+  }
+  renderAdjust(page, goal, rerender) {
+    const a2 = this.deps.adjustChat;
+    if (!a2) return;
+    mountAdjustChat(page.createDiv(), {
+      ...a2,
+      goalId: () => goal.id,
+      stageName: (id2) => {
+        var _a, _b;
+        const i = (_b = (_a = goal.stages) == null ? void 0 : _a.findIndex((s2) => s2.id === id2)) != null ? _b : -1;
+        return i < 0 ? id2 : `${i + 1} \xB7 ${goal.stages[i].title}`;
+      },
+      onApplied: rerender
+    });
+  }
+  renderStageActions(page, goal, sv, rerender) {
+    const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions vt-goal-stage-actions" });
+    if (sv.paused) {
+      row.createSpan({ cls: "vt-goal-stage-paused", text: t("goal.stage.paused") });
+      learnButton(row, {
+        label: t("goal.stage.resume"),
+        icon: "play",
+        cta: true,
+        onClick: () => {
+          if (this.deps.stages.resume(goal.id)) this.notice.delete(goal.id);
+          else this.notice.set(goal.id, t("goal.stage.resumeFail"));
+          rerender();
+        }
+      });
+      this.noticeLine(row, goal.id);
+      return;
+    }
+    const cur = sv.stages.find((s2) => s2.id === sv.currentId);
+    if (sv.roundDone) {
+      row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.roundDone") });
+      if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+      else learnButton(row, { label: t("goal.stage.planNext"), icon: "list-ordered", cta: true, onClick: () => this.runPlan(goal.id, false, rerender) });
+    } else if (cur) {
+      if (this.askFeedback.has(cur.id)) {
+        row.createSpan({ cls: "vt-gr-small", text: t("goal.stage.howMuch") });
+        const pick = (fb, label, cta) => learnButton(row, {
+          label,
+          cta,
+          onClick: () => {
+            this.askFeedback.delete(cur.id);
+            this.notice.delete(goal.id);
+            this.deps.stages.completeStage(goal.id, cur.id, fb);
+            rerender();
+          }
+        });
+        pick("tooMuch", t("goal.stage.tooMuch"), false);
+        pick("right", t("goal.stage.right"), true);
+        pick("tooLittle", t("goal.stage.tooLittle"), false);
+      } else if (cur.canComplete) {
+        learnButton(row, {
+          label: t("goal.stage.stageDone"),
+          icon: "check",
+          cta: true,
+          onClick: () => {
+            this.askFeedback.add(cur.id);
+            rerender();
+          }
+        });
+      }
+      learnButton(row, {
+        label: t("goal.stage.extend"),
+        icon: "calendar-plus",
+        ghost: true,
+        onClick: () => {
+          this.deps.stages.extendStage(goal.id, cur.id, 2);
+          rerender();
+        }
+      });
+    }
+    learnButton(row, {
+      label: t("goal.stage.pause"),
+      icon: "pause",
+      ghost: true,
+      onClick: () => {
+        this.deps.stages.pause(goal.id);
+        rerender();
+      }
+    });
+    this.noticeLine(row, goal.id);
   }
 };
 
@@ -22994,26 +24712,26 @@ var GrammarMapBlock = class extends import_obsidian36.MarkdownRenderChild {
     const body = el2.createDiv({ cls: "vt-gr-route-body" });
     const si = shownStage(card2, memory);
     const steps = body.createDiv({ cls: "vt-gr-steps", attr: { role: "group", "aria-label": t("grammar.map.steps") } });
-    route2.stages.forEach((stage2, i) => {
+    route2.stages.forEach((stage3, i) => {
       const st2 = card2.states[i];
       const b = steps.createEl("button", {
         cls: ["vt-gr-step", st2 === "full" ? "is-done" : st2 === "part" ? "is-part" : "is-none"],
-        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage2.title}` }
+        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage3.title}` }
       });
       b.createSpan({ cls: "vt-gr-step-c", text: st2 === "full" ? "\u2713" : String(i + 1) });
-      b.createSpan({ cls: "vt-gr-step-l", text: stage2.title });
+      b.createSpan({ cls: "vt-gr-step-l", text: stage3.title });
       b.addEventListener("click", () => this.saveMemory({ ...memory, stage: { ...memory.stage, [route2.id]: i } }));
     });
-    const stage = route2.stages[si];
+    const stage2 = route2.stages[si];
     const panel = body.createDiv({ cls: "vt-gr-stage-panel" });
     const name = panel.createDiv({ cls: "vt-gr-small" });
-    name.createSpan({ text: `${stageMark(si)} ${stage.title}` });
+    name.createSpan({ text: `${stageMark(si)} ${stage2.title}` });
     if (si === card2.recommended) name.createSpan({ cls: "vt-gr-badge", text: t("grammar.map.recommended") });
-    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage.canDo }) });
-    for (const ex2 of stage.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
-    if (stage.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage.tryIt }) });
+    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage2.canDo }) });
+    for (const ex2 of stage2.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
+    if (stage2.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage2.tryIt }) });
     const chips2 = panel.createDiv({ cls: "vt-gr-topic-chips" });
-    const topics = stageTopics(stage);
+    const topics = stageTopics(stage2);
     for (const topic of topics) {
       const status = statusOf2(topic.id);
       const c4 = chips2.createEl("button", {
@@ -25303,14 +27021,14 @@ function wordRef(ctx, word, entryId) {
 }
 function renderRound(round, ctx, heading) {
   var _a;
-  const { question, answer } = round;
+  const { question, answer: answer2 } = round;
   const label = question.taskId ? ctx.taskLabel(question.taskId) : void 0;
   const title = [ctx.formatDate(question.at), label].filter(Boolean).join(" \xB7 ");
   const quote2 = [];
   if ((_a = question.selection) == null ? void 0 : _a.trim()) quote2.push(`\u300C${oneLine(question.selection)}\u300D`);
   quote2.push(`**Q** ${normalizeNewlines(question.content).trim()}`);
-  const parts = [`${heading} ${title}`, blockquote(quote2.join("\n")), "", balanceFences(normalizeNewlines(stripGrammarTrailer(answer.content)).trim())];
-  if (answer.status === "aborted") parts.push("", italic(ctx.labels.aborted));
+  const parts = [`${heading} ${title}`, blockquote(quote2.join("\n")), "", balanceFences(normalizeNewlines(stripGrammarTrailer(answer2.content)).trim())];
+  if (answer2.status === "aborted") parts.push("", italic(ctx.labels.aborted));
   return parts.join("\n");
 }
 function renderRounds(rounds, ctx, heading) {
@@ -28749,828 +30467,6 @@ function rememberedTab(tabs, raw) {
 // src/ui/blocks/practice/vocabTab.ts
 var import_obsidian39 = require("obsidian");
 
-// src/core/poly/data.ts
-function w(word, category, senses, phrases = []) {
-  return { word, category, phrases, senses: senses.map(([id2, zh, example, cue, level]) => ({ id: id2, word, zh, example, cue, level })) };
-}
-var POLY_WORDS = [
-  w("of", "A", [
-    ["of.belong", "\u7684\uFF08\u6240\u5C6C\uFF09", "the roof of the house", "\u540D\u8A5E + of + \u540D\u8A5E\uFF08\u5F8C\u8005\u64C1\u6709\u524D\u8005\uFF09\uFF0C\u53EF\u63DB\u6210 's", 1],
-    ["of.part", "\u5176\u4E2D\u7684\uFF08\u90E8\u5206\uFF09", "one of my friends", "one\uFF0Fsome\uFF0Fmost\uFF0Feach + of + the \u6216\u4EE3\u540D\u8A5E\u8907\u6578", 1],
-    ["of.quantity", "\uFF08\u6578\u91CF\uFF0F\u5BB9\u5668\uFF09\u7684", "a cup of tea, a lot of", "\u55AE\u4F4D\u3001\u5BB9\u5668\u3001a lot\uFF0Fa number + of + \u540D\u8A5E", 1],
-    ["of.material", "\u7531\u2026\u69CB\u6210", "made of wood", "made of + \u6750\u6599\uFF08\u9084\u770B\u5F97\u51FA\u539F\u6A23\uFF09", 1],
-    ["of.about", "\u95DC\u65BC\uFF08\u807D\u8AAA\uFF0F\u60F3\u5230\uFF09", "hear of, think of", "hear\uFF0Fthink\uFF0Fspeak\uFF0Fdream + of", 2],
-    ["of.cause", "\u56E0\u70BA\uFF08\u6B7B\u56E0\uFF0F\u75C5\u56E0\uFF09", "die of cancer", "die of + \u75BE\u75C5\u3001\u98E2\u9913\u7B49", 2],
-    ["of.apposition", "\u5C31\u662F\uFF08\u540C\u4F4D\uFF09", "the city of Paris, the idea of moving", "the + \u985E\u5225\u540D\u8A5E + of + \u5C08\u6709\u540D\u8A5E\u6216 V-ing\uFF0C\u524D\u5F8C\u6307\u540C\u4E00\u4EF6\u4E8B", 2],
-    ["of.object", "\u5C0D\u2026\u7684\uFF08\u53D7\u8A5E\u95DC\u4FC2\uFF09", "fear of dogs, love of music", "\u60C5\u7DD2\u6216\u52D5\u4F5C\u540D\u8A5E\uFF08fear\uFF0Flove\uFF0Floss\uFF09+ of + \u5C0D\u8C61", 2],
-    ["of.remove", "\u53BB\u9664\u3001\u6C92\u6709", "free of charge, rob sb of", "free\uFF0Frid\uFF0Frob\uFF0Fshort + of", 3],
-    ["of.quality", "\u5177\u6709\u2026\u7279\u8CEA", "a man of courage", "a + \u4EBA + of + \u62BD\u8C61\u540D\u8A5E", 3]
-  ], ["be afraid of", "consist of", "instead of", "because of", "get rid of"]),
-  w("in", "A", [
-    ["in.place", "\u5728\u2026\u88E1\u9762", "in the box", "in + \u6709\u7BC4\u570D\u7684\u7A7A\u9593\uFF08\u623F\u9593\u3001\u76D2\u5B50\u3001\u57CE\u5E02\u3001\u570B\u5BB6\uFF09", 1],
-    ["in.period", "\u5728\uFF08\u6708\uFF0F\u5E74\uFF0F\u5B63\u7BC0\uFF0F\u6642\u6BB5\uFF09", "in May, in the morning", "in + \u6708\u4EFD\u3001\u5E74\u4EFD\u3001\u5B63\u7BC0\u3001the morning", 1],
-    ["in.medium", "\u7528\uFF08\u8A9E\u8A00\uFF0F\u6750\u6599\uFF09", "in English, in ink", "in + \u8A9E\u8A00\u3001\u58A8\u6C34\u3001\u984F\u8272\u3001\u8072\u97F3", 1],
-    ["in.after", "\u518D\u904E\u2026\uFF08\u672A\u4F86\uFF09", "I'll be back in two hours", "\u672A\u4F86\u5F0F + in + \u6642\u9593\u9577\u5EA6\uFF08\u5F9E\u73FE\u5728\u8D77\u7B97\uFF09", 2],
-    ["in.within", "\u5728\u2026\u4E4B\u5167\u5B8C\u6210", "finish it in a week", "\u5B8C\u6210\u67D0\u4E8B + in + \u6642\u9593\u9577\u5EA6\uFF08\u82B1\u591A\u4E45\u505A\u5B8C\uFF09", 2],
-    ["in.state", "\u8655\u65BC\uFF08\u72C0\u614B\uFF09", "in trouble, in love", "be + in + \u62BD\u8C61\u540D\u8A5E\uFF08trouble\u3001love\u3001a hurry\uFF09", 2],
-    ["in.wearing", "\u7A7F\u8457", "the girl in red", "\u4EBA + in + \u984F\u8272\u6216\u8863\u670D", 2],
-    ["in.field", "\u5728\uFF08\u9818\u57DF\uFF09", "a degree in physics", "degree\uFF0Fexperience\uFF0Finterest + in + \u5B78\u79D1", 2],
-    ["in.home", "\u5728\u5BB6\uFF0F\u9032\u4F86\uFF08\u526F\u8A5E\uFF09", "Is she in? Come in.", "\u53E5\u5C3E\u55AE\u7368\u7684 in\uFF0C\u524D\u9762\u662F be \u6216 come\uFF0Fgo \u7B49\u79FB\u52D5\u52D5\u8A5E", 2]
-  ], ["in time", "in fact", "in case", "give in", "fill in"]),
-  w("on", "A", [
-    ["on.surface", "\u5728\u2026\u4E0A\u9762\uFF08\u63A5\u89F8\uFF09", "on the table", "on + \u5E73\u9762\uFF08\u684C\u5B50\u3001\u5730\u677F\u3001\u5730\u9762\uFF09", 1],
-    ["on.attached", "\u9644\u8457\u5728", "a picture on the wall", "on + \u76F4\u7ACB\u9762\uFF08\u7246\u3001\u9580\u3001\u5929\u82B1\u677F\uFF09", 1],
-    ["on.day", "\u5728\uFF08\u67D0\u5929\uFF0F\u65E5\u671F\uFF09", "on Monday, on May 5", "on + \u661F\u671F\u3001\u65E5\u671F\u3001\u7279\u5B9A\u67D0\u5929", 1],
-    ["on.medium", "\u900F\u904E\uFF08\u5A92\u9AD4\uFF0F\u88DD\u7F6E\uFF09", "on TV, on the phone", "on + TV\uFF0Fthe radio\uFF0Fthe phone\uFF0Fthe internet", 1],
-    ["on.about", "\u95DC\u65BC\uFF08\u4E3B\u984C\u8F03\u5C08\u696D\uFF09", "a book on history", "\u66F8\u3001\u6F14\u8B1B\u3001\u6587\u7AE0 + on + \u5B78\u8853\u4E3B\u984C", 2],
-    ["on.continue", "\u7E7C\u7E8C\uFF08\u526F\u8A5E\uFF09", "go on, keep on", "go\uFF0Fkeep\uFF0Fcarry + on\uFF0C\u5F8C\u9762\u5E38\u63A5 V-ing \u6216 with", 2],
-    ["on.active", "\u958B\u8457\u3001\u4E0A\u6F14\u4E2D", "The light is on. What's on tonight?", "be + on\uFF0C\u4E3B\u8A5E\u662F\u71C8\u3001\u6A5F\u5668\u3001\u7BC0\u76EE", 2],
-    ["on.basis", "\u9760\u3001\u6839\u64DA", "live on rice, based on", "live\uFF0Fdepend\uFF0Frely\uFF0Fbased + on", 2],
-    ["on.burden", "\u7531\u2026\u8CA0\u64D4", "Dinner's on me.", "It's\uFF0FThis is + on + \u4EBA\uFF08\u8ACB\u5BA2\uFF09", 2],
-    ["on.upon", "\u4E00\u2026\u5C31", "on arrival", "\u53E5\u9996 on + \u52D5\u4F5C\u540D\u8A5E\u6216 V-ing\uFF08on arrival\u3001on hearing\uFF09", 3]
-  ], ["on time", "on purpose", "put on", "turn on", "on and off"]),
-  w("at", "A", [
-    ["at.point", "\u5728\uFF08\u5B9A\u9EDE\uFF09", "at the door, at school", "at + \u7576\u6210\u4E00\u500B\u9EDE\u7684\u5730\u9EDE\uFF08\u9580\u53E3\u3001\u8ECA\u7AD9\u3001\u5730\u5740\uFF09", 1],
-    ["at.time", "\u5728\uFF08\u6642\u523B\uFF09", "at 7, at night", "at + \u6642\u523B\u3001noon\uFF0Fnight", 1],
-    ["at.skill", "\u5C0D\u2026\uFF08\u64C5\u9577\u8207\u5426\uFF09", "good at math", "good\uFF0Fbad\uFF0Fgreat + at + \u540D\u8A5E\u6216 V-ing", 1],
-    ["at.target", "\u671D\u3001\u5C0D\u6E96", "look at, throw at", "look\uFF0Fpoint\uFF0Fthrow\uFF0Fshout + at + \u76EE\u6A19", 1],
-    ["at.rate", "\u4EE5\uFF08\u901F\u5EA6\uFF0F\u50F9\u683C\uFF09", "at 60 km/h, at a low price", "at + \u6578\u5B57 + \u55AE\u4F4D\uFF08\u901F\u5EA6\u3001\u50F9\u9322\u3001\u6EAB\u5EA6\uFF09", 2],
-    ["at.state", "\u8655\u65BC\uFF08\u6D3B\u52D5\uFF0F\u72C0\u614B\uFF09", "at work, at risk", "at + \u7121\u51A0\u8A5E\u540D\u8A5E\uFF08work\u3001war\u3001rest\u3001risk\uFF09", 2],
-    ["at.reaction", "\u56E0\u2026\uFF08\u53CD\u61C9\uFF09", "surprised at, laugh at", "surprised\uFF0Fshocked\uFF0Fangry\uFF0Flaugh + at + \u4E8B\u60C5", 2]
-  ], ["at least", "at once", "at all", "at first", "at last"]),
-  w("for", "A", [
-    ["for.recipient", "\u7D66\u3001\u70BA\u4E86\uFF08\u67D0\u4EBA\uFF09", "a gift for you", "\u6771\u897F + for + \u4EBA", 1],
-    ["for.purpose", "\u70BA\u4E86\uFF08\u76EE\u7684\uFF09", "go for a walk", "for + \u6D3B\u52D5\u540D\u8A5E\uFF08a walk\u3001lunch\u3001help\uFF09", 1],
-    ["for.duration", "\u6301\u7E8C\uFF08\u4E00\u6BB5\u6642\u9593\uFF09", "for three years", "for + \u6642\u9593\u9577\u5EA6\uFF0C\u5E38\u914D\u5B8C\u6210\u5F0F", 1],
-    ["for.exchange", "\u63DB\u53D6\u3001\u50F9\u9322\u3001\u539F\u56E0", "buy it for $5, thanks for", "\u91D1\u9322\u3001thank\uFF0Fpay\uFF0Fblame + for + \u4E8B\u7269", 1],
-    ["for.support", "\u652F\u6301\u3001\u8D0A\u6210", "vote for, Are you for it?", "vote\uFF0Fbe + for\uFF0C\u8DDF against \u76F8\u5C0D", 2],
-    ["for.destination", "\u524D\u5F80", "leave for Tokyo", "leave\uFF0Fhead\uFF0Fthe train + for + \u5730\u540D", 2],
-    ["for.considering", "\u4EE5\u2026\u800C\u8A00", "tall for his age", "\u5F62\u5BB9\u8A5E + for + \u5E74\u7D00\u6216\u8EAB\u5206\uFF08\u8DDF\u4E00\u822C\u6A19\u6E96\u6BD4\uFF09", 2],
-    ["for.represent", "\u4EE3\u8868", 'B for Bob, the word for "cat"', "\u5B57\u6BCD\u6216\u8A5E + for + \u540D\u7A31\uFF1Bthe word for\u2026", 2],
-    ["for.because", "\u56E0\u70BA\uFF08\u66F8\u9762\u9023\u63A5\u8A5E\uFF09", "..., for it was late", "\u9017\u865F\u5F8C\u7684 for + \u5B8C\u6574\u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3]
-  ], ["look for", "wait for", "for example", "for good", "care for"]),
-  w("to", "A", [
-    ["to.direction", "\u5230\u3001\u5F80", "go to school", "\u79FB\u52D5\u52D5\u8A5E + to + \u5730\u9EDE", 1],
-    ["to.recipient", "\u7D66\u3001\u5C0D", "give it to her, talk to", "give\uFF0Fsend\uFF0Ftalk\uFF0Fexplain + to + \u4EBA", 1],
-    ["to.until", "\u5230\uFF08\u7BC4\u570D\u7D42\u9EDE\uFF09", "from 9 to 5", "from A to B\uFF08\u6642\u9593\u3001\u6578\u5B57\u3001\u7BC4\u570D\uFF09", 1],
-    ["to.purpose", "\u70BA\u4E86\uFF08to V\uFF09", "I came to help.", "\u5B8C\u6574\u53E5\u5B50 + to + \u539F\u5F62\u52D5\u8A5E\uFF08\u8AAA\u660E\u76EE\u7684\uFF09", 1],
-    ["to.reaction", "\u4EE4\u2026\uFF08\u7D50\u679C\uFF09", "to my surprise", "to + \u6240\u6709\u683C + \u60C5\u7DD2\u540D\u8A5E\uFF0C\u5E38\u653E\u53E5\u9996", 2],
-    ["to.compare", "\u6BD4\u3001\u5C0D\u6BD4", "prefer A to B, 3 to 1", "prefer\uFF0Fsimilar\uFF0Fcompared + to\uFF1B\u6BD4\u5206 3 to 1", 2],
-    ["to.belonging", "\u5C6C\u65BC\u3001\u5C0D\u61C9", "the key to the door", "key\uFF0Fanswer\uFF0Fsolution + to + \u540D\u8A5E", 2],
-    ["to.clock", "\u5DEE\uFF08\u5E7E\u5206\uFF0C\u82F1\u5F0F\uFF09", "ten to five", "\u5206\u9418\u6578 + to + \u6574\u9EDE", 2]
-  ], ["look forward to", "used to", "get used to", "according to", "come to"]),
-  w("with", "A", [
-    ["with.together", "\u548C\u2026\u4E00\u8D77", "live with my parents", "\u4EBA + with + \u4EBA\uFF08\u4E00\u8D77\u505A\u4E8B\uFF09", 1],
-    ["with.tool", "\u7528\uFF08\u5DE5\u5177\uFF09", "cut with a knife", "\u52D5\u4F5C + with + \u5DE5\u5177", 1],
-    ["with.having", "\u6709\u3001\u5E36\u8457", "a girl with long hair", "\u540D\u8A5E + with + \u7279\u5FB5\uFF08\u982D\u9AEE\u3001\u7A97\u6236\uFF09", 1],
-    ["with.manner", "\u5E36\u8457\uFF08\u614B\u5EA6\uFF0F\u60C5\u7DD2\uFF09", "with care", "with + \u62BD\u8C61\u540D\u8A5E\uFF08care\u3001a smile\u3001ease\uFF09", 2],
-    ["with.cause", "\u56E0\u70BA\uFF08\u8EAB\u9AD4\u53CD\u61C9\uFF09", "shaking with cold", "\u8EAB\u9AD4\u53CD\u61C9\uFF08shake\uFF0Fcry\uFF0Fturn red\uFF09+ with + \u60C5\u7DD2\u6216\u51B7\u71B1", 2],
-    ["with.regarding", "\u5C0D\u65BC\u3001\u95DC\u65BC", "What's wrong with it?", "wrong\uFF0Fpatient\uFF0Fcareful\uFF0Fhappy + with", 2],
-    ["with.against", "\u8DDF\u2026\uFF08\u5C0D\u6297\uFF09", "argue with, fight with", "argue\uFF0Ffight\uFF0Fcompete + with", 2],
-    ["with.agree", "\u7406\u89E3\u3001\u7AD9\u5728\u540C\u4E00\u908A", "I'm with you.", "be + with + \u4EBA\uFF0C\u4E0D\u662F\u5BE6\u969B\u5728\u4E00\u8D77", 3]
-  ], ["deal with", "agree with", "be fed up with", "with regard to", "put up with"]),
-  w("by", "A", [
-    ["by.agent", "\u88AB\u3001\u7531\uFF08\u88AB\u52D5\uFF09", "written by her", "be + p.p. + by + \u505A\u7684\u4EBA", 1],
-    ["by.means", "\u642D\u3001\u900F\u904E", "by bus, by doing", "by + \u7121\u51A0\u8A5E\u4EA4\u901A\u5DE5\u5177\uFF0C\u6216 by + V-ing", 1],
-    ["by.near", "\u5728\u65C1\u908A", "by the window", "\u975C\u6B62\u7684\u4EBA\u6216\u7269 + by + \u5730\u9EDE\uFF08\u7A97\u3001\u6D77\u3001\u9580\uFF09", 1],
-    ["by.deadline", "\u6700\u665A\u5728\u2026\u4E4B\u524D", "by Friday", "by + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D will\uFF0Fmust\uFF0Fhave to", 2],
-    ["by.amount", "\u5DEE\u4E86\uFF08\u591A\u5C11\uFF09", "won by two points", "\u589E\u6E1B\u3001\u8F38\u8D0F + by + \u6578\u91CF", 2],
-    ["by.unit", "\u4EE5\u2026\u8A08\u3001\u9010\u4E00", "by the hour, one by one", "by the + \u55AE\u4F4D\uFF1Bone by one", 2],
-    ["by.past", "\u7D93\u904E\u3001\u9806\u9053", "walk by, drop by", "walk\uFF0Fgo\uFF0Fdrive\uFF0Fdrop + by", 2],
-    ["by.rule", "\u4F9D\u7167", "by law", "by + law\uFF0Fthe rules\uFF0Fthe book", 3]
-  ], ["by the way", "by accident", "by heart", "by yourself", "stand by"]),
-  w("from", "A", [
-    ["from.origin", "\u5F9E\uFF08\u5730\u9EDE\uFF09", "walk from home", "\u79FB\u52D5 + from + \u5730\u9EDE\uFF0C\u5E38\u914D to", 1],
-    ["from.source", "\u4F86\u81EA\uFF08\u51FA\u8EAB\uFF0F\u4F86\u6E90\uFF09", "a letter from Tom", "\u6771\u897F + from + \u4EBA\u6216\u5730\u65B9\uFF1Bbe from", 1],
-    ["from.start", "\u5F9E\uFF08\u6642\u9593\u8D77\u9EDE\uFF09", "from Monday", "from + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D to\uFF0Funtil\uFF0Fon", 1],
-    ["from.material", "\u7531\u2026\u88FD\u6210\uFF08\u770B\u4E0D\u51FA\u539F\u6599\uFF09", "made from grapes", "made from + \u539F\u6599\uFF08\u5DF2\u7D93\u770B\u4E0D\u51FA\u4F86\uFF09", 2],
-    ["from.cause", "\u7531\u65BC", "suffer from", "suffer\uFF0Fdie\uFF0Fresult + from", 2],
-    ["from.prevent", "\u9632\u6B62\u3001\u4F7F\u4E0D\u80FD", "stop sb from doing", "stop\uFF0Fkeep\uFF0Fprotect\uFF0Fprevent + \u4EBA + from", 2],
-    ["from.distinguish", "\u5340\u5206", "tell A from B", "tell\uFF0Fknow\uFF0Fdifferent + from", 2],
-    ["from.view", "\u5F9E\u2026\u770B\u4F86", "from my point of view", "from + \u67D0\u4EBA\u7684 point of view\uFF0Fperspective", 2]
-  ], ["apart from", "far from", "from now on", "hear from", "result from"]),
-  w("about", "A", [
-    ["about.topic", "\u95DC\u65BC", "a movie about cats", "\u52D5\u8A5E\u6216\u540D\u8A5E + about + \u4E3B\u984C", 1],
-    ["about.approx", "\u5927\u7D04", "about ten people", "about + \u6578\u5B57", 1],
-    ["about.suggest", "\u2026\u600E\u9EBC\u6A23\uFF08\u63D0\u8B70\uFF09", "How about tea?", "How\uFF0FWhat + about + \u540D\u8A5E\u6216 V-ing", 1],
-    ["about.ready", "\u5373\u5C07", "be about to leave", "be + about to + \u539F\u5F62\u52D5\u8A5E", 2],
-    ["about.around", "\u5230\u8655\u3001\u56DB\u5468", "walk about", "\u79FB\u52D5\u52D5\u8A5E + about\uFF0C\u6C92\u6709\u53D7\u8A5E\uFF08\u82F1\u5F0F\uFF09", 3]
-  ], ["talk about", "worry about", "care about", "bring about", "what about"]),
-  w("over", "A", [
-    ["over.above", "\u5728\u2026\u4E0A\u65B9\uFF08\u4E0D\u63A5\u89F8\uFF09", "a bridge over the river", "\u975C\u6B62 + over + \u7269\uFF08\u5728\u4E0A\u65B9\uFF0C\u6C92\u78B0\u5230\uFF09", 1],
-    ["over.across", "\u8D8A\u904E", "jump over the wall", "\u79FB\u52D5 + over + \u969C\u7919", 1],
-    ["over.more", "\u8D85\u904E", "over 18", "over + \u6578\u5B57\u6216\u5E74\u9F61", 1],
-    ["over.finished", "\u7D50\u675F", "The game is over.", "be + over\uFF0C\u4E3B\u8A5E\u662F\u6D3B\u52D5", 1],
-    ["over.during", "\u5728\u2026\u671F\u9593", "over the weekend", "over + \u4E00\u6BB5\u6642\u9593\uFF08the weekend\u3001the years\uFF09", 2],
-    ["over.about", "\u70BA\u4E86\uFF08\u722D\u57F7\uFF09", "argue over money", "argue\uFF0Ffight\uFF0Fworry + over + \u4E8B", 2],
-    ["over.covering", "\u904D\u53CA", "all over the world", "all over + \u5730\u65B9", 2],
-    ["over.via", "\u900F\u904E\uFF08\u96FB\u8A71\u7B49\uFF09", "over the phone", "over + the phone\uFF0Fthe radio\uFF0Fthe internet", 2],
-    ["over.again", "\u91CD\u4F86", "do it over", "do\uFF0Fstart + it over\uFF0C\u5728\u53E5\u5C3E", 2],
-    ["over.recover", "\u514B\u670D\u3001\u6062\u5FA9", "get over a cold", "get over + \u75C5\u3001\u5931\u6200\u3001\u9A5A\u5687", 2]
-  ], ["take over", "think over", "turn over", "over and over", "look over"]),
-  w("up", "A", [
-    ["up.direction", "\u5F80\u4E0A", "climb up", "\u79FB\u52D5 + up\uFF08+ \u6A13\u68AF\u3001\u5C71\uFF09", 1],
-    ["up.awake", "\u8D77\u5E8A\u3001\u9192\u8457", "get up, stay up", "get\uFF0Fwake\uFF0Fstay + up", 1],
-    ["up.increase", "\u589E\u52A0", "Prices went up.", "\u6578\u91CF\u4E3B\u8A5E\uFF08\u50F9\u683C\u3001\u6EAB\u5EA6\uFF09+ go\uFF0Fbe + up", 1],
-    ["up.complete", "\u5B8C\u5168\u3001\u505A\u5B8C", "eat up, use up", "\u52D5\u4F5C + up\uFF0C\u8868\u793A\u505A\u5B8C\uFF08eat\u3001use\u3001fill\uFF09", 2],
-    ["up.approach", "\u9760\u8FD1", "come up to me", "come\uFF0Fwalk + up to + \u4EBA", 2],
-    ["up.happening", "\u767C\u751F", "What's up? Something came up.", "What's up?\uFF1Bsomething came up", 2],
-    ["up.timeout", "\u6642\u9593\u5230", "Time's up.", "Time's up.", 2],
-    ["up.raise", "\u63D0\u51FA", "bring up a topic", "bring\uFF0Fcome + up + \u8A71\u984C", 2]
-  ], ["give up", "pick up", "set up", "make up", "look up"]),
-  w("out", "A", [
-    ["out.exit", "\u51FA\u53BB", "go out", "\u79FB\u52D5 + out\uFF08of + \u5730\u65B9\uFF09", 1],
-    ["out.away", "\u4E0D\u5728", "She's out.", "be + out\uFF0C\u4E3B\u8A5E\u662F\u4EBA", 1],
-    ["out.appear", "\u51FA\u73FE\u3001\u516C\u958B", "The sun came out.", "\u592A\u967D\u3001\u65B0\u66F8\u3001\u771F\u76F8 + come out", 2],
-    ["out.end", "\u7528\u5B8C\u3001\u8CE3\u5B8C", "run out, sold out", "run\uFF0Fsell + out\uFF1Bbe out of + \u6771\u897F", 2],
-    ["out.loud", "\u51FA\u8072", "read out loud", "read\uFF0Fsay\uFF0Flaugh + out loud", 2],
-    ["out.completely", "\u5FB9\u5E95", "tired out, clean out", "\u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E + out\uFF0C\u5F37\u8ABF\u5FB9\u5E95\uFF08tired out\uFF09", 2],
-    ["out.solve", "\u60F3\u51FA\u3001\u89E3\u51FA", "figure out, work out", "figure\uFF0Fwork\uFF0Ffind + out + \u7B54\u6848", 2],
-    ["out.extinguish", "\u7184\u6EC5", "The fire went out.", "\u706B\u6216\u71C8 + go out\uFF1Bput out", 2],
-    ["out.exclude", "\u6392\u9664", "leave out", "leave\uFF0Fcross\uFF0Frule + out", 2]
-  ], ["find out", "carry out", "point out", "stand out", "out of order"]),
-  w("off", "A", [
-    ["off.away", "\u96E2\u958B\u3001\u4E0B\uFF08\u8ECA\uFF09", "get off the bus", "get\uFF0Fgo + off + \u4EA4\u901A\u5DE5\u5177\u6216\u5730\u65B9", 1],
-    ["off.remove", "\u812B\u6389\u3001\u62FF\u6389", "take off your shoes", "take + \u8863\u7269 + off", 1],
-    ["off.switch", "\u95DC\u6389", "turn off", "turn\uFF0Fswitch + off + \u6A5F\u5668", 1],
-    ["off.discount", "\u6298\u6263", "20% off", "\u767E\u5206\u6BD4\u6216\u91D1\u984D + off", 1],
-    ["off.cancel", "\u53D6\u6D88", "call off", "call + off + \u6D3B\u52D5", 2],
-    ["off.rest", "\u4F11\u5047", "a day off", "a day\uFF0Ftime\uFF0Fa week + off", 2],
-    ["off.start", "\u51FA\u767C", "set off", "set\uFF0Fhead + off", 2],
-    ["off.distance", "\u8DDD\u96E2\uFF08\u7A7A\u9593\uFF0F\u6642\u9593\uFF09", "a week off", "\u8DDD\u96E2\u6216\u6642\u9593 + off\uFF0C\u8868\u793A\u9084\u6709\u591A\u9060", 3],
-    ["off.bad", "\u4E0D\u5C0D\u52C1\u3001\u58DE\u6389", "The milk is off.", "\u98DF\u7269 + be off", 3]
-  ], ["put off", "show off", "see off", "well off", "off and on"]),
-  w("through", "A", [
-    ["through.across", "\u7A7F\u904E", "through the tunnel", "\u79FB\u52D5 + through + \u96A7\u9053\u3001\u9580\u3001\u68EE\u6797", 1],
-    ["through.whole", "\u5F9E\u982D\u5230\u5C3E", "through the night", "through + the night\uFF0Fthe day \u7B49\u6642\u6BB5", 2],
-    ["through.means", "\u85C9\u7531", "through a friend", "through + \u4EBA\u6216\u7BA1\u9053\uFF08\u53D6\u5F97\u3001\u8A8D\u8B58\uFF09", 2],
-    ["through.until", "\u5230\uFF08\u542B\uFF09\uFF0C\u7F8E\u5F0F", "Monday through Friday", "\u661F\u671F\u6216\u6708\u4EFD + through + \u661F\u671F\u6216\u6708\u4EFD", 2],
-    ["through.experience", "\u7D93\u6B77", "go through a hard time", "go\uFF0Flive + through + \u56F0\u96E3", 2],
-    ["through.finish", "\u505A\u5B8C\u3001\u7D50\u675F", "I'm through with it.", "be + through\uFF08with\uFF09+ \u4E8B\u60C5", 3]
-  ], ["get through", "look through", "think through", "fall through", "see through"]),
-  w("get", "B", [
-    ["get.obtain", "\u5F97\u5230", "get a job", "get + \u540D\u8A5E\uFF08\u5DE5\u4F5C\u3001\u5206\u6578\u3001\u6A5F\u6703\uFF09", 1],
-    ["get.buy", "\u8CB7", "get some milk", "get + \u5546\u5E97\u88E1\u7684\u6771\u897F\uFF0C\u5E38\u914D some", 1],
-    ["get.receive", "\u6536\u5230", "get a message", "get + \u8A0A\u606F\u3001\u4FE1\u3001\u79AE\u7269\uFF08\u5225\u4EBA\u7D66\u7684\uFF09", 1],
-    ["get.become", "\u8B8A\u5F97", "get angry", "get + \u5F62\u5BB9\u8A5E\u6216\u6BD4\u8F03\u7D1A", 1],
-    ["get.arrive", "\u5230\u9054", "get home", "get + to + \u5730\u9EDE\uFF1Bget + here\uFF0Fhome\uFF0Fthere", 1],
-    ["get.understand", "\u61C2", "I don't get it.", "get + it\uFF0Fthe joke\uFF0Fthe point\uFF0C\u5E38\u7528\u5426\u5B9A", 2],
-    ["get.fetch", "\u53BB\u62FF", "Get me a chair.", "get + \u4EBA + \u6771\u897F\uFF08\u53BB\u62FF\u4F86\u7D66\uFF09", 2],
-    ["get.causative", "\u4F7F\u3001\u53EB\uFF08\u67D0\u4EBA\uFF0F\u67D0\u4E8B\uFF09", "get sb to help, get it fixed", "get + \u4EBA + to V\uFF1Bget + \u7269 + p.p.", 2],
-    ["get.passive", "\u88AB\uFF08get + p.p.\uFF09", "get hurt", "get + p.p.\uFF08\u610F\u5916\u3001\u7A81\u7136\u767C\u751F\uFF09", 2],
-    ["get.catch", "\u5F97\uFF08\u75C5\uFF09\u3001\u642D\uFF08\u8ECA\uFF09", "get a cold, get the bus", "get + \u75C5\u540D\uFF1Bget + the bus\uFF0Fa taxi", 2],
-    ["get.annoy", "\u60F9\u60F1", "It really gets me.", "\u4E8B\u60C5\u7576\u4E3B\u8A5E + get + \u4EBA\uFF08\u53E3\u8A9E\uFF09", 3]
-  ], ["get up", "get over", "get along", "get on", "get rid of"]),
-  w("take", "B", [
-    ["take.carry", "\u5E36\u8D70", "take an umbrella", "take + \u7269\uFF08+ with you\uFF0Fto \u5730\u9EDE\uFF09", 1],
-    ["take.grab", "\u62FF\u3001\u63E1", "take my hand", "take + \u624B\u6216\u6771\u897F\uFF08\u4F38\u624B\u62FF\uFF09", 1],
-    ["take.time", "\u82B1\uFF08\u6642\u9593\uFF09", "It takes ten minutes.", "It takes (\u4EBA) + \u6642\u9593 + to V", 1],
-    ["take.transport", "\u642D", "take a bus", "take + the bus\uFF0Fa taxi\uFF0Fthe train", 1],
-    ["take.action", "\u505A\uFF08\u52D5\u4F5C\uFF09", "take a shower, take a photo", "take a + \u52D5\u4F5C\u540D\u8A5E\uFF08shower\u3001photo\u3001walk\u3001break\uFF09", 1],
-    ["take.medicine", "\u670D\u7528", "take medicine", "take + \u85E5\u3001\u7DAD\u4ED6\u547D", 1],
-    ["take.course", "\u4FEE\u3001\u8003", "take a class, take a test", "take + class\uFF0Fcourse\uFF0Ftest", 1],
-    ["take.accept", "\u63A5\u53D7", "take advice, take cards", "take + advice\uFF0Fcards\uFF0Fa job\uFF0Fan offer", 2],
-    ["take.need", "\u9700\u8981", "It takes courage.", "It takes + \u80FD\u529B\u540D\u8A5E\uFF08courage\u3001patience\uFF09+ to V", 2],
-    ["take.view", "\u770B\u5F85\u3001\u627F\u53D7", "take it seriously", "take + it\uFF0Fsth + \u526F\u8A5E\uFF08seriously\u3001personally\uFF09", 2],
-    ["take.steal", "\u62FF\u8D70\u3001\u5077", "Someone took my bike.", "\u6C92\u7D93\u904E\u540C\u610F\u7684 take\uFF0C\u5E38\u898B Someone took\u2026", 2],
-    ["take.hold", "\u5BB9\u7D0D", "The car takes five.", "\u5BB9\u5668\u6216\u4EA4\u901A\u5DE5\u5177 + take + \u6578\u91CF", 3]
-  ], ["take off", "take after", "take up", "take over", "take in"]),
-  w("make", "B", [
-    ["make.create", "\u505A\u3001\u88FD\u9020", "make a cake", "make + \u5BE6\u9AD4\u6210\u54C1", 1],
-    ["make.cause", "\u4F7F\uFF08\u611F\u89BA\uFF0F\u72C0\u614B\uFF09", "make me happy", "make + \u4EBA + \u5F62\u5BB9\u8A5E", 1],
-    ["make.earn", "\u8CFA", "make money", "make + money \u6216\u91D1\u984D", 1],
-    ["make.action", "\u505A\uFF08\u52D5\u4F5C\u540D\u8A5E\uFF09", "make a decision, make a mistake", "make a + decision\uFF0Fmistake\uFF0Fcall\uFF0Fplan", 1],
-    ["make.prepare", "\u6E96\u5099\uFF08\u98EF\uFF0F\u5E8A\uFF09", "make dinner, make the bed", "make + \u9910\u9EDE\uFF1Bmake the bed", 1],
-    ["make.force", "\u8FEB\u4F7F", "make sb do", "make + \u4EBA + \u539F\u5F62\u52D5\u8A5E\uFF08\u88AB\u52D5\u662F be made to V\uFF09", 2],
-    ["make.total", "\u7B49\u65BC\u3001\u5408\u8A08", "2 and 2 make 4", "\u6578\u5B57 + make + \u6578\u5B57", 2],
-    ["make.reach", "\u8D95\u4E0A\u3001\u9054\u6210", "make it on time, make the team", "make it\uFF1Bmake + the team\uFF0Fthe deadline", 2],
-    ["make.become", "\u6703\u6210\u70BA", "She'll make a good teacher.", "\u4EBA + will make + a\uFF0Fan + \u89D2\u8272", 3],
-    ["make.judge", "\u7406\u89E3\u3001\u770B\u5F85", "What do you make of it?", "What do you make of + \u4E8B\u60C5\uFF1F", 3]
-  ], ["make up", "make out", "make sense", "make up for", "make sure"]),
-  w("have", "B", [
-    ["have.own", "\u6709", "have a car", "have + \u7269\u54C1\u3001\u5BB6\u4EBA\u3001\u7279\u5FB5", 1],
-    ["have.eat", "\u5403\u3001\u559D", "have lunch", "have + \u9910\u540D\u6216\u98DF\u7269", 1],
-    ["have.experience", "\u7D93\u6B77\u3001\u60A3", "have a good time, have a cold", "have + a good time\uFF0Fa problem\uFF0F\u75C5\u540D", 1],
-    ["have.must", "\u5FC5\u9808\uFF08have to\uFF09", "have to go", "have to + \u539F\u5F62\u52D5\u8A5E", 1],
-    ["have.perfect", "\u5DF2\u7D93\uFF08\u5B8C\u6210\u5F0F\uFF09", "I have finished.", "have + p.p.", 2],
-    ["have.causative", "\u8ACB\u4EBA\u505A", "have my hair cut", "have + \u7269 + p.p.\uFF1Bhave + \u4EBA + \u539F\u5F62\u52D5\u8A5E", 2],
-    ["have.action", "\u505A\u4E00\u4E0B", "have a look, have a try", "have a + look\uFF0Ftry\uFF0Ftalk\uFF0Frest", 2],
-    ["have.host", "\u8ACB\uFF08\u5BA2\u4EBA\uFF09\u4F86", "have friends over", "have + \u4EBA + over\uFF0Fround", 2],
-    ["have.birth", "\u751F", "have a baby", "have + a baby", 2],
-    ["have.allow", "\u5BB9\u8A31\uFF08\u591A\u7528\u5426\u5B9A\uFF09", "I won't have it.", "won't\uFF0Fcan't + have + it\uFF0Fthat", 3]
-  ], ["have got", "have to do with", "had better", "have on", "have a word"]),
-  w("do", "B", [
-    ["do.perform", "\u505A", "do homework", "do + homework\uFF0Fa job\uFF0Fsomething", 1],
-    ["do.aux", "\u52A9\u52D5\u8A5E\uFF08\u7591\u554F\uFF0F\u5426\u5B9A\uFF09", "Do you like it?", "\u53E5\u9996 Do\uFF0FDoes\uFF0FDid\uFF0C\u6216 don't\uFF0Fdoesn't", 1],
-    ["do.chore", "\u6574\u7406\u3001\u8655\u7406", "do the dishes", "do the + \u5BB6\u4E8B\u540D\u8A5E\uFF08dishes\u3001laundry\uFF09", 1],
-    ["do.emphasis", "\u771F\u7684\uFF08\u5F37\u8ABF\uFF09", "I do like it.", "\u80AF\u5B9A\u53E5\u88E1\u7684 do\uFF0Fdoes\uFF0Fdid + \u539F\u5F62\u52D5\u8A5E\uFF08\u91CD\u8B80\uFF09", 2],
-    ["do.substitute", "\u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", "So do I.", "So\uFF0FNeither + do + \u4E3B\u8A5E\uFF1B\u53E5\u5C3E do \u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", 2],
-    ["do.manage", "\u9032\u5C55\u3001\u8868\u73FE", "How are you doing? do well", "How + be + \u4EBA + doing\uFF1F\uFF1Bdo well\uFF0Fbadly", 2],
-    ["do.enough", "\u5920\u7528\u3001\u53EF\u4EE5", "That'll do.", "That will do.\uFF0FThat'll do.", 3]
-  ], ["do without", "do up", "have to do with", "do sb a favor", "could do with"]),
-  w("go", "B", [
-    ["go.move", "\u53BB", "go to work", "go + to + \u5730\u9EDE\uFF1Bgo + V-ing", 1],
-    ["go.leave", "\u96E2\u958B", "I have to go.", "have to\uFF0Fmust + go\uFF0C\u6C92\u6709\u76EE\u7684\u5730", 1],
-    ["go.future", "\u6253\u7B97\uFF08be going to\uFF09", "I'm going to call.", "be going to + \u539F\u5F62\u52D5\u8A5E", 1],
-    ["go.become", "\u8B8A\u6210\uFF08\u591A\u70BA\u8CA0\u9762\uFF09", "go bad, go crazy", "go + \u5F62\u5BB9\u8A5E\uFF08bad\u3001crazy\u3001bald\uFF09", 2],
-    ["go.progress", "\u9032\u884C\uFF08\u5F97\u5982\u4F55\uFF09", "How did it go?", "How did + \u4E8B\u60C5 + go\uFF1F\uFF1Bgo well", 2],
-    ["go.fit", "\u653E\u5728\u3001\u642D\u914D", "Where does this go?", "Where does + \u7269 + go\uFF1F\uFF1Bgo with + \u7269", 2],
-    ["go.disappear", "\u6D88\u5931", "My headache's gone.", "\u75BC\u75DB\u6216\u6771\u897F + be gone\uFF0Fgo", 2],
-    ["go.work", "\u904B\u8F49", "The car won't go.", "\u6A5F\u5668 + won't\uFF0Fdoesn't + go", 3],
-    ["go.say", "\u8AAA\uFF08\u53E3\u8A9E\uFF09\u3001\u767C\u51FA\u8072\u97F3", 'And he goes, "No way!"', "\u4EBA + goes + \u5F15\u865F\uFF08\u53E3\u8A9E\u8F49\u8FF0\uFF09\uFF1B\u52D5\u7269\u53EB\u8072", 3]
-  ], ["go on", "go out", "go over", "go through", "go off"]),
-  w("come", "B", [
-    ["come.move", "\u4F86", "Come here.", "come + here \u6216\u5230\u8AAA\u8A71\u8005\u7684\u4F4D\u7F6E", 1],
-    ["come.arrive", "\u5230\u4F86", "Spring has come.", "\u5B63\u7BC0\u3001\u65E5\u5B50\u3001\u6642\u523B + has come", 1],
-    ["come.from", "\u4F86\u81EA", "I come from Taipei.", "come from + \u5730\u65B9\u6216\u4F86\u6E90", 1],
-    ["come.become", "\u8B8A\u6210", "come true, come loose", "come + true\uFF0Floose\uFF0Fundone", 2],
-    ["come.available", "\u6709\uFF08\u6B3E\u5F0F\uFF09", "It comes in red.", "\u5546\u54C1 + come in + \u984F\u8272\u3001\u5C3A\u5BF8", 2],
-    ["come.rank", "\u540D\u5217", "come first", "come + first\uFF0Fsecond\uFF0Flast", 2],
-    ["come.reach", "\u9054\u5230\u3001\u7E3D\u8A08", "come to an agreement, The bill comes to $50.", "come to + an agreement\uFF0Fa decision\uFF1B\u5E33\u55AE come to + \u91D1\u984D", 2]
-  ], ["come up", "come across", "come out", "come up with", "how come"]),
-  w("give", "B", [
-    ["give.hand", "\u7D66", "give me the book", "give + \u4EBA + \u7269", 1],
-    ["give.do", "\u505A\u51FA\uFF08\u52D5\u4F5C\uFF09", "give a speech, give a smile", "give + a speech\uFF0Fa smile\uFF0Fa call\uFF0Fa hug", 1],
-    ["give.pay", "\u4ED8", "I'll give you $10 for it.", "give + \u4EBA + \u91D1\u984D + for + \u7269", 2],
-    ["give.host", "\u8209\u8FA6", "give a party", "give + a party\uFF0Fa concert", 2],
-    ["give.cause", "\u5E36\u4F86\uFF08\u611F\u89BA\uFF0F\u75C5\uFF09", "give me a headache", "\u7269 + give + \u4EBA + \u75C5\u75DB\u6216\u611F\u89BA", 2],
-    ["give.devote", "\u4ED8\u51FA", "give your time", "give + time\uFF0Fyour life\uFF0Feffort\uFF08+ to\uFF09", 2],
-    ["give.collapse", "\u584C\u3001\u6490\u4E0D\u4F4F", "The chair gave way.", "\u7269 + give way\uFF1B\u7E69\u5B50\u3001\u5730\u677F + give", 3]
-  ], ["give up", "give in", "give away", "give back", "give off"]),
-  w("put", "B", [
-    ["put.place", "\u653E", "put it on the desk", "put + \u7269 + \u5730\u9EDE\u4ECB\u7CFB\u8A5E", 1],
-    ["put.write", "\u5BEB\u4E0A", "Put your name here.", "put + \u540D\u5B57\u6216\u8CC7\u6599 + here\uFF0Fon the form", 2],
-    ["put.express", "\u8868\u9054", "to put it simply", "put + it + \u526F\u8A5E\uFF08simply\u3001another way\uFF09", 2],
-    ["put.state", "\u4F7F\u8655\u65BC", "put sb at ease, put sb in danger", "put + \u4EBA + at\uFF0Fin + \u72C0\u614B", 2],
-    ["put.invest", "\u6295\u5165", "put effort into", "put + \u6642\u9593\u3001\u7CBE\u529B\u3001\u9322 + into", 2],
-    ["put.rank", "\u628A\u2026\u6392\u5728", "put family first", "put + \u7269 + first\uFF0Fbefore", 2]
-  ], ["put on", "put off", "put up with", "put out", "put away"]),
-  w("set", "B", [
-    ["set.adjust", "\u8A2D\u5B9A", "set the alarm", "set + \u9B27\u9418\u3001\u6642\u9418\u3001\u6EAB\u5EA6", 1],
-    ["set.decide", "\u8A02\u5B9A", "set a date, set a goal", "set + a date\uFF0Fa goal\uFF0Fa price\uFF0Fa rule", 1],
-    ["set.sun", "\uFF08\u65E5\u6708\uFF09\u843D\u4E0B", "The sun sets.", "\u592A\u967D\u3001\u6708\u4EAE + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
-    ["set.group", "\u4E00\u7D44\uFF08\u540D\u8A5E\uFF09", "a set of keys", "a set of + \u8907\u6578\u540D\u8A5E", 1],
-    ["set.place", "\u653E\u4E0B", "set the box down", "set + \u7269 + down\uFF0Fon\uFF08\u5C0F\u5FC3\u653E\u4E0B\uFF09", 2],
-    ["set.table", "\u64FA\uFF08\u9910\u684C\uFF09", "set the table", "set the table", 2],
-    ["set.story", "\uFF08\u6545\u4E8B\uFF09\u80CC\u666F\u8A2D\u5728", "The story is set in Paris.", "\u6545\u4E8B\u6216\u96FB\u5F71 + be set in + \u6642\u7A7A", 2],
-    ["set.cause", "\u4F7F\uFF08\u958B\u59CB\u67D0\u72C0\u614B\uFF09", "set sb free, set fire to", "set + \u4EBA\u6216\u7269 + free\uFF0Fon fire\uFF1Bset fire to", 2],
-    ["set.ready", "\u6E96\u5099\u597D\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Are you all set?", "be (all) set\uFF08+ for\uFF09", 2],
-    ["set.record", "\u5275\uFF08\u7D00\u9304\uFF09", "set a record", "set a + record\uFF0Fan example", 2],
-    ["set.harden", "\u51DD\u56FA", "The jelly set.", "\u6DB2\u9AD4\u3001\u6C34\u6CE5 + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
-  ], ["set up", "set off", "set out", "set aside", "set back"]),
-  w("run", "B", [
-    ["run.move", "\u8DD1", "run fast", "\u4E3B\u8A5E\u662F\u4EBA\u6216\u52D5\u7269\uFF0C\u6C92\u6709\u53D7\u8A5E\u6216\u63A5\u5730\u9EDE", 1],
-    ["run.manage", "\u7D93\u71DF", "run a shop", "run + \u5E97\u3001\u516C\u53F8\u3001\u7D44\u7E54", 2],
-    ["run.operate", "\u904B\u8F49", "The engine is running.", "\u5F15\u64CE\u3001\u6A5F\u5668 + be running", 2],
-    ["run.flow", "\u6D41", "running water, My nose is running.", "\u6C34\u3001\u9F3B\u6C34\u3001\u984F\u6599 + run", 2],
-    ["run.service", "\uFF08\u73ED\u6B21\uFF09\u884C\u99DB", "Buses run every ten minutes.", "\u516C\u8ECA\u3001\u706B\u8ECA + run + \u983B\u7387", 2],
-    ["run.campaign", "\u7AF6\u9078", "run for president", "run for + \u8077\u4F4D", 2],
-    ["run.program", "\u57F7\u884C\uFF08\u7A0B\u5F0F\uFF09", "run the app", "run + \u7A0B\u5F0F\u3001\u6E2C\u8A66", 2],
-    ["run.extend", "\u5EF6\u4F38", "The road runs along the river.", "\u8DEF\u3001\u6CB3\u3001\u908A\u754C + run + along\uFF0Fthrough", 3],
-    ["run.last", "\u6301\u7E8C\u3001\u4E0A\u6F14", "The show ran for three years.", "\u8868\u6F14\u3001\u5408\u7D04 + run for + \u6642\u9593", 3],
-    ["run.become", "\u8B8A\u5F97\uFF08low / dry\uFF09", "run low on gas", "run + low\uFF0Fshort\uFF0Fdry", 3],
-    ["run.streak", "\u4E00\u9023\u4E32\uFF08\u540D\u8A5E\uFF09", "a run of bad luck", "a run of + \u540D\u8A5E", 3]
-  ], ["run out of", "run into", "run away", "run over", "in the long run"]),
-  w("keep", "B", [
-    ["keep.hold", "\u4FDD\u7559\u3001\u7559\u8457", "Keep the change.", "keep + \u7269\uFF08\u4E0D\u9084\u3001\u7559\u8457\uFF09", 1],
-    ["keep.store", "\u5B58\u653E", "keep it in the fridge", "keep + \u7269 + \u5730\u9EDE", 1],
-    ["keep.continue", "\u4E00\u76F4\uFF08\u505A\uFF09", "keep walking", "keep (on) + V-ing", 1],
-    ["keep.stay", "\u4FDD\u6301\uFF08\u72C0\u614B\uFF09", "keep quiet, keep warm", "keep + \u5F62\u5BB9\u8A5E\uFF1Bkeep + \u7269 + \u5F62\u5BB9\u8A5E", 1],
-    ["keep.promise", "\u9075\u5B88\u3001\u4FDD\u5B88", "keep a promise, keep a secret", "keep + a promise\uFF0Fa secret\uFF0Fyour word", 2],
-    ["keep.raise", "\u98FC\u990A", "keep chickens", "keep + \u52D5\u7269", 2],
-    ["keep.prevent", "\u4F7F\u4E0D\u80FD", "keep sb from sleeping", "keep + \u4EBA + from + V-ing", 2],
-    ["keep.record", "\u8A18\uFF08\u65E5\u8A18\uFF0F\u5E33\uFF09", "keep a diary", "keep + a diary\uFF0Frecords", 2],
-    ["keep.delay", "\u803D\u64F1", "What kept you?", "What kept + \u4EBA\uFF1F", 3],
-    ["keep.last", "\uFF08\u98DF\u7269\uFF09\u653E\u5F97\u4F4F", "Milk doesn't keep long.", "\u98DF\u7269 + keep\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
-  ], ["keep up", "keep on", "keep away", "keep an eye on", "keep in touch"]),
-  w("turn", "B", [
-    ["turn.rotate", "\u8F49\u52D5", "turn the key", "turn + \u9470\u5319\u3001\u9580\u628A\u3001\u982D", 1],
-    ["turn.direction", "\u8F49\u5F4E", "turn left", "turn + left\uFF0Fright\uFF0Faround", 1],
-    ["turn.switch", "\u958B\u3001\u95DC", "turn on, turn off", "turn + on\uFF0Foff\uFF0Fup\uFF0Fdown + \u6A5F\u5668", 1],
-    ["turn.page", "\u7FFB", "turn the page", "turn + the page(s)", 1],
-    ["turn.chance", "\u8F2A\u5230\uFF08\u540D\u8A5E\uFF09", "It's your turn.", "\u6240\u6709\u683C + turn\uFF1Btake turns", 1],
-    ["turn.become", "\u8B8A\u6210\u3001\u5230\uFF08\u5E74\u7D00\uFF09", "turn red, turn 18", "turn + \u984F\u8272\u5F62\u5BB9\u8A5E\u6216\u5E74\u7D00", 2],
-    ["turn.change", "\u628A\u2026\u8B8A\u6210", "turn water into ice", "turn + \u7269 + into + \u7269", 2],
-    ["turn.refuse", "\u62D2\u7D55", "turn down an offer", "turn down + \u9080\u8ACB\u3001\u63D0\u8B70", 2]
-  ], ["turn up", "turn out", "turn in", "turn around", "take turns"]),
-  w("break", "B", [
-    ["break.smash", "\u6253\u7834", "break a glass", "break + \u6613\u788E\u7269", 1],
-    ["break.damage", "\u5F04\u58DE", "break my phone", "break + \u6A5F\u5668\u3001\u73A9\u5177\uFF08\u58DE\u6389\uFF0C\u4E0D\u4E00\u5B9A\u788E\uFF09", 1],
-    ["break.injury", "\u9AA8\u6298", "break your arm", "break + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u9AA8\u982D\uFF09", 1],
-    ["break.rest", "\u4F11\u606F\uFF08\u540D\u8A5E\uFF09", "take a break", "take\uFF0Fhave a break", 1],
-    ["break.rule", "\u9055\u53CD", "break the law, break a promise", "break + the law\uFF0Fa rule\uFF0Fa promise", 2],
-    ["break.end", "\u6253\u7834\uFF08\u7D00\u9304\uFF0F\u6C89\u9ED8\uFF09", "break the record", "break + a record\uFF0Fthe silence\uFF0Fa habit", 2],
-    ["break.news", "\u544A\u77E5\uFF08\u58DE\u6D88\u606F\uFF09", "break the news", "break + the news\uFF08+ to \u4EBA\uFF09", 2],
-    ["break.start", "\uFF08\u5929\uFF09\u4EAE\u3001\uFF08\u66B4\u98A8\uFF09\u4F86", "Day breaks.", "day\uFF0Fdawn\uFF0Fa storm + break", 3],
-    ["break.money", "\u63DB\u958B\uFF08\u9214\u7968\uFF09", "break a $20 bill", "break + \u9214\u7968\u9762\u984D", 3],
-    ["break.chance", "\u597D\u904B\u3001\u6A5F\u6703\uFF08\u540D\u8A5E\uFF09", "a lucky break", "a + lucky\uFF0Fbig + break", 3]
-  ], ["break down", "break up", "break in", "break out", "break into"]),
-  w("hold", "B", [
-    ["hold.carry", "\u62FF\u8457", "hold a cup", "hold + \u7269\uFF08\u62FF\u5728\u624B\u88E1\uFF09", 1],
-    ["hold.hug", "\u62B1", "hold the baby", "hold + \u4EBA\uFF1Bhold hands", 1],
-    ["hold.contain", "\u5BB9\u7D0D", "The room holds 50.", "\u5BB9\u5668\u6216\u5834\u5730 + hold + \u6578\u91CF", 2],
-    ["hold.event", "\u8209\u8FA6", "hold a meeting", "hold + a meeting\uFF0Fa party\uFF0Fan election", 2],
-    ["hold.wait", "\u7B49\u4E00\u4E0B\uFF08\u96FB\u8A71\uFF09", "Hold on. Hold the line.", "Hold on.\uFF1Bhold the line", 2],
-    ["hold.keep", "\u4FDD\u6301\uFF08\u59FF\u52E2\uFF09", "Hold still.", "hold + still\uFF0Fyour breath", 2],
-    ["hold.position", "\u64D4\u4EFB\u3001\u6301\u6709", "hold a post, hold a record", "hold + \u8077\u4F4D\u3001\u7D00\u9304\u3001\u5B78\u4F4D", 3],
-    ["hold.believe", "\u8A8D\u70BA\uFF08\u66F8\u9762\uFF09", "Some hold that...", "\u4EBA + hold + that \u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3],
-    ["hold.true", "\u4ECD\u7136\u6210\u7ACB", "The rule still holds.", "\u898F\u5247\u6216\u8AAA\u6CD5 + hold (true)", 3]
-  ], ["hold on", "hold back", "hold up", "get hold of", "hold your breath"]),
-  w("bring", "B", [
-    ["bring.carry", "\u5E36\u4F86", "bring your lunch", "bring + \u7269\uFF08\u5230\u8AAA\u8A71\u8005\u9019\u88E1\uFF09", 1],
-    ["bring.cause", "\u5E36\u4F86\uFF08\u7D50\u679C\uFF09", "bring joy, bring change", "\u4E8B\u60C5 + bring + \u62BD\u8C61\u7D50\u679C\uFF08joy\u3001change\uFF09", 2],
-    ["bring.raise", "\u990A\u80B2\u3001\u63D0\u8D77\uFF08bring up\uFF09", "bring up a child, bring up a topic", "bring up + \u5C0F\u5B69\u6216\u8A71\u984C", 2],
-    ["bring.recall", "\u52FE\u8D77\uFF08\u56DE\u61B6\uFF09", "It brings back memories.", "bring back + memories", 2],
-    ["bring.force", "\u72E0\u4E0B\u5FC3\uFF08\u5426\u5B9A\uFF09", "I can't bring myself to say it.", "can't bring + oneself + to V", 3]
-  ], ["bring about", "bring out", "bring in", "bring down", "bring along"]),
-  w("look", "B", [
-    ["look.see", "\u770B", "look at the board", "look at + \u7269", 1],
-    ["look.seem", "\u770B\u8D77\u4F86", "You look tired.", "look + \u5F62\u5BB9\u8A5E\uFF1Blook like + \u540D\u8A5E", 1],
-    ["look.search", "\u627E", "look for my keys", "look for + \u7269", 1],
-    ["look.check", "\u67E5", "look it up, look into it", "look up\uFF0Flook into + \u8CC7\u6599\u3001\u554F\u984C", 2],
-    ["look.glance", "\u4E00\u773C\u3001\u5916\u8868\uFF08\u540D\u8A5E\uFF09", "take a look, her new look", "take\uFF0Fhave a look\uFF1B\u540D\u8A5E look\uFF08\u5916\u8868\uFF09", 2],
-    ["look.face", "\uFF08\u623F\u9593\uFF09\u671D\u5411", "The room looks onto the garden.", "\u623F\u9593\u6216\u7A97 + look onto\uFF0Fout on", 3]
-  ], ["look after", "look forward to", "look up to", "look out", "look down on"]),
-  w("catch", "B", [
-    ["catch.grab", "\u63A5\u4F4F", "catch the ball", "catch + \u4E1F\u904E\u4F86\u7684\u6771\u897F", 1],
-    ["catch.capture", "\u6293\u5230", "catch a thief", "catch + \u4EBA\u6216\u52D5\u7269\uFF08\u902E\u5230\uFF09", 1],
-    ["catch.transport", "\u8D95\u4E0A\uFF08\u8ECA\uFF09", "catch the bus", "catch + \u73ED\u6B21\uFF08bus\u3001train\u3001flight\uFF09", 1],
-    ["catch.illness", "\u67D3\u4E0A", "catch a cold", "catch + \u75C5\u540D\uFF08a cold\u3001the flu\uFF09", 2],
-    ["catch.hear", "\u807D\u6E05\u695A", "I didn't catch your name.", "didn't catch + \u8A71\u6216\u540D\u5B57", 2],
-    ["catch.discover", "\u649E\u898B", "caught cheating", "catch + \u4EBA + V-ing\uFF1Bbe caught + V-ing", 2],
-    ["catch.snag", "\u52FE\u4F4F\u3001\u593E\u4F4F", "caught on a nail", "get\uFF0Fbe caught + on\uFF0Fin + \u7269", 2],
-    ["catch.attention", "\u5438\u5F15", "catch my eye", "catch + your eye\uFF0Fattention", 2],
-    ["catch.fire", "\u8457\u706B", "catch fire", "catch fire\uFF08\u7121\u51A0\u8A5E\uFF09", 3],
-    ["catch.trick", "\u9677\u9631\u3001\u689D\u4EF6\uFF08\u540D\u8A5E\uFF09", "What's the catch?", "What's the catch?\uFF1Bthe catch is\u2026", 3]
-  ], ["catch up", "catch on", "catch sb off guard", "catch a glimpse", "catch your breath"]),
-  w("carry", "B", [
-    ["carry.hold", "\u642C\u3001\u63D0", "carry a bag", "carry + \u7269\uFF08\u908A\u8D70\u908A\u62FF\uFF09", 1],
-    ["carry.have", "\u96A8\u8EAB\u5E36", "carry cash", "carry + \u73FE\u91D1\u3001\u8B49\u4EF6\uFF08\u96A8\u8EAB\uFF09", 2],
-    ["carry.transport", "\u904B\u9001\u3001\u8F09", "The bus carries 40 people.", "\u4EA4\u901A\u5DE5\u5177 + carry + \u4E58\u5BA2\u6216\u8CA8", 2],
-    ["carry.stock", "\uFF08\u5E97\uFF09\u6709\u8CE3", "Do you carry batteries?", "\u5E97\u5BB6 + carry + \u5546\u54C1", 3],
-    ["carry.disease", "\u5E36\uFF08\u75C5\u539F\uFF09", "Mosquitoes carry disease.", "\u52D5\u7269 + carry + \u75BE\u75C5", 3],
-    ["carry.weight", "\u6709\u4EFD\u91CF", "His opinion carries weight.", "\u610F\u898B\u6216\u8A71 + carry weight", 3]
-  ], ["carry on", "carry out", "get carried away", "carry over"]),
-  w("pick", "B", [
-    ["pick.choose", "\u9078", "pick a number", "pick + \u4E00\u500B\uFF08\u865F\u78BC\u3001\u4EBA\u3001\u984F\u8272\uFF09", 1],
-    ["pick.flower", "\u6458", "pick apples", "pick + \u82B1\u3001\u6C34\u679C", 1],
-    ["pick.lift", "\u62FF\u8D77\uFF08pick up\uFF09", "pick up the phone", "pick up + \u7269\uFF08\u5F9E\u684C\u4E0A\u3001\u5730\u4E0A\uFF09", 1],
-    ["pick.collect", "\u63A5\uFF08\u4EBA\uFF09", "pick you up at six", "pick + \u4EBA + up\uFF08\u958B\u8ECA\u63A5\uFF09", 1],
-    ["pick.learn", "\u5B78\u6703\uFF08\u9806\u4FBF\uFF09", "pick up some French", "pick up + \u8A9E\u8A00\u3001\u6280\u80FD", 2],
-    ["pick.fight", "\u6311\u8D77", "pick a fight", "pick a + fight\uFF0Fquarrel", 2],
-    ["pick.lock", "\u64AC\u958B", "pick a lock", "pick + a lock", 3]
-  ], ["pick out", "pick on", "pick up on", "pick and choose"]),
-  w("work", "B", [
-    ["work.job", "\u5DE5\u4F5C", "work at a bank", "\u4EBA + work + at\uFF0Ffor\uFF0Fas", 1],
-    ["work.function", "\u904B\u4F5C", "The phone doesn't work.", "\u6A5F\u5668 + work\uFF0Fdoesn't work", 1],
-    ["work.effective", "\u6709\u6548\u3001\u884C\u5F97\u901A", "The plan worked.", "\u8A08\u756B\u6216\u65B9\u6CD5 + work", 2],
-    ["work.solve", "\u89E3\u6C7A\u3001\u7B97\u51FA\uFF08work out\uFF09", "work out the answer", "work out + \u7B54\u6848\u3001\u554F\u984C", 2],
-    ["work.exercise", "\u904B\u52D5\uFF08work out\uFF09", "I work out every day.", "\u4EBA + work out\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
-    ["work.creation", "\u4F5C\u54C1\uFF08\u540D\u8A5E\uFF09", "a work of art", "a work of + art\uFF1Bthe works of + \u4F5C\u8005", 2],
-    ["work.operate", "\u64CD\u4F5C", "work the machine", "work + \u6A5F\u5668\uFF08\u64CD\u4F5C\uFF09", 3]
-  ], ["work on", "work out", "work for", "at work", "work up"]),
-  w("play", "B", [
-    ["play.game", "\u73A9", "play games", "play + games \u6216\u904A\u6232\u540D\uFF08chess\uFF09", 1],
-    ["play.sport", "\u6253\u3001\u8E22\uFF08\u7403\uFF09", "play tennis", "play + \u7403\u985E\uFF08\u7121\u51A0\u8A5E\uFF09", 1],
-    ["play.instrument", "\u5F48\u3001\u62C9", "play the piano", "play + the + \u6A02\u5668", 1],
-    ["play.media", "\u64AD\u653E", "play a song", "play + \u6B4C\u3001\u5F71\u7247\u3001\u9304\u97F3", 1],
-    ["play.role", "\u626E\u6F14", "play the hero", "play + \u89D2\u8272\uFF08the hero\u3001a role\uFF09", 2],
-    ["play.part", "\u8D77\u4F5C\u7528", "play a part in", "play a part\uFF0Frole + in", 2],
-    ["play.drama", "\u6232\u5287\uFF08\u540D\u8A5E\uFF09", "a play by Shakespeare", "a play\uFF08\u53EF\u6578\u540D\u8A5E\uFF09", 2],
-    ["play.pretend", "\u88DD", "play dumb", "play + dumb\uFF0Fdead", 3]
-  ], ["play down", "play along", "play it safe", "play with"]),
-  w("stand", "B", [
-    ["stand.upright", "\u7AD9", "stand up", "\u4EBA + stand (up)", 1],
-    ["stand.tolerate", "\u5FCD\u53D7\uFF08\u5426\u5B9A\uFF09", "I can't stand it.", "can't stand + \u4EBA\u6216 V-ing", 2],
-    ["stand.represent", "\u4EE3\u8868\u3001\u652F\u6301\uFF08stand for\uFF09", "UN stands for...", "\u7E2E\u5BEB + stand for\uFF1Bstand for + \u50F9\u503C\u89C0", 2],
-    ["stand.view", "\u7ACB\u5834\uFF08\u540D\u8A5E\uFF09", "take a stand", "take a stand\uFF1B\u6240\u6709\u683C + stand on", 2],
-    ["stand.located", "\u4F4D\u65BC", "The church stands on a hill.", "\u5EFA\u7BC9 + stand + \u5730\u9EDE", 3],
-    ["stand.remain", "\u4ECD\u7136\u6709\u6548", "The offer still stands.", "\u63D0\u8B70\u6216\u7D00\u9304 + still stand(s)", 3],
-    ["stand.chance", "\u6709\uFF08\u6A5F\u6703\uFF09", "stand a chance", "stand a chance\uFF0C\u5E38\u7528\u5426\u5B9A", 3]
-  ], ["stand out", "stand by", "stand up for", "stand in for"]),
-  w("drop", "B", [
-    ["drop.fall", "\u6389\u843D", "The apple dropped.", "\u7269 + drop\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
-    ["drop.letfall", "\u5F04\u6389", "drop the cup", "\u4EBA + drop + \u7269", 1],
-    ["drop.bit", "\u4E00\u6EF4\uFF08\u540D\u8A5E\uFF09", "a drop of water", "a drop of + \u6DB2\u9AD4", 1],
-    ["drop.decrease", "\u4E0B\u964D", "Prices dropped.", "\u6578\u91CF\u4E3B\u8A5E + drop", 2],
-    ["drop.quit", "\u653E\u68C4\u3001\u9000\uFF08\u8AB2\uFF09", "drop a class", "drop + \u8AB2\u3001\u8A08\u756B", 2],
-    ["drop.deliver", "\u653E\u4E0B\u3001\u8F09\u5230", "drop me off", "drop + \u4EBA + off\uFF08+ at \u5730\u9EDE\uFF09", 2],
-    ["drop.visit", "\u9806\u9053\u62DC\u8A2A", "drop by", "drop by\uFF0Fdrop in", 2],
-    ["drop.mention", "\u4E0D\u7D93\u610F\u63D0\u5230", "drop a hint", "drop a + hint\uFF0Fname", 3]
-  ], ["drop out", "drop in", "drop off", "drop it"]),
-  w("pass", "B", [
-    ["pass.goby", "\u7D93\u904E", "pass the bank", "pass + \u5730\u9EDE\u6216\u4EBA\uFF08\u7D93\u904E\uFF09", 1],
-    ["pass.hand", "\u905E", "pass the salt", "pass + \u4EBA + \u7269\uFF08\u905E\uFF09", 1],
-    ["pass.exam", "\u901A\u904E\uFF08\u8003\u8A66\uFF09", "pass the test", "pass + a test\uFF0Fan exam", 1],
-    ["pass.time", "\u5EA6\u904E\u3001\uFF08\u6642\u9593\uFF09\u904E\u53BB", "Time passes quickly.", "\u6642\u9593 + pass\uFF1Bpass the time", 2],
-    ["pass.overtake", "\u8D85\uFF08\u8ECA\uFF09", "pass a truck", "\u8ECA + pass + \u8ECA", 2],
-    ["pass.decline", "\u4E0D\u8981\u4E86", "I'll pass.", "I'll pass.\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
-    ["pass.die", "\u904E\u4E16\uFF08pass away\uFF09", "He passed away.", "pass away", 2],
-    ["pass.ticket", "\u901A\u884C\u8B49\uFF08\u540D\u8A5E\uFF09", "a bus pass", "a + \u4EA4\u901A\u6216\u5165\u5834 + pass", 2],
-    ["pass.law", "\u901A\u904E\uFF08\u6CD5\u6848\uFF09", "pass a law", "\u8B70\u6703 + pass + \u6CD5\u6848", 3]
-  ], ["pass out", "pass on", "pass by", "pass down"]),
-  w("draw", "B", [
-    ["draw.picture", "\u756B", "draw a cat", "draw + \u5716\u50CF", 1],
-    ["draw.pull", "\u62C9", "draw the curtains", "draw + the curtains\uFF0Fa chair", 2],
-    ["draw.attract", "\u5438\u5F15", "draw a crowd", "draw + a crowd\uFF0Fattention", 2],
-    ["draw.conclude", "\u5F97\u51FA", "draw a conclusion", "draw a + conclusion\uFF0Flesson", 2],
-    ["draw.withdraw", "\u63D0\uFF08\u6B3E\uFF09\u3001\u62BD\u51FA", "draw money", "draw + money\uFF0Fa gun\uFF0Fa card", 3],
-    ["draw.tie", "\u5E73\u624B", "The game was a draw.", "\u6BD4\u8CFD + end in a draw\uFF1B\u540D\u8A5E draw", 3],
-    ["draw.lots", "\u62BD\u7C64", "draw lots", "draw lots\uFF0Fstraws", 3]
-  ], ["draw up", "draw on", "draw back", "draw attention to"]),
-  w("cut", "B", [
-    ["cut.slice", "\u5207", "cut the bread", "cut + \u98DF\u7269\u3001\u7D19", 1],
-    ["cut.injury", "\u5272\u50B7", "cut my finger", "cut + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u610F\u5916\uFF09", 1],
-    ["cut.hair", "\u526A", "cut your hair", "cut + hair\uFF1Bhave + hair + cut", 1],
-    ["cut.reduce", "\u524A\u6E1B", "cut costs", "cut + costs\uFF0Fprices\uFF0Fspending", 2],
-    ["cut.remove", "\u522A\u6389", "cut a scene", "cut + \u5834\u666F\u3001\u6BB5\u843D", 2],
-    ["cut.stop", "\u505C\u6B62\uFF08cut it out\uFF09", "Cut it out!", "Cut it out!", 3],
-    ["cut.skip", "\u8E7A\uFF08\u8AB2\uFF09", "cut class", "cut + class\uFF0Fschool", 3],
-    ["cut.share", "\u4E00\u4EFD\uFF08\u540D\u8A5E\uFF09", "my cut of the money", "\u6240\u6709\u683C + cut\uFF08of \u9322\uFF09", 3]
-  ], ["cut down", "cut off", "cut in", "cut back", "short cut"]),
-  w("raise", "B", [
-    ["raise.lift", "\u8209\u8D77", "raise your hand", "raise + your hand\uFF0Fa glass", 1],
-    ["raise.increase", "\u63D0\u9AD8", "raise prices", "raise + \u50F9\u683C\u3001\u85AA\u6C34\u3001\u7A0B\u5EA6", 2],
-    ["raise.child", "\u990A\u80B2", "raise three kids", "raise + \u5C0F\u5B69\u3001\u5BB6\u5EAD", 2],
-    ["raise.question", "\u63D0\u51FA", "raise a question", "raise + a question\uFF0Fan issue\uFF0Fa concern", 2],
-    ["raise.money", "\u52DF\uFF08\u6B3E\uFF09", "raise money", "raise + money\uFF0Ffunds", 2],
-    ["raise.awareness", "\u5F15\u8D77\uFF08\u610F\u8B58\uFF09", "raise awareness", "raise + awareness", 2],
-    ["raise.pay", "\u52A0\u85AA\uFF08\u540D\u8A5E\uFF09", "get a raise", "get\uFF0Fask for + a raise", 3]
-  ], []),
-  w("miss", "B", [
-    ["miss.target", "\u6C92\u6253\u4E2D", "miss the goal", "miss + \u76EE\u6A19\uFF08\u7403\u9580\u3001\u9776\uFF09", 1],
-    ["miss.transport", "\u932F\u904E", "miss the bus", "miss + \u73ED\u6B21\u3001\u7D04\u6703", 1],
-    ["miss.longing", "\u60F3\u5FF5", "I miss you.", "miss + \u4EBA\u6216\u5730\u65B9\uFF08\u60F3\u5FF5\uFF09", 1],
-    ["miss.notice", "\u6C92\u6CE8\u610F\u5230", "You can't miss it.", "can't miss it\uFF1Bmiss + \u7D30\u7BC0", 2],
-    ["miss.absent", "\u7F3A\uFF08\u8AB2\uFF0F\u73ED\uFF09", "miss school", "miss + school\uFF0Fwork\uFF0Fclass", 2],
-    ["miss.lack", "\u5C11\u4E86\uFF08missing\uFF09", "A page is missing.", "be missing\uFF1B\u7269 + is missing", 2],
-    ["miss.avoid", "\u907F\u958B", "narrowly missed the car", "narrowly\uFF0Fjust + missed + \u7269", 3]
-  ], ["miss out", "miss the point", "hit or miss"]),
-  w("cover", "B", [
-    ["cover.over", "\u84CB\u4F4F", "cover the pot", "cover + \u7269 + with", 1],
-    ["cover.front", "\u5C01\u9762\uFF08\u540D\u8A5E\uFF09", "the cover of the book", "the cover of + \u66F8\u3001\u96DC\u8A8C", 1],
-    ["cover.include", "\u6DB5\u84CB", "The test covers units 1\u20133.", "\u8003\u8A66\u6216\u8AB2\u7A0B + cover + \u5167\u5BB9", 2],
-    ["cover.report", "\u5831\u5C0E", "cover the election", "\u8A18\u8005\u6216\u5A92\u9AD4 + cover + \u4E8B\u4EF6", 2],
-    ["cover.pay", "\u652F\u4ED8", "cover the cost", "\u9322 + cover + the cost", 2],
-    ["cover.distance", "\u8D70\u5B8C\uFF08\u8DDD\u96E2\uFF09", "cover 10 km", "cover + \u8DDD\u96E2", 3],
-    ["cover.substitute", "\u4EE3\u73ED\u3001\u63A9\u8B77\uFF08cover for\uFF09", "cover for a coworker", "cover for + \u4EBA", 3],
-    ["cover.song", "\u7FFB\u5531", "a cover of the song", "a cover of + \u6B4C", 3]
-  ], ["cover up", "take cover", "under cover"]),
-  w("see", "B", [
-    ["see.vision", "\u770B\u5230", "I see a bird.", "see + \u7269\uFF08\u81EA\u7136\u770B\u5230\uFF09", 1],
-    ["see.understand", "\u61C2", "I see.", "I see.\uFF1Bsee what\uFF0Fwhy", 1],
-    ["see.consult", "\u770B\uFF08\u91AB\u751F\uFF09", "see a doctor", "see + a doctor\uFF0Fa dentist", 1],
-    ["see.meet", "\u898B\u9762", "See you tomorrow.", "see + \u4EBA + \u6642\u9593\uFF1BSee you", 2],
-    ["see.check", "\u67E5\u770B\u3001\u78BA\u8A8D", "I'll see if she's home.", "see + if\uFF0Fwhether", 2],
-    ["see.date", "\u4EA4\u5F80", "Are you seeing anyone?", "be seeing + \u4EBA\uFF08\u9032\u884C\u5F0F\uFF09", 2],
-    ["see.escort", "\u9001\uFF08\u4EBA\uFF09", "I'll see you out.", "see + \u4EBA + out\uFF0Foff\uFF0Fhome", 3],
-    ["see.witness", "\uFF08\u6642\u4EE3\uFF0F\u5730\u65B9\uFF09\u7D93\u6B77", "This city has seen two wars.", "\u5E74\u4EE3\u6216\u5730\u9EDE + have seen + \u4E8B\u4EF6", 3]
-  ], ["see off", "see to", "see through", "let me see", "see you"]),
-  w("fall", "B", [
-    ["fall.drop", "\u6389\u843D\u3001\u8DCC\u5012", "fall down", "\u4EBA\u6216\u7269 + fall (down\uFF0Foff)", 1],
-    ["fall.season", "\u79CB\u5929\uFF08\u7F8E\u5F0F\u540D\u8A5E\uFF09", "in the fall", "in (the) fall", 1],
-    ["fall.become", "\u8B8A\u6210\uFF08\u67D0\u72C0\u614B\uFF09", "fall asleep, fall ill", "fall + asleep\uFF0Fill\uFF0Fsilent", 2],
-    ["fall.decrease", "\u4E0B\u964D", "Prices fell.", "\u6578\u91CF\u4E3B\u8A5E + fall", 2],
-    ["fall.date", "\uFF08\u65E5\u671F\uFF09\u843D\u5728", "It falls on a Sunday.", "\u65E5\u5B50 + fall on + \u661F\u671F", 2],
-    ["fall.love", "\u611B\u4E0A", "fall in love", "fall in love\uFF08+ with\uFF09", 2]
-  ], ["fall behind", "fall apart", "fall for", "fall through", "fall out"]),
-  w("find", "B", [
-    ["find.locate", "\u627E\u5230", "find my keys", "find + \u907A\u5931\u7684\u7269", 1],
-    ["find.discover", "\u767C\u73FE\uFF08\u4E8B\u5BE6\uFF09", "I found that...", "find + that \u5B50\u53E5\uFF1Bfind out", 2],
-    ["find.consider", "\u89BA\u5F97", "I find it hard.", "find + it \u6216\u7269 + \u5F62\u5BB9\u8A5E", 2],
-    ["find.court", "\u5224\u6C7A", "be found guilty", "be found + guilty\uFF0Finnocent", 3]
-  ], ["find out", "find your way"]),
-  w("feel", "B", [
-    ["feel.emotion", "\u611F\u89BA\uFF08\u60C5\u7DD2\uFF09", "feel happy", "feel + \u60C5\u7DD2\u5F62\u5BB9\u8A5E", 1],
-    ["feel.touch", "\u6478\u8D77\u4F86", "It feels soft.", "\u7269 + feel(s) + \u5F62\u5BB9\u8A5E", 1],
-    ["feel.touchdo", "\u6478", "Feel the fabric.", "feel + \u7269\uFF08\u7528\u624B\u6478\uFF09", 2],
-    ["feel.think", "\u8A8D\u70BA", "I feel we should wait.", "feel + that \u5B50\u53E5", 2],
-    ["feel.want", "\u60F3\u8981\uFF08feel like\uFF09", "feel like pizza", "feel like + \u540D\u8A5E\u6216 V-ing", 2]
-  ], ["feel free", "feel for", "feel up to", "feel at home"]),
-  w("point", "C", [
-    ["point.score", "\u5206\u6578", "win by two points", "\u6578\u5B57 + points\uFF1Bwin by", 1],
-    ["point.decimal", "\u5C0F\u6578\u9EDE", "3.5 = three point five", "\u6578\u5B57 + point + \u6578\u5B57", 1],
-    ["point.gesture", "\u6307\uFF08\u52D5\u8A5E\uFF09", "point at the map", "point + at\uFF0Fto", 1],
-    ["point.idea", "\u91CD\u9EDE\u3001\u8AD6\u9EDE", "That's a good point.", "a good point\uFF1Bmake a point", 1],
-    ["point.moment", "\u6642\u523B\u3001\u5730\u6B65", "at that point", "at + this\uFF0Fthat\uFF0Fsome + point", 2],
-    ["point.purpose", "\u610F\u7FA9\u3001\u7528\u8655", "What's the point?", "What's the point (of)?\uFF1Bno point in V-ing", 2],
-    ["point.tip", "\u5C16\u7AEF", "the point of a knife", "the point of + \u5C16\u92B3\u7269", 2],
-    ["point.place", "\u5730\u9EDE", "a meeting point", "\u540D\u8A5E + point\uFF08meeting\u3001starting\uFF09", 2],
-    ["point.feature", "\u7279\u9EDE", "her strong point", "strong\uFF0Fweak + point", 2]
-  ], ["point out", "to the point", "on the point of", "point of view"]),
-  w("case", "C", [
-    ["case.box", "\u76D2\u3001\u7BB1", "a pencil case", "\u540D\u8A5E + case\uFF08pencil\u3001phone\uFF09", 1],
-    ["case.situation", "\u60C5\u6CC1", "in that case", "in that\uFF0Fthis\uFF0Fany + case", 1],
-    ["case.instance", "\u4F8B\u5B50", "a case of bad luck", "a case of + \u72C0\u6CC1", 2],
-    ["case.law", "\u6848\u4EF6", "a murder case", "\u72AF\u7F6A\u540D\u8A5E + case\uFF1Ba court case", 2],
-    ["case.justin", "\u4EE5\u9632\uFF08just in case\uFF09", "Take it just in case.", "just in case\uFF1Bin case + \u5B50\u53E5", 2],
-    ["case.medical", "\u75C5\u4F8B", "100 new cases", "\u6578\u5B57 + cases\uFF1Ba case of + \u75C5\u540D", 3],
-    ["case.argument", "\u7406\u7531\u3001\u8AD6\u8B49", "make a case for", "make a case for\uFF0Fagainst", 3]
-  ], []),
-  w("mind", "C", [
-    ["mind.brain", "\u982D\u8166\u3001\u5FC3\u601D", "a sharp mind", "\u5F62\u5BB9\u8A5E + mind", 1],
-    ["mind.opinion", "\u4E3B\u610F", "change my mind", "change\uFF0Fmake up + \u6240\u6709\u683C + mind", 1],
-    ["mind.object", "\u4ECB\u610F\uFF08\u52D5\u8A5E\uFF09", "Do you mind if...?", "Do you mind\uFF0FWould you mind + V-ing\uFF0Fif", 1],
-    ["mind.memory", "\u8A18\u4F4F", "keep in mind", "keep\uFF0Fbear + in mind", 2],
-    ["mind.care", "\u6CE8\u610F\uFF08\u52D5\u8A5E\uFF09", "Mind the gap.", "\u7948\u4F7F\u53E5 Mind + \u5371\u96AA\u7269", 2],
-    ["mind.look", "\u7167\u770B\uFF08\u82F1\u5F0F\u52D5\u8A5E\uFF09", "mind the kids", "mind + \u5C0F\u5B69\u3001\u5E97\uFF08\u7167\u770B\uFF09", 3]
-  ], ["make up your mind", "never mind", "out of your mind", "on my mind"]),
-  w("matter", "C", [
-    ["matter.issue", "\u4E8B\u60C5", "a private matter", "a + \u5F62\u5BB9\u8A5E + matter", 1],
-    ["matter.important", "\u8981\u7DCA\uFF08\u52D5\u8A5E\uFF09", "It doesn't matter.", "\u4E3B\u8A5E + matter(s)\uFF1BIt doesn't matter", 1],
-    ["matter.problem", "\u600E\u9EBC\u4E86", "What's the matter?", "What's the matter (with)?", 1],
-    ["matter.nomatter", "\u7121\u8AD6", "no matter what", "no matter + wh-", 2],
-    ["matter.only", "\u53EA\u662F\u2026\u7684\u554F\u984C", "a matter of time", "a matter of + time\uFF0Ftaste", 2],
-    ["matter.substance", "\u7269\u8CEA", "solid matter", "\u5F62\u5BB9\u8A5E + matter\uFF08\u79D1\u5B78\uFF09", 3]
-  ], ["as a matter of fact", "for that matter"]),
-  w("way", "C", [
-    ["way.route", "\u8DEF", "on my way home", "way + to\uFF0Fhome\uFF1Bon the way", 1],
-    ["way.method", "\u65B9\u6CD5", "a way to learn", "a way + to V \u6216 of V-ing", 1],
-    ["way.manner", "\u65B9\u5F0F\u3001\u6A23\u5B50", "the way she talks", "the way + \u5B50\u53E5", 2],
-    ["way.aspect", "\u65B9\u9762", "in some ways", "in + many\uFF0Fsome\uFF0Fa + way(s)", 2],
-    ["way.distance", "\u8DDD\u96E2", "a long way", "a long way (from)", 2],
-    ["way.nope", "\u4E0D\u53EF\u80FD\uFF08No way\uFF09", "No way!", "No way!", 2],
-    ["way.very", "\u9060\u9060\u5730\uFF08\u526F\u8A5E\uFF09", "way too much", "way + too \u6216\u5F62\u5BB9\u8A5E\u3001\u6BD4\u8F03\u7D1A", 3],
-    ["way.wish", "\u5982\u9858", "get your way", "get\uFF0Fhave + \u6240\u6709\u683C + way", 3]
-  ], ["by the way", "in the way", "on the way", "give way", "all the way"]),
-  w("order", "C", [
-    ["order.request", "\u9EDE\u9910\u3001\u8A02\u8CFC", "order a pizza", "order + \u98DF\u7269\u3001\u5546\u54C1\uFF1Bplace an order", 1],
-    ["order.sequence", "\u9806\u5E8F", "in alphabetical order", "in + \u5F62\u5BB9\u8A5E + order", 1],
-    ["order.purpose", "\u70BA\u4E86\uFF08in order to\uFF09", "in order to pass", "in order to\uFF0Fthat", 1],
-    ["order.command", "\u547D\u4EE4", "give an order", "give\uFF0Ffollow + orders", 2],
-    ["order.tidy", "\u6574\u9F4A", "put things in order", "put in order\uFF1Bin good order", 2],
-    ["order.working", "\u6B63\u5E38\u904B\u4F5C\uFF08out of order\uFF09", "The machine is out of order.", "out of order\uFF08\u6A5F\u5668\uFF09", 2],
-    ["order.peace", "\u79E9\u5E8F", "law and order", "law and order\uFF1Bkeep order", 3]
-  ], []),
-  w("deal", "C", [
-    ["deal.bargain", "\u5212\u7B97", "a good deal", "a good\uFF0Fgreat + deal\uFF08\u5212\u7B97\uFF09", 1],
-    ["deal.handle", "\u8655\u7406\uFF08deal with\uFF09", "deal with problems", "deal with + \u554F\u984C\u6216\u4EBA", 1],
-    ["deal.agreement", "\u4EA4\u6613\u3001\u5354\u8B70", "make a deal", "make\uFF0Fclose + a deal", 2],
-    ["deal.amount", "\u5927\u91CF\uFF08a great deal\uFF09", "a great deal of time", "a great\uFF0Fgood deal of + \u4E0D\u53EF\u6578\u540D\u8A5E", 2],
-    ["deal.big", "\u5927\u4E8B", "It's no big deal.", "big deal\uFF1Bno big deal", 2],
-    ["deal.cards", "\u767C\uFF08\u724C\uFF09", "deal the cards", "deal + cards", 3]
-  ], []),
-  w("state", "C", [
-    ["state.region", "\u5DDE", "the state of Texas", "the state of + \u5730\u540D\uFF1B\u5DDE\u540D", 1],
-    ["state.condition", "\u72C0\u614B", "in a bad state", "in a + \u5F62\u5BB9\u8A5E + state\uFF1Bstate of mind", 2],
-    ["state.say", "\u9673\u8FF0\uFF08\u52D5\u8A5E\uFF09", "state your name", "state + \u540D\u8A5E\u6216 that \u5B50\u53E5\uFF08\u6B63\u5F0F\uFF09", 2],
-    ["state.government", "\u570B\u5BB6\u3001\u653F\u5E9C", "state-owned", "the state\uFF1Bstate + \u540D\u8A5E\uFF08\u7576\u4FEE\u98FE\uFF09", 3]
-  ], []),
-  w("interest", "C", [
-    ["interest.curiosity", "\u8208\u8DA3", "an interest in music", "interest in + \u4E8B\u7269", 1],
-    ["interest.attract", "\u4F7F\u611F\u8208\u8DA3\uFF08\u52D5\u8A5E\uFF09", "It interests me.", "\u4E8B\u7269 + interest + \u4EBA", 2],
-    ["interest.money", "\u5229\u606F", "interest rate", "interest rate\uFF1Bpay interest", 2],
-    ["interest.benefit", "\u5229\u76CA", "in your best interest", "in + \u6240\u6709\u683C + (best) interest", 3]
-  ], []),
-  w("rest", "C", [
-    ["rest.relax", "\u4F11\u606F", "get some rest", "get\uFF0Ftake + rest", 1],
-    ["rest.remainder", "\u5176\u9918", "the rest of the day", "the rest of + \u540D\u8A5E", 1],
-    ["rest.lean", "\u9760\u3001\u64F1", "rest your head on", "rest + \u7269 + on", 3],
-    ["rest.peace", "\u5B89\u606F", "rest in peace", "rest in peace", 3]
-  ], []),
-  w("account", "C", [
-    ["account.bank", "\u5E33\u6236\u3001\u5E33\u865F", "a bank account", "bank\uFF0Femail + account", 1],
-    ["account.report", "\u63CF\u8FF0\u3001\u5831\u5C0E", "an account of the trip", "an account of + \u4E8B\u4EF6", 2],
-    ["account.consider", "\u8003\u616E\uFF08take into account\uFF09", "take it into account", "take + \u7269 + into account", 2],
-    ["account.explain", "\u89E3\u91CB\uFF08account for\uFF09", "That accounts for it.", "\u4E8B\u5BE6 + account for + \u73FE\u8C61", 2],
-    ["account.proportion", "\u5360\uFF08account for\uFF09", "accounts for 30%", "\u6578\u5B57\u4E3B\u8A5E + account for + \u6BD4\u4F8B", 3],
-    ["account.because", "\u7531\u65BC\uFF08on account of\uFF09", "on account of the rain", "on account of + \u540D\u8A5E", 3]
-  ], []),
-  w("charge", "C", [
-    ["charge.power", "\u5145\u96FB", "charge my phone", "charge + \u96FB\u6C60\u3001\u624B\u6A5F", 1],
-    ["charge.fee", "\u8CBB\u7528", "free of charge", "free of charge\uFF1Ba charge for", 2],
-    ["charge.ask", "\u6536\u8CBB\uFF08\u52D5\u8A5E\uFF09", "They charge $5.", "charge + \u4EBA + \u91D1\u984D + for", 2],
-    ["charge.responsible", "\u8CA0\u8CAC\uFF08in charge of\uFF09", "in charge of sales", "in charge of + \u4E8B", 2],
-    ["charge.accuse", "\u6307\u63A7", "charged with theft", "charge + \u4EBA + with + \u7F6A", 3],
-    ["charge.card", "\u8A18\u5E33\u3001\u5237\u5361", "Charge it to my card.", "charge + \u7269 + to + \u5E33\u6236", 3],
-    ["charge.rush", "\u885D\u5411", "The bull charged.", "\u4EBA\u6216\u52D5\u7269 + charge\uFF08+ at\uFF09", 3]
-  ], []),
-  w("figure", "C", [
-    ["figure.number", "\u6578\u5B57", "sales figures", "\u6578\u5B57\u4E3B\u984C + figures\uFF08sales\u3001official\uFF09", 2],
-    ["figure.body", "\u8EAB\u6750", "keep my figure", "\u6240\u6709\u683C + figure\uFF08\u8EAB\u6750\u8A9E\u5883\uFF09", 2],
-    ["figure.person", "\u4EBA\u7269", "a public figure", "\u5F62\u5BB9\u8A5E + figure\uFF08public\u3001key\uFF09", 2],
-    ["figure.solve", "\u60F3\u51FA\uFF08figure out\uFF09", "figure it out", "figure out + \u7B54\u6848", 2],
-    ["figure.diagram", "\u5716\uFF08Figure 3\uFF09", "see Figure 3", "Figure + \u6578\u5B57", 3],
-    ["figure.think", "\u8A8D\u70BA\uFF08\u53E3\u8A9E\uFF09", "I figured you'd be late.", "I figured + \u5B50\u53E5", 3]
-  ], []),
-  w("issue", "C", [
-    ["issue.problem", "\u554F\u984C", "I have an issue with...", "have an issue with", 2],
-    ["issue.topic", "\u8B70\u984C", "a political issue", "\u5F62\u5BB9\u8A5E + issue\uFF08political\u3001social\uFF09", 2],
-    ["issue.edition", "\uFF08\u520A\u7269\uFF09\u671F", "the latest issue", "the + \u5E8F\u6578\u6216 latest + issue\uFF08\u520A\u7269\u8A9E\u5883\uFF09", 2],
-    ["issue.give", "\u767C\u7D66\u3001\u767C\u5E03\uFF08\u52D5\u8A5E\uFF09", "issue passports, issue a warning", "issue + \u6587\u4EF6\u3001\u8B66\u544A", 3]
-  ], []),
-  w("face", "C", [
-    ["face.face", "\u81C9", "wash your face", "\u6240\u6709\u683C + face\uFF08\u8EAB\u9AD4\uFF09", 1],
-    ["face.direction", "\u9762\u5411\uFF08\u52D5\u8A5E\uFF09", "The house faces south.", "\u5EFA\u7BC9 + face + \u65B9\u4F4D", 2],
-    ["face.confront", "\u9762\u5C0D", "face the problem", "face + \u56F0\u96E3\u3001\u4E8B\u5BE6", 2],
-    ["face.expression", "\u9B3C\u81C9\u3001\u8868\u60C5", "make a face", "make\uFF0Fpull a face", 2],
-    ["face.dignity", "\u9762\u5B50", "lose face", "lose\uFF0Fsave face", 3],
-    ["face.surface", "\u8868\u9762\u3001\u9336\u9762", "the face of a clock", "the face of + \u6642\u9418\u3001\u61F8\u5D16", 3]
-  ], ["face to face", "face up to", "in the face of", "on the face of it"]),
-  w("present", "C", [
-    ["present.gift", "\u79AE\u7269", "a birthday present", "give\uFF0Fget a present", 1],
-    ["present.now", "\u73FE\u5728\uFF08\u540D\u8A5E\uFF09", "at present", "at present\uFF1Bthe present", 1],
-    ["present.here", "\u51FA\u5E2D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Ten people were present.", "be present\uFF08+ at\uFF09\uFF1B\u653E\u5728\u540D\u8A5E\u5F8C", 2],
-    ["present.current", "\u76EE\u524D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "the present situation", "the present + \u540D\u8A5E\uFF08\u653E\u5728\u540D\u8A5E\u524D\uFF09", 2],
-    ["present.show", "\u5448\u73FE\u3001\u5831\u544A\uFF08\u52D5\u8A5E\uFF09", "present your idea", "present + \u60F3\u6CD5\u3001\u5831\u544A\uFF08\u91CD\u97F3\u5728\u5F8C\uFF09", 2],
-    ["present.award", "\u9812\u767C\uFF08\u52D5\u8A5E\uFF09", "present an award", "present + \u4EBA + with + \u734E", 3]
-  ], []),
-  w("right", "D", [
-    ["right.correct", "\u5C0D\u7684", "the right answer", "be right\uFF1Bthe right + \u7B54\u6848", 1],
-    ["right.side", "\u53F3\u908A", "turn right", "turn right\uFF1Bon the right", 1],
-    ["right.immediately", "\u99AC\u4E0A", "right now, right away", "right + now\uFF0Faway", 1],
-    ["right.exactly", "\u6B63\u597D", "right here", "right + here\uFF0Fthere\uFF0Fbehind", 2],
-    ["right.suitable", "\u5408\u9069\u7684", "the right person", "the right + \u4EBA\u6216\u6642\u9593", 2],
-    ["right.legal", "\u6B0A\u5229\uFF08\u540D\u8A5E\uFF09", "human rights", "the right to V\uFF1Brights\uFF08\u8907\u6578\uFF09", 2],
-    ["right.okay", "\u597D\u3001\u5C0D\u5427\uFF08\u53E3\u8A9E\uFF09", "Right, let's go.", "\u53E5\u9996\u55AE\u7368 Right,\uFF1B\u53E5\u5C3E ..., right?", 2]
-  ], []),
-  w("light", "D", [
-    ["light.lamp", "\u5149\u3001\u71C8", "turn on the light", "turn on the light\uFF1Bthe light of", 1],
-    ["light.weight", "\u8F15\u7684", "a light bag", "light + \u53EF\u62FF\u7684\u6771\u897F", 1],
-    ["light.color", "\u6DFA\u8272\u7684", "light blue", "light + \u984F\u8272", 1],
-    ["light.traffic", "\u7D05\u7DA0\u71C8", "stop at the light", "at the (traffic) lights", 1],
-    ["light.amount", "\u5C11\u91CF\u7684", "light rain", "light + rain\uFF0Fbreakfast\uFF0Ftraffic", 2],
-    ["light.fire", "\u9EDE\u71C3\uFF08\u52D5\u8A5E\uFF09", "light a candle", "light + \u706B\u3001\u881F\u71ED", 2],
-    ["light.easy", "\u8F15\u9B06\u7684", "light reading", "light + reading\uFF0Fmusic", 3]
-  ], []),
-  w("kind", "D", [
-    ["kind.nice", "\u89AA\u5207\u7684", "You're so kind.", "be kind (to)\uFF1BIt's kind of you", 1],
-    ["kind.type", "\u7A2E\u985E", "what kind of music", "what\uFF0Fthis\uFF0Fall + kind(s) of + \u540D\u8A5E", 1],
-    ["kind.sortof", "\u6709\u9EDE\uFF08kind of\uFF09", "kind of tired", "kind of + \u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E\uFF08\u53E3\u8A9E\u526F\u8A5E\uFF09", 2]
-  ], []),
-  w("fine", "D", [
-    ["fine.ok", "\u597D\u3001\u6C92\u554F\u984C", "I'm fine.", "\u4EBA + be fine\uFF1BThat's fine", 1],
-    ["fine.weather", "\u6674\u6717", "a fine day", "fine + day\uFF0Fweather", 2],
-    ["fine.penalty", "\u7F70\u6B3E", "a parking fine", "a fine\uFF1Bpay a fine\uFF1Bget fined", 2],
-    ["fine.thin", "\u7D30\u7684", "fine hair", "fine + hair\uFF0Fline\uFF0Fsand", 3]
-  ], []),
-  w("mean", "D", [
-    ["mean.signify", "\u610F\u601D\u662F", "What does it mean?", "What does X mean?\uFF1BX means + \u610F\u601D", 1],
-    ["mean.intend", "\u6545\u610F\u3001\u6253\u7B97", "I didn't mean to.", "mean + to V", 2],
-    ["mean.unkind", "\u523B\u8584\u7684", "Don't be mean.", "be mean + to + \u4EBA", 2],
-    ["mean.important", "\u5C0D\u2026\u5F88\u91CD\u8981", "It means a lot to me.", "mean + a lot\uFF0Feverything + to", 2],
-    ["mean.average", "\u5E73\u5747\uFF08\u6578\u5B78\uFF09", "the mean score", "the mean + \u6578\u503C", 3]
-  ], []),
-  w("fair", "D", [
-    ["fair.just", "\u516C\u5E73\u7684", "That's not fair.", "be fair\uFF1Bfair + \u898F\u5247\u6216\u50F9\u683C", 1],
-    ["fair.event", "\u5C55\u89BD\u6703\u3001\u5E02\u96C6", "a book fair", "a + \u7A2E\u985E + fair\uFF08book\u3001job\uFF09", 2],
-    ["fair.average", "\u9084\u53EF\u4EE5\u7684", "a fair chance", "fair + chance\uFF0Famount\uFF08\u4E0D\u932F\u4F46\u666E\u901A\uFF09", 3],
-    ["fair.light", "\u767D\u7699\u7684\u3001\u91D1\u8272\u7684", "fair skin", "fair + skin\uFF0Fhair", 3]
-  ], []),
-  w("hard", "D", [
-    ["hard.solid", "\u786C\u7684", "a hard bed", "hard + \u7269\u9AD4", 1],
-    ["hard.difficult", "\u96E3\u7684", "a hard test", "hard + to V\uFF1Bhard + \u4EFB\u52D9", 1],
-    ["hard.effort", "\u52AA\u529B\u5730\uFF08\u526F\u8A5E\uFF09", "work hard", "\u52D5\u8A5E + hard\uFF08work\u3001study\uFF09", 1],
-    ["hard.strict", "\u56B4\u53B2\u7684\uFF08hard on\uFF09", "Don't be so hard on him.", "be hard on + \u4EBA", 2],
-    ["hard.heavy", "\u731B\u70C8\u5730\uFF08\u526F\u8A5E\uFF09", "It's raining hard.", "rain\uFF0Fhit + hard", 2]
-  ], []),
-  w("last", "D", [
-    ["last.final", "\u6700\u5F8C\u7684", "the last bus", "the last + \u540D\u8A5E\uFF08\u4E00\u4E32\u7684\u6700\u5F8C\uFF09", 1],
-    ["last.previous", "\u4E0A\u4E00\u500B", "last week", "last + \u6642\u9593\uFF08\u7121 the\uFF09", 1],
-    ["last.continue", "\u6301\u7E8C\uFF08\u52D5\u8A5E\uFF09", "The movie lasts two hours.", "\u4E8B\u60C5 + last + \u6642\u9593", 2],
-    ["last.unlikely", "\u6700\u4E0D\u53EF\u80FD\u7684", "the last person to lie", "the last + \u4EBA + to V", 3]
-  ], []),
-  w("just", "D", [
-    ["just.only", "\u53EA", "just one", "just + \u6578\u91CF\u6216\u540D\u8A5E", 1],
-    ["just.exactly", "\u6B63\u597D", "just like you", "just + like\uFF0Fas\uFF0Fwhat", 1],
-    ["just.recent", "\u525B\u525B", "I just ate.", "have + just + p.p.\uFF1Bjust + \u904E\u53BB\u5F0F", 1],
-    ["just.barely", "\u52C9\u5F37", "just made it", "just + \u52D5\u8A5E\uFF08made it\u3001enough\uFF09", 2],
-    ["just.emphasis", "\u771F\u7684\u3001\u7C21\u76F4", "It's just amazing.", "just + \u5F37\u70C8\u5F62\u5BB9\u8A5E", 2],
-    ["just.fair", "\u516C\u6B63\u7684", "a just decision", "just + \u540D\u8A5E\uFF08decision\u3001cause\uFF09", 3]
-  ], []),
-  w("still", "D", [
-    ["still.continue", "\u4ECD\u7136", "still raining", "\u4E3B\u8A5E + still + \u52D5\u8A5E\uFF08\u4ECD\u5728\u9032\u884C\uFF09", 1],
-    ["still.motionless", "\u975C\u6B62\u7684", "Sit still.", "sit\uFF0Fstand\uFF0Fkeep + still", 2],
-    ["still.however", "\u4E0D\u904E", "It's cheap. Still, I don't need it.", "\u53E5\u9996 Still,", 2],
-    ["still.more", "\u66F4\uFF08still better\uFF09", "still better", "still + \u6BD4\u8F03\u7D1A", 3]
-  ], []),
-  w("even", "D", [
-    ["even.emphasis", "\u751A\u81F3", "Even kids know that.", "even + \u540D\u8A5E\u6216\u52D5\u8A5E\uFF08\u51FA\u4E4E\u610F\u6599\uFF09", 1],
-    ["even.more", "\u66F4\uFF08even better\uFF09", "even better", "even + \u6BD4\u8F03\u7D1A", 2],
-    ["even.flat", "\u5E73\u7684", "an even surface", "even + \u8868\u9762", 2],
-    ["even.number", "\u5076\u6578", "an even number", "even + number", 2],
-    ["even.equal", "\u626F\u5E73", "Now we're even.", "be even", 3]
-  ], ["even if", "even though", "even so", "break even"]),
-  w("well", "D", [
-    ["well.good", "\u597D\u5730", "She sings well.", "\u52D5\u8A5E + well", 1],
-    ["well.healthy", "\u5065\u5EB7\u7684", "I'm not well.", "be\uFF0Ffeel + (not) well", 1],
-    ["well.filler", "\u55EF\uFF08\u53E3\u8A9E\uFF09", "Well, I think...", "\u53E5\u9996 Well,", 1],
-    ["well.thorough", "\u5145\u5206\u5730", "Shake well.", "\u52D5\u8A5E + well\uFF08shake\u3001cook\uFF0C\u5F37\u8ABF\u5145\u5206\uFF09", 2],
-    ["well.also", "\u4E5F\uFF08as well\uFF09", "I'll come as well.", "\u53E5\u5C3E as well", 2],
-    ["well.water", "\u4E95\uFF08\u540D\u8A5E\uFF09", "a deep well", "a well\uFF08\u540D\u8A5E\uFF09", 3]
-  ], []),
-  w("close", "D", [
-    ["close.shut", "\u95DC\uFF08\u52D5\u8A5E\uFF09", "close the door", "close + \u9580\u3001\u7A97\u3001\u5E97", 1],
-    ["close.near", "\u8FD1\u7684", "close to school", "close to + \u5730\u9EDE", 1],
-    ["close.intimate", "\u89AA\u5BC6\u7684", "a close friend", "close + friend\uFF0Ffamily", 2],
-    ["close.careful", "\u4ED4\u7D30\u7684", "take a close look", "close + look\uFF0Fattention", 2],
-    ["close.almost", "\u5DEE\u4E00\u9EDE\u3001\u52E2\u5747\u529B\u6575", "a close game", "close + game\uFF0Fcall\uFF1B\u6BD4\u5206\u63A5\u8FD1", 2],
-    ["close.end", "\u7D50\u675F\uFF08\u52D5\u8A5E\uFF09", "close the meeting", "close + a meeting\uFF0Fan account\uFF08\u6B63\u5F0F\uFF09", 3]
-  ], []),
-  w("free", "D", [
-    ["free.cost", "\u514D\u8CBB\u7684", "free tickets", "free + \u6771\u897F\uFF1Bfor free", 1],
-    ["free.available", "\u6709\u7A7A\u7684", "Are you free tonight?", "be free + \u6642\u9593", 1],
-    ["free.liberty", "\u81EA\u7531\u7684", "free to choose", "free to V", 1],
-    ["free.without", "\u4E0D\u542B", "sugar-free", "\u540D\u8A5E + -free", 2],
-    ["free.release", "\u91CB\u653E\uFF08\u52D5\u8A5E\uFF09", "free the bird", "free + \u4EBA\u6216\u52D5\u7269\uFF08\u52D5\u8A5E\uFF09", 2]
-  ], []),
-  w("as", "E", [
-    ["as.role", "\u4F5C\u70BA", "work as a nurse", "as + \u8077\u696D\u6216\u8EAB\u5206\u540D\u8A5E", 1],
-    ["as.compare", "\u8DDF\u2026\u4E00\u6A23\uFF08as\u2026as\uFF09", "as tall as me", "as + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E + as", 1],
-    ["as.when", "\u7576\u2026\u6642", "As I left, it rained.", "As + \u5B50\u53E5,\uFF08\u540C\u6642\u767C\u751F\u7684\u904E\u53BB\u4E8B\u4EF6\uFF09", 2],
-    ["as.because", "\u56E0\u70BA", "As it's late, let's go.", "As + \u5B50\u53E5,\uFF08\u539F\u56E0\uFF0C\u4E3B\u53E5\u662F\u7D50\u8AD6\uFF09", 2],
-    ["as.like", "\u6B63\u5982", "As I said, ...", "as + I said\uFF0Fyou know", 2],
-    ["as.proportion", "\u96A8\u8457", "As time passed, ...", "As + \u4E3B\u8A5E + \u8B8A\u5316\u52D5\u8A5E\uFF08passed\u3001grew\uFF09", 2],
-    ["as.though", "\u96D6\u7136\uFF08\u5012\u88DD\uFF09", "Tired as he was, he kept going.", "\u5F62\u5BB9\u8A5E + as + \u4E3B\u8A5E + be", 3]
-  ], []),
-  w("since", "E", [
-    ["since.time", "\u81EA\u5F9E", "since 2020", "since + \u6642\u9593\u9EDE\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
-    ["since.because", "\u65E2\u7136\u3001\u56E0\u70BA", "Since you're here, help me.", "Since + \u5B50\u53E5,\uFF08\u4E3B\u53E5\u662F\u8ACB\u6C42\u6216\u7D50\u8AD6\uFF09", 2]
-  ], []),
-  w("while", "E", [
-    ["while.during", "\u7576\u2026\u7684\u6642\u5019", "while I was cooking", "while + \u9032\u884C\u5F0F\u5B50\u53E5", 1],
-    ["while.period", "\u4E00\u6703\u5152\uFF08\u540D\u8A5E\uFF09", "wait a while", "a while\uFF1Bfor a while", 1],
-    ["while.contrast", "\u800C\uFF08\u5C0D\u6BD4\uFF09", "I like tea, while she likes coffee.", "\u5B50\u53E5, while + \u5C0D\u6BD4\u5B50\u53E5", 2],
-    ["while.although", "\u96D6\u7136", "While I agree, ...", "While + \u5B50\u53E5, \u4E3B\u53E5\uFF08\u8B93\u6B65\uFF09", 3]
-  ], []),
-  w("so", "E", [
-    ["so.very", "\u5F88", "so happy", "so + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E", 1],
-    ["so.therefore", "\u6240\u4EE5", "It rained, so we stayed.", "\u5B50\u53E5, so + \u7D50\u679C\u5B50\u53E5", 1],
-    ["so.filler", "\u90A3\u9EBC\uFF08\u958B\u8A71\u984C\uFF09", "So, what's next?", "\u53E5\u9996 So,", 1],
-    ["so.purpose", "\u4EE5\u4FBF\uFF08so that\uFF09", "so that we can see", "so (that) + \u4E3B\u8A5E + can\uFF0Fwill", 2],
-    ["so.substitute", "\u9019\u6A23\uFF08\u4EE3\u66FF\u5B50\u53E5\uFF09", "I think so.", "think\uFF0Fhope\uFF0Fguess + so", 2],
-    ["so.also", "\u4E5F\u662F\uFF08So do I\uFF09", "So do I.", "So + \u52A9\u52D5\u8A5E + \u4E3B\u8A5E", 2]
-  ], []),
-  w("that", "E", [
-    ["that.demonstrative", "\u90A3\u500B", "that book", "that + \u540D\u8A5E\uFF1B\u55AE\u7368\u7684 that", 1],
-    ["that.noun", "\uFF08\u540D\u8A5E\u5B50\u53E5\uFF0C\u5E38\u7701\u7565\uFF09", "I know that he's right.", "know\uFF0Fsay\uFF0Fthink + that + \u5B8C\u6574\u5B50\u53E5", 1],
-    ["that.relative", "\u95DC\u4FC2\u4EE3\u540D\u8A5E", "the book that I read", "\u540D\u8A5E + that + \u7F3A\u4E3B\u8A5E\u6216\u53D7\u8A5E\u7684\u5B50\u53E5", 2],
-    ["that.degree", "\u90A3\u9EBC\uFF08\u7A0B\u5EA6\uFF09", "It's not that bad.", "not that + \u5F62\u5BB9\u8A5E", 2],
-    ["that.result", "\u4EE5\u81F4\u65BC\uFF08so\u2026that\uFF09", "so tired that I slept", "so\uFF0Fsuch + \u2026 + that + \u5B50\u53E5", 2]
-  ], []),
-  w("like", "E", [
-    ["like.enjoy", "\u559C\u6B61", "I like it.", "\u4E3B\u8A5E + like + \u540D\u8A5E\u6216 V-ing", 1],
-    ["like.similar", "\u50CF", "like a bird", "be\uFF0Flook + like + \u540D\u8A5E\uFF1Blike a\u2026", 1],
-    ["like.want", "\u60F3\u8981\uFF08would like\uFF09", "I'd like tea.", "would like + \u540D\u8A5E\u6216 to V", 1],
-    ["like.example", "\u4F8B\u5982", "fruits like apples", "\u8907\u6578\u540D\u8A5E + like + \u4F8B\u5B50", 2],
-    ["like.asif", "\u597D\u50CF", "It looks like rain.", "look\uFF0Fseem\uFF0Fsound + like + \u5B50\u53E5", 2],
-    ["like.filler", "\u5C31\u662F\u2026\uFF08\u53E3\u8A9E\u586B\u5145\uFF09", "It was, like, huge.", "\u53E5\u4E2D , like,\uFF08\u53E3\u8A9E\uFF09", 3]
-  ], []),
-  w("once", "E", [
-    ["once.onetime", "\u4E00\u6B21", "once a week", "once + a + \u671F\u9593", 1],
-    ["once.past", "\u66FE\u7D93", "I once lived there.", "\u4E3B\u8A5E + once + \u904E\u53BB\u5F0F", 1],
-    ["once.assoon", "\u4E00\u65E6", "Once you start, ...", "Once + \u5B50\u53E5,\uFF08\u689D\u4EF6\uFF09", 2],
-    ["once.atonce", "\u7ACB\u523B\uFF08at once\uFF09", "Come at once.", "at once", 2]
-  ], []),
-  w("yet", "E", [
-    ["yet.notyet", "\u9084\uFF08\u6C92\uFF09", "not yet", "\u5426\u5B9A\u53E5 + yet\uFF08\u53E5\u5C3E\uFF09", 1],
-    ["yet.question", "\u5DF2\u7D93\u2026\u4E86\u55CE\uFF08\u7591\u554F\uFF09", "Have you eaten yet?", "\u7591\u554F\u53E5 + yet\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
-    ["yet.but", "\u7136\u800C", "simple yet effective", "\u5F62\u5BB9\u8A5E + yet + \u5F62\u5BB9\u8A5E\uFF1B, yet + \u5B50\u53E5", 2],
-    ["yet.more", "\u53C8\u4E00\u500B\u3001\u66F4", "yet another problem", "yet + another\uFF0Fagain\uFF0F\u6BD4\u8F03\u7D1A", 3]
-  ], [])
-];
-
-// src/core/poly/catalog.ts
-var POLY_CATEGORIES = ["A", "B", "C", "D", "E"];
-var byWord2 = new Map(POLY_WORDS.map((w2) => [w2.word, w2]));
-var bySense = new Map(POLY_WORDS.flatMap((w2) => w2.senses.map((s2) => [s2.id, s2])));
-function polyWord(word) {
-  return byWord2.get(word.trim().toLowerCase());
-}
-function senseById(id2) {
-  return bySense.get(id2);
-}
-function wordsInCategory(category) {
-  return POLY_WORDS.filter((w2) => w2.category === category);
-}
-var isLevel = (n) => n === 1 || n === 2 || n === 3;
-function parsePolyFilter(v5) {
-  const out = { words: [], levels: [], excluded: [] };
-  if (!v5 || typeof v5 !== "object") return out;
-  const o = v5;
-  if (Array.isArray(o.words)) {
-    out.words = [...new Set(o.words.filter((x3) => typeof x3 === "string" && byWord2.has(x3)))];
-  }
-  if (Array.isArray(o.levels)) out.levels = [...new Set(o.levels.filter(isLevel))].sort();
-  if (Array.isArray(o.excluded)) {
-    out.excluded = [...new Set(o.excluded.filter((x3) => typeof x3 === "string" && bySense.has(x3)))];
-  }
-  return out;
-}
-function sensesInFilter(f) {
-  var _a, _b;
-  const tested = [];
-  const reference = [];
-  const excluded = new Set(f.excluded);
-  for (const word of f.words) {
-    for (const s2 of (_b = (_a = polyWord(word)) == null ? void 0 : _a.senses) != null ? _b : []) {
-      const inLevel = f.levels.length === 0 || f.levels.includes(s2.level);
-      (inLevel && !excluded.has(s2.id) ? tested : reference).push(s2);
-    }
-  }
-  return { tested, reference };
-}
-
 // src/ui/blocks/practice/scenarioQuestionView.ts
 function questionTag(q, labels = {}) {
   var _a, _b, _c;
@@ -29615,7 +30511,8 @@ function toPlayerQuestion2(q, labels = {}) {
     ...q.optionNotes && Object.keys(q.optionNotes).length > 0 ? { optionNotes: q.optionNotes } : {},
     ...q.sentenceZh ? { sentenceZh: q.sentenceZh } : {},
     ...hints ? { hints } : {},
-    tag: questionTag(q, labels)
+    tag: questionTag(q, labels),
+    focus: q.focus
   };
 }
 
@@ -30658,6 +31555,243 @@ function openGoalModal(host) {
   new NewGoalModal(host.app, host.goalModalDeps(), (id2) => void host.openGoal(id2)).open();
 }
 
+// src/ui/goals/PlacementModal.ts
+var import_obsidian42 = require("obsidian");
+
+// src/core/learner/placement.ts
+var PLACEMENT_TIERS = ["A1", "A2", "B1", "B2"];
+var TIER_SAMPLE = 20;
+var STOP_BELOW = 0.3;
+var tierWords = /* @__PURE__ */ new Map();
+function wordsOf2(tier) {
+  var _a;
+  let list2 = tierWords.get(tier);
+  if (!list2) {
+    list2 = ((_a = CEFRJ_WORDS[tier]) != null ? _a : "").split("|").filter((w2) => w2 !== "" && !/[\s'.]/.test(w2)).map((w2) => w2.toLowerCase());
+    list2 = [...new Set(list2)];
+    tierWords.set(tier, list2);
+  }
+  return list2;
+}
+var tierSize = (tier) => wordsOf2(tier).length;
+function samplePlacementWords(tier, exclude, random) {
+  const pool = wordsOf2(tier).filter((w2) => !exclude.has(w2));
+  const n = Math.min(TIER_SAMPLE, pool.length);
+  for (let i = 0; i < n; i++) {
+    const j = i + Math.min(pool.length - i - 1, Math.floor(random() * (pool.length - i)));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+function continueAfter(counts) {
+  const total2 = counts.known + counts.unsure + counts.unknown;
+  return total2 > 0 && counts.known / total2 >= STOP_BELOW;
+}
+function estimateKnown(result) {
+  const out = {};
+  for (const tier of PLACEMENT_TIERS) {
+    const c4 = result.vocab[tier];
+    if (!c4) continue;
+    const sampled = c4.known + c4.unsure + c4.unknown;
+    if (sampled <= 0) continue;
+    out[tier] = Math.round((c4.known + 0.5 * c4.unsure) / sampled * tierSize(tier));
+  }
+  return out;
+}
+function placementGrammarItems() {
+  return ROUTES.filter((r) => r.stages.length > 0).map((r) => ({
+    stageId: r.stages[0].id,
+    routeTitle: r.title,
+    title: r.stages[0].title,
+    examples: r.stages[0].examples.slice(0, 2)
+  }));
+}
+var ANSWER_ZH = { known: "\u6703", unsure: "\u4E0D\u78BA\u5B9A", unknown: "\u4E0D\u6703" };
+function placementSummary(result) {
+  const est = estimateKnown(result);
+  const lines4 = [];
+  const vocab = PLACEMENT_TIERS.filter((t2) => result.vocab[t2]).map((t2) => {
+    var _a;
+    const c4 = result.vocab[t2];
+    return `${t2} \u8A8D\u5F97 ${c4.known}\uFF0F\u4E0D\u78BA\u5B9A ${c4.unsure}\uFF0F\u4E0D\u8A8D\u5F97 ${c4.unknown}\uFF08\u7D04 ${(_a = est[t2]) != null ? _a : 0} \u5B57\uFF09`;
+  });
+  lines4.push(vocab.length ? `\u55AE\u5B57\u62BD\u6E2C\uFF1A${vocab.join("\uFF1B")}` : "\u55AE\u5B57\u62BD\u6E2C\uFF1A\u672A\u505A");
+  const titles = new Map(placementGrammarItems().map((i) => [i.stageId, i.routeTitle]));
+  const g = result.grammar.map((x3) => {
+    var _a;
+    return `${(_a = titles.get(x3.stageId)) != null ? _a : x3.stageId} ${ANSWER_ZH[x3.answer]}`;
+  });
+  lines4.push(g.length ? `\u6587\u6CD5\u81EA\u8A55\uFF08\u5404\u8DEF\u7DDA\u7B2C 1 \u95DC\uFF09\uFF1A${g.join("\u3001")}` : "\u6587\u6CD5\u81EA\u8A55\uFF1A\u672A\u505A");
+  return lines4.join("\n");
+}
+
+// src/ui/goals/placementModel.ts
+function enter(s2, from) {
+  for (let i = from; i < PLACEMENT_TIERS.length; i++) {
+    const tier = PLACEMENT_TIERS[i];
+    const words = samplePlacementWords(tier, { has: s2.inList }, s2.random);
+    if (words.length > 0) return { ...s2, tier, words, pos: 0 };
+  }
+  return { ...s2, tier: null, words: [], pos: 0 };
+}
+function startPlacement(opts) {
+  return enter(
+    { tier: null, words: [], pos: 0, counts: {}, knownWords: [], grammarPos: 0, grammar: [], random: opts.random, inList: opts.inList },
+    0
+  );
+}
+function currentItem(s2) {
+  if (s2.tier !== null && s2.pos < s2.words.length) {
+    return { kind: "word", tier: s2.tier, word: s2.words[s2.pos], index: s2.pos + 1, of: s2.words.length };
+  }
+  const items = placementGrammarItems();
+  if (s2.grammarPos < items.length) {
+    const g = items[s2.grammarPos];
+    return { kind: "grammar", ...g, index: s2.grammarPos + 1, of: items.length };
+  }
+  return { kind: "done" };
+}
+function answer(s2, a2) {
+  var _a;
+  const item = currentItem(s2);
+  if (item.kind === "done") return s2;
+  if (item.kind === "grammar") {
+    return { ...s2, grammar: [...s2.grammar, { stageId: item.stageId, answer: a2 }], grammarPos: s2.grammarPos + 1 };
+  }
+  const prev = (_a = s2.counts[item.tier]) != null ? _a : { known: 0, unsure: 0, unknown: 0 };
+  const c4 = { ...prev, [a2]: prev[a2] + 1 };
+  const next = {
+    ...s2,
+    counts: { ...s2.counts, [item.tier]: c4 },
+    knownWords: a2 === "known" ? [...s2.knownWords, item.word] : s2.knownWords,
+    pos: s2.pos + 1
+  };
+  if (next.pos < next.words.length) return next;
+  if (!continueAfter(c4)) return { ...next, tier: null, words: [], pos: 0 };
+  return enter(next, PLACEMENT_TIERS.indexOf(item.tier) + 1);
+}
+function finish(s2, now2) {
+  return {
+    at: now2.toISOString(),
+    vocab: { ...s2.counts },
+    knownWords: [...s2.knownWords],
+    grammar: s2.grammar.map((g) => ({ ...g }))
+  };
+}
+function answeredCount(s2) {
+  return Object.values(s2.counts).reduce((n, c4) => n + c4.known + c4.unsure + c4.unknown, 0) + s2.grammar.length;
+}
+
+// src/ui/goals/PlacementModal.ts
+var PlacementModal = class extends import_obsidian42.Modal {
+  constructor(app, deps, onDone) {
+    var _a, _b;
+    super(app);
+    this.deps = deps;
+    this.onDone = onDone;
+    this.result = null;
+    this.notified = false;
+    this.nowFn = (_a = deps.now) != null ? _a : (() => /* @__PURE__ */ new Date());
+    this.state = startPlacement({ random: (_b = deps.random) != null ? _b : Math.random, inList: (w2) => deps.inList(w2.toLowerCase()) });
+  }
+  onOpen() {
+    this.modalEl.addClass("vt-placement-modal");
+    this.titleEl.setText(t("placement.title"));
+    const keys = [["1", "known"], ["2", "unsure"], ["3", "unknown"]];
+    for (const [key7, a2] of keys) {
+      this.scope.register([], key7, () => {
+        if (!this.result) this.pick(a2);
+        return false;
+      });
+    }
+    this.draw();
+  }
+  onClose() {
+    this.conclude();
+    if (this.result && !this.notified) {
+      this.notified = true;
+      this.onDone(this.result);
+    }
+    this.contentEl.empty();
+  }
+  // Save once, with whatever was answered. Nothing answered, nothing saved.
+  conclude() {
+    if (this.result || answeredCount(this.state) === 0) return;
+    const r = finish(this.state, this.nowFn());
+    this.deps.save(r);
+    this.result = r;
+  }
+  pick(a2) {
+    this.state = answer(this.state, a2);
+    if (currentItem(this.state).kind === "done") this.conclude();
+    this.draw();
+  }
+  draw() {
+    const el2 = this.contentEl;
+    el2.empty();
+    el2.addClass("vt", "vt-placement");
+    const item = currentItem(this.state);
+    if (item.kind === "done" || this.result) return this.drawDone(el2);
+    el2.createDiv({ cls: "vt-placement-intro", text: t("placement.intro") });
+    const head = el2.createDiv({ cls: "vt-placement-head" });
+    head.createSpan({ cls: "vt-placement-stage", text: item.kind === "word" ? t("placement.wordStage", { tier: item.tier }) : `${t("placement.grammarStage")}\u30FB${item.routeTitle}` });
+    head.createSpan({ cls: "vt-placement-count", text: `${item.index} / ${item.of}` });
+    const bar2 = el2.createDiv({ cls: "vt-placement-bar" });
+    bar2.createDiv({ cls: "vt-placement-bar-fill" }).style.width = `${Math.round(item.index / item.of * 100)}%`;
+    const card2 = el2.createDiv({ cls: "vt-placement-card" });
+    let opts;
+    if (item.kind === "word") {
+      card2.createDiv({ cls: "vt-placement-q", text: t("placement.wordQ") });
+      card2.createDiv({ cls: "vt-placement-word", text: item.word });
+      card2.createDiv({ cls: "vt-placement-note", text: t("placement.wordNote") });
+      opts = { known: t("placement.opt.word.known"), unsure: t("placement.opt.word.unsure"), unknown: t("placement.opt.word.unknown") };
+    } else {
+      card2.createDiv({ cls: "vt-placement-q", text: t("placement.grammarQ") });
+      card2.createDiv({ cls: "vt-placement-gtitle", text: item.title });
+      for (const ex2 of item.examples) card2.createDiv({ cls: "vt-placement-example", text: ex2 });
+      card2.createDiv({ cls: "vt-placement-note", text: t("placement.grammarNote") });
+      opts = { known: t("placement.opt.grammar.known"), unsure: t("placement.opt.grammar.unsure"), unknown: t("placement.opt.grammar.unknown") };
+    }
+    const row = el2.createDiv({ cls: "vt-placement-opts" });
+    ["known", "unsure", "unknown"].forEach((a2, i) => {
+      const b = row.createEl("button", { cls: `vt-placement-opt is-${a2}`, attr: { type: "button" } });
+      b.createSpan({ cls: "vt-placement-key", text: String(i + 1) });
+      b.createSpan({ text: opts[a2] });
+      b.addEventListener("click", () => this.pick(a2));
+    });
+    const foot = el2.createDiv({ cls: "vt-placement-foot" });
+    learnButton(foot, { label: t("placement.stop"), ghost: true, onClick: () => this.stopEarly() });
+  }
+  stopEarly() {
+    this.conclude();
+    if (this.result) this.draw();
+    else this.close();
+  }
+  drawDone(el2) {
+    var _a;
+    const r = this.result;
+    el2.createDiv({ cls: "vt-placement-done-title", text: t("placement.doneTitle") });
+    el2.createDiv({ cls: "vt-placement-intro", text: t("placement.doneLead") });
+    const est = estimateKnown(r);
+    const list2 = el2.createDiv({ cls: "vt-placement-summary" });
+    const tiers = PLACEMENT_TIERS.filter((x3) => est[x3] !== void 0);
+    if (tiers.length === 0) list2.createDiv({ text: t("placement.noVocab") });
+    for (const tt of tiers) list2.createDiv({ cls: "vt-placement-tier", text: t("placement.tierLine", { tier: tt, n: (_a = est[tt]) != null ? _a : 0, total: tierSize(tt) }) });
+    const foot = el2.createDiv({ cls: "vt-placement-foot" });
+    learnButton(foot, {
+      label: t("placement.next"),
+      cta: true,
+      onClick: () => {
+        if (!this.notified) {
+          this.notified = true;
+          this.onDone(r);
+        }
+        this.close();
+      }
+    });
+  }
+};
+
 // src/ui/blocks/practice/mixTabModel.ts
 var MIX_CATEGORIES = ["vocab", "grammar", "poly"];
 function parseMixFilter(raw) {
@@ -31548,7 +32682,7 @@ var PolyTabView = class {
 };
 
 // src/ui/blocks/polysemyMap.ts
-var import_obsidian42 = require("obsidian");
+var import_obsidian43 = require("obsidian");
 
 // src/ui/blocks/polysemyMapModel.ts
 var HAS_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -31575,7 +32709,7 @@ var picked = /* @__PURE__ */ new Map();
 function renderPolysemyMap(deps, _source, el2, ctx) {
   ctx.addChild(new PolysemyMapBlock(el2, deps, ctx.sourcePath));
 }
-var PolysemyMapBlock = class extends import_obsidian42.MarkdownRenderChild {
+var PolysemyMapBlock = class extends import_obsidian43.MarkdownRenderChild {
   constructor(containerEl, deps, sourcePath) {
     var _a, _b;
     super(containerEl);
@@ -32232,9 +33366,38 @@ function mountScenarioPlayer(el2, opts, owner) {
     const nb = learnButton(row, { label: `${t("practice.player.next")}  \u21B5`, cta: true, onClick: next });
     nb.addClass("vt-pr-next");
   }
+  function report() {
+    var _a;
+    const q = state.current;
+    if (!q || state.phase === "empty") {
+      clearQuestion(root2);
+      return;
+    }
+    const answered = state.phase === "feedback";
+    const text2 = (id2) => {
+      var _a2;
+      return (_a2 = q.options.find((o) => o.id === id2)) == null ? void 0 : _a2.text;
+    };
+    const ref = {
+      source: "player",
+      kind: q.kind,
+      text: q.text,
+      options: q.options.map((o) => o.text),
+      answered,
+      ...q.tag ? { tag: q.tag } : {},
+      ...q.focus ? { focus: q.focus } : {}
+    };
+    if (answered) {
+      ref.answer = text2(q.answerId);
+      ref.given = text2((_a = state.chosen) != null ? _a : void 0);
+      ref.correct = state.correct;
+    }
+    reportQuestion(root2, ref);
+  }
   function render5() {
     var _a, _b, _c;
     if (dead) return;
+    report();
     const hadFocus = root2.contains(document.activeElement);
     root2.empty();
     renderHistory(root2);
@@ -32255,13 +33418,14 @@ function mountScenarioPlayer(el2, opts, owner) {
     },
     unload() {
       dead = true;
+      clearQuestion(root2);
       root2.remove();
     }
   };
 }
 
 // src/ui/blocks/buddy.ts
-var import_obsidian44 = require("obsidian");
+var import_obsidian46 = require("obsidian");
 
 // src/core/learner/buddyGroups.ts
 var pad4 = (n) => String(n).padStart(2, "0");
@@ -32310,6 +33474,8 @@ function tidiedUp(before, after) {
 }
 var ARCHIVE_TRIGGER = 10;
 var ARCHIVE_TAKE = 8;
+var MANUAL_TIDY_MIN = 4;
+var TIDY_KEEP = 2;
 var WARN_AT = ARCHIVE_TRIGGER - 1;
 function userQuestionCount(thread) {
   return liveTurns(thread).filter((turn) => turn.role === "user").length;
@@ -32323,6 +33489,48 @@ function answeredPairs(thread) {
 }
 function shouldWarnNinth(questionNumber, lastWarnedDay, today) {
   return questionNumber === WARN_AT && lastWarnedDay !== today;
+}
+function canTidyNow(thread) {
+  return answeredPairs(thread).length >= MANUAL_TIDY_MIN;
+}
+
+// src/core/learner/buddySuggestions.ts
+var SUGGESTION_MAX_CHARS = 14;
+var MAX_SUGGESTIONS = 3;
+function parseSuggestions(text2) {
+  const m2 = /〔接著聊〕([^\n]*)/.exec(text2);
+  if (!m2) return [];
+  const out = [];
+  for (const raw of m2[1].split(/[｜|]/)) {
+    const s2 = raw.trim().replace(/^[\s\-•\d.、]+/, "").trim();
+    if (!s2 || [...s2].length > SUGGESTION_MAX_CHARS * 2 || out.includes(s2)) continue;
+    out.push(s2);
+    if (out.length === MAX_SUGGESTIONS) break;
+  }
+  return out;
+}
+var stripSuggestions = stripMarkers;
+function latestSuggestions(thread) {
+  var _a;
+  const turns = liveTurns(thread);
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const t2 = turns[i];
+    if (t2.role !== "assistant") continue;
+    return t2.status === "done" ? (_a = t2.suggestions) != null ? _a : [] : [];
+  }
+  return [];
+}
+function pickTwo(pool, previous, random) {
+  if (pool.length <= 2) return [...pool];
+  const same = (a2) => a2.length === previous.length && a2.every((x3) => previous.includes(x3));
+  for (let tries = 0; tries < 8; tries++) {
+    const rest = [...pool];
+    const pick = [];
+    for (let k = 0; k < 2; k++) pick.push(rest.splice(Math.min(rest.length - 1, Math.floor(random() * rest.length)), 1)[0]);
+    if (!same(pick)) return pick;
+  }
+  const i = pool.indexOf(previous[0]);
+  return [pool[(i + 1) % pool.length], pool[(i + 2) % pool.length]];
 }
 
 // src/core/learner/quickRotation.ts
@@ -32357,11 +33565,19 @@ ${WARM_TONE}
 5. \u5B78\u751F\u8CBC\u4E0A\u81EA\u5DF1\u5BEB\u7684\u82F1\u6587\u6642\uFF0C\u9019\u662F\u4ED6\u7684\u7DF4\u7FD2\uFF0C\u4E0D\u662F\u8981\u88AB\u8A55\u5206\uFF1A\u5148\u8AAA\u505A\u5F97\u597D\u7684\u5730\u65B9\uFF0C\u518D\u7528\u539F\u53E5\u8209\u4F8B\u8AAA\u54EA\u88E1\u53EF\u4EE5\u66F4\u81EA\u7136\u3001\u70BA\u4EC0\u9EBC\u3002
 6. \u5982\u679C\u4E0A\u4E00\u8F2A\u662F\u4F60\u628A\u4ED6\u6700\u8FD1\u8B80\u904E\u7684\u4E00\u6BB5\u6587\u5B57\u6216\u4E00\u500B\u5B57\u4E1F\u7D66\u4ED6\u3001\u8ACB\u4ED6\u8AAA\u8AAA\u7406\u89E3\uFF0C\u4ED6\u63A5\u8457\u7684\u56DE\u8986\u5C31\u662F\u4ED6\u7684\u7406\u89E3\uFF1A\u5148\u6EAB\u6696\u5730\u80AF\u5B9A\u4ED6\u6293\u5230\u7684\u90E8\u5206\uFF0C\u518D\u81EA\u7136\u5730\u88DC\u5145\u6216\u4FEE\u6B63\uFF0C\u9806\u4FBF\u5E36\u4E00\u500B\u9053\u5730\u7684\u7528\u6CD5\u6216\u4F8B\u53E5\uFF0C\u4E0D\u8981\u50CF\u5728\u6253\u5206\u6578\u3002
 7. \u6BCF\u6B21\u56DE\u7B54\u7684\u6700\u5F8C\uFF0C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\u4E09\u500B\u53EF\u4EE5\u63A5\u8457\u804A\u7684\u8A71\u984C\uFF0C\u683C\u5F0F\u56FA\u5B9A\u70BA\uFF1A\u3014\u63A5\u8457\u804A\u3015\u8A71\u984C\u4E00\uFF5C\u8A71\u984C\u4E8C\uFF5C\u8A71\u984C\u4E09
-   \u6BCF\u500B\u8A71\u984C 14 \u500B\u4E2D\u6587\u5B57\u4EE5\u5167\uFF0C\u8F15\u9B06\u6709\u8DA3\u3001\u9069\u5408\u7576\u6309\u9215\u6587\u5B57\u3001\u8DDF\u9019\u4E00\u8F2A\u7684\u5167\u5BB9\u76F8\u95DC\uFF1B\u9019\u4E00\u884C\u662F\u7D66\u4ECB\u9762\u7528\u7684\uFF0C\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u5B83\u3002`;
+   \u6BCF\u500B\u8A71\u984C 14 \u500B\u4E2D\u6587\u5B57\u4EE5\u5167\uFF0C\u8F15\u9B06\u6709\u8DA3\u3001\u9069\u5408\u7576\u6309\u9215\u6587\u5B57\u3001\u8DDF\u9019\u4E00\u8F2A\u7684\u5167\u5BB9\u76F8\u95DC\uFF1B\u9019\u4E00\u884C\u662F\u7D66\u4ECB\u9762\u7528\u7684\uFF0C\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u5B83\u3002
+8. \u5E36\u4F60\u53BB\uFF1A\u53EA\u6709\u8F38\u5165\u88E1\u6709\u3014\u53EF\u4EE5\u53BB\u7684\u5730\u65B9\u3015\u6E05\u55AE\u6642\u624D\u7528\u3002\u4F60\u5EFA\u8B70\u4ED6\u53BB\u7DF4\u7FD2\u67D0\u500B\u5730\u65B9\u6642\uFF0C\u624D\u81EA\u7136\u5730\u5E36\uFF08\u4E0D\u662F\u6BCF\u6B21\uFF09\uFF0C\u5728\u6B63\u6587\u5F8C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\uFF1A\u3014\u5E36\u4F60\u53BB\u3015id\uFF5Cid\uFF0C\u6700\u591A 3 \u500B\uFF0Cid \u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684\uFF0C\u4E0D\u80FD\u81EA\u5DF1\u7DE8\u3002\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u9019\u4E00\u884C\u3002
+9. \u8868\u60C5\uFF1A\u53EF\u4EE5\u9806\u624B\u6311\u4E00\u500B\u7B26\u5408\u7576\u4E0B\u6C23\u6C1B\u7684 emoji\uFF08\u7B54\u5C0D\u4E86 \u{1F389}\u3001\u8AAA\u7D2F\u4E86 \u{1F375}\u3001\u804A\u8A69 \u{1F4DC}\uFF09\uFF0C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\uFF1A\u3014\u8868\u60C5\u3015\u{1F375}\uFF0C\u53EA\u653E\u4E00\u500B emoji\uFF1B\u89BA\u5F97\u4E0D\u9700\u8981\u5C31\u4E0D\u8981\u7D66\u3002
+10. \u5C0F\u9A5A\u559C\uFF1A\u53EA\u6709\u8F38\u5165\u88E1\u6709\u3014\u9019\u8F2A\u53EF\u4EE5\u52A0\u4E00\u9EDE\uFF1AX\u3015\u6642\u624D\u52A0\uFF0C\u653E\u5728\u6B63\u6587\u6700\u5F8C\u4E00\u5C0F\u6BB5\uFF0C\u7167\u63D0\u793A\u7684\u7A2E\u985E\u548C\u8981\u6C42\uFF1B\u5176\u4ED6\u6642\u5019\u7D55\u5C0D\u4E0D\u52A0\u3002
+11. \u6A19\u8A18\u884C\u90FD\u653E\u5728\u6B63\u6587\u5F8C\u9762\uFF0C\u9806\u5E8F\u56FA\u5B9A\uFF1A\u3014\u8868\u60C5\u3015\u2192\u3014\u5E36\u4F60\u53BB\u3015\u2192\u3014\u63A5\u8457\u804A\u3015\uFF0C\u3014\u63A5\u8457\u804A\u3015\u6C38\u9060\u662F\u6700\u5F8C\u4E00\u884C\u3002
+12. \u3014\u4F60\u73FE\u5728\u5728\u3015\u662F\u4ED6\u6253\u958B Buddy \u6642\u6240\u5728\u7684\u9801\u9762\u3002\u4ED6\u8AAA\u300C\u9019\u500B\u6587\u6CD5\u300D\u300C\u9019\u500B\u5B57\u300D\u300C\u9019\u4E00\u9801\u300D\u6642\u6307\u7684\u5C31\u662F\u5B83\uFF1B\u554F\u984C\u8DDF\u90A3\u9801\u7121\u95DC\u6642\u4E0D\u7528\u63D0\u3002
+13. \u80CC\u666F\u88E1\u7684\u3010\u76EE\u524D\u7684\u76EE\u6A19\u3011\u662F\u4ED6\u8A02\u7684\u76EE\u6A19\u548C\u9032\u5EA6\u3002\u88AB\u554F\u5230\u76EE\u6A19\u3001\u9032\u5EA6\u3001\u63A5\u4E0B\u4F86\u7DF4\u4EC0\u9EBC\u3001\u968E\u6BB5\u592A\u91CD\u6642\uFF0C\u6839\u64DA\u5B83\u56DE\u7B54\uFF08\u8AAA\u5F97\u51FA\u968E\u6BB5\u3001\u7B2C\u5E7E\u5929\u3001\u54EA\u985E\u7DF4\u7FD2\u505A\u4E86\u591A\u5C11\uFF09\uFF0C\u9700\u8981\u6642\u7528\u3014\u5E36\u4F60\u53BB\u3015\u5E36\u4ED6\u53BB\u7DF4\u6216\u53BB\u76EE\u6A19\u9801\uFF1B\u9084\u6C92\u6709\u76EE\u6A19\u6642\uFF0C\u9080\u8ACB\u4ED6\u5230\u300C\u6587\u6CD5\u5730\u5716\u8207\u6211\u7684\u76EE\u6A19\u300D\u8A02\u4E00\u500B\u3002`;
 var SELECTION_HEADER3 = `{{#selection}}\u3014\u9078\u53D6\u7684\u6587\u5B57\u3015
 {{selection}}
 
 {{/selection}}`;
+var Q_RULE = `\u8ACB\u770B\u3014\u9019\u4E00\u984C\u3015\u3002\u5982\u679C\u72C0\u614B\u662F\u300C\u9084\u6C92\u4F5C\u7B54\u300D\uFF0C\u53EA\u7D66\u63D0\u793A\uFF0C\u4E0D\u7D66\u7B54\u6848\uFF0C\u4E5F\u4E0D\u8981\u628A\u9078\u9805\u6392\u9664\u5230\u53EA\u5269\u4E00\u500B\uFF1B\u5DF2\u4F5C\u7B54\u5F8C\u624D\u5B8C\u6574\u8B1B\u89E3\u3002
+`;
 var EXTRA = `{{#question}}\u3014\u5B78\u751F\u88DC\u5145\u3015
 {{question}}
 {{/question}}`;
@@ -32404,8 +33620,38 @@ ${EXTRA}`,
   custom: `${SELECTION_HEADER3}\u3014\u5B78\u751F\u8AAA\u3015
 {{question}}
 
-\u63A5\u8457\u524D\u9762\u7684\u5C0D\u8A71\u56DE\u7B54\u3002`
+\u63A5\u8457\u524D\u9762\u7684\u5C0D\u8A71\u56DE\u7B54\u3002`,
+  "q.extend": `\u4EFB\u52D9\uFF1A\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38
+${Q_RULE}\u91DD\u5C0D\u3014\u9019\u4E00\u984C\u3015\u7684\u91CD\u9EDE\uFF0C\u5E36\u4ED6\u5F80\u5916\u5EF6\u4F38\u4E00\u5169\u6B65\uFF08\u76F8\u95DC\u7684\u7528\u6CD5\u3001\u985E\u4F3C\u7684\u53E5\u578B\u3001\u5BB9\u6613\u4E00\u8D77\u641E\u6DF7\u7684\u5730\u65B9\uFF09\uFF0C\u8209\u5177\u9AD4\u4F8B\u5B50\u3002
+${EXTRA}`,
+  "q.why": `\u4EFB\u52D9\uFF1A\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F
+${Q_RULE}\u8AAA\u660E\u3014\u9019\u4E00\u984C\u3015\u7684\u932F\u8AA4\u9078\u9805\u6216\u4ED6\u7684\u7B54\u6848\u70BA\u4EC0\u9EBC\u4E0D\u5C0D\u3001\u6B63\u78BA\u7684\u60F3\u6CD5\u662F\u4EC0\u9EBC\uFF1B\u9084\u6C92\u4F5C\u7B54\u6642\uFF0C\u53EA\u7D66\u601D\u8003\u65B9\u5411\u7684\u63D0\u793A\uFF0C\u4E0D\u8AAA\u54EA\u500B\u9078\u9805\u5C0D\u3002
+${EXTRA}`,
+  "q.more": `\u4EFB\u52D9\uFF1A\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C
+${Q_RULE}\u4F9D\u3014\u9019\u4E00\u984C\u3015\u8003\u7684\u91CD\u9EDE\uFF0C\u63DB\u4E00\u500B\u4E0D\u540C\u7684\u60C5\u5883\u51FA\u4E00\u984C\u65B0\u7684\u5C0F\u984C\u76EE\uFF08\u9644\u9078\u9805\u6216\u8ACB\u4ED6\u81EA\u5DF1\u9020\u53E5\uFF09\uFF0C\u5148\u4E0D\u8981\u7D66\u7B54\u6848\uFF0C\u7B49\u4ED6\u56DE\u7B54\u3002
+${EXTRA}`,
+  "q.common": `\u4EFB\u52D9\uFF1A\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE
+${Q_RULE}\u8AAA\u660E\u3014\u9019\u4E00\u984C\u3015\u88E1\u7684\u5B57\u6216\u7528\u6CD5\u5728\u65E5\u5E38\u82F1\u6587\u6709\u591A\u5E38\u898B\u3001\u4EC0\u9EBC\u5834\u5408\u7528\uFF08\u53E3\u8A9E\u6216\u66F8\u9762\u3001\u6709\u6C92\u6709\u66F4\u5E38\u807D\u5230\u7684\u8AAA\u6CD5\uFF09\uFF0C\u7C21\u77ED\u6709\u4F8B\u53E5\u3002
+${EXTRA}`
 };
+function withBlocks(user, input) {
+  var _a, _b, _c, _d, _e;
+  const before = (((_a = input.practice) == null ? void 0 : _a.trim()) ? `\u3014\u9019\u4E00\u984C\u3015
+${input.practice.trim()}
+
+` : "") + (((_b = input.place) == null ? void 0 : _b.trim()) ? `\u3014\u4F60\u73FE\u5728\u5728\u3015
+${input.place.trim()}
+
+` : "");
+  const after = [
+    ((_c = input.nav) == null ? void 0 : _c.trim()) ? `\u3014\u53EF\u4EE5\u53BB\u7684\u5730\u65B9\u3015
+${input.nav.trim()}` : "",
+    (_e = (_d = input.surprise) == null ? void 0 : _d.trim()) != null ? _e : ""
+  ].filter(Boolean);
+  return before + user + (after.length ? `
+
+${after.join("\n\n")}` : "");
+}
 function buddyTask(id2, label) {
   const task = {
     id: `buddy.${id2}`,
@@ -32427,7 +33673,8 @@ function buddyTask(id2, label) {
         // 一起看看我寫的: the pasted English is the question text, or the selection.
         writing: id2 === "review" ? [(_g = input.question) == null ? void 0 : _g.trim(), (_h = input.selection) == null ? void 0 : _h.trim()].filter(Boolean).join("\n\n") : void 0
       };
-      const user = id2 === "review" ? renderTemplate(BUDDY_TEMPLATES.review, { writing: slots.writing }) : renderTemplate(BUDDY_TEMPLATES[id2], slots);
+      const text2 = id2 === "review" ? renderTemplate(BUDDY_TEMPLATES.review, { writing: slots.writing }) : renderTemplate(BUDDY_TEMPLATES[id2], slots);
+      const user = withBlocks(text2, input);
       return composeRequest({
         base: BUDDY_BASE_PROMPT,
         cached: input.context.trim() ? [`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
@@ -32453,16 +33700,36 @@ var buddyReading = buddyTask("reading", "ai.task.buddy.reading");
 var buddyShare = buddyTask("share", "ai.task.buddy.share");
 var buddyPlan = buddyTask("plan", "ai.task.buddy.plan");
 var buddyCustom = buddyTask("custom");
-var BUDDY_TASKS = [buddyShare, buddyGrammar, buddyWriting, buddyReview, buddyLevel, buddyReading, buddyPlan, buddyCustom];
+var buddyQExtend = buddyTask("q.extend", "ai.task.buddy.q.extend");
+var buddyQWhy = buddyTask("q.why", "ai.task.buddy.q.why");
+var buddyQMore = buddyTask("q.more", "ai.task.buddy.q.more");
+var buddyQCommon = buddyTask("q.common", "ai.task.buddy.q.common");
+var BUDDY_TASKS = [
+  buddyShare,
+  buddyGrammar,
+  buddyWriting,
+  buddyReview,
+  buddyLevel,
+  buddyReading,
+  buddyPlan,
+  buddyCustom,
+  buddyQExtend,
+  buddyQWhy,
+  buddyQMore,
+  buddyQCommon
+];
 var BUDDY_DIGEST_PROMPT = `\u4F60\u5728\u5E6B\u5B78\u751F\u6574\u7406\u4E00\u6BB5\u82F1\u6587\u5B78\u7FD2\u5C0D\u8A71\u7684\u6536\u7A6B\u3002\u5C0D\u8A71\u88E1\u300C\uFF08\u2026\uFF09\u300D\u62EC\u865F\u7684\u5167\u5BB9\u662F\u4ECB\u9762\u6309\u9215\u7684\u8AAA\u660E\uFF0C\u4E0D\u662F\u5B78\u751F\u8AAA\u7684\u8A71\u3002
 \u53EA\u8F38\u51FA JSON\uFF08\u4E0D\u8981\u7A0B\u5F0F\u78BC\u5340\u584A\u3001\u4E0D\u8981\u5176\u4ED6\u6587\u5B57\uFF09\uFF0C\u683C\u5F0F\uFF1A
-{"topics":["\u2026"],"corrections":[{"yours":"\u2026","better":"\u2026","why":"\u2026"}],"understandings":[{"subject":"\u2026","yours":"\u2026","ok":true,"feedback":"\u2026"}],"words":["\u2026"]}
+{"topics":["\u2026"],"corrections":[{"yours":"\u2026","better":"\u2026","why":"\u2026"}],"understandings":[{"subject":"\u2026","yours":"\u2026","ok":true,"feedback":"\u2026"}],"words":["\u2026"],"memory":[{"kind":"motivation","text":"\u2026"}]}
 \u898F\u5247\uFF1A
 1. topics\uFF1A2 \u5230 3 \u500B\u9019\u6BB5\u5C0D\u8A71\u804A\u5230\u7684\u4E3B\u984C\uFF08\u82F1\u6587\u55AE\u5B57\u3001\u5C08\u6709\u540D\u8A5E\u6216\u7C21\u77ED\u4E2D\u6587\uFF09\uFF0C\u7D66\u6A19\u984C\u7528\u3002
 2. corrections\uFF1A\u5B78\u751F\u81EA\u5DF1\u5BEB\u7684\u82F1\u6587\u6709\u54EA\u4E9B\u53E5\u5B50\u53EF\u4EE5\u66F4\u81EA\u7136\uFF1Byours \u5F15\u7528\u539F\u53E5\uFF0Cbetter \u662F\u66F4\u81EA\u7136\u7684\u5BEB\u6CD5\uFF0Cwhy \u7528\u5E7E\u500B\u95DC\u9375\u8A5E\u8AAA\u660E\u539F\u56E0\uFF08\u5982\u300C\u904E\u53BB\u5F0F\u3001\u4ECB\u7CFB\u8A5E\u300D\uFF09\u3002\u5B78\u751F\u6C92\u5BEB\u82F1\u6587\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002
 3. understandings\uFF1ABuddy\uFF08\u5B78\u7FD2\u5925\u4F34\uFF09\u8ACB\u5B78\u751F\u8AAA\u51FA\u7406\u89E3\u7684\u5B57\u6216\u6BB5\u843D\uFF1Bsubject \u662F\u90A3\u500B\u5B57\uFF0Cyours \u662F\u5B78\u751F\u7684\u7406\u89E3\uFF0Cok \u8868\u793A\u5927\u81F4\u6B63\u78BA\uFF0Cfeedback \u4E00\u53E5\u88DC\u5145\u3002\u6C92\u6709\u5C31\u7D66\u7A7A\u9663\u5217\u3002
 4. words\uFF1A\u5C0D\u8A71\u4E2D\u804A\u5230\u7684\u82F1\u6587\u55AE\u5B57\uFF08\u539F\u5F62\u3001\u5C0F\u5BEB\uFF09\uFF0C\u6700\u591A 12 \u500B\u3002
-5. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
+5. memory\uFF1A\u5B78\u751F\u5728\u5C0D\u8A71\u88E1\u300C\u81EA\u5DF1\u8AAA\u51FA\u300D\u7684\u5B78\u7FD2\u52D5\u6A5F\uFF08motivation\uFF0C\u4F8B\u5982\u70BA\u4E86\u65C5\u884C\u3001\u8003\u8A66\uFF09\u3001\u559C\u6B61\u7684\u8A71\u984C\uFF08likes\uFF09\u3001\u5C0D\u5C0F\u9A5A\u559C\uFF08\u7B11\u8A71\u3001\u540D\u8A00\u3001\u8A69\u8A5E\u3001\u6B4C\u66F2\uFF09\u7684\u559C\u597D\uFF08surprise\uFF09\u3001\u5C0D\u5B78\u7FD2\u58D3\u529B\u7684\u611F\u53D7\uFF08stress\uFF09\u3002kind \u53EA\u80FD\u662F\u9019\u56DB\u500B\u82F1\u6587\u5B57\u4E4B\u4E00\uFF1Btext \u662F\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\u8A71\uFF0C30 \u5B57\u4EE5\u5167\uFF0C\u7528\u7B2C\u4E09\u4EBA\u7A31\u4E8B\u5BE6\uFF0C\u4E0D\u52A0\u8A55\u8A9E\u3002\u5C0D\u8A71\u88E1\u6C92\u6709\u660E\u78BA\u8AAA\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u731C\u3001\u4E0D\u8981\u7DE8\u9020\u3002
+6. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
+var BUDDY_DIGEST_KNOWLEDGE = `
+7. \u53E6\u5916\u591A\u4E00\u6B04 "knowledge":["\u2026"]\uFF08\u52A0\u5728 JSON \u6700\u5F8C\uFF09\uFF1A\u9019\u6BB5\u5C0D\u8A71\u78B0\u5230\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015\u88E1\u7684\u54EA\u4E9B\u77E5\u8B58\u9EDE\uFF0C\u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684 id\uFF0C\u6700\u591A 8 \u500B\uFF1B\u6C92\u78B0\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u81EA\u5DF1\u7DE8 id\u3002`;
 var buddyDigest = {
   id: "buddy.digest",
   version: 1,
@@ -32470,12 +33737,56 @@ var buddyDigest = {
   tier: "fast",
   maxTokens: 1500,
   build(input, ctx) {
+    var _a, _b;
     return composeRequest({
-      base: BUDDY_DIGEST_PROMPT,
+      base: ((_a = input.refs) == null ? void 0 : _a.trim()) ? BUDDY_DIGEST_PROMPT + BUDDY_DIGEST_KNOWLEDGE : BUDDY_DIGEST_PROMPT,
       profile: ctx.profile,
       history: [],
       user: `\u3014\u5C0D\u8A71\u3015
-${input.conversation}`,
+${input.conversation}` + (((_b = input.refs) == null ? void 0 : _b.trim()) ? `
+
+\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015
+${input.refs.trim()}` : ""),
+      tier: "fast",
+      maxTokens: 1500
+    });
+  },
+  parse(r) {
+    return r.text;
+  }
+};
+var GOAL_ADJUST_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u5B78\u751F\u5728\u770B\u81EA\u5DF1\u76EE\u6A19\u7684\u968E\u6BB5\u8A08\u756B\uFF0C\u60F3\u8DDF\u4F60\u8A0E\u8AD6\u600E\u9EBC\u8ABF\u6574\u3002
+\u3014\u76EE\u6A19\u3015\u5217\u51FA\u76EE\u6A19\u548C\u5404\u968E\u6BB5\uFF08id\u3001\u6A19\u984C\u3001\u5B78\u5B8C\u80FD\u2026\u3001\u5929\u6578\u3001\u7DF4\u7FD2\u3001\u662F\u5426\u5DF2\u958B\u59CB\uFF09\uFF1B\u3014\u5B78\u751F\u8AAA\u3015\u662F\u4ED6\u7684\u8A71\uFF1B\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6BCF\u884C\u4E00\u500B\u4E3B\u984C\uFF0Cid \u5728\u6700\u524D\u9762\u3002
+
+${WARM_TONE}
+
+\u53EA\u8F38\u51FA JSON\uFF08\u4E0D\u8981\u7A0B\u5F0F\u78BC\u5340\u584A\u3001\u4E0D\u8981\u5176\u4ED6\u6587\u5B57\uFF09\uFF0C\u683C\u5F0F\uFF1A
+{"reply":"\u2026","changes":[{"stageId":"\u2026","title":"\u2026","canDo":"\u2026","days":7,"addWords":["\u2026"],"removeWords":["\u2026"],"topicIds":["\u2026"]}]}
+\u898F\u5247\uFF1A
+1. reply\uFF1A\u7528\u4E00\u5169\u53E5\u8A71\u56DE\u4ED6\uFF0C\u8AAA\u660E\u4F60\u6253\u7B97\u600E\u9EBC\u8ABF\u6574\u3001\u70BA\u4EC0\u9EBC\uFF1B\u4ED6\u53EA\u662F\u9592\u804A\u6216\u6C92\u6709\u8981\u6539\u7684\u5C31\u53EA\u56DE\u8A71\uFF0Cchanges \u7D66\u7A7A\u9663\u5217\u3002
+2. changes \u53EA\u80FD\u6539\u300C\u9084\u6C92\u958B\u59CB\u300D\u7684\u968E\u6BB5\uFF08\u6A19\u8A18\u70BA\u300C\u672A\u958B\u59CB\u300D\u7684\uFF09\uFF1B\u5DF2\u958B\u59CB\u6216\u5DF2\u5B8C\u6210\u7684\u968E\u6BB5\u4E0D\u80FD\u52D5\uFF0C\u4ED6\u8981\u6C42\u6642\u5728 reply \u6EAB\u548C\u8AAA\u660E\u70BA\u4EC0\u9EBC\u5148\u4E0D\u52D5\u3002
+3. \u6BCF\u500B change \u7684 stageId \u7167\u6284\u3014\u76EE\u6A19\u3015\u88E1\u7684 id\uFF1B\u5176\u4ED6\u6B04\u4F4D\u53EA\u653E\u8981\u6539\u7684\uFF08\u6C92\u8981\u6539\u5C31\u6574\u500B\u7701\u7565\uFF09\uFF1A
+   title \u968E\u6BB5\u540D\u7A31 8 \u5B57\u5167\uFF1BcanDo \u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF1Bdays 3\u201314\uFF1BaddWords\uFF0FremoveWords \u5C0F\u5BEB\u82F1\u6587\u55AE\u5B57\uFF1BtopicIds \u662F\u9019\u500B\u968E\u6BB5\u300C\u6539\u6210\u300D\u7684\u6587\u6CD5\u4E3B\u984C\uFF0C\u53EA\u80FD\u7528\u6E05\u55AE\u88E1\u7684 id\u3002
+4. \u4ED6\u8AAA\u300C\u592A\u91CD\u300D\u5C31\u6E1B\u91CF\uFF08\u5C11\u5E7E\u500B\u5B57\u3001\u5C11\u4E00\u500B\u4E3B\u984C\u3001\u591A\u5E7E\u5929\uFF09\uFF1B\u8AAA\u60F3\u5148\u5B78\u67D0\u500B\u60C5\u5883\u5C31\u628A\u90A3\u500B\u60C5\u5883\u7684\u5167\u5BB9\u63DB\u9032\u672A\u958B\u59CB\u7684\u968E\u6BB5\u3002\u4E0D\u8981\u6574\u500B\u8A08\u756B\u91CD\u4F86\u3002
+5. \u4E2D\u6587\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\u3002`;
+var goalAdjust = {
+  id: "goal.adjust",
+  version: 1,
+  surface: "buddy",
+  tier: "fast",
+  maxTokens: 1500,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_ADJUST_PROMPT,
+      cached: input.catalog.trim() ? [`\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015
+${input.catalog.trim()}`] : [],
+      profile: ctx.profile,
+      history: [],
+      user: `\u3014\u76EE\u6A19\u3015
+${input.goal.trim()}
+
+\u3014\u5B78\u751F\u8AAA\u3015
+${input.say.trim()}`,
       tier: "fast",
       maxTokens: 1500
     });
@@ -32486,8 +33797,8 @@ ${input.conversation}`,
 };
 
 // src/ui/blocks/BuddyNearFullModal.ts
-var import_obsidian43 = require("obsidian");
-var BuddyNearFullModal = class extends import_obsidian43.Modal {
+var import_obsidian44 = require("obsidian");
+var BuddyNearFullModal = class extends import_obsidian44.Modal {
   constructor(app) {
     super(app);
   }
@@ -32652,8 +33963,8 @@ function numbers(data) {
   const vl = [];
   if (v5.newSaved > 0) vl.push(`- \u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
   if (v5.reviews > 0) {
-    const rate = v5.recallRate === null ? "" : `\uFF0C\u8A18\u4F4F\u7387 ${pct5(v5.recallRate)}${deltaRate(v5.recallRate, v5.prevRecallRate)}`;
-    vl.push(`- \u8907\u7FD2 ${v5.reviews} \u6B21${rate}${v5.avgSeconds !== null ? `\uFF0C\u5E73\u5747\u505C\u7559 ${v5.avgSeconds} \u79D2` : ""}`);
+    const rate2 = v5.recallRate === null ? "" : `\uFF0C\u8A18\u4F4F\u7387 ${pct5(v5.recallRate)}${deltaRate(v5.recallRate, v5.prevRecallRate)}`;
+    vl.push(`- \u8907\u7FD2 ${v5.reviews} \u6B21${rate2}${v5.avgSeconds !== null ? `\uFF0C\u5E73\u5747\u505C\u7559 ${v5.avgSeconds} \u79D2` : ""}`);
   }
   out.push(...section2("\u55AE\u5B57\u8907\u7FD2", vl));
   const pl = data.practice.tracks.map(
@@ -32777,24 +34088,24 @@ function renderReviewFile(key7, period, body) {
 }
 function reportDigest(data) {
   var _a;
-  const L = [`\u671F\u9593\uFF1A${data.period.from} \uFF5E ${data.period.to}`];
+  const L2 = [`\u671F\u9593\uFF1A${data.period.from} \uFF5E ${data.period.to}`];
   const a2 = data.activity;
-  L.push(`\u6D3B\u8E8D ${a2.activeDays} \u5929\uFF0C\u8B80 ${a2.articles} \u7BC7\u6587\u7AE0`);
-  if (data.ai.total) L.push(`AI \u8A0E\u8AD6 ${data.ai.total} \u6B21\uFF1A${data.ai.byTask.map((t2) => `${taskName(t2.key)} ${t2.count}`).join("\u3001")}`);
+  L2.push(`\u6D3B\u8E8D ${a2.activeDays} \u5929\uFF0C\u8B80 ${a2.articles} \u7BC7\u6587\u7AE0`);
+  if (data.ai.total) L2.push(`AI \u8A0E\u8AD6 ${data.ai.total} \u6B21\uFF1A${data.ai.byTask.map((t2) => `${taskName(t2.key)} ${t2.count}`).join("\u3001")}`);
   const w2 = data.words;
-  if (w2.lookups) L.push(`\u67E5\u5B57 ${w2.lookups} \u6B21`);
-  if (w2.repeated.length) L.push(`\u53CD\u8986\u67E5\u7684\u5B57\uFF1A${w2.repeated.map((x3) => x3.word).join("\u3001")}`);
-  if (w2.savedStillLooked.length) L.push(`\u6536\u85CF\u537B\u9084\u5728\u67E5\uFF1A${w2.savedStillLooked.map((x3) => x3.word).join("\u3001")}`);
+  if (w2.lookups) L2.push(`\u67E5\u5B57 ${w2.lookups} \u6B21`);
+  if (w2.repeated.length) L2.push(`\u53CD\u8986\u67E5\u7684\u5B57\uFF1A${w2.repeated.map((x3) => x3.word).join("\u3001")}`);
+  if (w2.savedStillLooked.length) L2.push(`\u6536\u85CF\u537B\u9084\u5728\u67E5\uFF1A${w2.savedStillLooked.map((x3) => x3.word).join("\u3001")}`);
   const v5 = data.vocab;
-  if (v5.reviews) L.push(`\u55AE\u5B57\u8907\u7FD2 ${v5.reviews} \u6B21\uFF0C\u8A18\u4F4F\u7387 ${v5.recallRate === null ? "-" : pct5(v5.recallRate)}`);
-  if (v5.newSaved) L.push(`\u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
-  for (const t2 of data.practice.tracks) L.push(`${(_a = TRACK_NAMES[t2.track]) != null ? _a : t2.track}\u7DF4\u7FD2\u7B54\u5C0D\u7387 ${pct5(t2.rate)}\uFF08${t2.total} \u984C\uFF09`);
-  if (data.practice.weak.length) L.push(`\u5F31\u9EDE\uFF1A${data.practice.weak.map(weakLabel).join("\u3001")}`);
-  if (data.grammar.mastered) L.push(`\u6587\u6CD5\u5DF2\u7CBE\u719F ${data.grammar.mastered} \u500B\u4E3B\u984C`);
-  if (data.tags.length) L.push(`\u8003\u8A66\u6A19\u7C64\uFF1A${data.tags.map((t2) => t2.key).join("\u3001")}`);
-  L.push(`\u7A0B\u5EA6\u5224\u65B7\uFF1A${verdictHeadline(data.advice.verdict, data.advice.suggestedLevel)}`);
-  for (const s2 of data.advice.signals) L.push(`- ${s2.reason}`);
-  return L.join("\n");
+  if (v5.reviews) L2.push(`\u55AE\u5B57\u8907\u7FD2 ${v5.reviews} \u6B21\uFF0C\u8A18\u4F4F\u7387 ${v5.recallRate === null ? "-" : pct5(v5.recallRate)}`);
+  if (v5.newSaved) L2.push(`\u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
+  for (const t2 of data.practice.tracks) L2.push(`${(_a = TRACK_NAMES[t2.track]) != null ? _a : t2.track}\u7DF4\u7FD2\u7B54\u5C0D\u7387 ${pct5(t2.rate)}\uFF08${t2.total} \u984C\uFF09`);
+  if (data.practice.weak.length) L2.push(`\u5F31\u9EDE\uFF1A${data.practice.weak.map(weakLabel).join("\u3001")}`);
+  if (data.grammar.mastered) L2.push(`\u6587\u6CD5\u5DF2\u7CBE\u719F ${data.grammar.mastered} \u500B\u4E3B\u984C`);
+  if (data.tags.length) L2.push(`\u8003\u8A66\u6A19\u7C64\uFF1A${data.tags.map((t2) => t2.key).join("\u3001")}`);
+  L2.push(`\u7A0B\u5EA6\u5224\u65B7\uFF1A${verdictHeadline(data.advice.verdict, data.advice.suggestedLevel)}`);
+  for (const s2 of data.advice.signals) L2.push(`- ${s2.reason}`);
+  return L2.join("\n");
 }
 
 // src/core/learner/recentDiscussions.ts
@@ -32802,7 +34113,7 @@ var RECENT_DISCUSSION_DAYS = 14;
 var RECENT_DISCUSSION_MAX = 20;
 var TEXT_MAX = 120;
 var PARAGRAPH_TEXT_MAX = 400;
-var DAY_MS3 = 864e5;
+var DAY_MS4 = 864e5;
 var flat2 = (s2) => s2.replace(/\s+/g, " ").trim();
 function clip(s2, max = TEXT_MAX) {
   const chars = [...flat2(s2)];
@@ -32825,7 +34136,7 @@ function subjectOf(th, subjectEntryId, wordOf) {
 }
 function recentDiscussions(threads, wordOf, now2, opts = {}) {
   var _a, _b, _c, _d;
-  const since = now2.getTime() - ((_a = opts.days) != null ? _a : RECENT_DISCUSSION_DAYS) * DAY_MS3;
+  const since = now2.getTime() - ((_a = opts.days) != null ? _a : RECENT_DISCUSSION_DAYS) * DAY_MS4;
   const rows = [];
   for (const th of threads) {
     if (th.deletedAt || th.anchor.kind === "buddy") continue;
@@ -32854,12 +34165,12 @@ function recentDiscussions(threads, wordOf, now2, opts = {}) {
 // src/core/learner/sharePick.ts
 var SHARE_DAYS = 14;
 var SHARE_AVOID_RECENT = 5;
-var DAY_MS4 = 864e5;
+var DAY_MS5 = 864e5;
 var MIN_PARAGRAPH_CHARS = 20;
 var localDay2 = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function collectShareItems(src) {
   var _a, _b;
-  const since = src.now.getTime() - ((_a = src.days) != null ? _a : SHARE_DAYS) * DAY_MS4;
+  const since = src.now.getTime() - ((_a = src.days) != null ? _a : SHARE_DAYS) * DAY_MS5;
   const sinceDay = localDay2(new Date(since));
   const items = [];
   for (const th of src.threads) {
@@ -32993,6 +34304,658 @@ function quoteCard(src) {
   return { heading, body: highlightWord(text2, word) };
 }
 
+// src/core/buddy/navTargets.ts
+function navPromptList(targets) {
+  return targets.map((t2) => `${t2.id} \u2014 ${t2.label}${t2.hint ? `\uFF08${t2.hint}\uFF09` : ""}`).join("\n");
+}
+function resolveGoTo(ids, targets) {
+  const out = [];
+  for (const id2 of ids) {
+    const t2 = targets.find((x3) => x3.id === id2);
+    if (t2 && !out.includes(t2)) out.push(t2);
+  }
+  return out;
+}
+
+// src/ui/buddy/turnDecor.ts
+var GAP2 = String.fromCharCode(12288);
+function questionCardModel(q) {
+  var _a;
+  const tag = (_a = q.tag) != null ? _a : q.source === "flashcard" ? t("buddy.turn.flashcard") : "";
+  if (!q.answered) return { tag, text: q.text, status: t("buddy.turn.notYet") };
+  const status = q.correct === void 0 ? "" : q.correct ? t("buddy.turn.right") : t("buddy.turn.wrong");
+  return { tag, text: q.text, result: { given: q.given, correct: q.correct, answer: q.answer }, status };
+}
+function questionCardEl(q) {
+  const m2 = questionCardModel(q);
+  const el2 = createDiv({ cls: "vt-buddy-quote vt-buddy-qcard" });
+  if (m2.tag) el2.createDiv({ cls: "vt-buddy-quote-head", text: m2.tag });
+  el2.createDiv({ cls: "vt-buddy-quote-body", text: m2.text });
+  if (m2.result) {
+    const r = el2.createDiv({ cls: `vt-buddy-qcard-result ${m2.result.correct ? "is-right" : m2.result.correct === false ? "is-wrong" : ""}` });
+    if (m2.result.given) r.createSpan({ text: `${t("buddy.turn.yours")}\uFF1A${m2.result.given}` });
+    if (m2.status) r.createSpan({ cls: "vt-buddy-qcard-verdict", text: m2.status });
+    if (m2.result.answer && m2.result.correct === false) r.createSpan({ text: `${t("buddy.turn.answer")}\uFF1A${m2.result.answer}` });
+  } else el2.createDiv({ cls: "vt-buddy-qcard-result", text: m2.status });
+  return el2;
+}
+function buddyTurnPreface(turn, _deps = {}) {
+  var _a;
+  const q = (_a = turn.ctx) == null ? void 0 : _a.question;
+  const share = quoteCard(turn.shareSource);
+  if (!share && !q) return null;
+  const wrap = createDiv({ cls: "vt-buddy-preface" });
+  if (share) {
+    const el2 = wrap.createDiv({ cls: "vt-buddy-quote" });
+    if (share.heading) el2.createDiv({ cls: "vt-buddy-quote-head", text: share.heading });
+    if (share.wordLine) {
+      const line2 = el2.createDiv({ cls: "vt-buddy-quote-body" });
+      line2.createEl("strong", { text: share.wordLine.word });
+      if (share.wordLine.meaning) line2.createSpan({ text: `${GAP2}${share.wordLine.meaning}` });
+    } else {
+      const body = el2.createDiv({ cls: "vt-buddy-quote-body" });
+      for (const seg of share.body) {
+        if (seg.hit) body.createEl("mark", { text: seg.text });
+        else body.appendText(seg.text);
+      }
+    }
+  }
+  if (q) wrap.appendChild(questionCardEl(q));
+  return wrap;
+}
+function goToRow(turn, deps) {
+  var _a;
+  if (turn.role !== "assistant" || turn.status !== "done" || !((_a = turn.goTo) == null ? void 0 : _a.length)) return null;
+  const hits = resolveGoTo(turn.goTo, deps.targets());
+  if (!hits.length) return null;
+  const row = createDiv({ cls: "vt-buddy-goto" });
+  for (const t2 of hits) {
+    const b = row.createEl("button", { cls: "vt-buddy-goto-btn", text: `\u2197 ${t2.label}`, attr: { type: "button", title: t2.hint } });
+    b.addEventListener("click", () => deps.go(t2.id));
+  }
+  return row;
+}
+
+// src/core/buddy/care.ts
+var DAY_MS6 = 864e5;
+var ACCURACY_DROP = 0.15;
+var SLOWER_FACTOR = 1.4;
+var DUE_HEAVY = 80;
+var ASK_GAP_DAYS = 7;
+var MIN_WINDOW_ANSWERS = 8;
+function rate(events, from, to) {
+  let right = 0;
+  let n = 0;
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (!(t2 >= from && t2 < to)) continue;
+    if (e.result === "correct") {
+      right++;
+      n++;
+    } else if (e.result === "wrong" || e.result === "hinted") n++;
+  }
+  return n >= MIN_WINDOW_ANSWERS ? { rate: right / n, n } : null;
+}
+function careSignals(events, dueCount, now2) {
+  const t2 = now2.getTime();
+  const recent = rate(events, t2 - 7 * DAY_MS6, t2 + 1);
+  const before = rate(events, t2 - 21 * DAY_MS6, t2 - 7 * DAY_MS6);
+  const accuracyDrop = !!recent && !!before && before.rate - recent.rate >= ACCURACY_DROP - 1e-9;
+  const sorted = [...events].sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at));
+  const slower = answerPace(sorted).some((p) => p.prevAvgMs !== void 0 && p.n >= PACE_WINDOW && p.avgMs >= p.prevAvgMs * SLOWER_FACTOR);
+  return { accuracyDrop, slower, dueHeavy: dueCount >= DUE_HEAVY };
+}
+function active2(until, now2) {
+  return !!until && Date.parse(until) > now2.getTime();
+}
+function shouldAskCare(signals, care, now2) {
+  if (!(signals.accuracyDrop || signals.slower || signals.dueHeavy)) return false;
+  if (active2(care == null ? void 0 : care.reduceUntil, now2) || active2(care == null ? void 0 : care.holidayUntil, now2)) return false;
+  if ((care == null ? void 0 : care.lastAskedAt) && now2.getTime() - Date.parse(care.lastAskedAt) < ASK_GAP_DAYS * DAY_MS6) return false;
+  return true;
+}
+function effectiveDailyWords(base2, care, now2) {
+  var _a;
+  if (active2(care == null ? void 0 : care.holidayUntil, now2)) return 0;
+  if (active2(care == null ? void 0 : care.reduceUntil, now2)) return Math.round(base2 * ((_a = care == null ? void 0 : care.reduceFactor) != null ? _a : 0.5));
+  return base2;
+}
+
+// src/ui/buddy/careCardModel.ts
+var WELCOME_GAP_DAYS = 4;
+var WELCOME_REVIEW_COUNT = 10;
+var HOLIDAY_CHOICES = [1, 3, 7];
+var REDUCE_DAYS = 7;
+function lastAnswerAt(events) {
+  let best;
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (!Number.isNaN(t2) && (best === void 0 || t2 > best)) best = t2;
+  }
+  return best;
+}
+function careCardView(i) {
+  var _a;
+  const now2 = i.now.getTime();
+  if (((_a = i.care) == null ? void 0 : _a.holidayUntil) && Date.parse(i.care.holidayUntil) > now2) return null;
+  const last2 = lastAnswerAt(i.events);
+  if (!i.welcomed && last2 !== void 0 && now2 - last2 >= WELCOME_GAP_DAYS * DAY_MS6) {
+    const n = i.dueCount > 0 ? Math.min(WELCOME_REVIEW_COUNT, i.dueCount) : WELCOME_REVIEW_COUNT;
+    return { kind: "welcome", text: t("buddy.care.welcome", { n }) };
+  }
+  if (shouldAskCare(i.signals, i.care, i.now)) return { kind: "reduce", text: t("buddy.care.reduce") };
+  return null;
+}
+function agreeReduce(care, now2, factor = 0.5) {
+  return { ...care, reduceUntil: new Date(now2.getTime() + REDUCE_DAYS * DAY_MS6).toISOString(), reduceFactor: factor, lastAskedAt: now2.toISOString(), updatedAt: now2.toISOString() };
+}
+function startHoliday(care, now2, days) {
+  return { ...care, holidayUntil: new Date(now2.getTime() + days * DAY_MS6).toISOString(), updatedAt: now2.toISOString() };
+}
+function declineCare(care, now2) {
+  return { ...care, lastAskedAt: now2.toISOString(), updatedAt: now2.toISOString() };
+}
+
+// src/ui/buddy/careCard.ts
+function renderCareCard(el2, view, deps) {
+  el2.empty();
+  el2.addClass("vt-buddy-care");
+  el2.addClass(`is-${view.kind}`);
+  el2.createDiv({ cls: "vt-buddy-care-text", text: view.kind === "holiday" ? t("buddy.care.holidayLabel") : view.text });
+  const row = el2.createDiv({ cls: "vt-buddy-care-actions" });
+  if (view.kind === "holiday") {
+    for (const d of HOLIDAY_CHOICES) learnButton(row, { label: t("buddy.care.holidayDays", { n: d }), onClick: () => {
+      var _a;
+      return (_a = deps.holiday) == null ? void 0 : _a.call(deps, d);
+    } });
+    learnButton(row, { label: t("buddy.care.reduceNo"), ghost: true, onClick: () => deps.no() });
+    return;
+  }
+  learnButton(row, { label: view.kind === "welcome" ? t("buddy.care.welcomeYes") : t("buddy.care.reduceYes"), cta: true, onClick: () => deps.yes() });
+  if (view.kind === "reduce") learnButton(row, { label: t("buddy.care.reduceNo"), ghost: true, onClick: () => deps.no() });
+}
+
+// src/ui/buddy/stageBar.ts
+function todayLabel(it) {
+  if (it.kind === "review") return it.n > 0 ? t("buddy.today.review", { n: it.n }) : t("buddy.today.reviewDone");
+  if (it.kind === "newWords") return t("buddy.today.newWords", { n: it.n });
+  return t("buddy.today.grammar", { n: it.n });
+}
+function renderStageBar(el2, view, deps) {
+  var _a;
+  el2.empty();
+  el2.addClass("vt-buddy-stagebar");
+  if (view.careDeps) renderCare(el2, (_a = view.care) != null ? _a : null, view.careDeps);
+  const goals = el2.createDiv({ cls: "vt-buddy-stagebar-goals" });
+  if (!view.goals.length) goals.createSpan({ cls: "vt-buddy-stagebar-empty", text: t("buddy.stage.noGoal") });
+  for (const g of view.goals) {
+    const row = goals.createDiv({ cls: "vt-buddy-stagebar-goal" });
+    row.createSpan({ cls: "vt-buddy-stagebar-title", text: g.title });
+    const meta = [g.stage, g.day].filter(Boolean).join(" \xB7 ");
+    if (meta) row.createSpan({ cls: "vt-buddy-stagebar-meta", text: meta });
+  }
+  if (view.today.length) {
+    const chips2 = el2.createDiv({ cls: "vt-buddy-stagebar-today" });
+    chips2.createSpan({ cls: "vt-buddy-stagebar-label", text: t("buddy.stage.today") });
+    for (const it of view.today) {
+      const label = todayLabel(it);
+      const chip2 = chips2.createEl("button", {
+        cls: `vt-buddy-chip${it.done ? " is-done" : ""}`,
+        attr: { type: "button", ...it.done ? { "aria-label": `${label}\uFF08${t("buddy.stage.done")}\uFF09` } : {} }
+      });
+      chip2.createSpan({ cls: "vt-buddy-chip-box", text: it.done ? "\u2713" : "" });
+      chip2.createSpan({ text: label });
+      chip2.addEventListener("click", () => deps.go(it.go));
+    }
+  }
+  if (view.reminder) {
+    const r = el2.createDiv({ cls: "vt-buddy-stagebar-reminder" });
+    r.createSpan({ text: view.reminder === "more" ? t("buddy.stage.more") : t("buddy.stage.less") });
+    learnButton(r, { label: t("buddy.stage.settings"), ghost: true, onClick: () => deps.openSettings() });
+  }
+}
+function renderCare(el2, card2, deps) {
+  const host = el2.createDiv();
+  const once2 = (f) => f ? () => {
+    f();
+    host.remove();
+  } : void 0;
+  const wrapped = { yes: once2(deps.yes), no: once2(deps.no), holiday: deps.holiday ? (d) => {
+    var _a;
+    (_a = deps.holiday) == null ? void 0 : _a.call(deps, d);
+    host.remove();
+  } : void 0 };
+  if (card2) return renderCareCard(host, card2, wrapped);
+  if (!deps.holiday) return;
+  const link2 = host.createEl("button", { cls: "vt-buddy-holiday-link", text: t("buddy.care.holidayLink"), attr: { type: "button" } });
+  link2.addEventListener("click", () => {
+    host.empty();
+    renderCareCard(host, { kind: "holiday", text: "" }, { ...wrapped, no: () => {
+      host.empty();
+      renderCare(host, null, deps);
+    } });
+  });
+}
+
+// src/ui/buddy/pageHooks.ts
+var hooks = null;
+function setBuddyPageHooks(h) {
+  hooks = h;
+}
+function buddyPageHooks() {
+  return hooks;
+}
+function latestEmoji(thread) {
+  var _a;
+  const turns = (_a = thread == null ? void 0 : thread.turns) != null ? _a : [];
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const turn = turns[i];
+    if (turn.role === "assistant" && !turn.deletedAt && turn.emoji) return turn.emoji;
+  }
+  return void 0;
+}
+
+// src/ui/buddy/notebook.ts
+var import_obsidian45 = require("obsidian");
+
+// src/core/learner/topicLog.ts
+var MAX_TOPIC_LOG = 500;
+function topicLogKey(e) {
+  return `${e.threadId}|${e.start}`;
+}
+function mergeTopicLog(a2, b) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const e of [...a2, ...b]) {
+    const old = seen.get(topicLogKey(e));
+    if (!old || Date.parse(e.at) > Date.parse(old.at)) seen.set(topicLogKey(e), e);
+  }
+  return [...seen.values()].sort((x3, y3) => Date.parse(x3.at) - Date.parse(y3.at)).slice(-MAX_TOPIC_LOG);
+}
+
+// src/core/buddy/cards.ts
+var FREE_TOPIC_MIN = 3;
+var REWRITE_AFTER = 3;
+function refKey(ref) {
+  return `${ref.kind}:${ref.id}`;
+}
+function freeSlug(text2) {
+  return text2.trim().toLowerCase().replace(/\s+/g, "-");
+}
+function entryKeys(e, freeCount) {
+  var _a;
+  const keys = new Set(e.refs.map(refKey));
+  for (const t2 of e.topics) {
+    const slug = freeSlug(t2);
+    if (slug && ((_a = freeCount.get(slug)) != null ? _a : 0) >= FREE_TOPIC_MIN) keys.add(`free:${slug}`);
+  }
+  return [...keys];
+}
+function resolveMerge(key7, merged) {
+  const seen = /* @__PURE__ */ new Set();
+  let k = key7;
+  while (merged.has(k) && !seen.has(k)) {
+    seen.add(k);
+    k = merged.get(k);
+  }
+  return k;
+}
+function stagesUsing(key7, goals, label) {
+  var _a;
+  const out = [];
+  const colon = key7.indexOf(":");
+  const kind = key7.slice(0, colon);
+  const id2 = key7.slice(colon + 1);
+  if (kind === "free" || colon < 0) return out;
+  const word = kind === "word" ? label(key7).trim().toLowerCase() : "";
+  for (const g of goals) {
+    if (g.deletedAt) continue;
+    for (const s2 of (_a = g.stages) != null ? _a : []) {
+      const hit = s2.practices.some((p) => {
+        if (kind === "grammar-objective" && p.kind === "grammar") return p.topicIds.includes(id2.split("/")[0]);
+        if (kind === "sense" && p.kind === "poly") return p.senseIds.includes(id2);
+        if (kind === "word" && p.kind === "vocab") return !!word && p.words.some((w2) => w2.toLowerCase() === word);
+        return false;
+      });
+      if (hit) out.push({ goalId: g.id, stageId: s2.id });
+    }
+  }
+  return out;
+}
+function buildCards(log, cards, goals, label) {
+  var _a, _b, _c, _d;
+  const freeCount = /* @__PURE__ */ new Map();
+  const freeText = /* @__PURE__ */ new Map();
+  for (const e of log) {
+    for (const slug of new Set(e.topics.map(freeSlug).filter(Boolean))) {
+      freeCount.set(slug, ((_a = freeCount.get(slug)) != null ? _a : 0) + 1);
+      if (!freeText.has(slug)) freeText.set(slug, e.topics.find((t2) => freeSlug(t2) === slug).trim());
+    }
+  }
+  const stored = new Map(cards.map((c4) => [c4.key, c4]));
+  const merged = /* @__PURE__ */ new Map();
+  for (const c4 of cards) if (c4.mergedInto && c4.mergedInto !== c4.key) merged.set(c4.key, c4.mergedInto);
+  const members = /* @__PURE__ */ new Map();
+  const entries = /* @__PURE__ */ new Map();
+  for (const e of [...log].sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at))) {
+    for (const k of entryKeys(e, freeCount)) {
+      const final = resolveMerge(k, merged);
+      if (!members.has(final)) members.set(final, /* @__PURE__ */ new Set());
+      members.get(final).add(k);
+      if (!entries.has(final)) entries.set(final, /* @__PURE__ */ new Map());
+      entries.get(final).set(topicLogKey(e), { at: e.at, threadId: e.threadId, start: e.start, ...e.notePath ? { notePath: e.notePath } : {} });
+    }
+  }
+  const out = [];
+  for (const [key7, list2] of entries) {
+    const card2 = stored.get(key7);
+    const keys = members.get(key7);
+    const where = /* @__PURE__ */ new Map();
+    for (const k of keys) for (const w2 of stagesUsing(k, goals, label)) where.set(`${w2.goalId}|${w2.stageId}`, w2);
+    const slug = key7.startsWith("free:") ? key7.slice(5) : "";
+    const fallback = key7.startsWith("free:") ? (_b = freeText.get(slug)) != null ? _b : slug : label(key7);
+    const view = {
+      key: key7,
+      title: ((_c = card2 == null ? void 0 : card2.title) == null ? void 0 : _c.trim()) || fallback,
+      entries: [...list2.values()],
+      where: [...where.values()],
+      needsRewrite: list2.size - ((_d = card2 == null ? void 0 : card2.basedOn) != null ? _d : 0) >= REWRITE_AFTER,
+      hidden: (card2 == null ? void 0 : card2.hidden) === true
+    };
+    if (card2 == null ? void 0 : card2.understanding) view.understanding = card2.understanding;
+    out.push(view);
+  }
+  return out.sort((a2, b) => b.entries.length - a2.entries.length || (a2.title < b.title ? -1 : a2.title > b.title ? 1 : 0));
+}
+function cardsOfStage(views, goalId, stageId) {
+  return views.filter((v5) => v5.where.some((w2) => w2.goalId === goalId && w2.stageId === stageId));
+}
+function cardsByDay(log) {
+  const days = /* @__PURE__ */ new Map();
+  for (const e of [...log].sort((a2, b) => Date.parse(b.at) - Date.parse(a2.at))) {
+    const day = localDayOf(new Date(e.at));
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(e);
+  }
+  return [...days].map(([day, entries]) => ({ day, entries })).sort((a2, b) => a2.day < b.day ? 1 : a2.day > b.day ? -1 : 0);
+}
+
+// src/ui/buddy/notebookModel.ts
+function cardIcon(key7) {
+  if (key7.startsWith("grammar-objective:") || key7.startsWith("grammar:")) return "\u{1F9ED}";
+  if (key7.startsWith("sense:")) return "\u{1F333}";
+  if (key7.startsWith("word:")) return "\u{1F0CF}";
+  return "\u{1F4AD}";
+}
+function goalName(g) {
+  return g.title.zh || g.title.en || g.text;
+}
+function shortDay2(iso) {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function visibleCards(views, showHidden) {
+  return views.filter((v5) => showHidden || !v5.hidden);
+}
+function wherePills(view, goals, sharedLabel) {
+  var _a;
+  const pills = [];
+  const goalIds = /* @__PURE__ */ new Set();
+  for (const w2 of view.where) {
+    const g = goals.find((x3) => x3.id === w2.goalId);
+    const s2 = (_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.find((x3) => x3.id === w2.stageId);
+    if (!g || !s2) continue;
+    goalIds.add(g.id);
+    pills.push({ text: `${goalName(g)} \xB7 ${s2.title}` });
+  }
+  if (goalIds.size >= 2) pills.push({ text: sharedLabel, shared: true });
+  return pills;
+}
+function harvestRows(view, log) {
+  const byKey = new Map(log.map((e) => [topicLogKey(e), e]));
+  return [...view.entries].reverse().map((e) => {
+    var _a, _b;
+    return {
+      day: shortDay2(e.at),
+      topics: (_b = (_a = byKey.get(topicLogKey(e))) == null ? void 0 : _a.topics.join("\u3001")) != null ? _b : "",
+      entry: { threadId: e.threadId, start: e.start, ...e.notePath ? { notePath: e.notePath } : {} }
+    };
+  });
+}
+function groupByGoal(views, goals) {
+  var _a;
+  const out = [];
+  for (const g of goals) {
+    if (g.deletedAt) continue;
+    const stages = [];
+    for (const s2 of (_a = g.stages) != null ? _a : []) {
+      const cards = views.filter((v5) => v5.where.some((w2) => w2.goalId === g.id && w2.stageId === s2.id));
+      if (cards.length) stages.push({ stageId: s2.id, title: s2.title, current: !!s2.startedAt && !s2.doneAt, cards });
+    }
+    if (stages.length) out.push({ goalId: g.id, title: goalName(g), stages: stages.reverse() });
+  }
+  return out;
+}
+function dayRows(log, names, today, todayLabel2) {
+  return cardsByDay(log).map(({ day, entries }) => {
+    const [, m2, d] = day.split("-");
+    const base2 = `${Number(m2)}/${Number(d)}`;
+    return {
+      day,
+      label: day === today ? `${base2}\uFF08${todayLabel2}\uFF09` : base2,
+      entries: entries.map((entry) => {
+        const parts = [...entry.refs.map((r) => names(`${r.kind}:${r.id}`)), ...entry.topics];
+        return { entry, text: [...new Set(parts.filter(Boolean))].join("\u3001") };
+      })
+    };
+  });
+}
+
+// src/ui/buddy/notebook.ts
+function mountNotebook(el2, deps) {
+  let view = "topic";
+  let showHidden = false;
+  const open = /* @__PURE__ */ new Set();
+  const editing = /* @__PURE__ */ new Map();
+  function render5() {
+    el2.empty();
+    el2.addClass("vt-notebook");
+    const tabs = el2.createDiv({ cls: "vt-nb-tabs" });
+    for (const [v5, label] of [["topic", t("buddy.notebook.byTopic")], ["goal", t("buddy.notebook.byGoal")], ["day", t("buddy.notebook.byDay")]]) {
+      const b = tabs.createEl("button", { cls: "vt-nb-tab", text: label, attr: { type: "button", "aria-pressed": String(view === v5) } });
+      b.addEventListener("click", () => {
+        view = v5;
+        render5();
+      });
+    }
+    const all = deps.cards();
+    if (all.length || view !== "topic") renderTidy(el2);
+    const shown = visibleCards(all, showHidden);
+    if (view === "topic") renderTopics(el2.createDiv({ cls: "vt-nb-pane" }), all, shown);
+    else if (view === "goal") renderGoals(el2.createDiv({ cls: "vt-nb-pane" }), visibleCards(all, false));
+    else renderDays(el2.createDiv({ cls: "vt-nb-pane" }));
+  }
+  function renderTidy(parent) {
+    const tidy = deps.tidy;
+    if (!tidy) return;
+    const row = parent.createDiv({ cls: "vt-nb-tidy" });
+    const can = tidy.can();
+    const btn = row.createEl("button", { cls: "vt-nb-tidy-btn", text: t("buddy.notebook.tidyNow"), attr: { type: "button" } });
+    btn.disabled = !can;
+    if (!can) row.createSpan({ cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.tidyNeedMore") });
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.setText(t("buddy.notebook.tidying"));
+      void tidy.run().then((n) => new import_obsidian45.Notice(n > 0 ? t("buddy.notebook.tidyDone", { n }) : t("buddy.notebook.tidyNeedMore"))).catch((e) => {
+        console.error("Vocab Tracker: manual tidy failed", e);
+        new import_obsidian45.Notice(t("buddy.notebook.tidyFailed"));
+      }).finally(() => render5());
+    });
+  }
+  function renderTopics(pane, all, shown) {
+    if (!shown.length && !all.length) {
+      pane.createEl("b", { cls: "vt-nb-empty-title", text: t("buddy.notebook.emptyTitle") });
+      pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.emptyBody") });
+      renderTidy(pane);
+    }
+    for (const v5 of shown) renderCard(pane, v5, all);
+    const hiddenN = all.filter((v5) => v5.hidden).length;
+    if (hiddenN) {
+      const b = pane.createEl("button", { cls: "vt-nb-link", text: showHidden ? t("buddy.notebook.hideHidden") : t("buddy.notebook.showHidden", { n: hiddenN }), attr: { type: "button" } });
+      b.addEventListener("click", () => {
+        showHidden = !showHidden;
+        render5();
+      });
+    }
+  }
+  function renderCard(parent, v5, all) {
+    var _a;
+    const isOpen2 = open.has(v5.key);
+    const card2 = parent.createDiv({ cls: `vt-nb-card${isOpen2 ? " is-open" : ""}${v5.hidden ? " is-hidden" : ""}` });
+    const head = card2.createEl("button", { cls: "vt-nb-head", attr: { type: "button", "aria-expanded": String(isOpen2) } });
+    head.createSpan({ cls: "vt-nb-icon", text: cardIcon(v5.key) });
+    head.createEl("b", { text: v5.title });
+    head.createSpan({ cls: "vt-nb-count", text: t("buddy.notebook.harvest", { n: v5.entries.length }) });
+    head.addEventListener("click", () => {
+      if (open.has(v5.key)) open.delete(v5.key);
+      else open.add(v5.key);
+      render5();
+    });
+    const pills = wherePills(v5, deps.goals(), t("buddy.notebook.shared"));
+    if (pills.length) {
+      const where = card2.createDiv({ cls: "vt-nb-where" });
+      for (const p of pills) where.createSpan({ cls: `vt-nb-pill${p.shared ? " is-shared" : ""}`, text: p.text });
+    }
+    if (!isOpen2) return;
+    const body = card2.createDiv({ cls: "vt-nb-body" });
+    const u = body.createDiv({ cls: "vt-nb-sec" });
+    u.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.understanding") });
+    u.createEl("p", { cls: v5.understanding ? "" : "vt-nb-faint", text: (_a = v5.understanding) != null ? _a : t("buddy.notebook.notYet") });
+    const h = body.createDiv({ cls: "vt-nb-sec" });
+    h.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.harvests") });
+    const ul = h.createEl("ul", { cls: "vt-nb-list" });
+    for (const row2 of harvestRows(v5, deps.log())) {
+      const li = ul.createEl("li");
+      li.createSpan({ text: row2.topics || "\u2014" });
+      const from = li.createEl("a", { cls: "vt-nb-from", text: `${row2.day} \u203A`, attr: { href: "#" } });
+      from.addEventListener("click", (e) => {
+        e.preventDefault();
+        deps.openNote(row2.entry);
+      });
+    }
+    const status = deps.practiceStatus(v5.key);
+    if (status) {
+      const p = body.createDiv({ cls: "vt-nb-sec" });
+      p.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.practice") });
+      p.createEl("p", { cls: "vt-nb-small", text: status });
+    }
+    const mode = editing.get(v5.key);
+    if (mode) renderEditor(body, v5, all, mode);
+    const row = body.createDiv({ cls: "vt-nb-actions" });
+    learnButton(row, { label: t("buddy.notebook.goPractice"), cta: true, onClick: () => deps.practice(v5.key) });
+    learnButton(row, {
+      label: t("buddy.notebook.mergeRename"),
+      onClick: () => {
+        editing.set(v5.key, "rename");
+        render5();
+      }
+    });
+    learnButton(row, { label: v5.hidden ? t("buddy.notebook.unhide") : t("buddy.notebook.hide"), ghost: true, onClick: () => {
+      deps.hide(v5.key, !v5.hidden);
+      render5();
+    } });
+  }
+  function renderEditor(parent, v5, all, mode) {
+    const box = parent.createDiv({ cls: "vt-nb-editor" });
+    const switcher = box.createDiv({ cls: "vt-nb-tabs is-small" });
+    for (const [m2, label] of [["rename", t("buddy.notebook.nameLabel")], ["merge", t("buddy.notebook.mergeInto")]]) {
+      const b = switcher.createEl("button", { cls: "vt-nb-tab", text: label, attr: { type: "button", "aria-pressed": String(mode === m2) } });
+      b.addEventListener("click", () => {
+        editing.set(v5.key, m2);
+        render5();
+      });
+    }
+    const row = box.createDiv({ cls: "vt-nb-editrow" });
+    if (mode === "rename") {
+      const input = row.createEl("input", { cls: "vt-nb-input", attr: { type: "text", value: v5.title, "aria-label": t("buddy.notebook.nameLabel") } });
+      input.value = v5.title;
+      learnButton(row, {
+        label: t("buddy.notebook.ok"),
+        cta: true,
+        onClick: () => {
+          deps.rename(v5.key, input.value);
+          editing.delete(v5.key);
+          render5();
+        }
+      });
+    } else {
+      const select = row.createEl("select", { cls: "dropdown vt-nb-input", attr: { "aria-label": t("buddy.notebook.mergeInto") } });
+      select.createEl("option", { text: t("buddy.notebook.mergePick"), attr: { value: "" } });
+      for (const o of all) if (o.key !== v5.key && !o.hidden) select.createEl("option", { text: o.title, attr: { value: o.key } });
+      learnButton(row, {
+        label: t("buddy.notebook.ok"),
+        cta: true,
+        onClick: () => {
+          if (!select.value) return;
+          deps.merge(v5.key, select.value);
+          editing.delete(v5.key);
+          open.delete(v5.key);
+          render5();
+        }
+      });
+    }
+    learnButton(row, { label: t("buddy.notebook.cancel"), ghost: true, onClick: () => {
+      editing.delete(v5.key);
+      render5();
+    } });
+  }
+  function renderGoals(pane, shown) {
+    const groups = groupByGoal(shown, deps.goals());
+    if (!groups.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.noGoalCards") });
+    for (const g of groups) {
+      const box = pane.createDiv({ cls: "vt-nb-goal" });
+      box.createEl("b", { text: g.title });
+      for (const s2 of g.stages) {
+        const row = box.createDiv({ cls: `vt-nb-stage${s2.current ? " is-current" : ""}` });
+        row.createSpan({ text: s2.title + (s2.current ? t("buddy.notebook.current") : "") });
+        const names = row.createSpan({ cls: "vt-nb-stage-cards" });
+        s2.cards.forEach((c4, i) => {
+          if (i) names.appendText(" \xB7 ");
+          const a2 = names.createEl("a", { text: c4.title, attr: { href: "#" } });
+          a2.addEventListener("click", (e) => {
+            e.preventDefault();
+            view = "topic";
+            open.add(c4.key);
+            render5();
+          });
+        });
+      }
+    }
+    if (groups.length) pane.createEl("p", { cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.sameCard") });
+  }
+  function renderDays(pane) {
+    var _a;
+    const today = localDayOf(((_a = deps.now) != null ? _a : (() => /* @__PURE__ */ new Date()))());
+    const days = dayRows(deps.log(), deps.label, today, t("buddy.notebook.today"));
+    if (!days.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.empty") });
+    for (const d of days) {
+      const box = pane.createDiv({ cls: "vt-nb-day" });
+      box.createEl("b", { text: d.label });
+      for (const e of d.entries) {
+        const row = box.createDiv({ cls: "vt-nb-dayrow" });
+        row.createSpan({ text: e.text || "\u2014" });
+        const a2 = row.createEl("a", { text: t("buddy.notebook.openNote"), attr: { href: "#" } });
+        a2.addEventListener("click", (ev2) => {
+          ev2.preventDefault();
+          deps.openNote({ threadId: e.entry.threadId, start: e.entry.start, ...e.entry.notePath ? { notePath: e.entry.notePath } : {} });
+        });
+      }
+    }
+    if (days.length) pane.createEl("p", { cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.dayNote") });
+  }
+  render5();
+  return { refresh: render5 };
+}
+
 // src/ui/blocks/buddy.ts
 var TITLE_CHARS2 = 30;
 var WARN_KEY = "buddy-nearfull-day";
@@ -33007,7 +34970,7 @@ function buddyThreadTitle(thread) {
 function renderBuddy(plugin, _source, el2, ctx) {
   ctx.addChild(new BuddyBlock(el2, plugin, ctx.sourcePath));
 }
-var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
+var BuddyBlock = class extends import_obsidian46.MarkdownRenderChild {
   constructor(containerEl, plugin, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -33017,6 +34980,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     // 快速按鈕輪替：第幾輪、滑鼠是否停在按鈕列。
     this.round = 0;
     this.hovering = false;
+    this.notebook = null;
     this.archivedSeen = 0;
     this.picked = [];
     this.pickedFrom = "";
@@ -33030,21 +34994,28 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     this.awaitingTurn = false;
   }
   onload() {
+    var _a;
     this.containerEl.empty();
     this.root = this.containerEl.createDiv({ cls: ["vt", "vt-learn", "vt-buddy"] });
     guardReadingClicks(this, this.root);
     this.register(() => this.disposed = true);
     const head = this.root.createDiv({ cls: "vt-buddy-head" });
     const title = head.createSpan({ cls: "vt-buddy-title" });
-    (0, import_obsidian44.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
+    this.avatarEl = title.createSpan({ cls: "vt-buddy-avatar" });
+    this.renderAvatar();
     title.createSpan({ text: t("buddy.title") });
     const listBtn = this.listBtn = head.createEl("button", { cls: "vt-chip vt-buddy-list-toggle", text: t("buddy.list"), attr: { type: "button" } });
     listBtn.addEventListener("click", () => this.root.toggleClass("is-list-open", !this.root.hasClass("is-list-open")));
     const newBtn = head.createEl("button", { cls: "vt-chip vt-buddy-new", text: t("buddy.new") });
     newBtn.addEventListener("click", () => this.startNew());
+    this.stageEl = this.root.createDiv({ cls: "vt-buddy-stage" });
+    this.renderStage();
+    const tabs = ((_a = buddyPageHooks()) == null ? void 0 : _a.notebook) ? this.root.createDiv({ cls: "vt-buddy-tabs", attr: { role: "group" } }) : null;
     const body = this.root.createDiv({ cls: "vt-buddy-body" });
     this.chatHost = body.createDiv({ cls: "vt-buddy-chat" });
     this.listEl = body.createDiv({ cls: "vt-buddy-list" });
+    this.notebookEl = this.root.createDiv({ cls: "vt-buddy-notebook" });
+    if (tabs) this.setupTabs(tabs);
     this.registerDomEvent(this.chatHost, "mouseover", (e) => {
       this.hovering = e.target instanceof Element && !!e.target.closest(".vt-chat-quick");
     });
@@ -33052,33 +35023,92 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     this.registerInterval(window.setInterval(() => this.rotateQuick(), ROTATION_MS));
     this.setupSink(0);
     this.register(this.plugin.threads.events.on("thread:upsert", (th) => {
-      var _a, _b;
+      var _a2, _b, _c;
       if (th.anchor.kind !== "buddy") return;
       this.renderList();
+      this.renderStage();
       if (th.id === this.threadId) {
-        (_a = this.chat) == null ? void 0 : _a.refreshQuick();
+        this.renderAvatar();
+        (_a2 = this.chat) == null ? void 0 : _a2.refreshQuick();
+        if (this.root.hasClass("is-notebook")) (_b = this.notebook) == null ? void 0 : _b.refresh();
         if (tidiedUp(this.archivedSeen, th.archivedCount)) this.scrollToEnd();
-        this.archivedSeen = (_b = th.archivedCount) != null ? _b : 0;
+        this.archivedSeen = (_c = th.archivedCount) != null ? _c : 0;
       }
     }));
-    this.register(this.plugin.threads.events.on("threads:reloaded", () => this.renderList()));
+    this.register(this.plugin.threads.events.on("threads:reloaded", () => {
+      this.renderList();
+      this.renderAvatar();
+    }));
     this.onFollowEvents();
     void this.plugin.threads.ensureLoaded().then(() => {
-      var _a, _b;
+      var _a2, _b;
       if (this.disposed) return;
-      this.threadId = (_b = (_a = this.listed()[0]) == null ? void 0 : _a.id) != null ? _b : this.plugin.threads.newBuddyThreadId();
+      this.threadId = (_b = (_a2 = this.listed()[0]) == null ? void 0 : _a2.id) != null ? _b : this.plugin.threads.newBuddyThreadId();
       this.renderList();
+      this.renderAvatar();
       this.mountChat();
     });
+  }
+  setupTabs(tabs) {
+    const mk = (label, notebook) => {
+      const b = tabs.createEl("button", { cls: "vt-buddy-tab", text: label, attr: { type: "button", "aria-pressed": String(notebook === this.root.hasClass("is-notebook")) } });
+      b.addEventListener("click", () => {
+        var _a, _b;
+        this.root.toggleClass("is-notebook", notebook);
+        tabs.querySelectorAll("button").forEach((x3, i) => x3.setAttr("aria-pressed", String(i === 1 === notebook)));
+        if (!notebook) return;
+        const base2 = (_b = (_a = buddyPageHooks()) == null ? void 0 : _a.notebook) == null ? void 0 : _b.call(_a);
+        if (!base2) return;
+        const deps = {
+          ...base2,
+          tidy: {
+            can: () => canTidyNow(this.plugin.threads.get(this.threadId)),
+            run: () => this.plugin.threads.tidyBuddyNow(this.threadId)
+          }
+        };
+        if (!this.notebook) this.notebook = mountNotebook(this.notebookEl, deps);
+        else this.notebook.refresh();
+      });
+    };
+    mk(t("buddy.notebook.tabChat"), false);
+    mk(t("buddy.notebook.tabNotebook"), true);
+    const learner = this.plugin.learner;
+    if (!learner) return;
+    const refresh = () => {
+      var _a;
+      return (_a = this.notebook) == null ? void 0 : _a.refresh();
+    };
+    this.register(learner.events.on("topicCard:change", refresh));
+    this.register(learner.events.on("topicLog:change", refresh));
+    this.register(learner.events.on("learner:reloaded", refresh));
+    this.register(learner.events.on("care:change", () => this.renderStage()));
+  }
+  // 「B」 until the buddy has answered with an emoji; then the newest one.
+  renderAvatar() {
+    var _a, _b;
+    (_b = this.avatarEl) == null ? void 0 : _b.setText((_a = latestEmoji(this.plugin.threads.get(this.threadId))) != null ? _a : t("buddy.avatar"));
+  }
+  // Goal + stage + 今天 3 件事. Redrawn with the list (every buddy thread
+  // change); learner/goal changes show on the next one or on reopening.
+  renderStage() {
+    const hooks2 = buddyPageHooks();
+    if (!this.stageEl) return;
+    this.stageEl.empty();
+    this.stageEl.toggleClass("is-hidden", !hooks2);
+    if (!hooks2) return;
+    renderStageBar(this.stageEl, hooks2.stageBar(), { go: (id2) => hooks2.go(id2), openSettings: () => hooks2.openSettings() });
   }
   // Conversations worth listing: not deleted, at least one live question.
   listed() {
     return this.plugin.threads.buddyThreads().filter((th) => liveTurns(th).some((turn) => turn.role === "user"));
   }
   open(id2) {
+    var _a;
     if (id2 === this.threadId) return;
     this.threadId = id2;
+    (_a = this.notebook) == null ? void 0 : _a.refresh();
     this.renderList();
+    this.renderAvatar();
     this.mountChat();
   }
   startNew() {
@@ -33112,7 +35142,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     for (const g of groups) {
       const collapsed = isGroupCollapsed(g.key, this.groupOverrides, defaults);
       const heading = el2.createDiv({ cls: "vt-buddy-group-head" });
-      (0, import_obsidian44.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
+      (0, import_obsidian46.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
       heading.createSpan({ cls: "vt-buddy-group-title", text: this.groupLabel(g) });
       heading.createSpan({ cls: "vt-buddy-group-count", text: String(g.ids.length) });
       heading.addEventListener("click", () => {
@@ -33158,8 +35188,8 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
   }
   rotateQuick() {
     if (this.disposed || !this.chat) return;
-    const active2 = document.activeElement;
-    const focused = active2 instanceof HTMLTextAreaElement && this.chatHost.contains(active2);
+    const active3 = document.activeElement;
+    const focused = active3 instanceof HTMLTextAreaElement && this.chatHost.contains(active3);
     if (rotationPaused({ hovering: this.hovering, composerFocused: focused })) return;
     this.round++;
     const pool = latestSuggestions(this.plugin.threads.get(this.threadId));
@@ -33243,7 +35273,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
       cls: "vt vt-buddy-sink clickable-icon",
       attr: { type: "button", "aria-label": t("buddy.sink") }
     });
-    (0, import_obsidian44.setIcon)(btn, "arrow-down");
+    (0, import_obsidian46.setIcon)(btn, "arrow-down");
     btn.hide();
     btn.addEventListener("click", () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" }));
     const update = () => {
@@ -33284,7 +35314,8 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
       state: this.chatState,
       send: (req) => this.send(req),
       retry: (turnId) => this.plugin.threads.retryBuddy(this.threadId, turnId),
-      turnPreface: (turn) => this.quoteCardEl(turn),
+      turnPreface: (turn) => buddyTurnPreface(turn),
+      turnFooter: (turn) => this.turnFooter(turn),
       onOpenSettings: () => openPluginSettings(this.plugin.app, this.plugin.manifest.id)
     };
     this.chat = this.addChild(new ChatPanel(this.chatHost, opts));
@@ -33299,24 +35330,32 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     this.plugin.device.set(WARN_KEY, today);
     new BuddyNearFullModal(this.plugin.app).open();
   }
-  // 聊聊最近讀的: the picked word or paragraph, quoted above the buddy's question.
-  quoteCardEl(turn) {
-    const card2 = quoteCard(turn.shareSource);
-    if (!card2) return null;
-    const el2 = createDiv({ cls: "vt-buddy-quote" });
-    if (card2.heading) el2.createDiv({ cls: "vt-buddy-quote-head", text: card2.heading });
-    if (card2.wordLine) {
-      const line2 = el2.createDiv({ cls: "vt-buddy-quote-body" });
-      line2.createEl("strong", { text: card2.wordLine.word });
-      if (card2.wordLine.meaning) line2.createSpan({ text: `\u3000${card2.wordLine.meaning}` });
-      return el2;
+  // 〔帶你去〕 buttons and the 喜歡／少一點 vote under an answer.
+  turnFooter(turn) {
+    const hooks2 = buddyPageHooks();
+    if (!hooks2) return null;
+    const go = goToRow(turn, { targets: () => hooks2.navTargets(), go: (id2) => hooks2.go(id2) });
+    const vote = turn.role === "assistant" && turn.status === "done" && turn.surprise ? this.voteRow(turn) : null;
+    if (!go && !vote) return null;
+    const wrap = createDiv({ cls: "vt-buddy-footer" });
+    if (go) wrap.appendChild(go);
+    if (vote) wrap.appendChild(vote);
+    return wrap;
+  }
+  voteRow(turn) {
+    const row = createDiv({ cls: "vt-buddy-vote" });
+    const btns = /* @__PURE__ */ new Map();
+    for (const [verdict, label] of [["like", t("buddy.surprise.like")], ["less", t("buddy.surprise.less")]]) {
+      const b = row.createEl("button", { cls: "vt-buddy-vote-btn", text: label, attr: { type: "button" } });
+      btns.set(verdict, b);
+      b.toggleClass("is-picked", turn.surpriseVerdict === verdict);
+      b.addEventListener("click", () => {
+        var _a;
+        (_a = buddyPageHooks()) == null ? void 0 : _a.voteSurprise(this.threadId, turn.id, verdict);
+        for (const [v5, el2] of btns) el2.toggleClass("is-picked", v5 === verdict);
+      });
     }
-    const body = el2.createDiv({ cls: "vt-buddy-quote-body" });
-    for (const seg of card2.body) {
-      if (seg.hit) body.createEl("mark", { text: seg.text });
-      else body.appendText(seg.text);
-    }
-    return el2;
+    return row;
   }
   async send(req) {
     var _a;
@@ -33332,12 +35371,12 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     this.maybeWarnNinth();
     this.following = true;
     this.awaitingTurn = true;
-    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question });
+    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question, ctx: { via: "page", page: "buddy" } });
   }
 };
 
 // src/ui/blocks/trivia.ts
-var import_obsidian45 = require("obsidian");
+var import_obsidian47 = require("obsidian");
 
 // src/core/model/trivia.ts
 var TRIVIA_THREAD_ID = "trivia-session";
@@ -33500,17 +35539,17 @@ var TRIVIA_TASK_BY_KIND = {
 var RECENT_DAYS2 = 14;
 var EXCLUDE_LAST = 30;
 var RECENT_WEIGHT = 0.7;
-var DAY_MS5 = 24 * 60 * 60 * 1e3;
+var DAY_MS7 = 24 * 60 * 60 * 1e3;
 function triviaRounds(thread) {
   var _a;
   if (!thread) return [];
-  const live = thread.turns.filter((t2) => !t2.deletedAt);
+  const live2 = thread.turns.filter((t2) => !t2.deletedAt);
   const out = [];
-  for (let i = live.length - 1; i >= 0; i--) {
-    const t2 = live[i];
+  for (let i = live2.length - 1; i >= 0; i--) {
+    const t2 = live2[i];
     if (t2.role !== "assistant" || t2.status === "error") continue;
     if (!((_a = t2.taskId) == null ? void 0 : _a.startsWith("trivia.")) || t2.taskId === "trivia.followup") continue;
-    const q = live[i - 1];
+    const q = live2[i - 1];
     out.push({ answer: t2, question: (q == null ? void 0 : q.role) === "user" ? q : void 0 });
   }
   return out;
@@ -33537,15 +35576,15 @@ function recentSubjects(thread, n = EXCLUDE_LAST) {
 }
 function pickSubject(entries, recent, opts) {
   var _a, _b, _c;
-  const live = entries.filter((e) => !e.deletedAt && e.word.trim() && e.liked === true);
-  if (!live.length) return void 0;
+  const live2 = entries.filter((e) => !e.deletedAt && e.word.trim() && e.liked === true);
+  if (!live2.length) return void 0;
   const excluded = new Set(recent.slice(0, (_a = opts.excludeLast) != null ? _a : EXCLUDE_LAST));
-  const candidates = live.filter((e) => !excluded.has(e.id));
+  const candidates = live2.filter((e) => !excluded.has(e.id));
   if (!candidates.length) {
     const lastTold = (e) => recent.indexOf(e.id);
-    return [...live].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
+    return [...live2].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
   }
-  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS5;
+  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS7;
   const fresh = candidates.filter((e) => entryAddedMs2(e) >= since);
   const older = candidates.filter((e) => entryAddedMs2(e) < since);
   let pool;
@@ -33600,10 +35639,10 @@ function triviaTurnActions(turn, ctx) {
 function nextFeedback(current, clicked) {
   return current === clicked ? void 0 : clicked;
 }
-function triviaTurnHeader(turn, subjectWord, labelOf) {
+function triviaTurnHeader(turn, subjectWord, labelOf2) {
   if (turn.role !== "assistant" || !subjectWord) return void 0;
   const kind = triviaKindOf(turn.taskId);
-  return kind ? `${labelOf(kind)} \xB7 ${subjectWord}` : void 0;
+  return kind ? `${labelOf2(kind)} \xB7 ${subjectWord}` : void 0;
 }
 function splitAround(text2, marker) {
   const i = text2.indexOf(marker);
@@ -33632,7 +35671,7 @@ function favoriteViews(items, wordOf, dateOf) {
 function renderTrivia(plugin, source, el2, ctx) {
   ctx.addChild(new TriviaBlock(el2, plugin, parseTriviaParams(source), ctx.sourcePath));
 }
-var WordPickModal = class extends import_obsidian45.FuzzySuggestModal {
+var WordPickModal = class extends import_obsidian47.FuzzySuggestModal {
   constructor(app, entries, onPick) {
     super(app);
     this.entries = entries;
@@ -33649,7 +35688,7 @@ var WordPickModal = class extends import_obsidian45.FuzzySuggestModal {
     this.onPick(e);
   }
 };
-var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
+var TriviaBlock = class extends import_obsidian47.MarkdownRenderChild {
   constructor(containerEl, plugin, params, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -33727,7 +35766,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
       const card2 = root2.createDiv({ cls: "vt-trivia-card" });
       const head = card2.createDiv({ cls: "vt-trivia-head" });
       const title = head.createSpan({ cls: "vt-trivia-title" });
-      (0, import_obsidian45.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
+      (0, import_obsidian47.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
       title.createSpan({ text: t("learn.trivia.title") });
       this.chipEl = head.createEl("button", { cls: "vt-trivia-subject" });
       this.chipEl.addEventListener("click", () => this.pickWord());
@@ -33750,7 +35789,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
     chip2.createSpan({
       text: pinned ? t("learn.trivia.subject", { word: pinned.word }) : t("learn.trivia.random", { n: this.likedCount })
     });
-    if (!pinned) (0, import_obsidian45.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
+    if (!pinned) (0, import_obsidian47.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
     chip2.disabled = !!pinned || this.plugin.ai.status() !== "ready";
     chip2.title = pinned ? "" : t("learn.trivia.pick");
   }
@@ -33790,12 +35829,12 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
   async call(c4) {
     if (c4.type === "followup") return this.plugin.trivia.followup(c4.question, c4.selection);
     const result = await this.plugin.trivia.ask(c4.kind, c4.entryId ? { entryId: c4.entryId } : {});
-    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian45.Notice(t("learn.trivia.noWords"));
+    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian47.Notice(t("learn.trivia.noWords"));
   }
   run(c4) {
     this.call(c4).catch((e) => {
       console.error("Vocab Tracker: trivia request failed", e);
-      new import_obsidian45.Notice(learnErrorText(e));
+      new import_obsidian47.Notice(learnErrorText(e));
     });
   }
   async send(req) {
@@ -33839,11 +35878,11 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
             ...base2,
             onClick: () => {
               const item = this.plugin.trivia.favorite(turn.id);
-              if (!item) return void new import_obsidian45.Notice(t("learn.trivia.noWords"));
+              if (!item) return void new import_obsidian47.Notice(t("learn.trivia.noWords"));
               const entry = this.entryById(item.entryId);
               if (!entry) return;
               const page = this.plugin.exporter.wordPagePath(entry.id, entry.word);
-              new import_obsidian45.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
+              new import_obsidian47.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
             }
           };
         case "unfavorite":
@@ -33857,7 +35896,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
     if (!el2) return;
     el2.empty();
     if (this.favScope) this.removeChild(this.favScope);
-    const scope = this.favScope = this.addChild(new import_obsidian45.Component());
+    const scope = this.favScope = this.addChild(new import_obsidian47.Component());
     el2.createDiv({ cls: "vt-trivia-favs-title", text: t("learn.trivia.favorites") });
     const pinned = this.pinned();
     const items = this.plugin.trivia.favorites(pinned == null ? void 0 : pinned.id);
@@ -33875,11 +35914,11 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
       const head = card2.createDiv({ cls: "vt-trivia-fav-head" });
       head.createSpan({ cls: "vt-trivia-fav-title", text: v5.heading });
       const remove2 = head.createEl("button", { cls: "vt-trivia-fav-remove clickable-icon" });
-      (0, import_obsidian45.setIcon)(remove2, "bookmark-minus");
+      (0, import_obsidian47.setIcon)(remove2, "bookmark-minus");
       remove2.setAttr("aria-label", t("learn.trivia.unfavorite"));
       remove2.addEventListener("click", () => this.plugin.trivia.unfavorite(v5.id));
       const body = card2.createDiv({ cls: "vt-trivia-fav-body" });
-      void import_obsidian45.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
+      void import_obsidian47.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
       if (v5.date || v5.mentions.length) this.renderFavoriteMeta(card2.createDiv({ cls: "vt-trivia-fav-meta" }), v5);
     }
   }
@@ -33902,10 +35941,10 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
 };
 
 // src/ui/blocks/wordSections.ts
-var import_obsidian47 = require("obsidian");
+var import_obsidian49 = require("obsidian");
 
 // src/ui/reading/WordPageDecorator.ts
-var import_obsidian46 = require("obsidian");
+var import_obsidian48 = require("obsidian");
 
 // src/ui/reading/wordPageFolds.ts
 var FOLD_SECTIONS = ["info", "dna", "families", "usage", "trivia", "discussion"];
@@ -34017,7 +36056,7 @@ function syncTriviaCard(h, entry, deps, ctx) {
   const head = card2.createDiv({ cls: "vt-wp-trivia-pending-head" });
   head.createSpan({ cls: "vt-wp-trivia-pending-badge", text: t("wordPage.trivia.pending.badge") });
   const save = head.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian46.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
+  (0, import_obsidian48.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
   save.createSpan({ text: t("learn.trivia.favorite") });
   save.addEventListener("click", (e) => {
     e.preventDefault();
@@ -34028,9 +36067,9 @@ function syncTriviaCard(h, entry, deps, ctx) {
   });
   if (pending.title) card2.createDiv({ cls: "vt-wp-trivia-pending-title", text: pending.title });
   const body = card2.createDiv({ cls: "vt-wp-trivia-pending-body" });
-  const scope = new import_obsidian46.MarkdownRenderChild(body);
+  const scope = new import_obsidian48.MarkdownRenderChild(body);
   ctx.addChild(scope);
-  void import_obsidian46.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
+  void import_obsidian48.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
   card2.createDiv({ cls: "vt-wp-trivia-pending-hint", text: t("wordPage.trivia.pending.hint") });
   h.insertAdjacentElement("afterend", card2);
 }
@@ -34085,7 +36124,7 @@ function foldHeading(h, section4, entry, deps) {
   h.tabIndex = 0;
   const open = isOpenStored(deps.app, entryId, FOLD_OF[section4]);
   const chev = createSpan({ cls: ["vt", "vt-wp-fold-chev"] });
-  (0, import_obsidian46.setIcon)(chev, "chevron-right");
+  (0, import_obsidian48.setIcon)(chev, "chevron-right");
   h.insertBefore(chev, h.firstChild);
   const n = countLabel((_b = (_a = deps.counts) == null ? void 0 : _a.call(deps, entry)) == null ? void 0 : _b[section4]);
   if (n) h.createSpan({ cls: "vt-wp-fold-count", text: n });
@@ -34197,7 +36236,7 @@ function attachButton(h, key7, action, deps) {
   h.addClass("vt-wp-heading");
   const box = h.createSpan({ cls: ["vt", "vt-wp-actions"] });
   const btn = box.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian46.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
+  (0, import_obsidian48.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
   btn.createSpan({ text: action.label });
   const setBusy = (busy) => {
     btn.toggleClass("is-busy", busy);
@@ -34259,7 +36298,7 @@ function addBlock(host, source, el2, ctx, kind) {
   const target = wordTarget(parseBlockParams(source), frontmatter3, ctx.sourcePath);
   ctx.addChild(new WordSectionBlock(el2, host, target, kind));
 }
-var WordSectionBlock = class extends import_obsidian47.MarkdownRenderChild {
+var WordSectionBlock = class extends import_obsidian49.MarkdownRenderChild {
   constructor(containerEl, host, target, kind) {
     super(containerEl);
     this.host = host;
@@ -34274,8 +36313,8 @@ var WordSectionBlock = class extends import_obsidian47.MarkdownRenderChild {
     this.registerDomEvent(this.containerEl, "click", (e) => e.stopPropagation());
     const redraw = () => {
       var _a2;
-      const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-      if (active2 && this.containerEl.contains(active2)) return;
+      const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+      if (active3 && this.containerEl.contains(active3)) return;
       this.render();
     };
     this.register(this.host.store.events.on("data:changed", redraw));
@@ -34404,6 +36443,8 @@ function grammarMapDeps(plugin) {
           plugin.learner.events.on("goal:change", fn),
           plugin.goals.events.on("goal:focus", fn),
           plugin.goals.events.on("goal:personalizing", fn),
+          plugin.goals.events.on("goal:planning", fn),
+          plugin.goals.events.on("goal:recapping", fn),
           plugin.store.events.on("data:changed", fn)
         ];
         return () => offs.forEach((off) => off());
@@ -34425,6 +36466,41 @@ function goalPageDeps(plugin) {
       const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
       plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
       void plugin.openPracticeTab("grammar");
+    },
+    practiceStage: (goalId) => {
+      const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
+      plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
+      void plugin.openPracticeTab("grammar");
+    },
+    stages: plugin.goals,
+    adjustChat: {
+      ready: () => plugin.goalAdjust.ready(),
+      propose: (id2, say) => plugin.goalAdjust.propose(id2, say),
+      apply: (id2, c4) => plugin.goalAdjust.apply(id2, c4)
+    },
+    stageProviders: () => plugin.stageProviders(),
+    hasPlacement: () => !!plugin.learner.placement(),
+    startPlacement: (onDone) => {
+      const known2 = () => new Set(plugin.store.entries.filter((e) => !e.deletedAt).map((e) => e.word.trim().toLowerCase()));
+      new PlacementModal(
+        plugin.app,
+        { inList: (w2) => known2().has(w2.trim().toLowerCase()), save: (r) => plugin.learner.setPlacement(r) },
+        () => onDone()
+      ).open();
+    },
+    openPoly: (senseIds) => {
+      var _a;
+      const words = [];
+      for (const id2 of senseIds) {
+        const w2 = (_a = senseById(id2)) == null ? void 0 : _a.word;
+        if (w2 && !words.includes(w2)) words.push(w2);
+      }
+      const excluded = words.flatMap((w2) => {
+        var _a2, _b;
+        return ((_b = (_a2 = polyWord(w2)) == null ? void 0 : _a2.senses) != null ? _b : []).map((x3) => x3.id).filter((id2) => !senseIds.includes(id2));
+      });
+      plugin.learner.setFilter("poly", { words, levels: [], excluded });
+      void plugin.openPracticeTab("poly");
     },
     write: (goalId) => void plugin.openGoalWrite(goalId),
     reviewVocab: (goalId) => {
@@ -34457,7 +36533,7 @@ function goalPractice(plugin, goalId) {
   const providers = () => plugin.goalProviders();
   const topicIds = () => {
     const g = plugin.goals.get(goalId);
-    return g ? grammarSkills(g).map((x3) => x3.skill.topicId) : [];
+    return g ? goalTopicIds(g) : [];
   };
   return {
     goalId,
@@ -34466,7 +36542,12 @@ function goalPractice(plugin, goalId) {
     all: topicIds,
     missing: () => {
       const g = plugin.goals.get(goalId);
-      return g ? missingTopicIds(g, providers()) : [];
+      if (!g) return [];
+      const st2 = plugin.topicStatusMap();
+      return goalTopicIds(g).filter((id2) => {
+        var _a;
+        return ((_a = st2.get(id2)) != null ? _a : "new") !== "mastered";
+      });
     },
     status: (id2) => {
       var _a;
@@ -35234,24 +37315,24 @@ var CLAMP_PARAMETERS = (w17_w18_ceiling, enable_short_term = default_enable_shor
   [0.1, 0.8]
 ];
 var clipParameters = (parameters, numRelearningSteps, enableShortTerm = default_enable_short_term) => {
-  const clip5 = CLAMP_PARAMETERS(W17_W18_Ceiling, enableShortTerm).slice(
+  const clip6 = CLAMP_PARAMETERS(W17_W18_Ceiling, enableShortTerm).slice(
     0,
     parameters.length
   );
   if (Math.max(0, numRelearningSteps) > 1) {
-    const w11 = clamp2(parameters[11] || 0, clip5[11][0], clip5[11][1]);
-    const w13 = clamp2(parameters[13] || 0, clip5[13][0], clip5[13][1]);
-    const w14 = clamp2(parameters[14] || 0, clip5[14][0], clip5[14][1]);
+    const w11 = clamp2(parameters[11] || 0, clip6[11][0], clip6[11][1]);
+    const w13 = clamp2(parameters[13] || 0, clip6[13][0], clip6[13][1]);
+    const w14 = clamp2(parameters[14] || 0, clip6[14][0], clip6[14][1]);
     const value = -(Math.log(w11) + Math.log(Math.pow(2, w13) - 1) + w14 * 0.3) / numRelearningSteps;
     const w17_w18_ceiling = clamp2(
       roundTo(Math.sqrt(Math.max(value, 0)), 8),
       0.01,
       W17_W18_Ceiling
     );
-    if (clip5[17]) clip5[17] = [clip5[17][0], w17_w18_ceiling];
-    if (clip5[18]) clip5[18] = [clip5[18][0], w17_w18_ceiling];
+    if (clip6[17]) clip6[17] = [clip6[17][0], w17_w18_ceiling];
+    if (clip6[18]) clip6[18] = [clip6[18][0], w17_w18_ceiling];
   }
-  return clip5.map(
+  return clip6.map(
     ([min, max], index2) => clamp2(parameters[index2] || 0, min, max)
   );
 };
@@ -36777,7 +38858,7 @@ var SrsService = class {
 };
 
 // src/ui/reading/locateWord.ts
-var import_obsidian48 = require("obsidian");
+var import_obsidian50 = require("obsidian");
 
 // src/core/text/occurrences.ts
 var WORD_RE6 = /[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]/g;
@@ -36867,10 +38948,10 @@ var SKIP2 = [
   `.${FLASH_CLS}`
 ].join(", ");
 function activeMarkdownView(app) {
-  const active2 = app.workspace.getActiveViewOfType(import_obsidian48.MarkdownView);
-  if (active2) return active2;
+  const active3 = app.workspace.getActiveViewOfType(import_obsidian50.MarkdownView);
+  if (active3) return active3;
   const leaf = app.workspace.getMostRecentLeaf();
-  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian48.MarkdownView ? leaf.view : null;
+  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian50.MarkdownView ? leaf.view : null;
 }
 function isSourceMode(view) {
   return view.getMode() === "source";
@@ -37006,7 +39087,7 @@ function createWordLocator(app, opts) {
     const markdown = view.getViewData();
     const occurrences = findOccurrences(markdown, entry.word, opts.inflections());
     if (occurrences.length === 0) {
-      new import_obsidian48.Notice(t("locate.notInNote"));
+      new import_obsidian50.Notice(t("locate.notInNote"));
       return null;
     }
     return { view, path, occurrences };
@@ -37034,14 +39115,14 @@ function createWordLocator(app, opts) {
 }
 
 // src/ui/reading/returnNav.ts
-var import_obsidian49 = require("obsidian");
+var import_obsidian51 = require("obsidian");
 function createReturnNav(app, locator) {
   let pending = null;
   let left = false;
   function restore(p) {
     var _a;
     const view = p.leaf.view;
-    if (view instanceof import_obsidian49.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
+    if (view instanceof import_obsidian51.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
       try {
         view.currentMode.applyScroll(p.scroll);
       } catch (e) {
@@ -37061,7 +39142,7 @@ function createReturnNav(app, locator) {
     if (!leaf || leaf !== current.leaf) return;
     const view = leaf.view;
     pending = null;
-    if (view instanceof import_obsidian49.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
+    if (view instanceof import_obsidian51.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
       restore(current);
     }
   }
@@ -37192,11 +39273,11 @@ var BrowserNetwork = class {
 };
 
 // src/platform/ObsidianRequest.ts
-var import_obsidian50 = require("obsidian");
+var import_obsidian52 = require("obsidian");
 var ObsidianRequest = class {
   async request(req) {
     var _a;
-    const res = await (0, import_obsidian50.requestUrl)({
+    const res = await (0, import_obsidian52.requestUrl)({
       url: req.url,
       method: req.method,
       headers: req.headers,
@@ -38571,6 +40652,237 @@ function parseNote(text2) {
 }
 var GRAMMAR_NOTE_TASKS = [grammarRecentNote];
 
+// src/services/ai/tasks/buddyCard.ts
+var CARD_UNDERSTANDING_MAX = 120;
+var BUDDY_CARD_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u3014\u77E5\u8B58\u9EDE\u3015\u662F\u4ED6\u6700\u8FD1\u5728\u5B78\u7684\u4E00\u500B\u91CD\u9EDE\uFF0C\u3014\u6536\u7A6B\u3015\u662F\u4ED6\u6BCF\u6B21\u548C\u4F60\u804A\u904E\u3001\u7DF4\u904E\u4E4B\u5F8C\u6574\u7406\u4E0B\u4F86\u7684\u7D00\u9304\u3002
+
+${WARM_TONE}
+
+\u5BEB\u4E00\u6BB5\u300C\u4F60\u73FE\u5728\u5C0D\u9019\u500B\u77E5\u8B58\u9EDE\u7684\u7406\u89E3\u300D\u7D66\u4ED6\u770B\uFF0C\u5169\u4E09\u53E5\u3001\u4E0D\u8D85\u904E ${CARD_UNDERSTANDING_MAX} \u5B57\uFF1A
+1. \u5148\u8AAA\u4ED6\u5DF2\u7D93\u6293\u5230\u4EC0\u9EBC\uFF08\u5F15\u7528\u6536\u7A6B\u88E1\u771F\u7684\u51FA\u73FE\u7684\u4F8B\u5B50\uFF09\u3002
+2. \u518D\u8AAA\u9084\u5E38\u641E\u6DF7\u6216\u5361\u4F4F\u7684\u5730\u65B9\uFF1B\u5982\u679C\u6536\u7A6B\u88E1\u770B\u4E0D\u51FA\u5361\u9EDE\uFF0C\u5C31\u4E0D\u8981\u7DE8\u3002
+3. \u6709\u3014\u4E0A\u6B21\u7684\u7406\u89E3\u3015\u6642\uFF0C\u5728\u5B83\u7684\u57FA\u790E\u4E0A\u66F4\u65B0\uFF0C\u4E0D\u8981\u91CD\u8907\u540C\u6A23\u7684\u8A71\u3002
+\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C\u82F1\u6587\u4F8B\u53E5\u4FDD\u7559\u82F1\u6587\u3002\u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u843D\u5F8C\u3001\u5FC5\u9808\u300D\u9019\u985E\u6709\u58D3\u529B\u7684\u5B57\u3002\u53EA\u8F38\u51FA\u9019\u6BB5\u8A71\u672C\u8EAB\uFF0C\u4E0D\u8981\u6A19\u984C\u3001\u524D\u8A00\u6216\u5F15\u865F\u3002`;
+function buddyCardUser(input) {
+  var _a;
+  const parts = [`\u3014\u77E5\u8B58\u9EDE\u3015
+${input.title}`, `\u3014\u6536\u7A6B\u3015
+${input.harvests.join("\n\n")}`];
+  if ((_a = input.previous) == null ? void 0 : _a.trim()) parts.push(`\u3014\u4E0A\u6B21\u7684\u7406\u89E3\u3015
+${input.previous.trim()}`);
+  return parts.join("\n\n");
+}
+function parseUnderstanding(text2) {
+  let s2 = text2.trim();
+  const fence = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(s2);
+  if (fence) s2 = fence[1].trim();
+  s2 = s2.replace(/^[「"“](.*)[」"”]$/s, "$1").trim();
+  if (s2.length > CARD_UNDERSTANDING_MAX) s2 = s2.slice(0, CARD_UNDERSTANDING_MAX - 1).trimEnd() + "\u2026";
+  return s2;
+}
+var buddyCard = {
+  id: "buddy.card",
+  version: 1,
+  surface: "buddy",
+  tier: "fast",
+  maxTokens: 600,
+  build(input, ctx) {
+    return composeRequest({
+      base: BUDDY_CARD_PROMPT,
+      profile: ctx.profile,
+      history: [],
+      user: buddyCardUser(input),
+      tier: "fast",
+      maxTokens: 600
+    });
+  },
+  parse(r) {
+    return parseUnderstanding(r.text);
+  }
+};
+var BUDDY_CARD_TASKS = [buddyCard];
+
+// src/services/ai/tasks/goalStages.ts
+var FEEDBACK_ZH = { tooMuch: "\u592A\u591A", right: "\u525B\u597D", tooLittle: "\u592A\u5C11" };
+var GOAL_STAGES_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u628A\u4E00\u500B\u82F1\u6587\u76EE\u6A19\u62C6\u6210\u4E00\u500B\u500B\u300C\u5927\u7D04\u4E00\u9031\u300D\u7684\u5C0F\u968E\u6BB5\uFF0C\u4E00\u6B65\u4E00\u6B65\u8D70\u5230\u76EE\u6A19\u3002
+\u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF0C\u9644\u4E0A\u76EE\u6A19\u539F\u672C\u9700\u8981\u7684\u6587\u6CD5\u4E3B\u984C\u548C\u7247\u8A9E\uFF1B\u3014\u8D77\u9EDE\u6AA2\u6E2C\u3015\u662F\u4ED6\u7684\u7A0B\u5EA6\uFF1B\u3014\u6BCF\u5929\u6642\u9593\u3015\u662F\u4ED6\u9858\u610F\u82B1\u7684\u5206\u9418\u6578\uFF1B
+\u3014\u4E0A\u4E00\u8F2A\u3015\u662F\u524D\u4E00\u8F2A\u5404\u968E\u6BB5\uFF0C\u548C\u4ED6\u56DE\u7B54\u7684\u300C\u9019\u9031\u7684\u91CF\u300D\uFF1B\u3014\u5019\u9078\u55AE\u5B57\u3015\u662F\u4ED6\u9084\u6C92\u5B78\u904E\u7684\u5B57\uFF0C\u4F9D CEFR \u7D1A\u5225\u5206\u884C\uFF1B
+\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015\u6BCF\u884C \`id \u2014 \u55AE\u5B57\uFF1A\u610F\u601D\`\uFF1B\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6BCF\u884C\u4E00\u500B\u4E3B\u984C\uFF0Cid \u5728\u6700\u524D\u9762\uFF1B\u3014\u6587\u6CD5\u72C0\u614B\u3015\u5217\u51FA\u5DF2\u638C\u63E1\u3001\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\u4E3B\u984C id\u3002
+
+${WARM_TONE}
+
+1. \u5224\u65B7\u3014\u76EE\u6A19\u3015\u662F\u4E0D\u662F\u4E00\u500B\u82F1\u6587\u5B78\u7FD2\u76EE\u6A19\uFF08\u5BEB\u4F5C\u3001\u53E3\u8AAA\u3001\u8003\u8A66\u3001\u65E5\u5E38\u4F7F\u7528\u90FD\u7B97\uFF09\u3002\u4E0D\u662F\u7684\u8A71\uFF0C\u53EA\u5728 reject \u5BEB\u4E00\u53E5\u8A71\u8AAA\u660E\u539F\u56E0\uFF0C\u5176\u4ED6\u6B04\u4F4D\u7D66\u7A7A\u5B57\u4E32\u6216\u7A7A\u9663\u5217\u3002\u662F\u7684\u8A71 reject \u7D66\u7A7A\u5B57\u4E32\u3002
+2. \u62C6\u6210\u6700\u591A 5 \u500B\u968E\u6BB5\uFF08stages\uFF09\uFF0C\u6BCF\u500B\u968E\u6BB5\u7D04\u4E00\u9031\uFF08days \u586B 3\u201314\uFF0C\u6C92\u7279\u5225\u7406\u7531\u5C31 7\uFF09\uFF0C\u4E00\u500B\u63A5\u8457\u4E00\u500B\uFF0C\u7531\u5BB9\u6613\u5230\u56F0\u96E3\u3002
+   \u5927\u5C0F\u4F9D\u4ED6\u7684\u7A0B\u5EA6\u3001\u3014\u6BCF\u5929\u6642\u9593\u3015\u548C\u3014\u4E0A\u4E00\u8F2A\u3015\u7684\u56DE\u7B54\u8ABF\u6574\uFF1A\u4E0A\u4E00\u8F2A\u300C\u592A\u591A\u300D\u5C31\u6E1B\u91CF\uFF0C\u300C\u592A\u5C11\u300D\u5C31\u52A0\u91CF\uFF0C\u300C\u525B\u597D\u300D\u7DAD\u6301\uFF1B\u7B2C\u4E00\u8F2A\u6C92\u6709\u56DE\u7B54\u6642\u7167\u6BCF\u5929\u6642\u9593\u3002
+   \u6709\u3014\u5BE6\u969B\u6BCF\u5929\u6642\u9593\u3015\u6642\uFF0C\u4EE5\u5B83\u70BA\u6E96\u3002\u505A\u4E0D\u5B8C\u662F\u6B63\u5E38\u7684\uFF0C\u4E0D\u8981\u8A2D\u8A08\u5F97\u5F88\u6EFF\u3002
+3. \u6BCF\u500B\u968E\u6BB5\uFF1A
+   - title\uFF1A\u968E\u6BB5\u540D\u7A31\uFF0C8 \u5B57\u5167\uFF0C\u50CF\u300C\u6211\u7684\u4E00\u5929\u300D\u3002
+   - canDo\uFF1A\u5B78\u5B8C\u80FD\u2026\uFF08\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF0C\u4E0D\u542B\u300C\u5B78\u5B8C\u80FD\u300D\u4E09\u500B\u5B57\uFF09\uFF0C\u8981\u5177\u9AD4\u3001\u505A\u5F97\u5230\uFF0C\u4F8B\u5982\u300C\u8AAA\u65E9\u4E0A\u505A\u4E86\u4EC0\u9EBC\u300D\u3002
+   - words\uFF1A\u65B0\u55AE\u5B57\uFF0C\u53EA\u80FD\u5F9E\u3014\u5019\u9078\u55AE\u5B57\u3015\u6311\uFF0C\u5C0F\u5BEB\u539F\u5F62\uFF0C\u8DDF\u9019\u500B\u968E\u6BB5\u7684\u4E3B\u984C\u6709\u95DC\u3002
+   - senseIds\uFF1A\u5E38\u7528\u591A\u7FA9\u8A5E\u7684\u5B57\u7FA9\uFF0C\u53EA\u80FD\u7528\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015\u7684 id\u3002
+   - topicIds\uFF1A\u6587\u6CD5\u4E3B\u984C\uFF0C\u53EA\u80FD\u7528\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u7684 id\u3002
+   - work\uFF1A\u9019\u500B\u968E\u6BB5\u7684\u4F5C\u54C1\uFF1A\u4E00\u500B\u300C\u5BEB\u5BEB\u770B\u300D\u7684\u984C\u76EE\uFF08\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF09\uFF0C\u662F\u9019\u500B\u968E\u6BB5\u5B78\u5230\u7684\u6771\u897F\u5BEB\u6210 3\u20138 \u53E5\u7684\u4E00\u7BC7\u77ED\u6587\u3002
+   \u6BCF\u500B\u968E\u6BB5\u81F3\u5C11\u8981\u6709\u4E00\u9805\u7DF4\u7FD2\uFF1B\u4E0D\u9700\u8981\u7684\u9805\u76EE\u7D66\u7A7A\u9663\u5217\u3002
+4. \u6BCF\u9031\u4EFD\u91CF\u53C3\u8003\uFF08\u4F9D\u3014\u6BCF\u5929\u6642\u9593\u3015\u8ABF\u6574\uFF0C\u6642\u9593\u5C11\u5C31\u53D6\u5C0F\u7684\uFF09\uFF1A
+   - \u65B0\u55AE\u5B57 40\u201370 \u500B\uFF08\u6BCF\u5929 6\u201310 \u500B\uFF09\u3002
+   - \u5E38\u7528\u591A\u7FA9\u8A5E\uFF1A\u4E00\u9031 5 \u500B\u5B57\u7684 1 \u7D1A\u5B57\u7FA9\u3002
+   - \u6587\u6CD5\uFF1A\u4E00\u9031\u7D04 1 \u95DC\uFF0C2\u20133 \u500B\u4E3B\u984C\uFF1B\u512A\u5148\u5B78\u7FD2\u4E2D\u548C\u5F85\u8907\u7FD2\u7684\uFF0C\u5176\u6B21\u662F\u5DF2\u638C\u63E1\u4E3B\u984C\u7684\u4E0B\u4E00\u6B65\u3002
+   - \u4F5C\u54C1\uFF1A1 \u7BC7\uFF0C3\u20138 \u53E5\u3002
+5. \u76EE\u6A19\u539F\u672C\u7684\u6587\u6CD5\u4E3B\u984C\u548C\u7247\u8A9E\u8981\u5206\u6563\u6392\u9032\u5404\u968E\u6BB5\uFF0C\u4E0D\u8981\u5168\u64E0\u5728\u540C\u4E00\u500B\uFF1B\u7247\u8A9E\u5982\u679C\u662F\u55AE\u5B57\u5C31\u653E\u9032 words\uFF08\u8981\u5728\u5019\u9078\u55AE\u5B57\u88E1\uFF09\uFF0C\u5426\u5247\u5728 work \u7684\u984C\u76EE\u88E1\u5E36\u5230\u3002
+   \u6700\u5F8C\u4E00\u500B\u968E\u6BB5\u7684\u4F5C\u54C1\u5C31\u662F\u9019\u500B\u76EE\u6A19\u672C\u8EAB\uFF08\u4ED6\u539F\u672C\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF09\u3002
+6. note\uFF1A\u7D66\u4ED6\u7684\u8A71\uFF0880\u2013150 \u5B57\uFF09\uFF0C\u8AAA\u660E\u9019\u4E00\u8F2A\u600E\u9EBC\u6392\u3001\u70BA\u4EC0\u9EBC\u9019\u6A23\u6392\uFF1B\u6709\u4E0A\u4E00\u8F2A\u7684\u56DE\u7B54\u5C31\u63D0\u4E00\u4E0B\u4F60\u600E\u9EBC\u8ABF\u6574\u3002\u6C92\u6709\u7684\u8CC7\u6599\u4E0D\u8981\u7DE8\u9020\u3002
+7. \u4E2D\u6587\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\u3002\u4E0D\u8981\u5F15\u7528\u66F8\u7C4D\u3001\u96FB\u5F71\u6216\u6B4C\u8A5E\u3002\u53EA\u8F38\u51FA\u7B26\u5408 schema \u7684 JSON\u3002`;
+var GOAL_STAGES_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["reject", "note", "stages"],
+  properties: {
+    reject: { type: "string", description: "\u4E0D\u662F\u82F1\u6587\u5B78\u7FD2\u76EE\u6A19\u6642\u7684\u4E00\u53E5\u539F\u56E0\uFF1B\u662F\u7684\u8A71\u7D66\u7A7A\u5B57\u4E32" },
+    note: { type: "string" },
+    stages: {
+      type: "array",
+      description: "\u6700\u591A 5 \u500B\u968E\u6BB5\uFF0C\u7531\u5BB9\u6613\u5230\u56F0\u96E3",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["title", "canDo", "days", "words", "senseIds", "topicIds", "work"],
+        properties: {
+          title: { type: "string" },
+          canDo: { type: "string" },
+          days: { type: "number" },
+          words: { type: "array", items: { type: "string" } },
+          senseIds: { type: "array", items: { type: "string" } },
+          topicIds: { type: "array", items: { type: "string" } },
+          work: { type: "string" }
+        }
+      }
+    }
+  }
+};
+function goalStagesUser(input) {
+  const list2 = (ids) => ids.length ? ids.join(", ") : "\uFF08\u7121\uFF09";
+  const parts = [
+    `\u3014\u76EE\u6A19\u3015${input.goal.text.trim()}${input.goal.title ? `\uFF08${input.goal.title}\uFF09` : ""}
+\u76EE\u6A19\u539F\u672C\u7684\u6587\u6CD5\u4E3B\u984C\uFF1A${list2(input.goal.topicIds)}
+\u76EE\u6A19\u539F\u672C\u7684\u7247\u8A9E\uFF1A${list2(input.goal.phrases)}`,
+    `\u3014\u7B2C\u5E7E\u8F2A\u3015${input.round}`,
+    `\u3014\u81EA\u8FF0\u7A0B\u5EA6\u3015${input.level || "\u672A\u6307\u5B9A\uFF08\u7576\u4F5C A2\uFF09"}`,
+    `\u3014\u8D77\u9EDE\u6AA2\u6E2C\u3015
+${input.placement.trim() || "\uFF08\u6C92\u6709\uFF09"}${input.knownEstimate.length ? `
+\u5404\u7D1A\u4F30\u8A08\u8A8D\u5F97\uFF1A${input.knownEstimate.join("\uFF1B")}` : ""}`,
+    `\u3014\u6BCF\u5929\u6642\u9593\u3015${input.dailyMinutes} \u5206\u9418${input.actualMinutes !== null ? `
+\u3014\u5BE6\u969B\u6BCF\u5929\u6642\u9593\u3015\u7D04 ${Math.round(input.actualMinutes)} \u5206\u9418` : ""}`
+  ];
+  if (input.lastRound.length) {
+    parts.push(`\u3014\u4E0A\u4E00\u8F2A\u3015
+${input.lastRound.map((s2) => `${s2.title}\uFF1A${s2.feedback ? FEEDBACK_ZH[s2.feedback] : "\uFF08\u6C92\u56DE\u7B54\uFF09"}`).join("\n")}`);
+  }
+  parts.push(`\u3014\u5019\u9078\u55AE\u5B57\u3015
+${input.candidates.length ? input.candidates.join("\n") : "\uFF08\u6C92\u6709\uFF09"}`);
+  parts.push(`\u3014\u6587\u6CD5\u72C0\u614B\u3015
+\u5DF2\u638C\u63E1\uFF1A${list2(input.status.mastered)}
+\u5B78\u7FD2\u4E2D\uFF1A${list2(input.status.learning)}
+\u5F85\u8907\u7FD2\uFF1A${list2(input.status.due)}`);
+  parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim() || "\uFF08\u9084\u6C92\u6709\u5176\u4ED6\u7D00\u9304\uFF09"}`);
+  return parts.join("\n\n");
+}
+var goalStages = {
+  id: "goal.stages",
+  version: 1,
+  surface: "grammar",
+  tier: "smart",
+  maxTokens: 8192,
+  answerChars: () => 0,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_STAGES_PROMPT,
+      cached: [`\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015
+${input.catalog}`, `\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015
+${input.poly}`],
+      profile: ctx.profile,
+      history: [],
+      user: goalStagesUser(input),
+      tier: "smart",
+      maxTokens: goalStages.maxTokens,
+      output: { name: "goal_stages", schema: GOAL_STAGES_SCHEMA }
+    });
+  },
+  // The raw JSON; parseStagePlan (core/goals/stagePlan.ts) validates it.
+  parse(r) {
+    return structuredJson(r);
+  }
+};
+
+// src/services/ai/tasks/goalRecap.ts
+var RECAP_MAX = 200;
+var FEEDBACK_ZH2 = { tooMuch: "\u592A\u591A", right: "\u525B\u597D", tooLittle: "\u592A\u5C11" };
+var GOAL_RECAP_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u4ED6\u525B\u5B8C\u6210\u76EE\u6A19\u88E1\u7684\u4E00\u500B\u5C0F\u968E\u6BB5\uFF0C\u4F60\u8981\u5E6B\u4ED6\u5BEB\u4E00\u6BB5\u9019\u500B\u968E\u6BB5\u7684\u5C0F\u7D50\u3002
+\u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF1B\u3014\u9019\u500B\u968E\u6BB5\u3015\u662F\u525B\u7D50\u675F\u7684\u968E\u6BB5\uFF1B\u3014\u7DF4\u7FD2\u7D00\u9304\u3015\u662F\u4ED6\u9019\u9031\u5BE6\u969B\u505A\u7684\u7DF4\u7FD2\uFF1B
+\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015\u662F\u9019\u9031\u6574\u7406\u904E\u7684\u77E5\u8B58\u9EDE\uFF1B\u3014\u9019\u9031\u7684\u91CF\u3015\u662F\u4ED6\u89BA\u5F97\u9019\u9031\u4EFD\u91CF\u7684\u56DE\u7B54\uFF1B\u3014\u4E0B\u4E00\u968E\u6BB5\u3015\u662F\u63A5\u8457\u8981\u505A\u7684\u3002
+
+${WARM_TONE}
+
+1. recap\uFF1A\u9019\u9031\u7684\u5C0F\u7D50\uFF0C\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C200 \u5B57\u5167\uFF0C\u7528\u300C\u4F60\u300D\u7A31\u547C\u4ED6\u3002\u5167\u5BB9\uFF1A\u9019\u9031\u505A\u4E86\u4EC0\u9EBC\u3001\u54EA\u500B\u77E5\u8B58\u9EDE\u6709\u9032\u6B65\uFF08\u5F15\u7528\u3014\u7DF4\u7FD2\u7D00\u9304\u3015\u6216\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015\u88E1\u771F\u7684\u6709\u7684\u6771\u897F\uFF09\u3001\u6709\u4E0B\u4E00\u968E\u6BB5\u7684\u8A71\u6700\u5F8C\u7528\u4E00\u53E5\u8A71\u5E36\u5230\u5B83\u3002
+   \u6C92\u6709\u8CC7\u6599\u7684\u90E8\u5206\u5C31\u4E0D\u8981\u63D0\uFF0C\u4E0D\u8981\u7DE8\u9020\uFF1B\u7DF4\u7FD2\u505A\u5F97\u5C11\u4E5F\u4E0D\u8981\u8CAC\u5099\uFF0C\u53EA\u8AAA\u770B\u5F97\u5230\u7684\u90E8\u5206\uFF0C\u4E26\u7D66\u4E00\u500B\u505A\u5F97\u5230\u7684\u5C0F\u65B9\u5411\u3002
+2. \u3014\u6574\u8F2A\u56DE\u9867\u3015\u53EA\u5728\u8F38\u5165\u6709\u300C\u6574\u8F2A\u56DE\u9867\u300D\u6642\u624D\u5BEB\uFF1AroundRecap \u662F\u6574\u8F2A\uFF08\u5404\u968E\u6BB5\uFF09\u7684\u56DE\u9867\u52A0\u9F13\u52F5\uFF0C200 \u5B57\u5167\uFF0C\u8AAA\u9019\u4E00\u8F2A\u8D70\u904E\u54EA\u4E9B\u5730\u65B9\u3001\u54EA\u88E1\u6700\u6709\u9032\u6B65\uFF0C\u6700\u5F8C\u63D0\u9192\u53EF\u4EE5\u6392\u4E0B\u4E00\u8F2A\u3002\u6C92\u6709\u300C\u6574\u8F2A\u56DE\u9867\u300D\u6642 roundRecap \u7D66\u7A7A\u5B57\u4E32\u3002
+3. \u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u843D\u5F8C\u3001\u4E0D\u53CA\u683C\u300D\u9019\u985E\u5B57\u773C\u3002\u4E0D\u8981\u5F15\u7528\u66F8\u7C4D\u3001\u96FB\u5F71\u6216\u6B4C\u8A5E\u3002\u53EA\u8F38\u51FA\u7B26\u5408 schema \u7684 JSON\u3002`;
+var GOAL_RECAP_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["recap", "roundRecap"],
+  properties: {
+    recap: { type: "string", description: "\u9019\u500B\u968E\u6BB5\u7684\u5C0F\u7D50\uFF0C200 \u5B57\u5167" },
+    roundRecap: { type: "string", description: "\u6574\u8F2A\u56DE\u9867\u8207\u9F13\u52F5\uFF0C200 \u5B57\u5167\uFF1B\u6C92\u6709\u6574\u8F2A\u56DE\u9867\u6642\u7D66\u7A7A\u5B57\u4E32" }
+  }
+};
+function goalRecapUser(input) {
+  var _a;
+  const fb = input.stage.feedback ? FEEDBACK_ZH2[input.stage.feedback] : input.feedback;
+  const parts = [
+    `\u3014\u76EE\u6A19\u3015${input.goal.text.trim()}${input.goal.title ? `\uFF08${input.goal.title}\uFF09` : ""}`,
+    `\u3014\u9019\u500B\u968E\u6BB5\u3015${input.stage.title}\uFF1A\u5B78\u5B8C\u80FD${input.stage.canDo}`,
+    `\u3014\u7DF4\u7FD2\u7D00\u9304\u3015
+${input.practices.trim() || "\uFF08\u6C92\u6709\u7D00\u9304\uFF09"}`,
+    `\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015
+${input.cards.trim() || "\uFF08\u6C92\u6709\uFF09"}`
+  ];
+  if (fb) parts.push(`\u3014\u9019\u9031\u7684\u91CF\u3015${fb}`);
+  parts.push(`\u3014\u4E0B\u4E00\u968E\u6BB5\u3015${input.next ? `${input.next.title}\uFF1A${input.next.canDo}` : "\uFF08\u6C92\u6709\uFF09"}`);
+  if (input.round) {
+    parts.push(`\u3014\u6574\u8F2A\u56DE\u9867\u3015\u9019\u662F\u7B2C ${input.round.n} \u8F2A\u7684\u6700\u5F8C\u4E00\u500B\u968E\u6BB5\uFF0C\u8ACB\u540C\u6642\u5BEB roundRecap\u3002\u5404\u968E\u6BB5\uFF1A
+${input.round.stages.map((s2) => `${s2.title}${s2.recap ? `\uFF1A${s2.recap}` : ""}`).join("\n")}`);
+  }
+  if ((_a = input.background) == null ? void 0 : _a.trim()) parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim()}`);
+  return parts.join("\n\n");
+}
+var goalRecap = {
+  id: "goal.recap",
+  version: 1,
+  surface: "grammar",
+  tier: "fast",
+  maxTokens: 1024,
+  answerChars: () => 0,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_RECAP_PROMPT,
+      cached: [],
+      profile: ctx.profile,
+      history: [],
+      user: goalRecapUser(input),
+      tier: "fast",
+      maxTokens: goalRecap.maxTokens,
+      output: { name: "goal_recap", schema: GOAL_RECAP_SCHEMA }
+    });
+  },
+  parse(r) {
+    const o = structuredJson(r);
+    const s2 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+    return { recap: s2(o == null ? void 0 : o.recap), roundRecap: s2(o == null ? void 0 : o.roundRecap) };
+  }
+};
+
 // src/services/ai/tasks/goalPlan.ts
 var GOAL_PLAN_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u898F\u5283\u300C\u5B8C\u6210\u4E00\u500B\u82F1\u6587\u8868\u9054\u4EFB\u52D9\uFF0C\u4E0B\u4E00\u6B65\u53EF\u4EE5\u52A0\u5F37\u54EA\u4E9B\u5BEB\u6CD5\u300D\u3002
 \u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF1B\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015\u662F\u4ED6\u7684\u5B78\u7FD2\u7D00\u9304\uFF1B\u3014\u6587\u6CD5\u72C0\u614B\u3015\u5217\u51FA\u5DF2\u638C\u63E1\u3001\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\u4E3B\u984C id\uFF1B
@@ -38694,7 +41006,7 @@ ${input.catalog}`],
     return structuredJson(r);
   }
 };
-var GOAL_TASKS = [goalPlan];
+var GOAL_TASKS = [goalPlan, goalStages, goalRecap];
 
 // src/services/ai/tasks/writeGrade.ts
 var MAX_WORK_CHARS = 6e3;
@@ -39227,12 +41539,14 @@ function defaultTaskRegistry() {
     ...TRIVIA_TASKS,
     ...BUDDY_TASKS,
     buddyDigest,
+    goalAdjust,
     ...DNA_TASKS,
     ...GRAMMAR_TASKS2,
     ...GRAMMAR_TASKS,
     ...GRAMMAR_TASKS3,
     ...GRAMMAR_TASKS4,
     ...GRAMMAR_NOTE_TASKS,
+    ...BUDDY_CARD_TASKS,
     ...GOAL_TASKS,
     ...WRITE_TASKS,
     ...PRACTICE_TASKS,
@@ -39707,7 +42021,7 @@ function createAiService(store, ports) {
 }
 
 // src/ui/settings/SettingsTab.ts
-var import_obsidian51 = require("obsidian");
+var import_obsidian53 = require("obsidian");
 function scrollableChain(start4) {
   const out = [start4];
   for (let el2 = start4.parentElement; el2; el2 = el2.parentElement) {
@@ -39715,7 +42029,7 @@ function scrollableChain(start4) {
   }
   return out;
 }
-var VocabSettingsTab = class extends import_obsidian51.PluginSettingTab {
+var VocabSettingsTab = class extends import_obsidian53.PluginSettingTab {
   constructor(app, plugin, ctx, sections) {
     super(app, plugin);
     this.ctx = ctx;
@@ -39733,7 +42047,7 @@ var VocabSettingsTab = class extends import_obsidian51.PluginSettingTab {
     containerEl.addClass("vt-settings");
     const ctx = { ...this.ctx, redisplay: () => this.render(true) };
     for (const section4 of this.sections) {
-      new import_obsidian51.Setting(containerEl).setName(t(section4.title)).setHeading();
+      new import_obsidian53.Setting(containerEl).setName(t(section4.title)).setHeading();
       section4.render(containerEl.createDiv({ cls: `vt-settings-section vt-settings-${section4.id}` }), ctx);
     }
     const restore = () => {
@@ -39749,7 +42063,7 @@ function parseNonNegativeInt(value) {
 }
 
 // src/ui/settings/sections/ai.ts
-var import_obsidian52 = require("obsidian");
+var import_obsidian54 = require("obsidian");
 
 // src/ui/settings/traceView.ts
 function prettyBody(body) {
@@ -39801,14 +42115,14 @@ function renderProviderFields(el2, ctx, id2) {
   const update = (mutate) => ctx.store.updateSettings((s2) => mutate(s2.ai.providers[id2]));
   const keyDesc = [t(ctx.keys.usesSecretStorage ? "settings.ai.key.descSecret" : "settings.ai.key.descData")];
   if (def.key === "optional") keyDesc.unshift(t("settings.ai.key.optional"));
-  new import_obsidian52.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text2) => {
+  new import_obsidian54.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text2) => {
     text2.inputEl.type = "password";
     text2.inputEl.autocomplete = "off";
     text2.setPlaceholder(id2 === "anthropic" ? "sk-ant-\u2026" : "sk-\u2026").setValue(ctx.keys.get(id2));
     text2.onChange((v5) => void ctx.keys.set(id2, v5));
   });
   if (def.editableBaseUrl) {
-    const baseUrl = new import_obsidian52.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
+    const baseUrl = new import_obsidian54.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
     baseUrl.settingEl.addClass("vt-settings-baseurl");
     baseUrl.addText((text2) => {
       text2.inputEl.addClass("vt-settings-wide");
@@ -39824,7 +42138,7 @@ function renderProviderFields(el2, ctx, id2) {
       );
     }
   }
-  const modelSetting = new import_obsidian52.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
+  const modelSetting = new import_obsidian54.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
   const options = (_b = def.models) == null ? void 0 : _b.smart;
   if (options) {
     const cur = cfg().smartModel || cfg().fastModel;
@@ -39838,7 +42152,7 @@ function renderProviderFields(el2, ctx, id2) {
       (text2) => text2.setPlaceholder(t("settings.ai.model.placeholder")).setValue(cfg().smartModel || cfg().fastModel).onChange((v5) => void update((c4) => c4.smartModel = v5.trim()))
     );
   }
-  const testSetting = new import_obsidian52.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
+  const testSetting = new import_obsidian54.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
   const result = el2.createDiv({ cls: "vt-settings-test-result" });
   const trace = el2.createDiv();
   testSetting.addButton((b) => {
@@ -39880,14 +42194,14 @@ var aiSection = {
   title: "settings.section.ai",
   render(el2, ctx) {
     const ai = () => ctx.store.settings.ai;
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
+    new import_obsidian54.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
       (tg) => tg.setValue(ai().enabled).onChange(async (v5) => {
         var _a;
         await ctx.store.updateSettings((s2) => s2.ai.enabled = v5);
         (_a = ctx.onAiEnabledChanged) == null ? void 0 : _a.call(ctx);
       })
     );
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
+    new import_obsidian54.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
       for (const p of PROVIDERS) d.addOption(p.id, t(p.label));
       d.setValue(ai().provider).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => s2.ai.provider = v5);
@@ -39895,7 +42209,7 @@ var aiSection = {
       });
     });
     renderProviderFields(el2, ctx, ai().provider);
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text2) => {
+    new import_obsidian54.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setPlaceholder("0").setValue(ai().monthlyTokenBudget ? String(ai().monthlyTokenBudget) : "");
       text2.onChange((v5) => {
@@ -39903,7 +42217,7 @@ var aiSection = {
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.monthlyTokenBudget = n);
       });
     });
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text2) => {
+    new import_obsidian54.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text2) => {
       var _a;
       text2.inputEl.inputMode = "numeric";
       text2.setPlaceholder("10").setValue(String((_a = ai().dnaDailyBatches) != null ? _a : 10));
@@ -39912,7 +42226,7 @@ var aiSection = {
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.dnaDailyBatches = n);
       });
     });
-    const usage = new import_obsidian52.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
+    const usage = new import_obsidian54.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
     ctx.ai.usageSummary().then((u) => {
       const desc = createFragment((f) => {
         f.createDiv({ text: t("settings.ai.usage.value", { month: fmt2(u.monthWeighted), today: fmt2(u.today.input + u.today.output) }) });
@@ -39934,12 +42248,12 @@ var aiSection = {
 };
 
 // src/ui/settings/sections/general.ts
-var import_obsidian53 = require("obsidian");
+var import_obsidian55 = require("obsidian");
 var generalSection = {
   id: "general",
   title: "settings.section.general",
   render(el2, ctx) {
-    new import_obsidian53.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
+    new import_obsidian55.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
       (d) => d.addOptions({ auto: t("settings.general.locale.auto"), "zh-TW": "\u7E41\u9AD4\u4E2D\u6587", en: "English" }).setValue(ctx.store.settings.ui.locale).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => {
           s2.ui.locale = v5;
@@ -39952,7 +42266,7 @@ var generalSection = {
 };
 
 // src/ui/settings/sections/learner.ts
-var import_obsidian54 = require("obsidian");
+var import_obsidian56 = require("obsidian");
 var learnerSection = {
   id: "learner",
   title: "settings.section.learner",
@@ -39964,21 +42278,31 @@ var learnerSection = {
       await ctx.store.updateSettings((s2) => mutate(s2.learner));
       preview2.setText(renderProfile(profile()));
     };
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
       d.addOption("", t("settings.learner.level.none"));
       for (const lv of CEFR_LEVELS) d.addOption(lv, lv);
       d.setValue(profile().level).onChange((v5) => void update((p) => p.level = v5));
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
       for (const g of LEARNER_GOALS) d.addOption(g, t(`settings.learner.goal.${g}`));
       d.setValue(profile().goal).onChange((v5) => void update((p) => p.goal = v5));
+    });
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.dailyMinutes.name")).setDesc(t("settings.learner.dailyMinutes.desc")).addDropdown((d) => {
+      var _a;
+      for (const m2 of [10, 15, 20]) d.addOption(String(m2), t("settings.learner.dailyMinutes.opt", { n: m2 }));
+      d.setValue(String((_a = profile().dailyMinutes) != null ? _a : 15)).onChange((v5) => void update((p) => p.dailyMinutes = Number(v5)));
+    });
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.surprise.name")).setDesc(t("settings.learner.surprise.desc")).addDropdown((d) => {
+      var _a;
+      for (const m2 of ["off", "sometimes", "often"]) d.addOption(m2, t(`settings.learner.surprise.${m2}`));
+      d.setValue((_a = profile().surprise) != null ? _a : "sometimes").onChange((v5) => void update((p) => p.surprise = v5));
     });
     const stepName = (i) => t(`settings.learner.english.${ENGLISH_STEPS[i]}`);
     let slider = null;
     const showSlider = () => {
       slider == null ? void 0 : slider.settingEl.toggle(languageModeOf(profile()) === "manual");
     };
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
       for (const m2 of LANGUAGE_MODES) d.addOption(m2, t(`settings.learner.language.mode.${m2}`));
       d.setValue(languageModeOf(profile())).onChange(
         (v5) => void update((p) => {
@@ -39987,7 +42311,7 @@ var learnerSection = {
         }).then(showSlider)
       );
     });
-    slider = new import_obsidian54.Setting(el2).setName(t("settings.learner.english.name"));
+    slider = new import_obsidian56.Setting(el2).setName(t("settings.learner.english.name"));
     const sliderDesc = () => {
       slider == null ? void 0 : slider.setDesc(`${t("settings.learner.english.scale")} \u2192 ${stepName(ENGLISH_STEPS.indexOf(englishStepOf(profile())))}`);
     };
@@ -39999,19 +42323,19 @@ var learnerSection = {
     );
     sliderDesc();
     showSlider();
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text2) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setValue(String(profile().maxAnswerChars)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
         if (n !== null) void update((p) => p.maxAnswerChars = n);
       });
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
       ta.inputEl.rows = 3;
       ta.inputEl.addClass("vt-settings-wide");
       ta.setValue(profile().extra).onChange((v5) => void update((p) => p.extra = v5));
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
+    new import_obsidian56.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMyWords).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -40019,7 +42343,7 @@ var learnerSection = {
         })
       )
     );
-    new import_obsidian54.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
+    new import_obsidian56.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMySentences).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -40027,24 +42351,24 @@ var learnerSection = {
         })
       )
     );
-    const previewSetting = new import_obsidian54.Setting(el2).setName(t("settings.learner.preview.name"));
+    const previewSetting = new import_obsidian56.Setting(el2).setName(t("settings.learner.preview.name"));
     previewSetting.settingEl.addClass("vt-settings-preview-row");
     el2.appendChild(preview2);
   }
 };
 
 // src/ui/settings/sections/srs.ts
-var import_obsidian55 = require("obsidian");
+var import_obsidian57 = require("obsidian");
 var srsSection = {
   id: "srs",
   title: "settings.section.srs",
   render(el2, ctx) {
     const current = () => resolveSrsSettings(ctx.store.settings.srs);
     const update = (patch) => ctx.store.updateSettings((s2) => s2.srs = { ...current(), ...patch });
-    new import_obsidian55.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
+    new import_obsidian57.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
       (s2) => s2.setLimits(0.7, 0.99, 0.01).setValue(current().retention).setDynamicTooltip().onChange((v5) => void update({ retention: v5 }))
     );
-    new import_obsidian55.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text2) => {
+    new import_obsidian57.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setValue(String(current().dailyNew)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
@@ -40055,7 +42379,7 @@ var srsSection = {
 };
 
 // src/ui/settings/sections/wordlists.ts
-var import_obsidian56 = require("obsidian");
+var import_obsidian58 = require("obsidian");
 var wordlistsSection = {
   id: "wordlists",
   title: "settings.section.wordlists",
@@ -40070,19 +42394,19 @@ var wordlistsSection = {
       return update({ tags: { ...tags, [tag]: { ...tags[tag], ...patch } } }, "display");
     };
     el2.createDiv({ cls: "setting-item-description", text: t("settings.wordlists.desc") });
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text2) => {
+    new import_obsidian58.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text2) => {
       text2.setValue(current().folder);
       text2.inputEl.addEventListener("change", () => void update({ folder: text2.getValue() }, "reload"));
     });
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
+    new import_obsidian58.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
+    new import_obsidian58.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
       (tg) => tg.setValue(current().inflections).onChange((v5) => void update({ inflections: v5 }, "scan"))
     );
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
+    new import_obsidian58.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
       (tg) => tg.setValue(current().autoImport).onChange((v5) => void update({ autoImport: v5 }, "display"))
     );
     const lists = ctx.wordlists.index.lists;
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
+    new import_obsidian58.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
       lists.length === 0 ? t("settings.wordlists.loaded.none", { folder: current().folder }) : t("settings.wordlists.loaded.some", { n: lists.length })
     ).addButton(
       (b) => b.setButtonText(t("settings.wordlists.reload")).onClick(async () => {
@@ -40092,14 +42416,14 @@ var wordlistsSection = {
     );
     const s2 = current();
     for (const list2 of lists) {
-      const row = new import_obsidian56.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
+      const row = new import_obsidian58.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
       row.settingEl.addClass("vt-wordlist-row");
     }
   }
 };
 
 // src/ui/settings/sections/files.ts
-var import_obsidian57 = require("obsidian");
+var import_obsidian59 = require("obsidian");
 
 // src/services/files/settings.ts
 var DEFAULT_FILES_SETTINGS = {
@@ -40154,7 +42478,7 @@ var filesSection = {
     const update = (patch) => ctx.store.updateSettings((s2) => s2.files = { ...current(), ...patch });
     el2.createDiv({ cls: "setting-item-description", text: t("settings.files.desc") });
     for (const field of FIELDS) {
-      new import_obsidian57.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text2) => {
+      new import_obsidian59.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text2) => {
         text2.setValue(current()[field.key]);
         text2.inputEl.addEventListener("change", async () => {
           await update({ [field.key]: text2.getValue() });
@@ -40166,12 +42490,12 @@ var filesSection = {
 };
 
 // src/ui/settings/sections/paragraphs.ts
-var import_obsidian58 = require("obsidian");
+var import_obsidian60 = require("obsidian");
 var paragraphsSection = {
   id: "paragraphs",
   title: "settings.section.paragraphs",
   render(el2, ctx) {
-    new import_obsidian58.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
+    new import_obsidian60.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
       (tg) => tg.setValue(resolveAnchorSettings(ctx.store.settings).mode === "hash").onChange(
         (on) => ctx.store.updateSettings((s2) => patchAnchorSettings(s2, { mode: on ? "hash" : "block", blockIdNoticeSeen: true }))
       )
@@ -40180,7 +42504,7 @@ var paragraphsSection = {
 };
 
 // src/ui/settings/sections/reading.ts
-var import_obsidian59 = require("obsidian");
+var import_obsidian61 = require("obsidian");
 function tapOptions() {
   const out = {};
   for (const a2 of TAP_ACTIONS) out[a2] = t(`settings.reading.tap.${a2}`);
@@ -40207,20 +42531,20 @@ var readingSection = {
   title: "settings.section.reading",
   render(el2, ctx) {
     const prefs = resolveUiPrefs(ctx.store.settings.ui);
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
+    new import_obsidian61.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
       (d) => d.addOptions(tapOptions()).setValue(prefs.tapAction).onChange((v5) => setWordTapAction(ctx, v5))
     );
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
+    new import_obsidian61.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
       (d) => d.addOptions(pronounceOptions()).setValue(prefs.pronounceSource).onChange((v5) => setPref(ctx, "pronounceSource", v5))
     );
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
+    new import_obsidian61.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
+    new import_obsidian61.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
+    new import_obsidian61.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
   }
 };
 
 // src/ui/settings/sections/diary.ts
-var import_obsidian60 = require("obsidian");
+var import_obsidian62 = require("obsidian");
 var diarySection = {
   id: "diary",
   title: "settings.section.diary",
@@ -40230,8 +42554,8 @@ var diarySection = {
       var _a;
       s2.diary = { ...(_a = s2.diary) != null ? _a : {}, ...resolveDiarySettings(s2.diary), ...patch };
     });
-    new import_obsidian60.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
-    new import_obsidian60.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text2) => {
+    new import_obsidian62.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian62.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text2) => {
       text2.setValue(String(current().specialEvery));
       text2.inputEl.addEventListener("change", async () => {
         const n = parseNonNegativeInt(text2.getValue());
@@ -40243,7 +42567,7 @@ var diarySection = {
 };
 
 // src/ui/settings/sections/report.ts
-var import_obsidian61 = require("obsidian");
+var import_obsidian63 = require("obsidian");
 var reportSection = {
   id: "report",
   title: "settings.section.report",
@@ -40253,13 +42577,13 @@ var reportSection = {
       var _a;
       s2.report = { ...(_a = s2.report) != null ? _a : {}, ...resolveReportSettings(s2.report), ...patch };
     });
-    new import_obsidian61.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian63.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
     el2.createEl("p", { cls: "setting-item-description vt-report-source", text: t("settings.report.source") });
   }
 };
 
 // src/ui/settings/sections/backup.ts
-var import_obsidian63 = require("obsidian");
+var import_obsidian65 = require("obsidian");
 
 // src/ui/settings/backupText.ts
 function pad5(n) {
@@ -40332,7 +42656,7 @@ function deviceLines() {
 }
 
 // src/ui/settings/RestoreModal.ts
-var import_obsidian62 = require("obsidian");
+var import_obsidian64 = require("obsidian");
 
 // src/services/learn/learnMerge.ts
 var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1e3;
@@ -40409,29 +42733,29 @@ function pickMorpheme(local, remote) {
   return pickNewer2(local, remote);
 }
 function dedupeMorphemes(list2) {
-  const live = list2.filter((m2) => !m2.deletedAt && !m2.mergedInto);
+  const live2 = list2.filter((m2) => !m2.deletedAt && !m2.mergedInto);
   const rest = list2.filter((m2) => m2.deletedAt || m2.mergedInto);
-  if (live.length < 2) return list2.slice();
+  if (live2.length < 2) return list2.slice();
   const keysOf = (m2) => /* @__PURE__ */ new Set([normalizeForm(m2.form), ...m2.variants.map(normalizeForm)]);
-  const keys = live.map(keysOf);
+  const keys = live2.map(keysOf);
   const intersects = (a2, b) => {
     for (const k of a2) if (b.has(k)) return true;
     return false;
   };
-  const parent = live.map((_, i) => i);
+  const parent = live2.map((_, i) => i);
   const find3 = (i) => parent[i] === i ? i : parent[i] = find3(parent[i]);
   const union = (a2, b) => {
     const ra = find3(a2);
     const rb = find3(b);
     if (ra !== rb) parent[ra] = rb;
   };
-  for (let i = 0; i < live.length; i++) {
-    for (let j = i + 1; j < live.length; j++) {
-      if (live[i].type === live[j].type && intersects(keys[i], keys[j])) union(i, j);
+  for (let i = 0; i < live2.length; i++) {
+    for (let j = i + 1; j < live2.length; j++) {
+      if (live2[i].type === live2[j].type && intersects(keys[i], keys[j])) union(i, j);
     }
   }
   const groups = /* @__PURE__ */ new Map();
-  live.forEach((m2, i) => {
+  live2.forEach((m2, i) => {
     const root2 = find3(i);
     const g = groups.get(root2);
     if (g) g.push(m2);
@@ -40518,9 +42842,9 @@ var str12 = (v5) => typeof v5 === "string" && v5 !== "";
 var isObj11 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
 function normalizeScenario(raw) {
   if (!isObj11(raw) || !str12(raw.id) || !str12(raw.scene)) return null;
-  const seq = typeof raw.seq === "number" && Number.isFinite(raw.seq) && raw.seq >= 0 ? Math.floor(raw.seq) : null;
-  if (seq === null) return null;
-  const out = { id: raw.id, scene: raw.scene, seq };
+  const seq2 = typeof raw.seq === "number" && Number.isFinite(raw.seq) && raw.seq >= 0 ? Math.floor(raw.seq) : null;
+  if (seq2 === null) return null;
+  const out = { id: raw.id, scene: raw.scene, seq: seq2 };
   if (str12(raw.speaker)) out.speaker = raw.speaker;
   if (Array.isArray(raw.lead)) {
     const lead = [];
@@ -40658,6 +42982,32 @@ function skill(raw) {
   }
   return null;
 }
+var FEEDBACKS = ["tooMuch", "right", "tooLittle"];
+var strs = (v5) => Array.isArray(v5) ? v5.filter(str13) : [];
+function practice(raw) {
+  if (!isObj12(raw)) return null;
+  if (raw.kind === "vocab") return { kind: "vocab", words: strs(raw.words) };
+  if (raw.kind === "poly") return { kind: "poly", senseIds: strs(raw.senseIds) };
+  if (raw.kind === "grammar") return { kind: "grammar", topicIds: strs(raw.topicIds) };
+  if (raw.kind === "work" && str13(raw.prompt)) return { kind: "work", prompt: raw.prompt };
+  return null;
+}
+function stage(raw) {
+  if (!isObj12(raw) || !str13(raw.id) || typeof raw.round !== "number" || !Number.isInteger(raw.round) || raw.round < 1) return null;
+  const practices = [];
+  for (const p of Array.isArray(raw.practices) ? raw.practices : []) {
+    const one2 = practice(p);
+    if (one2) practices.push(one2);
+  }
+  const days = typeof raw.days === "number" && Number.isFinite(raw.days) && raw.days >= 1 ? Math.round(raw.days) : 7;
+  const s2 = { id: raw.id, round: raw.round, title: text(raw.title), canDo: text(raw.canDo), days, practices };
+  if (isIso(raw.startedAt)) s2.startedAt = raw.startedAt;
+  if (isIso(raw.doneAt)) s2.doneAt = raw.doneAt;
+  if (FEEDBACKS.includes(raw.feedback)) s2.feedback = raw.feedback;
+  if (typeof raw.extraDays === "number" && Number.isFinite(raw.extraDays) && raw.extraDays > 0) s2.extraDays = Math.round(raw.extraDays);
+  if (str13(raw.recap)) s2.recap = raw.recap.slice(0, 200);
+  return s2;
+}
 function normalizeGoal(raw) {
   if (!isObj12(raw) || !str13(raw.id) || !isIso(raw.createdAt) || !isIso(raw.updatedAt)) return null;
   if (raw.source !== "preset" && raw.source !== "ai") return null;
@@ -40703,6 +43053,20 @@ function normalizeGoal(raw) {
     }
     g.writings = w2;
   }
+  if (Array.isArray(raw.stages)) {
+    const seen = /* @__PURE__ */ new Set();
+    const list2 = [];
+    for (const x3 of raw.stages) {
+      const one2 = stage(x3);
+      if (!one2 || seen.has(one2.id)) continue;
+      seen.add(one2.id);
+      list2.push(one2);
+    }
+    if (list2.length) g.stages = list2;
+  }
+  if (str13(raw.stagesNote)) g.stagesNote = raw.stagesNote.slice(0, 200);
+  if (isIso(raw.pausedAt)) g.pausedAt = raw.pausedAt;
+  if (typeof raw.share === "number" && Number.isFinite(raw.share) && raw.share >= 1 && raw.share <= 100) g.share = raw.share;
   return g;
 }
 var ms7 = (iso) => Date.parse(iso) || 0;
@@ -40716,11 +43080,11 @@ function mergeGoals(a2, b) {
 }
 
 // src/services/learner/learnerMerge.ts
-var DAY_MS6 = 864e5;
-var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS6;
-var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS6;
-var EVENT_TTL_MS = 365 * DAY_MS6;
-var QUESTION_TTL_MS = 30 * DAY_MS6;
+var DAY_MS8 = 864e5;
+var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS8;
+var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS8;
+var EVENT_TTL_MS = 365 * DAY_MS8;
+var QUESTION_TTL_MS = 30 * DAY_MS8;
 function ms8(iso) {
   const t2 = iso ? Date.parse(iso) : 0;
   return Number.isNaN(t2) ? 0 : t2;
@@ -40965,9 +43329,147 @@ function newerNote(a2, b) {
   if (!a2 || !b) return a2 != null ? a2 : b;
   return ms8(b.at) > ms8(a2.at) ? b : a2;
 }
-function withNote(shard, note, goals) {
+var ANSWERS = ["known", "unsure", "unknown"];
+var pcount = (v5) => typeof v5 === "number" && Number.isInteger(v5) && v5 >= 0 ? v5 : 0;
+function normalizePlacement(raw) {
+  if (!isObj13(raw) || !isIso2(raw.at)) return void 0;
+  const vocab = {};
+  if (isObj13(raw.vocab)) {
+    for (const t2 of PLACEMENT_TIERS) {
+      const c4 = raw.vocab[t2];
+      if (isObj13(c4)) vocab[t2] = { known: pcount(c4.known), unsure: pcount(c4.unsure), unknown: pcount(c4.unknown) };
+    }
+  }
+  const words = Array.isArray(raw.knownWords) ? raw.knownWords.filter(str14).map((w2) => w2.toLowerCase()) : [];
+  const grammar = [];
+  for (const g of Array.isArray(raw.grammar) ? raw.grammar : []) {
+    if (isObj13(g) && str14(g.stageId) && ANSWERS.includes(g.answer)) grammar.push({ stageId: g.stageId, answer: g.answer });
+  }
+  return { at: raw.at, vocab, knownWords: [...new Set(words)], grammar };
+}
+function mergePlacement(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  const [win, lose] = ms8(b.at) > ms8(a2.at) ? [b, a2] : [a2, b];
+  return { ...win, knownWords: [...new Set([...win.knownWords, ...lose.knownWords].map((w2) => w2.toLowerCase()))] };
+}
+var MAX_VOTES = 50;
+var SURPRISE_KINDS = ["joke", "quote", "poem", "song"];
+function normalizeBuddyPrefs(raw) {
+  if (!isObj13(raw)) return void 0;
+  const votes = [];
+  for (const v5 of Array.isArray(raw.votes) ? raw.votes : []) {
+    if (isObj13(v5) && SURPRISE_KINDS.includes(v5.kind) && (v5.verdict === "like" || v5.verdict === "less") && isIso2(v5.at)) {
+      votes.push({ kind: v5.kind, verdict: v5.verdict, at: v5.at });
+    }
+  }
+  const surpriseAt = isIso2(raw.surpriseAt) ? raw.surpriseAt : void 0;
+  if (!votes.length && !surpriseAt) return void 0;
+  return mergeBuddyPrefs({ surpriseAt, votes }, void 0);
+}
+function mergeBuddyPrefs(a2, b) {
+  if (!a2 || !b) {
+    const one2 = a2 != null ? a2 : b;
+    if (!one2) return void 0;
+    a2 = one2;
+    b = { votes: [] };
+  }
+  const seen = /* @__PURE__ */ new Map();
+  for (const v5 of [...a2.votes, ...b.votes]) seen.set(`${v5.kind}|${v5.at}`, v5);
+  const votes = [...seen.values()].sort((x3, y3) => ms8(x3.at) - ms8(y3.at)).slice(-MAX_VOTES);
+  const at = [a2.surpriseAt, b.surpriseAt].filter((x3) => !!x3).sort((x3, y3) => ms8(y3) - ms8(x3))[0];
+  return at ? { surpriseAt: at, votes } : { votes };
+}
+function normalizeTopicLog(raw) {
+  const out = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj13(r) || !isIso2(r.at) || !str14(r.threadId) || typeof r.start !== "number" || !Number.isFinite(r.start)) continue;
+    const refs = (Array.isArray(r.refs) ? r.refs : []).flatMap(
+      (f) => isObj13(f) && FOCUS_KINDS.includes(f.kind) && str14(f.id) ? [{ kind: f.kind, id: f.id }] : []
+    );
+    const topics = (Array.isArray(r.topics) ? r.topics : []).filter(str14);
+    out.push({ at: r.at, threadId: r.threadId, start: r.start, ...str14(r.notePath) ? { notePath: r.notePath } : {}, refs, topics });
+  }
+  return mergeTopicLog(out, []);
+}
+var MAX_TOPIC_CARDS = 300;
+var MEMORY_TEXT_MAX = 120;
+var MEMORY_KIND_SET = new Set(BUDDY_MEMORY_KINDS);
+function newer(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  return ms8(b.updatedAt) > ms8(a2.updatedAt) ? b : a2;
+}
+function normalizeTopicCards(raw) {
+  const out = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj13(r) || !str14(r.key) || !isIso2(r.updatedAt)) continue;
+    const c4 = { key: r.key, updatedAt: r.updatedAt };
+    if (str14(r.title)) c4.title = r.title.slice(0, 60);
+    if (r.hidden === true) c4.hidden = true;
+    if (str14(r.mergedInto) && r.mergedInto !== r.key) c4.mergedInto = r.mergedInto;
+    if (str14(r.understanding)) c4.understanding = r.understanding.slice(0, 120);
+    if (typeof r.basedOn === "number" && Number.isFinite(r.basedOn) && r.basedOn >= 0) c4.basedOn = Math.round(r.basedOn);
+    if (isIso2(r.at)) c4.at = r.at;
+    out.push(c4);
+  }
+  return mergeTopicCards(out, []);
+}
+function mergeTopicCards(a2, b) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const c4 of [...a2, ...b]) {
+    const old = seen.get(c4.key);
+    if (!old || ms8(c4.updatedAt) > ms8(old.updatedAt)) seen.set(c4.key, c4);
+  }
+  return [...seen.values()].sort((x3, y3) => ms8(x3.updatedAt) - ms8(y3.updatedAt)).slice(-MAX_TOPIC_CARDS);
+}
+function normalizeBuddyMemory(raw) {
+  if (!isObj13(raw) || !isIso2(raw.updatedAt)) return void 0;
+  const notes = [];
+  for (const n of Array.isArray(raw.notes) ? raw.notes : []) {
+    if (isObj13(n) && MEMORY_KIND_SET.has(n.kind) && str14(n.text) && isIso2(n.at)) {
+      notes.push({ kind: n.kind, text: n.text.slice(0, MEMORY_TEXT_MAX), at: n.at });
+    }
+  }
+  return capMemory({ notes, updatedAt: raw.updatedAt });
+}
+function capMemory(m2) {
+  var _a;
+  const sorted = [...m2.notes].sort((x3, y3) => ms8(x3.at) - ms8(y3.at));
+  const count2 = /* @__PURE__ */ new Map();
+  const keep = [];
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const n = sorted[i];
+    const c4 = (_a = count2.get(n.kind)) != null ? _a : 0;
+    if (c4 >= MAX_MEMORY_PER_KIND) continue;
+    count2.set(n.kind, c4 + 1);
+    keep.unshift(n);
+  }
+  return { notes: keep, updatedAt: m2.updatedAt };
+}
+function mergeBuddyMemory(a2, b) {
+  return newer(a2, b);
+}
+function normalizeCare(raw) {
+  if (!isObj13(raw) || !isIso2(raw.updatedAt)) return void 0;
+  const c4 = { updatedAt: raw.updatedAt };
+  if (isIso2(raw.reduceUntil)) c4.reduceUntil = raw.reduceUntil;
+  if (typeof raw.reduceFactor === "number" && Number.isFinite(raw.reduceFactor) && raw.reduceFactor > 0 && raw.reduceFactor <= 1) c4.reduceFactor = raw.reduceFactor;
+  if (isIso2(raw.holidayUntil)) c4.holidayUntil = raw.holidayUntil;
+  if (isIso2(raw.lastAskedAt)) c4.lastAskedAt = raw.lastAskedAt;
+  return c4;
+}
+function mergeCare(a2, b) {
+  return newer(a2, b);
+}
+function withNote(shard, note, goals, placement, prefs, topicLog, extras = {}) {
+  var _a;
+  if ((_a = extras.topicCards) == null ? void 0 : _a.length) shard.topicCards = extras.topicCards;
+  if (extras.buddyMemory) shard.buddyMemory = extras.buddyMemory;
+  if (extras.care) shard.care = extras.care;
+  if (topicLog == null ? void 0 : topicLog.length) shard.topicLog = topicLog;
+  if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
   if (goals == null ? void 0 : goals.length) shard.goals = goals;
+  if (placement) shard.placement = placement;
   return shard;
 }
 function normList2(raw, one2) {
@@ -40997,13 +43499,17 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []));
+  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement), normalizeBuddyPrefs(s2.buddyPrefs), normalizeTopicLog(s2.topicLog), {
+    topicCards: normalizeTopicCards(s2.topicCards),
+    buddyMemory: normalizeBuddyMemory(s2.buddyMemory),
+    care: normalizeCare(s2.care)
+  });
 }
 function sortEvents(list2) {
   return list2.sort((a2, b) => ms8(a2.at) - ms8(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
 }
 function mergeLearner(local, remote) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
   const a2 = local.meta.grammarMigratedAt;
   const b = remote.meta.grammarMigratedAt;
   const migrated = a2 && b ? ms8(a2) <= ms8(b) ? a2 : b : a2 != null ? a2 : b;
@@ -41026,10 +43532,14 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog((_o = local.topicLog) != null ? _o : [], (_p = remote.topicLog) != null ? _p : []), {
+    topicCards: mergeTopicCards((_q = local.topicCards) != null ? _q : [], (_r = remote.topicCards) != null ? _r : []),
+    buddyMemory: mergeBuddyMemory(local.buddyMemory, remote.buddyMemory),
+    care: mergeCare(local.care, remote.care)
+  });
 }
 function learnerFingerprint(shard) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
   const rows = [`m|${(_a = shard.meta.grammarMigratedAt) != null ? _a : ""}|${(_b = shard.meta.asksMigratedAt) != null ? _b : ""}`];
   for (const e of shard.events) rows.push(`e|${e.id}`);
   for (const p of shard.pool) rows.push(`p|${p.id}|${p.updatedAt}|${(_c = p.removedAt) != null ? _c : ""}`);
@@ -41044,6 +43554,12 @@ function learnerFingerprint(shard) {
   for (const g of (_j = shard.glosses) != null ? _j : []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of (_k = shard.goals) != null ? _k : []) rows.push(`G|${g.id}|${g.updatedAt}`);
+  if (shard.buddyPrefs) rows.push(`B|${(_l = shard.buddyPrefs.surpriseAt) != null ? _l : ""}|${shard.buddyPrefs.votes.map((v5) => v5.at).join(",")}`);
+  for (const t2 of (_m = shard.topicLog) != null ? _m : []) rows.push(`T|${t2.threadId}|${t2.start}|${t2.at}`);
+  for (const c4 of (_n = shard.topicCards) != null ? _n : []) rows.push(`K|${c4.key}|${c4.updatedAt}`);
+  if (shard.buddyMemory) rows.push(`M|${shard.buddyMemory.updatedAt}`);
+  if (shard.care) rows.push(`C|${shard.care.updatedAt}`);
+  if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
 function pruneLearner(shard, now2) {
@@ -41063,7 +43579,11 @@ function pruneLearner(shard, now2) {
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  }, shard.grammarNote, shard.goals);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog, {
+    topicCards: shard.topicCards,
+    buddyMemory: shard.buddyMemory,
+    care: shard.care
+  });
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
@@ -41198,13 +43718,13 @@ function tombstone(rec, now2) {
   return out;
 }
 function rebaseRecords(current, backup, opts, counts, changed) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       if (!c4.deletedAt && canonical(c4) === canonical(b)) {
         out.push(c4);
@@ -41226,7 +43746,7 @@ function rebaseRecords(current, backup, opts, counts, changed) {
     }
     changed.push(out[out.length - 1]);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     out.push(restored(b, void 0, opts.now));
     counts.revived++;
@@ -41243,15 +43763,15 @@ function restoredTurn(turn, now2) {
   return out;
 }
 function rebaseTurns(current, backup, opts, questions2) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const turns = [];
   let touched = false;
   const isQ = (t2) => t2.role === "user";
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       if (!c4.deletedAt && canonical(c4, TURN_META) === canonical(b, TURN_META)) {
         turns.push(c4);
@@ -41271,7 +43791,7 @@ function rebaseTurns(current, backup, opts, questions2) {
       } else turns.push(c4);
     } else turns.push(c4);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     turns.push(restoredTurn(b, opts.now));
     touched = true;
@@ -41281,13 +43801,13 @@ function rebaseTurns(current, backup, opts, questions2) {
   return { turns, touched };
 }
 function rebaseThreads(current, backup, opts, counts, changed) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       const { turns, touched } = rebaseTurns(c4.turns, b.turns, opts, counts.questions);
       const fieldsSame = !c4.deletedAt && canonical(c4, THREAD_META) === canonical(b, THREAD_META);
@@ -41312,7 +43832,7 @@ function rebaseThreads(current, backup, opts, counts, changed) {
     }
     changed.push(out[out.length - 1]);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     const turns = b.turns.filter((t2) => !t2.deletedAt).map((t2) => restoredTurn(t2, opts.now));
     out.push({ ...restored(b, void 0, opts.now), turns });
@@ -41547,7 +44067,7 @@ var BackupService = class {
 };
 
 // src/ui/settings/RestoreModal.ts
-var RestoreModal = class extends import_obsidian62.Modal {
+var RestoreModal = class extends import_obsidian64.Modal {
   constructor(app, backups, item, onDone) {
     super(app);
     this.backups = backups;
@@ -41585,7 +44105,7 @@ var RestoreModal = class extends import_obsidian62.Modal {
     if (text2.extras) {
       el2.createEl("h4", { text: t("backup.restore.extras.title") });
       el2.createEl("p", { text: text2.extras });
-      const remove2 = new import_obsidian62.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
+      const remove2 = new import_obsidian64.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
         (toggle2) => toggle2.setValue(this.removeExtras).onChange((v5) => this.removeExtras = v5)
       );
       if (item.reason === "before-restore") remove2.setDesc(t("backup.restore.extras.undoHint"));
@@ -41594,7 +44114,7 @@ var RestoreModal = class extends import_obsidian62.Modal {
     el2.createEl("h4", { text: t("backup.restore.devices.title") });
     const devices = el2.createEl("ul");
     for (const line2 of deviceLines()) devices.createEl("li", { text: line2 });
-    new import_obsidian62.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian64.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("backup.restore.confirm")).setWarning().onClick(async () => {
         if (this.running) return;
         this.running = true;
@@ -41606,11 +44126,11 @@ var RestoreModal = class extends import_obsidian62.Modal {
   async restore() {
     try {
       const result = await this.backups.restore(this.item.name, { removeExtras: this.removeExtras });
-      new import_obsidian62.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
+      new import_obsidian64.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
       this.onDone(result);
     } catch (e) {
       const key7 = e instanceof BackupError && e.code === "safety-failed" ? "backup.restore.safetyFailed" : "backup.restore.failed";
-      new import_obsidian62.Notice(t(key7, { error: errorMessage(e) }), 1e4);
+      new import_obsidian64.Notice(t(key7, { error: errorMessage(e) }), 1e4);
       console.error("Vocab Tracker: restore failed", e);
     } finally {
       this.close();
@@ -41632,21 +44152,21 @@ var backupSection = {
     }
     const listEl = createDiv();
     const fill2 = () => void renderList(listEl, backups, ctx);
-    new import_obsidian63.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
+    new import_obsidian65.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
       (b) => b.setButtonText(t("settings.backup.create.button")).onClick(async () => {
         b.setDisabled(true);
         try {
           const path = await backups.create();
-          new import_obsidian63.Notice(t("settings.backup.created", { path }), 8e3);
+          new import_obsidian65.Notice(t("settings.backup.created", { path }), 8e3);
           fill2();
         } catch (e) {
-          new import_obsidian63.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
+          new import_obsidian65.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
         } finally {
           b.setDisabled(false);
         }
       })
     );
-    new import_obsidian63.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
+    new import_obsidian65.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
     el2.appendChild(listEl);
     fill2();
   }
@@ -41668,7 +44188,7 @@ async function renderList(listEl, backups, ctx) {
     return;
   }
   for (const item of items) {
-    const row = new import_obsidian63.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
+    const row = new import_obsidian65.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
     if (item.kind === "unreadable") continue;
     row.addButton(
       (b) => b.setButtonText(t("settings.backup.restore.button")).onClick(
@@ -41697,14 +44217,14 @@ var SETTINGS_SECTIONS2 = [
 ];
 
 // src/platform/ObsidianNotes.ts
-var import_obsidian64 = require("obsidian");
+var import_obsidian66 = require("obsidian");
 var ObsidianNotes = class {
   constructor(app) {
     this.app = app;
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian64.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian66.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -41751,8 +44271,8 @@ function mergeThreads(local, remote) {
       order.push(t2.id);
       continue;
     }
-    const newer = pickThreadFields(mine, t2);
-    const merged = { ...newer, turns: mergeTurns(mine.turns, t2.turns) };
+    const newer2 = pickThreadFields(mine, t2);
+    const merged = { ...newer2, turns: mergeTurns(mine.turns, t2.turns) };
     const archivedCount = Math.max((_a = mine.archivedCount) != null ? _a : 0, (_b = t2.archivedCount) != null ? _b : 0);
     if (archivedCount) merged.archivedCount = archivedCount;
     byId.set(t2.id, merged);
@@ -41874,12 +44394,12 @@ function paragraphNumber2(content, anchor) {
 }
 function noteLearnerContext(content, words, paragraphThreads, now2) {
   const lines4 = ["\u3014\u5B78\u7FD2\u72C0\u6CC1\u3015\uFF08\u5B78\u7FD2\u8005\u5728\u9019\u7BC7\u505A\u904E\u7684\u4E8B\uFF0C\u51FA\u984C\u6642\u512A\u5148\u8003\u9019\u4E9B\u5730\u65B9\uFF09"];
-  const live = words.filter((w2) => !w2.deletedAt);
-  if (live.length) {
-    const list2 = live.slice(0, MAX_WORDS3).map((w2) => `${w2.word}\uFF08${wordStatus(w2, now2)}\uFF09`);
-    lines4.push(`- \u9019\u7BC7\u6536\u9304\u7684\u55AE\u5B57\uFF08${live.length}\uFF09\uFF1A${list2.join("\u3001")}${live.length > MAX_WORDS3 ? "\u2026" : ""}`);
+  const live2 = words.filter((w2) => !w2.deletedAt);
+  if (live2.length) {
+    const list2 = live2.slice(0, MAX_WORDS3).map((w2) => `${w2.word}\uFF08${wordStatus(w2, now2)}\uFF09`);
+    lines4.push(`- \u9019\u7BC7\u6536\u9304\u7684\u55AE\u5B57\uFF08${live2.length}\uFF09\uFF1A${list2.join("\u3001")}${live2.length > MAX_WORDS3 ? "\u2026" : ""}`);
   }
-  const wordAsks = live.flatMap((w2) => {
+  const wordAsks = live2.flatMap((w2) => {
     const asks = asksOf(w2.thread);
     return asks.length ? [`${w2.word} ${asks.join("\u3001")}`] : [];
   });
@@ -41913,7 +44433,7 @@ function askSurfaceOf(taskId, surface) {
   if (raw === "note") return "paragraph";
   return raw === "dna" ? "morpheme" : "other";
 }
-function buildAskEvent(user, answer, anchor, surface) {
+function buildAskEvent(user, answer2, anchor, surface) {
   var _a, _b, _c;
   const taskId = (_a = user.taskId) != null ? _a : "";
   const e = {
@@ -41922,7 +44442,7 @@ function buildAskEvent(user, answer, anchor, surface) {
     surface: askSurfaceOf(taskId, surface),
     taskId,
     custom: taskId.endsWith(".custom") || taskId.endsWith(".followup") || !!((_b = user.question) == null ? void 0 : _b.trim()),
-    ok: (answer == null ? void 0 : answer.status) === "done"
+    ok: (answer2 == null ? void 0 : answer2.status) === "done"
   };
   const entryId = (_c = user.subjectEntryId) != null ? _c : anchor.kind === "word" ? anchor.entryId : void 0;
   if (entryId) e.entryId = entryId;
@@ -41971,20 +44491,20 @@ function quoteLines(turn) {
   const body = card2.body.map((s2) => s2.hit ? `**${s2.text}**` : s2.text).join("").replace(/\s*\n\s*/g, " ");
   return [...card2.heading ? [`> ${card2.heading}`, ">"] : [], `> ${body}`];
 }
-function buildEntries(pairs, next, labelOf) {
+function buildEntries(pairs, next, labelOf2) {
   return pairs.map((p, i) => {
     var _a, _b, _c;
     const turn = p.user;
     const kind = turnKind(turn);
     const following = i + 1 < pairs.length ? pairs[i + 1].user : next;
     const skipped = kind === "share" && !!following && turnKind(following) !== "typed";
-    const answer = stripSuggestions(p.assistant.content).trim();
+    const answer2 = stripSuggestions(p.assistant.content).trim();
     let you;
     if (kind === "share") you = pickedText(turn.shareSubject, skipped);
-    else if (kind === "button") you = `\uFF08\u9EDE\u4E86\u300C${(_b = labelOf((_a = turn.taskId) != null ? _a : "")) != null ? _b : turn.content}\u300D\uFF09`;
+    else if (kind === "button") you = `\uFF08\u9EDE\u4E86\u300C${(_b = labelOf2((_a = turn.taskId) != null ? _a : "")) != null ? _b : turn.content}\u300D\uFF09`;
     else you = ((_c = turn.question) == null ? void 0 : _c.trim()) || turn.content;
     const quote2 = kind === "share" && !skipped ? quoteLines(turn) : [];
-    return { at: turn.at, kind, you, ...turn.shareSubject ? { subject: turn.shareSubject } : {}, skipped, answer, ...quote2.length ? { quote: quote2 } : {} };
+    return { at: turn.at, kind, you, ...turn.shareSubject ? { subject: turn.shareSubject } : {}, skipped, answer: answer2, ...quote2.length ? { quote: quote2 } : {} };
   });
 }
 function digestConversation(entries) {
@@ -42019,6 +44539,23 @@ function archivePath(folder, day) {
 }
 function batchMarker(threadId, start4) {
   return `<!-- buddy-batch:${threadId}:${start4} -->`;
+}
+function batchHarvestText(note, threadId, start4) {
+  const marker = batchMarker(threadId, start4);
+  const at = note.indexOf(marker);
+  if (at < 0) return void 0;
+  let rest = note.slice(at + marker.length);
+  const next = rest.search(/\n## /);
+  if (next >= 0) rest = rest.slice(0, next);
+  const h = rest.indexOf("### \u9019\u6B21\u7684\u6536\u7A6B");
+  if (h < 0) return void 0;
+  const body = rest.slice(h + "### \u9019\u6B21\u7684\u6536\u7A6B".length);
+  const end = body.search(/\n>/);
+  return (end >= 0 ? body.slice(0, end) : body).trim() || void 0;
+}
+function batchLine(note, threadId, start4) {
+  const at = note.indexOf(batchMarker(threadId, start4));
+  return at < 0 ? -1 : Math.max(0, note.slice(0, at).split("\n").length - 2);
 }
 function link(word, wordLink) {
   const path = wordLink == null ? void 0 : wordLink(word);
@@ -42113,6 +44650,7 @@ ${section4}`.replace(/\n+$/, "\n");
 }
 
 // src/core/learner/buddyDigest.ts
+var MEMORY_TEXT_MAX2 = 30;
 var str15 = (v5) => typeof v5 === "string" ? v5.trim() : "";
 var isObj14 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
 var list = (v5) => Array.isArray(v5) ? v5 : [];
@@ -42125,6 +44663,17 @@ var strings2 = (v5, max) => {
   }
   return out;
 };
+function parseMemory(v5) {
+  const out = [];
+  for (const m2 of list(v5)) {
+    if (!isObj14(m2)) continue;
+    const kind = m2.kind;
+    const text2 = [...str15(m2.text)].slice(0, MEMORY_TEXT_MAX2).join("");
+    if (!BUDDY_MEMORY_KINDS.includes(kind) || !text2) continue;
+    if (!out.some((x3) => x3.kind === kind && x3.text === text2)) out.push({ kind, text: text2 });
+  }
+  return out;
+}
 function parseDigest(text2) {
   const start4 = text2.indexOf("{");
   const end = text2.lastIndexOf("}");
@@ -42150,18 +44699,73 @@ function parseDigest(text2) {
     const yours = str15(u.yours);
     if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str15(u.feedback) });
   }
-  return { topics: strings2(raw.topics, 3), corrections, understandings, words: strings2(raw.words, 20) };
+  const knowledge = strings2(raw.knowledge, 12);
+  const memory = parseMemory(raw.memory);
+  return {
+    topics: strings2(raw.topics, 3),
+    corrections,
+    understandings,
+    words: strings2(raw.words, 20),
+    ...knowledge.length ? { knowledge } : {},
+    ...memory.length ? { memory } : {}
+  };
 }
 function digestIsEmpty(d) {
-  return !d.topics.length && !d.corrections.length && !d.understandings.length && !d.words.length;
+  var _a;
+  return !d.topics.length && !d.corrections.length && !d.understandings.length && !d.words.length && !((_a = d.memory) == null ? void 0 : _a.length);
+}
+function appendMemory(prev, incoming, now2) {
+  var _a, _b;
+  const at = now2.toISOString();
+  const notes = [...(_a = prev == null ? void 0 : prev.notes) != null ? _a : []];
+  for (const m2 of incoming) {
+    const i = notes.findIndex((n) => n.kind === m2.kind && n.text === m2.text);
+    if (i >= 0) notes.splice(i, 1);
+    notes.push({ kind: m2.kind, text: m2.text, at });
+  }
+  const count2 = /* @__PURE__ */ new Map();
+  const keep = [];
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const c4 = (_b = count2.get(notes[i].kind)) != null ? _b : 0;
+    if (c4 >= MAX_MEMORY_PER_KIND) continue;
+    count2.set(notes[i].kind, c4 + 1);
+    keep.unshift(notes[i]);
+  }
+  return { notes: keep, updatedAt: at };
+}
+var SURPRISE_ZH = { joke: "\u7B11\u8A71", quote: "\u5F15\u7D93\u64DA\u5178", poem: "\u8A69\u8A5E", song: "\u6B4C\u66F2" };
+function surpriseVoteMemory(kind, verdict) {
+  return { kind: "surprise", text: verdict === "like" ? `\u559C\u6B61${SURPRISE_ZH[kind]}` : `${SURPRISE_ZH[kind]}\u5C11\u4E00\u9EDE\u5C31\u597D` };
+}
+
+// src/core/buddy/questionBlock.ts
+function formatQuestion(q) {
+  var _a;
+  const lines4 = [];
+  if (q.tag) lines4.push(q.tag);
+  lines4.push(q.source === "flashcard" ? `\u55AE\u5B57\u5361\uFF1A${q.text}` : `\u984C\u76EE\uFF1A${q.text}`);
+  if ((_a = q.options) == null ? void 0 : _a.length) {
+    lines4.push("\u9078\u9805\uFF1A");
+    for (const o of q.options) lines4.push(`- ${o}`);
+  }
+  if (!q.answered) {
+    lines4.push("\u72C0\u614B\uFF1A\u9084\u6C92\u4F5C\u7B54\uFF08\u53EA\u7D66\u63D0\u793A\uFF0C\u4E0D\u8981\u7D66\u7B54\u6848\uFF09");
+  } else {
+    const parts = ["\u72C0\u614B\uFF1A\u5DF2\u4F5C\u7B54"];
+    if (q.given) parts.push(`\u4ED6\u9078\uFF0F\u7B54\u7684\u662F\uFF1A${q.given}`);
+    if (q.correct !== void 0) parts.push(q.correct ? "\u7D50\u679C\uFF1A\u7B54\u5C0D" : "\u7D50\u679C\uFF1A\u7B54\u932F");
+    lines4.push(parts.join("\uFF1B"));
+    if (q.answer) lines4.push(`\u6B63\u78BA\u7B54\u6848\uFF1A${q.answer}`);
+  }
+  return lines4.join("\n");
 }
 
 // src/services/threads/pin.ts
 var LEAD = String.raw`^\s*(?:[>*_]+\s*)?`;
 var SELECTION_NOTICE_RE = new RegExp(`${LEAD}\u4F60\u9078\u53D6\u7684\u6587\u5B57[\u88E1\u91CC\u4E2D\u5167]?(?:\u4F3C\u4E4E|\u597D\u50CF)?\u6C92\u6709[^\\n]*(?:\\n+|$)`);
 var SCOPE_LINE_RE = new RegExp(`${LEAD}\u4F60\u554F\u7684\u662F[:\uFF1A][^\\n]*\\n+`);
-function pinText(answer) {
-  return answer.replace(SELECTION_NOTICE_RE, "").replace(SCOPE_LINE_RE, "").trim();
+function pinText(answer2) {
+  return answer2.replace(SELECTION_NOTICE_RE, "").replace(SCOPE_LINE_RE, "").trim();
 }
 function addPin(grammar, text2) {
   const current = grammar.trim();
@@ -42215,6 +44819,8 @@ var ThreadService = class {
     // Sections whose anchor is being created (path + line), so a double
     // click can't write two block ids into the same paragraph.
     this.creating = /* @__PURE__ */ new Set();
+    // Threads being tidied right now (auto and manual share it).
+    this.tidying = /* @__PURE__ */ new Set();
     this.disposed = false;
     // Keys of the latest 聊聊最近讀的 picks, newest last.
     this.recentShares = [];
@@ -42272,7 +44878,7 @@ var ThreadService = class {
     this.deps.ai.cancel(threadId);
   }
   async ask(p) {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f, _g;
     await this.ensureLoaded();
     if (this.disposed || this.active.has(p.threadId)) return;
     let thread = this.get(p.threadId);
@@ -42296,7 +44902,8 @@ var ThreadService = class {
     if (p.subjectEntryId) user.subjectEntryId = p.subjectEntryId;
     if (p.shareSubject) user.shareSubject = p.shareSubject;
     if (p.shareSource) user.shareSource = p.shareSource;
-    const answer = {
+    if (p.ctx) user.ctx = p.ctx;
+    const answer2 = {
       id: this.newId(),
       role: "assistant",
       content: "",
@@ -42305,10 +44912,10 @@ var ThreadService = class {
       taskVersion: task.version,
       status: "streaming"
     };
-    if (p.subjectEntryId) answer.subjectEntryId = p.subjectEntryId;
-    thread.turns.push(user, answer);
-    this.active.set(thread.id, answer);
-    this.partial.set(answer.id, "");
+    if (p.subjectEntryId) answer2.subjectEntryId = p.subjectEntryId;
+    thread.turns.push(user, answer2);
+    this.active.set(thread.id, answer2);
+    this.partial.set(answer2.id, "");
     this.changed(thread);
     const threadId = thread.id;
     try {
@@ -42316,50 +44923,58 @@ var ThreadService = class {
         threadId,
         onDelta: (d) => {
           var _a2;
-          const text2 = ((_a2 = this.partial.get(answer.id)) != null ? _a2 : "") + d;
-          this.partial.set(answer.id, text2);
-          this.events.emit("thread:turn-delta", { threadId, turnId: answer.id, text: text2 });
+          const text2 = ((_a2 = this.partial.get(answer2.id)) != null ? _a2 : "") + d;
+          this.partial.set(answer2.id, text2);
+          this.events.emit("thread:turn-delta", { threadId, turnId: answer2.id, text: text2 });
         },
-        onRetry: (_attempt, delayMs) => this.events.emit("thread:retry-wait", { threadId, turnId: answer.id, delayMs })
+        onRetry: (_attempt, delayMs) => this.events.emit("thread:retry-wait", { threadId, turnId: answer2.id, delayMs })
       });
       if (this.disposed) return;
-      answer.content = r.text;
-      answer.status = "done";
-      answer.model = r.model;
-      answer.provider = r.provider;
-      answer.usage = { input: r.usage.input, output: r.usage.output, cacheRead: r.usage.cacheRead, cacheWrite: r.usage.cacheWrite };
-      answer.stop = r.stop;
+      answer2.content = r.text;
+      answer2.status = "done";
+      answer2.model = r.model;
+      answer2.provider = r.provider;
+      answer2.usage = { input: r.usage.input, output: r.usage.output, cacheRead: r.usage.cacheRead, cacheWrite: r.usage.cacheWrite };
+      answer2.stop = r.stop;
       if (p.anchor.kind === "buddy") {
         const suggestions = parseSuggestions(r.text);
-        if (suggestions.length) answer.suggestions = suggestions;
+        if (suggestions.length) answer2.suggestions = suggestions;
+        const goTo2 = parseGoTo(r.text);
+        if (goTo2.length) answer2.goTo = goTo2;
+        const emoji = parseEmoji(r.text);
+        if (emoji) answer2.emoji = emoji;
+        if (p.surprise) {
+          answer2.surprise = p.surprise;
+          (_c = (_b = this.deps).onSurpriseShown) == null ? void 0 : _c.call(_b, p.surprise);
+        }
       }
     } catch (e) {
       if (this.disposed) return;
-      const streamed = (_b = this.partial.get(answer.id)) != null ? _b : "";
-      answer.content = (_c = isAiError(e) ? e.extra.partialText : void 0) != null ? _c : streamed;
+      const streamed = (_d = this.partial.get(answer2.id)) != null ? _d : "";
+      answer2.content = (_e = isAiError(e) ? e.extra.partialText : void 0) != null ? _e : streamed;
       if (isAiError(e) && e.code === "aborted") {
-        answer.status = "aborted";
+        answer2.status = "aborted";
       } else {
-        answer.status = "error";
-        answer.error = isAiError(e) ? e.code : "network";
+        answer2.status = "error";
+        answer2.error = isAiError(e) ? e.code : "network";
         const message = e instanceof Error ? e.message : String(e);
-        if (message && message !== answer.error) answer.errorMessage = message;
+        if (message && message !== answer2.error) answer2.errorMessage = message;
       }
     } finally {
       if (!this.disposed) {
         this.active.delete(threadId);
-        this.partial.delete(answer.id);
+        this.partial.delete(answer2.id);
         this.changed(thread);
-        this.reportAsked(user, answer, thread.anchor);
-        (_e = (_d = this.deps).onDiscussed) == null ? void 0 : _e.call(_d, thread.anchor, answer.status === "done");
+        this.reportAsked(user, answer2, thread.anchor);
+        (_g = (_f = this.deps).onDiscussed) == null ? void 0 : _g.call(_f, thread.anchor, answer2.status === "done");
       }
     }
   }
-  reportAsked(user, answer, anchor) {
+  reportAsked(user, answer2, anchor) {
     var _a;
     if (!this.deps.onAsked) return;
     try {
-      this.deps.onAsked(buildAskEvent(user, answer, anchor, user.taskId ? (_a = this.deps.ai.tasks.get(user.taskId)) == null ? void 0 : _a.surface : void 0));
+      this.deps.onAsked(buildAskEvent(user, answer2, anchor, user.taskId ? (_a = this.deps.ai.tasks.get(user.taskId)) == null ? void 0 : _a.surface : void 0));
     } catch (e) {
       console.error("Vocab Tracker: onAsked failed", e);
     }
@@ -42395,7 +45010,7 @@ var ThreadService = class {
   async retryWord(entry, turnId) {
     const question = this.dropFailedRound(this.wordThread(entry.id), turnId);
     if (!(question == null ? void 0 : question.taskId)) return;
-    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection });
+    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection, ...question.ctx ? { ctx: question.ctx } : {} });
   }
   // Tombstones an answer and the question before it; returns the question.
   // Public for TriviaService.retry, which re-asks the round its own way.
@@ -42431,7 +45046,7 @@ var ThreadService = class {
   // one (or starts it, when nothing is stored under it yet). Resolves to the
   // thread id, or null when the id belongs to another kind of thread.
   async askBuddy(threadId, req) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
     await this.ensureLoaded();
     const id2 = threadId != null ? threadId : this.newBuddyThreadId();
     const existing = this.threads.find((th) => th.id === id2 && !th.deletedAt);
@@ -42443,19 +45058,53 @@ var ThreadService = class {
       console.error("Vocab Tracker: buddy context failed", e);
     }
     const share = req.taskId === "buddy.share" ? await this.pickShareBrief() : void 0;
+    const ctx = this.withGoals(req.ctx);
+    const targets = (_f = (_e = (_d = this.deps).navTargets) == null ? void 0 : _e.call(_d)) != null ? _f : [];
+    const surprise = (ctx == null ? void 0 : ctx.question) ? null : (_k = (_j = (_i = this.deps).surpriseHint) == null ? void 0 : _j.call(_i, `${(_g = req.question) != null ? _g : ""}
+${(_h = req.selection) != null ? _h : ""}`.trim())) != null ? _k : null;
     await this.ask({
       threadId: id2,
       anchor: { kind: "buddy" },
       taskId: req.taskId,
-      input: { context, question: req.question, selection: req.selection, ...share ? { share: share.brief, shareStyle: share.style, ...share.source } : {} },
+      input: {
+        context,
+        question: req.question,
+        selection: req.selection,
+        ...share ? { share: share.brief, shareStyle: share.style, ...share.source } : {},
+        ...(ctx == null ? void 0 : ctx.question) ? { practice: formatQuestion(ctx.question) } : {},
+        ...(ctx == null ? void 0 : ctx.place) ? { place: ctx.place } : {},
+        ...targets.length ? { nav: navPromptList(targets) } : {},
+        ...surprise ? { surprise: surprise.hint } : {}
+      },
       display: this.displayFor(req),
       question: req.question,
       selection: req.selection,
       ...(share == null ? void 0 : share.subject) ? { shareSubject: share.subject } : {},
-      ...(share == null ? void 0 : share.card) ? { shareSource: share.card } : {}
+      ...(share == null ? void 0 : share.card) ? { shareSource: share.card } : {},
+      ...ctx ? { ctx } : {},
+      ...surprise ? { surprise: surprise.kind } : {}
     });
     void this.archiveBuddy(id2).catch((e) => console.error("Vocab Tracker: buddy archive failed", e));
     return id2;
+  }
+  // The context with the goals in progress filled in (when the caller left them out).
+  withGoals(ctx) {
+    var _a, _b;
+    if (!ctx) return void 0;
+    if (ctx.goals) return ctx;
+    const goals = (_b = (_a = this.deps).activeGoals) == null ? void 0 : _b.call(_a);
+    return (goals == null ? void 0 : goals.length) ? { ...ctx, goals } : ctx;
+  }
+  // 喜歡／少一點 on an answer's surprise.
+  setSurpriseVerdict(threadId, turnId, verdict) {
+    var _a, _b;
+    const thread = this.get(threadId);
+    const turn = thread == null ? void 0 : thread.turns.find((x3) => x3.id === turnId && !x3.deletedAt);
+    if (!thread || !turn || turn.role !== "assistant" || !turn.surprise) return;
+    turn.surpriseVerdict = verdict;
+    turn.updatedAt = this.nowIso();
+    this.changed(thread);
+    (_b = (_a = this.deps).onSurpriseVote) == null ? void 0 : _b.call(_a, turn.surprise, verdict);
   }
   async pickShareBrief() {
     var _a, _b, _c, _d;
@@ -42478,26 +45127,59 @@ var ThreadService = class {
   // written to a note and tombstoned (the newest two stay to chat on).
   // Nothing is deleted when the note can't be written.
   async archiveBuddy(threadId) {
-    var _a, _b, _c, _d, _e, _f, _g;
     const cfg = this.deps.buddyArchive;
     const thread = this.get(threadId);
     if (!cfg || !thread || thread.anchor.kind !== "buddy") return;
     const pairs = answeredPairs(thread);
     if (pairs.length < ARCHIVE_TRIGGER) return;
-    const batch = pairs.slice(0, ARCHIVE_TAKE);
+    await this.archiveBatch(thread, pairs, ARCHIVE_TAKE);
+  }
+  // 現在整理 (18b U4): tidy everything but the newest TIDY_KEEP answered
+  // groups. Returns how many groups were tidied (0 = nothing to do); a note
+  // that can't be written throws and tombstones nothing.
+  async tidyBuddyNow(threadId) {
+    const thread = this.get(threadId);
+    if (!this.deps.buddyArchive || !thread || thread.anchor.kind !== "buddy" || this.isBusy(threadId)) return 0;
+    const pairs = answeredPairs(thread);
+    if (pairs.length < MANUAL_TIDY_MIN) return 0;
+    return this.archiveBatch(thread, pairs, pairs.length - TIDY_KEEP);
+  }
+  // Writes the oldest `take` groups to the day note, then tombstones them.
+  async archiveBatch(thread, pairs, take) {
+    const cfg = this.deps.buddyArchive;
+    if (!cfg || this.tidying.has(thread.id)) return 0;
+    this.tidying.add(thread.id);
+    try {
+      return await this.archiveBatchLocked(thread, pairs, take, cfg);
+    } finally {
+      this.tidying.delete(thread.id);
+    }
+  }
+  async archiveBatchLocked(thread, pairs, take, cfg) {
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    const threadId = thread.id;
+    const batch = pairs.slice(0, take);
     const start4 = (_a = thread.archivedCount) != null ? _a : 0;
     const now2 = this.clock();
     const day = localDay(now2);
-    const labelOf = (id2) => {
+    const labelOf2 = (id2) => {
       var _a2;
       const label = (_a2 = this.deps.ai.tasks.get(id2)) == null ? void 0 : _a2.label;
       return label ? t(label) : void 0;
     };
-    const entries = buildEntries(batch, (_b = pairs[ARCHIVE_TAKE]) == null ? void 0 : _b.user, labelOf);
+    const entries = buildEntries(batch, (_b = pairs[take]) == null ? void 0 : _b.user, labelOf2);
     const digest = await this.digestOf(entries, cfg);
-    const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_c = cfg.isSavedWord) != null ? _c : (() => false));
+    const refs = this.knowledgeRefs(batch, digest);
+    if (((_c = digest == null ? void 0 : digest.memory) == null ? void 0 : _c.length) && this.deps.saveMemory) {
+      try {
+        this.deps.saveMemory(digest.memory);
+      } catch (e) {
+        console.error("Vocab Tracker: save buddy memory failed", e);
+      }
+    }
+    const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_d = cfg.isSavedWord) != null ? _d : (() => false));
     const section4 = renderBatchSection({ threadId, start: start4, entries, digest, words, now: now2, wordLink: cfg.wordLink });
-    const existing = (_e = (_d = cfg.findNote) == null ? void 0 : _d.call(cfg, `buddy-day-${day}`)) != null ? _e : null;
+    const existing = (_f = (_e = cfg.findNote) == null ? void 0 : _e.call(cfg, `buddy-day-${day}`)) != null ? _f : null;
     const path = existing != null ? existing : archivePath(cfg.folder(), day);
     if (cfg.exists(path)) {
       let written = false;
@@ -42506,10 +45188,13 @@ var ThreadService = class {
         written = next !== null;
         return next != null ? next : text2;
       });
-      if (written) (_f = cfg.onSaved) == null ? void 0 : _f.call(cfg, path);
+      if (written) (_g = cfg.onSaved) == null ? void 0 : _g.call(cfg, path);
     } else {
       await cfg.create(path, renderDayNote(day, words, section4, now2));
-      (_g = cfg.onSaved) == null ? void 0 : _g.call(cfg, path);
+      (_h = cfg.onSaved) == null ? void 0 : _h.call(cfg, path);
+    }
+    if (this.deps.saveTopicLog && (refs.refs.length || refs.topics.length)) {
+      this.deps.saveTopicLog({ at: this.nowIso(), threadId, start: start4, notePath: path, ...refs });
     }
     const stamp = this.nowIso();
     for (const p of batch) {
@@ -42518,15 +45203,43 @@ var ThreadService = class {
         turn.updatedAt = stamp;
       }
     }
-    thread.archivedCount = start4 + ARCHIVE_TAKE;
+    thread.archivedCount = start4 + take;
     this.changed(thread);
+    return take;
+  }
+  // The knowledge points the eight groups touched: the questions asked about
+  // plus what the digest picked (only ids validRef accepts).
+  knowledgeRefs(batch, digest) {
+    var _a, _b, _c, _d, _e;
+    const refs = [];
+    const add4 = (r) => {
+      if (!refs.some((x3) => x3.kind === r.kind && x3.id === r.id)) refs.push(r);
+    };
+    for (const p of batch) {
+      const f = (_b = (_a = p.user.ctx) == null ? void 0 : _a.question) == null ? void 0 : _b.focus;
+      if (f) add4(f);
+    }
+    const topics = [];
+    for (const id2 of (_c = digest == null ? void 0 : digest.knowledge) != null ? _c : []) {
+      const r = (_e = (_d = this.deps).validRef) == null ? void 0 : _e.call(_d, id2);
+      if (!r) continue;
+      add4(r);
+      if (!topics.includes(id2)) topics.push(id2);
+    }
+    return { refs, topics };
   }
   // The AI's 這次的收穫; null when it is off or fails (the note then lists words only).
   async digestOf(entries, cfg) {
-    var _a;
+    var _a, _b, _c, _d;
     if (!((_a = cfg.digestReady) == null ? void 0 : _a.call(cfg))) return null;
+    let refsText = "";
     try {
-      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries) }, []);
+      refsText = (_d = (_c = (_b = this.deps).digestRefs) == null ? void 0 : _c.call(_b)) != null ? _d : "";
+    } catch (e) {
+      console.error("Vocab Tracker: digest refs failed", e);
+    }
+    try {
+      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries), ...refsText ? { refs: refsText } : {} }, []);
       const r = await this.deps.ai.complete(request, { threadId: `digest:${this.newId()}` });
       const d = parseDigest(r.text);
       return d && !digestIsEmpty(d) ? d : null;
@@ -42647,8 +45360,8 @@ ${ref.lineStart}`;
   // The note's discussion: the live one anchored to it, else the id a first
   // question will create (the hash of the path; a deleted one's id isn't reused).
   noteThreadId(path) {
-    const live = this.threads.find((th) => !th.deletedAt && th.anchor.kind === "note" && th.anchor.path === path);
-    if (live) return live.id;
+    const live2 = this.threads.find((th) => !th.deletedAt && th.anchor.kind === "note" && th.anchor.path === path);
+    if (live2) return live2.id;
     const base2 = `note:${sha1(path).slice(0, 12)}`;
     let id2 = base2;
     for (let n = 2; this.threads.some((th) => th.id === id2); n++) id2 = `${base2}-${n}`;
@@ -42755,8 +45468,8 @@ ${ref.lineStart}`;
     if (!thread) return;
     const pair = findTurnPair(liveTurns(thread), turnId);
     if (!pair) return;
-    const active2 = this.active.get(threadId);
-    if (active2 && ((_a = pair.assistant) == null ? void 0 : _a.id) === active2.id) return;
+    const active3 = this.active.get(threadId);
+    if (active3 && ((_a = pair.assistant) == null ? void 0 : _a.id) === active3.id) return;
     const now2 = this.nowIso();
     pair.user.deletedAt = now2;
     pair.user.updatedAt = now2;
@@ -42996,8 +45709,8 @@ var LearnStore = class {
   // same id as a fresh record — a newer updatedAt than the tombstone, so
   // the save wins the merge on every device.
   favoriteVerb(entry) {
-    const live = this.verbFavorite(entry.id);
-    if (live) return live;
+    const live2 = this.verbFavorite(entry.id);
+    if (live2) return live2;
     const id2 = verbFavoriteId(entry.id);
     const dead = this.verbList.find((v5) => v5.id === id2);
     const rec = { id: id2, entryId: entry.id, word: entry.word, rev: dead == null ? void 0 : dead.rev };
@@ -43028,8 +45741,8 @@ var LearnStore = class {
   }
   favoriteUsage(entry, pos) {
     if (pos === "v") return this.favoriteVerb(entry);
-    const live = this.usageFavorite(entry.id, pos);
-    if (live) return live;
+    const live2 = this.usageFavorite(entry.id, pos);
+    if (live2) return live2;
     const id2 = usageFavoriteId(entry.id, pos);
     const dead = this.verbList.find((v5) => v5.id === id2);
     const rec = { id: id2, entryId: entry.id, word: entry.word, pos, rev: dead == null ? void 0 : dead.rev };
@@ -43321,7 +46034,7 @@ function poolRoom(items, track2) {
 }
 function addToPool(items, track2, add4, now2) {
   const seen = new Set(items.filter((i) => i.track === track2).map((i) => i.questionId));
-  let seq = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
+  let seq2 = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
   let room = poolRoom(items, track2);
   const iso = now2.toISOString();
   const out = [];
@@ -43334,7 +46047,7 @@ function addToPool(items, track2, add4, now2) {
       id: `${track2}:${a2.questionId}`,
       track: track2,
       questionId: a2.questionId,
-      seq: ++seq,
+      seq: ++seq2,
       addedAt: iso,
       updatedAt: iso
     };
@@ -43667,6 +46380,62 @@ var LearnerStore = class {
     var _a, _b;
     this.upsert((_b = (_a = this.data).goals) != null ? _b : _a.goals = [], g);
     this.events.emit("goal:change", g);
+    this.scheduleWrite();
+  }
+  // ── 起點檢測 (規劃書 18) ────────────────────────────────────────
+  placement() {
+    return this.data.placement;
+  }
+  setPlacement(p) {
+    this.data.placement = p;
+    this.events.emit("placement:change", p);
+    this.scheduleWrite();
+  }
+  // ── 驚喜偏好 (規劃書 18 P2) ───────────────────────────────────
+  buddyPrefs() {
+    return this.data.buddyPrefs;
+  }
+  setBuddyPrefs(p) {
+    this.data.buddyPrefs = p;
+    this.events.emit("buddyPrefs:change", p);
+    this.scheduleWrite();
+  }
+  // ── 知識點紀錄 (規劃書 18 P2 §6.2 ②) ──────────────────────────
+  topicLog() {
+    var _a;
+    return (_a = this.data.topicLog) != null ? _a : [];
+  }
+  addTopicLog(e) {
+    var _a;
+    this.data.topicLog = mergeTopicLog((_a = this.data.topicLog) != null ? _a : [], [e]);
+    this.scheduleWrite();
+    this.events.emit("topicLog:change", e);
+  }
+  // ── 知識點卡、長期記憶、照顧心態 (規劃書 18 P3) ────────────────
+  topicCards() {
+    var _a;
+    return (_a = this.data.topicCards) != null ? _a : [];
+  }
+  upsertTopicCard(c4) {
+    var _a;
+    this.data.topicCards = mergeTopicCards((_a = this.data.topicCards) != null ? _a : [], [c4]);
+    this.events.emit("topicCard:change", c4);
+    this.scheduleWrite();
+  }
+  buddyMemory() {
+    return this.data.buddyMemory;
+  }
+  setBuddyMemory(m2) {
+    this.data.buddyMemory = m2;
+    this.events.emit("buddyMemory:change", m2);
+    this.scheduleWrite();
+  }
+  care() {
+    return this.data.care;
+  }
+  setCare(c4) {
+    this.data.care = c4;
+    this.events.emit("care:change", c4);
     this.scheduleWrite();
   }
   // ── Migration ─────────────────────────────────────────────────
@@ -44014,8 +46783,101 @@ function parseGoalPlan(raw, deps) {
   };
 }
 
+// src/core/goals/stagePlan.ts
+var KNOWN_ENOUGH = 0.9;
+var MAX_NOTE_CHARS = 200;
+var tierList = /* @__PURE__ */ new Map();
+function tierWords2(tier) {
+  var _a;
+  let list2 = tierList.get(tier);
+  if (!list2) {
+    list2 = [...new Set(((_a = CEFRJ_WORDS[tier]) != null ? _a : "").split("|").filter((w2) => w2 !== "" && !/[\s'.]/.test(w2)).map((w2) => w2.toLowerCase()))];
+    tierList.set(tier, list2);
+  }
+  return list2;
+}
+function spread(items, n) {
+  if (n >= items.length) return [...items];
+  if (n <= 0) return [];
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(items[Math.floor(i * items.length / n)]);
+  return out;
+}
+function candidateWords(placement, wordState, max = 600) {
+  const est = estimateKnown(placement);
+  const start4 = PLACEMENT_TIERS.findIndex((t2) => {
+    const e = est[t2];
+    return e === void 0 || e / Math.max(1, tierSize(t2)) < KNOWN_ENOUGH;
+  });
+  if (start4 < 0) return [];
+  const pools = PLACEMENT_TIERS.slice(start4).map((tier) => ({ tier, pool: tierWords2(tier).filter((w2) => wordState(w2) === "none") }));
+  const out = [];
+  let left = max;
+  pools.forEach(({ tier, pool }, i) => {
+    const words = spread(pool, Math.min(pool.length, Math.ceil(left / (pools.length - i))));
+    left -= words.length;
+    if (words.length) out.push({ tier, words });
+  });
+  return out;
+}
+var candidateLines = (groups) => groups.map((g) => `${g.tier}\uFF1A${g.words.join(", ")}`);
+function polyPromptList() {
+  return POLY_WORDS.flatMap((w2) => w2.senses.filter((s2) => s2.level <= 2).map((s2) => `${s2.id} \u2014 ${s2.word}\uFF1A${s2.zh}`)).join("\n");
+}
+var str17 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var strList3 = (v5) => Array.isArray(v5) ? v5.map(str17).filter((x3) => x3 !== "") : [];
+function parseStagePlan(raw, opts) {
+  var _a, _b;
+  const r = raw && typeof raw === "object" ? raw : {};
+  const reject = str17(r.reject);
+  if (reject) return { stages: [], note: "", reject };
+  const note = str17(r.note).slice(0, MAX_NOTE_CHARS);
+  const topicOk = (_a = opts.topicOk) != null ? _a : ((id2) => !!topicById(id2));
+  const senseOk = (_b = opts.senseOk) != null ? _b : ((id2) => !!senseById(id2));
+  const taken = new Set(opts.taken);
+  const list2 = Array.isArray(r.stages) ? r.stages : [];
+  const stages = [];
+  for (const item of list2) {
+    if (stages.length >= MAX_STAGES_PER_ROUND) break;
+    if (!item || typeof item !== "object") continue;
+    const s2 = item;
+    const words = [];
+    for (const w2 of strList3(s2.words).map((x3) => x3.toLowerCase())) {
+      if (words.length >= opts.weeklyWordCap) break;
+      if (taken.has(w2) || words.includes(w2) || !opts.candidate(w2)) continue;
+      words.push(w2);
+    }
+    const senseIds = [...new Set(strList3(s2.senseIds).filter(senseOk))];
+    const topicIds = [...new Set(strList3(s2.topicIds).filter(topicOk))];
+    const work = str17(s2.work);
+    const practices = [];
+    if (words.length) practices.push({ kind: "vocab", words });
+    if (senseIds.length) practices.push({ kind: "poly", senseIds });
+    if (topicIds.length) practices.push({ kind: "grammar", topicIds });
+    if (work) practices.push({ kind: "work", prompt: work });
+    if (!practices.length) continue;
+    words.forEach((w2) => taken.add(w2));
+    const days = typeof s2.days === "number" && Number.isFinite(s2.days) ? Math.min(14, Math.max(3, Math.round(s2.days))) : 7;
+    const n = opts.startIndex + stages.length;
+    const stage2 = {
+      id: `r${opts.round}s${n}`,
+      round: opts.round,
+      title: str17(s2.title) || `\u7B2C ${stages.length + 1} \u968E\u6BB5`,
+      canDo: str17(s2.canDo),
+      days,
+      practices
+    };
+    if (stages.length === 0 && opts.start !== false) stage2.startedAt = opts.now.toISOString();
+    stages.push(stage2);
+  }
+  return { stages, note, reject: "" };
+}
+
 // src/services/goals/GoalService.ts
 var PLAN_THREAD = "goal:plan";
+var STAGES_THREAD = "goal:stages";
+var RECAP_THREAD = "goal:recap";
+var clip4 = (s2, n) => Array.from(s2.trim()).slice(0, n).join("");
 var GoalService = class {
   constructor(deps) {
     this.deps = deps;
@@ -44023,6 +46885,8 @@ var GoalService = class {
     this.pendingFocus = null;
     this.personalizing = /* @__PURE__ */ new Set();
     this.adding = /* @__PURE__ */ new Set();
+    this.planning = /* @__PURE__ */ new Set();
+    this.recapping = /* @__PURE__ */ new Set();
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
     this.newId = (_b = deps.newId) != null ? _b : (() => `${this.clock().getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
@@ -44161,6 +47025,192 @@ var GoalService = class {
     if (!g) return;
     const writings = [...((_a = g.writings) != null ? _a : []).filter((x3) => x3.notePath !== w2.notePath), w2];
     this.deps.store.upsertGoal({ ...g, writings, updatedAt: this.clock().toISOString() });
+  }
+  // ── Stages (規劃書 18) ────────────────────────────────────────
+  isPlanning(goalId) {
+    return this.planning.has(goalId);
+  }
+  // The first round; a goal that already has stages gets its next round.
+  async planStages(goalId) {
+    var _a;
+    const g = this.get(goalId);
+    if ((_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.length) return this.planNextRound(goalId);
+    return this.planRound(goalId, false);
+  }
+  // Only once every stage of the current round is done; otherwise an error
+  // and nothing is asked.
+  async planNextRound(goalId) {
+    return this.planRound(goalId, true);
+  }
+  async planRound(goalId, next) {
+    const g = this.get(goalId);
+    const sp = this.deps.stagePlanner;
+    if (!g) return { ok: false, reason: "error", message: "\u627E\u4E0D\u5230\u9019\u500B\u76EE\u6A19" };
+    if (!sp || !this.deps.aiReady()) return { ok: false, reason: "ai-off" };
+    const placement = sp.placement();
+    if (!placement) return { ok: false, reason: "no-placement" };
+    if (!canActivate(this.list(), goalId)) return { ok: false, reason: "too-many-active" };
+    if (next && !roundDone(g)) return { ok: false, reason: "error", message: "\u9019\u4E00\u8F2A\u9084\u6C92\u505A\u5B8C" };
+    if (this.planning.has(goalId)) return { ok: false, reason: "error", message: "\u6B63\u5728\u6392\u4E86" };
+    this.planning.add(goalId);
+    this.events.emit("goal:planning", { goalId, busy: true });
+    try {
+      return await this.askStages(g, sp, placement, next);
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't plan the stages", e);
+      return { ok: false, reason: "error", message: e instanceof Error ? e.message : String(e) };
+    } finally {
+      this.planning.delete(goalId);
+      this.events.emit("goal:planning", { goalId, busy: false });
+    }
+  }
+  async askStages(g, sp, placement, next) {
+    var _a, _b;
+    const ctx = await sp.context();
+    const existing = (_a = g.stages) != null ? _a : [];
+    const round = next ? currentRound(g) + 1 : 1;
+    const groups = candidateWords(placement, sp.wordState);
+    const candidates = new Set(groups.flatMap((x3) => x3.words));
+    const taken = new Set(existing.flatMap((s2) => s2.practices.flatMap((p) => p.kind === "vocab" ? p.words : [])));
+    const est = estimateKnown(placement);
+    const last2 = existing.filter((s2) => s2.round === round - 1);
+    const input = {
+      goal: {
+        text: g.text,
+        title: g.title.zh || g.title.en,
+        topicIds: grammarSkills(g).map((x3) => x3.skill.topicId),
+        phrases: vocabSkills(g).map((x3) => x3.skill.text)
+      },
+      round,
+      level: ctx.level,
+      placement: placementSummary(placement),
+      knownEstimate: Object.entries(est).map(([t2, n]) => `${t2} \u7D04 ${n} \u5B57\uFF08\u5171 ${tierSize(t2)}\uFF09`),
+      dailyMinutes: ctx.dailyMinutes,
+      actualMinutes: ctx.actualMinutes,
+      lastRound: last2.map((s2) => ({ title: s2.title, ...s2.feedback ? { feedback: s2.feedback } : {} })),
+      candidates: candidateLines(groups),
+      poly: polyPromptList(),
+      catalog: ctx.catalog,
+      status: ctx.status,
+      background: ctx.background
+    };
+    const weeklyWordCap = newWordsPerDay(ctx.dailyMinutes) * 7;
+    let lastError = "AI \u6C92\u6709\u6392\u51FA\u53EF\u7528\u7684\u968E\u6BB5";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let raw;
+      try {
+        raw = goalStages.parse(await this.deps.ai.run(goalStages, input, { threadId: STAGES_THREAD }));
+      } catch (e) {
+        lastError = e instanceof Error ? e.message : String(e);
+        continue;
+      }
+      const parsed = parseStagePlan(raw, { round, startIndex: existing.length + 1, weeklyWordCap, taken, candidate: (w2) => candidates.has(w2), now: this.clock() });
+      if (parsed.reject) return { ok: false, reason: "rejected", message: parsed.reject };
+      if (!parsed.stages.length) continue;
+      const cur = this.get(g.id);
+      if (!cur) return { ok: false, reason: "error", message: "\u76EE\u6A19\u5DF2\u7D93\u522A\u9664" };
+      this.deps.store.upsertGoal({ ...cur, stages: [...(_b = cur.stages) != null ? _b : [], ...parsed.stages], stagesNote: parsed.note || cur.stagesNote, updatedAt: this.clock().toISOString() });
+      return { ok: true };
+    }
+    return { ok: false, reason: "error", message: lastError };
+  }
+  updateStages(goalId, fn, extra = {}) {
+    const g = this.get(goalId);
+    if (!(g == null ? void 0 : g.stages)) return;
+    const now2 = this.clock().toISOString();
+    const stages = fn(g.stages, now2);
+    if (!stages) return;
+    this.deps.store.upsertGoal({ ...g, ...extra, stages, updatedAt: now2 });
+  }
+  // 這週的量: the stage is done; the next one starts now.
+  completeStage(goalId, stageId, feedback) {
+    let completed = false;
+    this.updateStages(goalId, (stages, now2) => {
+      const i = stages.findIndex((s2) => s2.id === stageId);
+      if (i < 0 || stages[i].doneAt) return null;
+      completed = true;
+      return stages.map((s2, j) => {
+        if (j === i) return { ...s2, doneAt: now2, feedback };
+        if (j > i && !s2.startedAt && !s2.doneAt && stages.slice(i + 1, j).every((x3) => !!x3.doneAt)) return { ...s2, startedAt: now2 };
+        return s2;
+      });
+    });
+    if (completed && this.deps.recapContext && this.deps.aiReady()) void this.writeRecap(goalId, stageId);
+  }
+  isRecapping(goalId, stageId) {
+    return this.recapping.has(`${goalId}/${stageId}`);
+  }
+  // 階段小結 (規劃書 18 P3 §3-G): goal.recap for a finished stage, saved on
+  // GoalStage.recap. When it was the last stage of its round, the same answer
+  // also carries the round review, which replaces stagesNote. Never throws.
+  async writeRecap(goalId, stageId) {
+    var _a;
+    const key7 = `${goalId}/${stageId}`;
+    const g = this.get(goalId);
+    const stages = g == null ? void 0 : g.stages;
+    const i = (_a = stages == null ? void 0 : stages.findIndex((s2) => s2.id === stageId)) != null ? _a : -1;
+    if (!g || !stages || i < 0 || !stages[i].doneAt || !this.deps.recapContext || this.recapping.has(key7)) return;
+    const stage2 = stages[i];
+    const lastOfRound = stages.every((s2) => s2.round <= stage2.round) && stages.filter((s2) => s2.round === stage2.round).every((s2) => !!s2.doneAt);
+    this.recapping.add(key7);
+    this.events.emit("goal:recapping", { goalId, stageId, busy: true });
+    try {
+      const ctx = await this.deps.recapContext(goalId, stageId);
+      const next = stages[i + 1];
+      const input = {
+        goal: { text: g.text, title: g.title.zh || g.title.en },
+        stage: { title: stage2.title, canDo: stage2.canDo, ...stage2.feedback ? { feedback: stage2.feedback } : {} },
+        practices: ctx.practices,
+        cards: ctx.cards,
+        ...ctx.feedback ? { feedback: ctx.feedback } : {},
+        ...ctx.background ? { background: ctx.background } : {},
+        ...next && !next.doneAt ? { next: { title: next.title, canDo: next.canDo } } : {},
+        ...lastOfRound ? { round: { n: stage2.round, stages: stages.filter((s2) => s2.round === stage2.round).map((s2) => ({ title: s2.title, ...s2.recap ? { recap: s2.recap } : {} })) } } : {}
+      };
+      const out = goalRecap.parse(await this.deps.ai.run(goalRecap, input, { threadId: RECAP_THREAD }));
+      const recap = clip4(out.recap, RECAP_MAX);
+      const roundRecap = lastOfRound ? clip4(out.roundRecap, RECAP_MAX) : "";
+      const cur = this.get(goalId);
+      if (!(cur == null ? void 0 : cur.stages) || !recap && !roundRecap) return;
+      this.deps.store.upsertGoal({
+        ...cur,
+        ...roundRecap ? { stagesNote: roundRecap } : {},
+        stages: cur.stages.map((s2) => s2.id === stageId && recap ? { ...s2, recap } : s2),
+        updatedAt: this.clock().toISOString()
+      });
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't write the stage recap", e);
+    } finally {
+      this.recapping.delete(key7);
+      this.events.emit("goal:recapping", { goalId, stageId, busy: false });
+    }
+  }
+  // 延長: more days, not a failure.
+  extendStage(goalId, stageId, days) {
+    const add4 = Math.round(days);
+    if (!(add4 > 0)) return;
+    this.updateStages(goalId, (stages) => stages.some((s2) => s2.id === stageId) ? stages.map((s2) => {
+      var _a;
+      return s2.id === stageId ? { ...s2, extraDays: ((_a = s2.extraDays) != null ? _a : 0) + add4 } : s2;
+    }) : null);
+  }
+  pause(goalId) {
+    const g = this.get(goalId);
+    if (!g || g.pausedAt) return;
+    const now2 = this.clock().toISOString();
+    this.deps.store.upsertGoal({ ...g, pausedAt: now2, updatedAt: now2 });
+  }
+  // False when three other goals are already going.
+  resume(goalId) {
+    const g = this.get(goalId);
+    if (!g) return false;
+    if (!canActivate(this.list(), goalId)) return false;
+    if (g.pausedAt) {
+      const { pausedAt: _p, ...rest } = g;
+      void _p;
+      this.deps.store.upsertGoal({ ...rest, updatedAt: this.clock().toISOString() });
+    }
+    return true;
   }
   // ── Edit ──────────────────────────────────────────────────────
   delete(goalId) {
@@ -44353,8 +47403,8 @@ function grammarGoalProvider(deps) {
         if (isMastered([s2])) continue;
         lo2 += Math.max(MASTERY_MIN_ANSWERED - s2.answered, MASTERY_MIN_RECENT_CORRECT - s2.recentCorrect, 0);
       }
-      const rate = Math.min(RATE_MAX, Math.max(RATE_MIN, (_b = (_a = correctRate(mine)) != null ? _a : overall()) != null ? _b : RATE_DEFAULT));
-      return { lo: lo2, hi: Math.ceil(lo2 / rate) };
+      const rate2 = Math.min(RATE_MAX, Math.max(RATE_MIN, (_b = (_a = correctRate(mine)) != null ? _a : overall()) != null ? _b : RATE_DEFAULT));
+      return { lo: lo2, hi: Math.ceil(lo2 / rate2) };
     }
   };
 }
@@ -44384,6 +47434,60 @@ function vocabGoalProvider(entries) {
     }
   };
 }
+function wordStageStateOf(entries, known2) {
+  return (word) => {
+    const k = key4(word);
+    if (known2().has(k)) return "known";
+    const e = entries().find((x3) => !x3.deletedAt && key4(x3.word) === k);
+    if (!e || e.liked !== true) return "none";
+    return !e.srs || e.srs.state === SrsState.New ? "added" : "studied";
+  };
+}
+
+// src/core/poly/goalProvider.ts
+function senseStageState(stats) {
+  if (stats.correct + stats.wrong === 0) return "new";
+  const r = stats.recent;
+  if (stats.correct >= 2 && r.length >= 2 && r[r.length - 1] && r[r.length - 2]) return "mastered";
+  return "learning";
+}
+
+// src/services/goals/StageWordFeeder.ts
+var StageWordFeeder = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.running = false;
+  }
+  async run() {
+    var _a, _b, _c, _d;
+    if (this.running) return { added: 0 };
+    this.running = true;
+    let added2 = 0;
+    try {
+      const now2 = ((_a = this.deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date()))();
+      const active3 = activeStagedGoals(this.deps.goals());
+      const quota = splitQuota(effectiveDailyWords(newWordsPerDay(this.deps.dailyMinutes()), (_c = (_b = this.deps).care) == null ? void 0 : _c.call(_b), now2), active3);
+      for (const goal of active3) {
+        const stage2 = currentStage(goal);
+        if (!(stage2 == null ? void 0 : stage2.startedAt)) continue;
+        const left = ((_d = quota.get(goal.id)) != null ? _d : 0) - addedTodayFor(goal.id, this.deps.entries(), now2);
+        if (left <= 0) continue;
+        for (const word of pickStageWords(stage2, this.deps.wordState, left)) {
+          try {
+            await this.deps.addWord({ word, zh: "", example: "", origin: goalOrigin(goal.id) });
+            added2++;
+          } catch (e) {
+            console.error("[StageWordFeeder] addWord failed", word, e);
+            return { added: added2 };
+          }
+        }
+      }
+      return { added: added2 };
+    } finally {
+      this.running = false;
+    }
+  }
+};
 
 // src/ui/word/noteGlossCache.ts
 var NoteGlossCache = class {
@@ -44429,10 +47533,10 @@ ${this.version}`;
 };
 
 // src/ui/reading/NoteReviewPanel.ts
-var import_obsidian66 = require("obsidian");
+var import_obsidian68 = require("obsidian");
 
 // src/ui/reading/ParagraphBadges.ts
-var import_obsidian65 = require("obsidian");
+var import_obsidian67 = require("obsidian");
 
 // src/services/export/managedBlock.ts
 var NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -44692,7 +47796,7 @@ var ParagraphBadges = class {
       let handles = [];
       let unloaded = false;
       let timer2 = 0;
-      const child = new import_obsidian65.MarkdownRenderChild(el2);
+      const child = new import_obsidian67.MarkdownRenderChild(el2);
       child.register(() => {
         unloaded = true;
         if (timer2) window.clearTimeout(timer2);
@@ -44810,7 +47914,7 @@ ${id2}`);
       badge2.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") open(e);
       });
-      (0, import_obsidian65.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
+      (0, import_obsidian67.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
       badge2.createSpan({ cls: "vt-pbadge-count" });
     }
     const countEl = badge2.querySelector(".vt-pbadge-count");
@@ -44954,7 +48058,7 @@ var NoteReviewPanels = class {
     const seen = /* @__PURE__ */ new Set();
     for (const leaf of this.host.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian66.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian68.MarkdownView)) continue;
       seen.add(view);
       const file = view.file;
       const el2 = file ? await this.eligibility(file) : null;
@@ -45019,7 +48123,7 @@ ${discussions}`;
     for (const [view, panel] of this.panels) this.drop(view, panel);
   }
 };
-var ReviewPanel = class extends import_obsidian66.Component {
+var ReviewPanel = class extends import_obsidian68.Component {
   constructor(host, panels, path) {
     super();
     this.host = host;
@@ -45082,7 +48186,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
     const prefs = this.prefs();
     this.root.toggleClass("is-open", prefs.open);
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
-    (0, import_obsidian66.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
+    (0, import_obsidian68.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
     const toggle2 = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
@@ -45119,7 +48223,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
   // The note's meanings in this note (語境意思), when read already.
   glossFor() {
     const file = this.host.app.vault.getAbstractFileByPath(this.path);
-    const map = file instanceof import_obsidian66.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
+    const map = file instanceof import_obsidian68.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
     return (w2) => map ? glossOf(map, w2) : void 0;
   }
   // This round's reviewed words; a finished round starts over at (0).
@@ -45146,7 +48250,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
     this.tabBodies.clear();
   }
   mountTab(tab, holder) {
-    const owner = this.addChild(new import_obsidian66.Component());
+    const owner = this.addChild(new import_obsidian68.Component());
     const el2 = holder.createDiv({ cls: `vt-nr-${tab}` });
     const entry = { el: el2, owner };
     this.tabBodies.set(tab, entry);
@@ -45600,9 +48704,9 @@ var QuestionService = class {
   // of the pool, so the next one carries on from it.
   previousScenario() {
     var _a;
-    const live = this.deps.learner.pool(GRAMMAR, this.deps.lane);
-    for (let i = live.length - 1; i >= 0; i--) {
-      const last2 = (_a = this.deps.grammar.question(live[i].questionId)) == null ? void 0 : _a.scenario;
+    const live2 = this.deps.learner.pool(GRAMMAR, this.deps.lane);
+    for (let i = live2.length - 1; i >= 0; i--) {
+      const last2 = (_a = this.deps.grammar.question(live2[i].questionId)) == null ? void 0 : _a.scenario;
       if (!last2) continue;
       const lines4 = this.deps.grammar.questions().filter((q) => {
         var _a2;
@@ -46105,9 +49209,9 @@ var ScenarioService = class {
   previousScenario(track2) {
     var _a;
     const learner = this.deps.learner;
-    const live = learner.pool(track2, this.deps.lane);
-    for (let i = live.length - 1; i >= 0; i--) {
-      const last2 = (_a = learner.practiceQuestion(live[i].questionId)) == null ? void 0 : _a.scenario;
+    const live2 = learner.pool(track2, this.deps.lane);
+    for (let i = live2.length - 1; i >= 0; i--) {
+      const last2 = (_a = learner.practiceQuestion(live2[i].questionId)) == null ? void 0 : _a.scenario;
       if (!last2) continue;
       const lines4 = learner.practiceQuestions(track2).filter((q) => q.scenario.id === last2.id).sort((x3, y3) => x3.scenario.seq - y3.scenario.seq).flatMap((q) => {
         var _a2;
@@ -46304,17 +49408,17 @@ var LearnerModel = class {
   senseStats(id2) {
     let correct = 0;
     let wrong = 0;
-    const seq = [];
+    const seq2 = [];
     for (const e of this.deps.learner.learnEvents({ focusId: id2 })) {
       if (e.focus.kind !== "sense") continue;
       if (e.result !== "correct" && e.result !== "wrong" && e.result !== "hinted") continue;
       const ok = e.result === "correct";
       if (ok) correct++;
       else wrong++;
-      seq.push({ at: Date.parse(e.at), ok });
+      seq2.push({ at: Date.parse(e.at), ok });
     }
-    seq.sort((a2, b) => a2.at - b.at);
-    return { correct, wrong, recent: seq.slice(-3).map((x3) => x3.ok) };
+    seq2.sort((a2, b) => a2.at - b.at);
+    return { correct, wrong, recent: seq2.slice(-3).map((x3) => x3.ok) };
   }
   vocab(now2) {
     const out = { total: 0, learning: 0, mature: 0, due: 0 };
@@ -47351,7 +50455,7 @@ var BUDDY_REPORT_SECTIONS = [
   PART_OLD_ADVICE,
   PART_ANALYSIS
 ];
-function clip4(text2, max) {
+function clip5(text2, max) {
   const chars = [...text2];
   return chars.length > max ? `${chars.slice(0, max).join("")}\u2026` : text2;
 }
@@ -47379,22 +50483,285 @@ function snapshotLines(s2) {
   }
   return out;
 }
-function buddyContext(snapshot2, latestReport, recent = []) {
+var MEMORY_LABEL = { motivation: "\u5B78\u7FD2\u52D5\u6A5F", likes: "\u559C\u6B61\u7684\u8A71\u984C", surprise: "\u5C0D\u5C0F\u9A5A\u559C\u7684\u559C\u597D", stress: "\u58D3\u529B\u8207\u611F\u53D7" };
+function memoryLines(m2) {
+  if (!m2) return [];
+  const out = [];
+  for (const kind of BUDDY_MEMORY_KINDS) {
+    const texts = m2.notes.filter((n) => n.kind === kind).sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at)).map((n) => n.text);
+    if (texts.length) out.push(`- ${MEMORY_LABEL[kind]}\uFF1A${texts.join("\uFF1B")}`);
+  }
+  return out;
+}
+function buddyContext(snapshot2, latestReport, recent = [], memory = void 0, goals) {
   const blocks = [];
+  const remembered = memoryLines(memory);
+  if (remembered.length) blocks.push(`\u3014\u8A18\u5F97\u7684\u4E8B\u3015
+${remembered.join("\n")}`);
   const lines4 = snapshotLines(snapshot2);
   if (lines4.length) blocks.push(`\u3010\u5B78\u7FD2\u7D00\u9304\u6458\u8981\u3011
 ${lines4.join("\n")}`);
+  if (goals == null ? void 0 : goals.trim()) blocks.push(goals.trim());
   if (recent.length) blocks.push(`\u3010\u6700\u8FD1\u8DDF AI \u8A0E\u8AD6\u904E\u7684\u5167\u5BB9\uFF08\u65B0\u5230\u820A\uFF1B\u554F\u984C\u3001\u9078\u53D6\u6587\u5B57\u8207\u6BB5\u843D\u539F\u6587\uFF0C\u4E0D\u542B AI \u7684\u56DE\u7B54\uFF09\u3011
 ${recent.join("\n")}`);
   if (latestReport == null ? void 0 : latestReport.trim()) {
     for (const name of BUDDY_REPORT_SECTIONS) {
       const body = reportSection2(latestReport, name);
       if (body) blocks.push(`\u3010\u6700\u65B0\u5B78\u7FD2\u5831\u544A\uFF1A${name}\u3011
-${clip4(body, BUDDY_REPORT_SECTION_MAX)}`);
+${clip5(body, BUDDY_REPORT_SECTION_MAX)}`);
     }
   }
   return blocks.join("\n\n");
 }
+
+// src/services/buddy/CardService.ts
+var REWRITE_BATCH = 3;
+var SECTION_MAX = 400;
+var shortDay3 = (iso) => {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+};
+var CardService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.busy = /* @__PURE__ */ new Set();
+    var _a;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+  }
+  views() {
+    const { learner } = this.deps;
+    return buildCards(learner.topicLog(), learner.topicCards(), this.deps.goals(), this.deps.label);
+  }
+  isRewriting(key7) {
+    return this.busy.has(key7);
+  }
+  // Writes 「你現在的理解」 for one card. Throws when the AI call fails (the
+  // old understanding stays); resolves quietly when the card is gone or busy.
+  async rewrite(key7) {
+    if (this.busy.has(key7)) return;
+    const view = this.views().find((v5) => v5.key === key7);
+    if (!view || !view.entries.length) return;
+    this.busy.add(key7);
+    try {
+      const log = new Map(this.deps.learner.topicLog().map((e) => [topicLogKey(e), e]));
+      const harvests = [];
+      for (const entry of view.entries) harvests.push(await this.harvestText(entry, log.get(topicLogKey(entry))));
+      const input = { title: view.title, harvests, ...view.understanding ? { previous: view.understanding } : {} };
+      const r = await this.deps.ai.run(buddyCard, input, { threadId: `buddy:card:${key7}` });
+      const understanding = parseUnderstanding(r.text);
+      if (!understanding) throw new Error("empty understanding");
+      this.patch(key7, { understanding, basedOn: view.entries.length, at: this.clock().toISOString() });
+    } finally {
+      this.busy.delete(key7);
+    }
+  }
+  // Background pass: the cards whose new harvests reached the threshold, at
+  // most `limit` of them per call. A failing card doesn't stop the others.
+  async rewriteDue(limit = REWRITE_BATCH) {
+    if (!this.deps.aiReady()) return [];
+    const due = this.views().filter((v5) => v5.needsRewrite && !v5.hidden && !this.busy.has(v5.key)).slice(0, limit);
+    const done = [];
+    for (const v5 of due) {
+      try {
+        await this.rewrite(v5.key);
+        done.push(v5.key);
+      } catch (e) {
+        console.error("Vocab Tracker: couldn't rewrite a knowledge card", v5.key, e);
+      }
+    }
+    return done;
+  }
+  rename(key7, title) {
+    const t2 = title.trim();
+    const card2 = this.stored(key7);
+    if (t2) this.patch(key7, { title: t2 });
+    else if (card2 == null ? void 0 : card2.title) this.patch(key7, { title: void 0 });
+  }
+  hide(key7, hidden) {
+    this.patch(key7, { hidden: hidden || void 0 });
+  }
+  // Folds `from` into `into`; false when that would make a loop or does nothing.
+  merge(from, into) {
+    const target = this.resolve(into);
+    if (from === target || this.resolve(from) === target) return false;
+    this.patch(from, { mergedInto: target });
+    return true;
+  }
+  resolve(key7) {
+    const m2 = new Map(this.deps.learner.topicCards().filter((c4) => c4.mergedInto).map((c4) => [c4.key, c4.mergedInto]));
+    const seen = /* @__PURE__ */ new Set();
+    let k = key7;
+    while (m2.has(k) && !seen.has(k)) {
+      seen.add(k);
+      k = m2.get(k);
+    }
+    return k;
+  }
+  stored(key7) {
+    return this.deps.learner.topicCards().find((c4) => c4.key === key7);
+  }
+  // Whole-card upsert: the merge rule is "newer updatedAt wins", so keep the
+  // other fields and always move updatedAt forward.
+  patch(key7, change) {
+    const old = this.stored(key7);
+    const now2 = this.clock().getTime();
+    const updatedAt = new Date(Math.max(now2, old ? Date.parse(old.updatedAt) + 1 : 0)).toISOString();
+    const next = { ...old != null ? old : { key: key7 }, ...change, key: key7, updatedAt };
+    for (const k of Object.keys(next)) if (next[k] === void 0) delete next[k];
+    this.deps.learner.upsertTopicCard(next);
+  }
+  async harvestText(entry, log) {
+    const lines4 = [`${shortDay3(entry.at)} \u8A71\u984C\uFF1A${(log == null ? void 0 : log.topics.join("\u3001")) || "\uFF08\u6C92\u6709\u6A19\u984C\uFF09"}`];
+    if (entry.notePath && this.deps.readNoteSection) {
+      const text2 = await this.deps.readNoteSection(entry.notePath, entry.threadId, entry.start).catch(() => void 0);
+      if (text2 == null ? void 0 : text2.trim()) lines4.push(text2.trim().slice(0, SECTION_MAX));
+    }
+    return lines4.join("\n");
+  }
+};
+
+// src/services/goals/GoalAdjust.ts
+var THREAD = "goal:adjust";
+var str18 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var strs2 = (v5) => Array.isArray(v5) ? v5.map(str18).filter(Boolean) : [];
+var isObj15 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
+function parseAdjust(text2) {
+  const a2 = text2.indexOf("{");
+  const b = text2.lastIndexOf("}");
+  if (a2 < 0 || b <= a2) return null;
+  let raw;
+  try {
+    raw = JSON.parse(text2.slice(a2, b + 1));
+  } catch (e) {
+    return null;
+  }
+  if (!isObj15(raw)) return null;
+  const changes = [];
+  for (const c4 of Array.isArray(raw.changes) ? raw.changes : []) {
+    if (!isObj15(c4) || !str18(c4.stageId)) continue;
+    const ch = { stageId: str18(c4.stageId) };
+    if (str18(c4.title)) ch.title = str18(c4.title);
+    if (str18(c4.canDo)) ch.canDo = str18(c4.canDo);
+    if (typeof c4.days === "number" && Number.isFinite(c4.days)) ch.days = c4.days;
+    if (strs2(c4.addWords).length) ch.addWords = strs2(c4.addWords);
+    if (strs2(c4.removeWords).length) ch.removeWords = strs2(c4.removeWords);
+    if (Array.isArray(c4.topicIds)) ch.topicIds = strs2(c4.topicIds);
+    changes.push(ch);
+  }
+  return { reply: str18(raw.reply), changes };
+}
+function practiceText(p) {
+  if (p.kind === "vocab") return `\u55AE\u5B57\uFF1A${p.words.join(", ") || "\uFF08\u7121\uFF09"}`;
+  if (p.kind === "poly") return `\u591A\u7FA9\u5B57\uFF1A${p.senseIds.join(", ")}`;
+  if (p.kind === "grammar") return `\u6587\u6CD5\uFF1A${p.topicIds.join(", ")}`;
+  return `\u4F5C\u54C1\uFF1A${p.prompt}`;
+}
+function adjustGoalText(g) {
+  var _a;
+  const lines4 = [`${g.title.zh || g.title.en || g.text}`];
+  for (const s2 of (_a = g.stages) != null ? _a : []) {
+    const state = s2.doneAt ? "\u5DF2\u5B8C\u6210" : s2.startedAt ? "\u5DF2\u958B\u59CB" : "\u672A\u958B\u59CB";
+    lines4.push(`- ${s2.id}\uFF08${state}\uFF09${s2.title}\uFF5C\u5B78\u5B8C\u80FD${s2.canDo}\uFF5C${s2.days} \u5929\uFF5C${s2.practices.map(practiceText).join("\uFF1B")}`);
+  }
+  return lines4.join("\n");
+}
+var unstarted = (s2) => !s2.startedAt && !s2.doneAt;
+var GoalAdjust = class {
+  constructor(deps) {
+    this.deps = deps;
+  }
+  ready() {
+    return this.deps.aiReady();
+  }
+  // Asks Buddy; nothing is changed yet. Changes naming a started, finished
+  // or unknown stage are dropped here, so the card never offers them.
+  async propose(goalId, say, signal) {
+    var _a;
+    const g = this.deps.store.goals().find((x3) => x3.id === goalId && !x3.deletedAt);
+    if (!((_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.length) || !say.trim() || !this.deps.aiReady()) return null;
+    const r = await this.deps.ai.run(goalAdjust, { goal: adjustGoalText(g), say, catalog: this.deps.catalog() }, { threadId: THREAD, signal });
+    const p = parseAdjust(goalAdjust.parse(r));
+    if (!p) return null;
+    const ok = new Set(g.stages.filter(unstarted).map((s2) => s2.id));
+    return { reply: p.reply, changes: p.changes.filter((c4) => ok.has(c4.stageId)) };
+  }
+  // Applies the accepted changes; returns the stage ids that really changed.
+  apply(goalId, changes) {
+    var _a;
+    const g = this.deps.store.goals().find((x3) => x3.id === goalId && !x3.deletedAt);
+    if (!(g == null ? void 0 : g.stages)) return { ok: false, reason: "no-goal" };
+    const changed = [];
+    const stages = g.stages.map((s2) => {
+      const c4 = changes.find((x3) => x3.stageId === s2.id);
+      if (!c4 || !unstarted(s2)) return s2;
+      const next = this.applyOne(s2, c4);
+      if (next !== s2) changed.push(s2.id);
+      return next;
+    });
+    if (!changed.length) return { ok: false, reason: "nothing" };
+    this.deps.store.upsertGoal({ ...g, stages, updatedAt: ((_a = this.deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date()))().toISOString() });
+    return { ok: true, changed };
+  }
+  applyOne(s2, c4) {
+    var _a, _b;
+    const next = { ...s2, practices: s2.practices.map((p) => ({ ...p })) };
+    let dirty = false;
+    if (c4.title && c4.title !== s2.title) {
+      next.title = c4.title;
+      dirty = true;
+    }
+    if (c4.canDo && c4.canDo !== s2.canDo) {
+      next.canDo = c4.canDo;
+      dirty = true;
+    }
+    if (c4.days !== void 0) {
+      const days = Math.min(14, Math.max(3, Math.round(c4.days)));
+      if (days !== s2.days) {
+        next.days = days;
+        dirty = true;
+      }
+    }
+    const vocab = next.practices.find((p) => p.kind === "vocab");
+    if (((_a = c4.removeWords) == null ? void 0 : _a.length) && vocab) {
+      const drop = new Set(c4.removeWords.map((w2) => w2.toLowerCase()));
+      const kept = vocab.words.filter((w2) => !drop.has(w2));
+      if (kept.length !== vocab.words.length) {
+        vocab.words = kept;
+        dirty = true;
+      }
+    }
+    if ((_b = c4.addWords) == null ? void 0 : _b.length) {
+      const add4 = c4.addWords.map((w2) => w2.toLowerCase()).filter((w2) => /^[a-z][a-z' -]*$/.test(w2));
+      if (add4.length) {
+        const target = vocab != null ? vocab : (next.practices.push({ kind: "vocab", words: [] }), next.practices[next.practices.length - 1]);
+        for (const w2 of add4) {
+          if (!target.words.includes(w2)) {
+            target.words.push(w2);
+            dirty = true;
+          }
+        }
+      }
+    }
+    if (c4.topicIds) {
+      const ids = [...new Set(c4.topicIds.filter((id2) => this.deps.hasTopic(id2)))];
+      const cur = next.practices.find((p) => p.kind === "grammar");
+      if (ids.length) {
+        if (cur) {
+          if (cur.topicIds.join() !== ids.join()) {
+            cur.topicIds = ids;
+            dirty = true;
+          }
+        } else {
+          next.practices.push({ kind: "grammar", topicIds: ids });
+          dirty = true;
+        }
+      }
+    }
+    next.practices = next.practices.filter((p) => !(p.kind === "vocab" && !p.words.length) || s2.practices.length === 1);
+    if (!next.practices.length) return s2;
+    return dirty ? next : s2;
+  }
+};
 
 // src/services/learn/EmojiService.ts
 var EMOJI_BATCH_SIZE = 30;
@@ -48114,8 +51481,8 @@ var TriviaService = class {
   async retry(turnId) {
     await this.ensureLoaded();
     const th = this.thread();
-    const answer = th == null ? void 0 : th.turns.find((x3) => x3.id === turnId);
-    const entryId = answer ? subjectOf2(th, answer) : void 0;
+    const answer2 = th == null ? void 0 : th.turns.find((x3) => x3.id === turnId);
+    const entryId = answer2 ? subjectOf2(th, answer2) : void 0;
     const q = this.deps.threads.dropFailedRound(th, turnId);
     if (!q) return;
     const kind = Object.keys(TRIVIA_TASK_BY_KIND).find((k) => TRIVIA_TASK_BY_KIND[k].id === q.taskId);
@@ -48449,7 +51816,7 @@ var MorphemeService = class {
   stats(type) {
     var _a;
     const list2 = this.deps.learn.morphemes();
-    const live = list2.filter((m2) => !m2.mergedInto && m2.type === type);
+    const live2 = list2.filter((m2) => !m2.mergedInto && m2.type === type);
     const liked = new Map(this.deps.vocab.entries.filter((e) => e.liked === true).map((e) => [e.id, e]));
     const learnedMap = /* @__PURE__ */ new Map();
     for (const meta of this.deps.learn.allWordMeta()) {
@@ -48467,7 +51834,7 @@ var MorphemeService = class {
       }
     }
     const out = [];
-    for (const m2 of live) {
+    for (const m2 of live2) {
       const learned = (_a = learnedMap.get(m2.id)) != null ? _a : [];
       if (!learned.length) continue;
       const learnedWords = new Set(learned.map((e) => key6(e.word)));
@@ -48644,7 +52011,7 @@ var MorphemeService = class {
 };
 
 // src/ui/chat/SelectionTracker.ts
-var import_obsidian67 = require("obsidian");
+var import_obsidian69 = require("obsidian");
 var MAX_SELECTION_CHARS = 1500;
 var SelectionTracker = class {
   constructor(app) {
@@ -48668,7 +52035,7 @@ var SelectionTracker = class {
     if (!sel || !node) return;
     const el2 = node instanceof HTMLElement ? node : node.parentElement;
     if (!(el2 == null ? void 0 : el2.closest('.workspace-leaf-content[data-type="markdown"]'))) return;
-    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian67.MarkdownView && v5.containerEl.contains(el2));
+    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian69.MarkdownView && v5.containerEl.contains(el2));
     const raw = (view == null ? void 0 : view.getMode()) === "source" ? view.editor.getSelection() : sel.toString();
     const text2 = raw.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTION_CHARS);
     if (!text2) {
@@ -48684,11 +52051,1022 @@ var SelectionTracker = class {
   }
 };
 
+// src/ui/buddy/buddyWiring.ts
+var import_obsidian70 = require("obsidian");
+
+// src/core/goals/today.ts
+var TODAY_GRAMMAR_TARGET = 3;
+var MINUTES_GAP = 5;
+var MIN_DAYS = 3;
+function todayThings(goals, p) {
+  const due = p.dueCards();
+  const items = [{ kind: "review", n: due, done: due <= 0, go: "page:flashcards" }];
+  const active3 = activeStagedGoals(goals);
+  if (!active3.length) return items;
+  const words = [];
+  for (const g of active3) for (const w2 of p.addedToday(g.id)) if (!words.includes(w2)) words.push(w2);
+  if (words.length) {
+    items.push({ kind: "newWords", n: words.length, done: words.every((w2) => p.wordState(w2) === "studied"), go: "page:flashcards" });
+  }
+  for (const g of active3) {
+    const ids = goalTopicIds(g);
+    if (!ids.length || !currentStage(g)) continue;
+    items.push({ kind: "grammar", n: TODAY_GRAMMAR_TARGET, done: p.grammarAnsweredToday(ids) >= TODAY_GRAMMAR_TARGET, go: `goal:${g.id}` });
+    break;
+  }
+  return items.slice(0, 3);
+}
+function actualDailyMinutes(events, now2, days = 14) {
+  var _a, _b;
+  const since = now2.getTime() - days * 864e5;
+  const perDay = /* @__PURE__ */ new Map();
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (Number.isNaN(t2) || t2 < since || t2 > now2.getTime()) continue;
+    const day = localDayOf(new Date(t2));
+    perDay.set(day, ((_a = perDay.get(day)) != null ? _a : 0) + ((_b = e.ms) != null ? _b : 0));
+  }
+  if (perDay.size < MIN_DAYS) return null;
+  let total2 = 0;
+  for (const v5 of perDay.values()) total2 += v5;
+  return total2 / perDay.size / 6e4;
+}
+function minutesReminder(setting, actual) {
+  if (actual === null) return null;
+  if (actual - setting >= MINUTES_GAP) return "more";
+  if (setting - actual >= MINUTES_GAP) return "less";
+  return null;
+}
+
+// src/core/buddy/surprise.ts
+var KINDS4 = ["joke", "quote", "poem", "song"];
+var DAY_MS9 = 864e5;
+var TIRED_RE = /累|疲|沒力|沒精神|想放棄|撐不住|好煩|\b(?:tired|exhausted|sleepy|drained|burn(?:ed|t)?[ -]?out)\b|\bgive up\b/i;
+function looksTired(text2) {
+  return TIRED_RE.test(text2);
+}
+function weight(kind, votes) {
+  let like = 0;
+  let less = 0;
+  for (const v5 of votes) {
+    if (v5.kind !== kind) continue;
+    if (v5.verdict === "like") like++;
+    else less++;
+  }
+  const w2 = 1 + Math.min(2, like * 0.5);
+  return less > like ? w2 * 0.3 : w2;
+}
+function pickSurprise(i) {
+  if (i.mode === "off") return null;
+  const last2 = i.lastAt ? Date.parse(i.lastAt) : NaN;
+  if (!Number.isNaN(last2)) {
+    if (localDay(new Date(last2)) === localDay(i.now)) return null;
+    if (i.mode === "sometimes" && i.now.getTime() - last2 < 2 * DAY_MS9 && !i.signals.firstToday && !i.signals.tired) return null;
+  }
+  if (i.mode === "sometimes" && i.random() >= 0.5) return null;
+  const pool = i.signals.tired ? KINDS4.filter((k) => k !== "joke") : KINDS4;
+  const ws = pool.map((k) => weight(k, i.votes));
+  const total2 = ws.reduce((a2, b) => a2 + b, 0);
+  let r = i.random() * total2;
+  for (let n = 0; n < pool.length; n++) {
+    r -= ws[n];
+    if (r < 0) return pool[n];
+  }
+  return pool[pool.length - 1];
+}
+var KIND_LABEL2 = { joke: "\u7B11\u8A71", quote: "\u5F15\u7D93\u64DA\u5178", poem: "\u8A69\u8A5E", song: "\u6B4C\u66F2" };
+var KIND_GUIDE = {
+  joke: "\u7B11\u8A71\uFF1AA1\u2013A2 \u7684\u5B78\u751F\u7528\u7C21\u55AE\u7684\u5B57\u4E26\u9644\u4E2D\u6587\u89E3\u91CB\u7B11\u9EDE\uFF0CB1 \u4EE5\u4E0A\u76F4\u63A5\u7528\u82F1\u6587\u3002",
+  quote: "\u5F15\u7D93\u64DA\u5178\uFF1A\u4E00\u53E5\u82F1\u6587\u8AFA\u8A9E\u6216\u540D\u8A00\uFF0C\u9644\u4E2D\u6587\u5C0D\u7167\u548C\u51FA\u8655\uFF0C\u9806\u4FBF\u5E36\u4E00\u500B\u53EF\u4EE5\u5B78\u7684\u5B57\u6216\u53E5\u578B\u3002",
+  poem: "\u8A69\u8A5E\uFF1A\u82F1\u6587\u8A69\u53E5\u914D\u4E2D\u6587\u7FFB\u8B6F\uFF1B\u4E2D\u6587\u53E4\u5178\u8A69\u8A5E\u5247\u914D\u82F1\u6587\u7FFB\u8B6F\u3002",
+  song: "\u6B4C\u66F2\uFF1A\u53EA\u7D66\u66F2\u540D\u3001\u6B4C\u624B\u548C\u63A8\u85A6\u539F\u56E0\uFF0C\u6B4C\u8A5E\u6700\u591A\u5F15\u4E00\u53E5\u77ED\u53E5\uFF1B\u4E0D\u8981\u7DE8\u9020\u4E0D\u5B58\u5728\u7684\u6B4C\u3002"
+};
+function surpriseHintText(kind, tired, song) {
+  const lines4 = [
+    `\u3014\u9019\u8F2A\u53EF\u4EE5\u52A0\u4E00\u9EDE\uFF1A${KIND_LABEL2[kind]}\u3015`,
+    kind === "song" && song ? `\u5F9E\u9019\u9996\u6311\uFF1A${song.title} \u2014 ${song.artist}\uFF08${song.why}\uFF09\u3002\u53EA\u7528\u9019\u4E00\u9996\uFF0C\u7D66\u66F2\u540D\u3001\u6B4C\u624B\u548C\u63A8\u85A6\u539F\u56E0\uFF0C\u4E0D\u8981\u653E\u6B4C\u8A5E\u3002` : KIND_GUIDE[kind],
+    "\u653E\u5728\u6B63\u6587\u6700\u5F8C\u4E00\u5C0F\u6BB5\uFF0C\u7C21\u77ED\u81EA\u7136\uFF1B\u540D\u8A00\u8A69\u53E5\u8981\u9644\u51FA\u8655\uFF0C\u4E0D\u78BA\u5B9A\u51FA\u8655\u5C31\u4E0D\u5BEB\u51FA\u8655\u3002"
+  ];
+  if (tired) lines4.push("\u4ED6\u8AAA\u6709\u9EDE\u7D2F\uFF0C\u6311\u6EAB\u6696\u3001\u5B89\u6170\u7684\u5167\u5BB9\uFF0C\u4E0D\u8981\u958B\u73A9\u7B11\u3002");
+  return lines4.join("\n");
+}
+
+// src/core/buddy/goalsContext.ts
+var MAX_GOALS_IN_CONTEXT = 3;
+var TODAY_LABEL = {
+  review: (n) => `\u8907\u7FD2 ${n} \u5F35`,
+  newWords: (n) => `\u4ECA\u5929\u7684 ${n} \u500B\u65B0\u5B57`,
+  grammar: (n) => `\u6587\u6CD5 ${n} \u984C`
+};
+var KIND_LABEL3 = { vocab: "\u55AE\u5B57", grammar: "\u6587\u6CD5\u4E3B\u984C", poly: "\u591A\u7FA9\u5B57" };
+var nameOf = (g) => g.title.zh || g.text;
+function practiceText2(g, stage2, input) {
+  const grammarIds = stage2.practices.flatMap((p) => p.kind === "grammar" ? p.topicIds : []);
+  const names = grammarIds.map((id2) => {
+    var _a;
+    return (_a = input.topicTitle(id2)) != null ? _a : id2;
+  });
+  return input.progress(g, stage2).items.map((i) => {
+    if (i.kind === "work") return `\u4F5C\u54C1\uFF1A${i.done >= i.total ? "\u5BEB\u4E86" : "\u9084\u6C92\u5BEB"}`;
+    const base2 = `${KIND_LABEL3[i.kind]} ${i.done}/${i.total}`;
+    return i.kind === "grammar" && names.length ? `${base2}\uFF08${names.join("\u3001")}\uFF09` : base2;
+  }).join("\u3001");
+}
+function activeLines(g, input) {
+  var _a;
+  const stages = (_a = g.stages) != null ? _a : [];
+  const stage2 = currentStage(g);
+  if (!stage2) return [`- ${nameOf(g)}\uFF08\u9032\u884C\u4E2D\uFF1A\u9019\u4E00\u8F2A\u7684\u968E\u6BB5\u90FD\u505A\u5B8C\u4E86\uFF09`];
+  const n = stages.indexOf(stage2) + 1;
+  const head = `- ${nameOf(g)}\uFF08\u9032\u884C\u4E2D\uFF09\uFF1A\u7B2C ${n} \u968E\u6BB5\uFF0F\u5171 ${stages.length} \u968E\u6BB5\u300C${stage2.title}\u300D\uFF0C\u505A\u5B8C\u80FD\uFF1A${stage2.canDo}\uFF1B\u7B2C ${stageDay(stage2, input.now)} \u5929\uFF0F\u5171 ${stageLength(stage2)} \u5929`;
+  const prog = practiceText2(g, stage2, input);
+  return prog ? [head, `  \u9032\u5EA6\uFF1A${prog}`] : [head];
+}
+function todayLine(today) {
+  if (!today.length) return "";
+  return `\u4ECA\u5929 3 \u4EF6\u4E8B\uFF1A${today.map((i) => `${TODAY_LABEL[i.kind](i.n)}\uFF08${i.done ? "\u5B8C\u6210" : "\u9084\u6C92"}\uFF09`).join("\u3001")}`;
+}
+function goalsContextText(input) {
+  const live2 = input.goals.filter((g) => !g.doneAt && !g.deletedAt);
+  if (!live2.length) return "\u3010\u76EE\u524D\u7684\u76EE\u6A19\u3011\n\u9084\u6C92\u6709\u8A02\u76EE\u6A19";
+  const staged = (g) => {
+    var _a, _b;
+    return ((_b = (_a = g.stages) == null ? void 0 : _a.length) != null ? _b : 0) > 0;
+  };
+  const active3 = live2.filter((g) => staged(g) && !g.pausedAt).slice(0, MAX_GOALS_IN_CONTEXT);
+  const lines4 = active3.flatMap((g) => activeLines(g, input));
+  for (const g of live2) {
+    if (active3.includes(g)) continue;
+    if (g.pausedAt) lines4.push(`- ${nameOf(g)}\uFF08\u66AB\u505C\u4E2D\uFF09`);
+    else if (!staged(g)) lines4.push(`- ${nameOf(g)}\uFF08\u9084\u6C92\u6392\u968E\u6BB5\uFF09`);
+  }
+  const today = active3.length ? todayLine(input.today) : "";
+  return ["\u3010\u76EE\u524D\u7684\u76EE\u6A19\u3011", ...lines4, ...today ? [today] : []].join("\n");
+}
+
+// src/core/buddy/orbPage.ts
+var norm = (p) => p.replace(/\/+$/, "");
+var baseName = (p) => {
+  var _a;
+  return ((_a = p.split("/").pop()) != null ? _a : p).replace(/\.md$/, "");
+};
+function orbPageOf(input) {
+  var _a;
+  const view = input.viewType ? input.views.find((v5) => v5.type === input.viewType) : void 0;
+  if (view) return { key: `view:${view.type}`, kind: "view", label: view.label, place: view.label };
+  const { path } = input;
+  if (!path) return void 0;
+  const folder = norm(input.folder);
+  if (!folder || !path.startsWith(`${folder}/`) || !path.endsWith(".md")) return void 0;
+  const name = baseName(path);
+  if (path === input.grammarMapPath) {
+    const entry2 = input.entries.find((e) => e.path === path);
+    const label = (_a = entry2 == null ? void 0 : entry2.name) != null ? _a : name;
+    return { key: path, kind: "grammar-map", label, place: `\u6587\u6CD5\u5730\u5716\u8207\u6211\u7684\u76EE\u6A19\uFF08${label}\uFF09` };
+  }
+  const entry = input.entries.find((e) => e.path === path);
+  if (entry) return { key: path, kind: "entry", label: entry.name, place: `${entry.name}\uFF08${entry.hint}\uFF09` };
+  if (path.startsWith(`${folder}/Grammar/`)) return { key: path, kind: "grammar-topic", label: name, place: `\u6587\u6CD5\u4E3B\u984C\u9801\uFF1A${name}` };
+  const words = norm(input.wordsFolder);
+  if (words && path.startsWith(`${words}/`)) return { key: path, kind: "word", label: name, place: `\u55AE\u5B57\u9801\uFF1A${name}` };
+  return { key: path, kind: "note", label: name, place: `vocab-list \u8CC7\u6599\u593E\u88E1\u7684\u7B46\u8A18\uFF1A${name}` };
+}
+
+// src/core/buddy/songs.ts
+var SONGS = [
+  { title: "Yesterday Once More", artist: "Carpenters", level: "A2", why: "\u54AC\u5B57\u6E05\u695A\u3001\u901F\u5EA6\u6162\uFF0C\u5F88\u9069\u5408\u807D\u807D\u770B\u904E\u53BB\u5F0F\u600E\u9EBC\u5531\u51FA\u4F86\u3002" },
+  { title: "Top of the World", artist: "Carpenters", level: "A2", why: "\u7BC0\u594F\u8F15\u5FEB\u3001\u53E5\u5B50\u77ED\uFF0C\u9069\u5408\u8DDF\u8457\u54FC\uFF0C\u7DF4\u7FD2\u9023\u97F3\u548C\u8A9E\u8ABF\u3002" },
+  { title: "Take Me Home, Country Roads", artist: "John Denver", level: "A2", why: "\u5730\u540D\u548C\u65E5\u5E38\u7528\u5B57\u5F88\u591A\uFF0C\u807D\u8D77\u4F86\u89AA\u5207\uFF0C\u9069\u5408\u7DF4\u7FD2\u8DDF\u5531\u3002" },
+  { title: "Let It Be", artist: "The Beatles", level: "A2", why: "\u7528\u5B57\u7C21\u55AE\u3001\u53E5\u5B50\u91CD\u8907\uFF0C\u5BB9\u6613\u6293\u5230\u7948\u4F7F\u53E5\u7684\u8A9E\u6C23\u3002" },
+  { title: "Yellow Submarine", artist: "The Beatles", level: "A2", why: "\u65CB\u5F8B\u597D\u8A18\u3001\u53E5\u578B\u7C21\u55AE\uFF0C\u9069\u5408\u7576\u4F5C\u8F15\u9B06\u7684\u807D\u529B\u6696\u8EAB\u3002" },
+  { title: "What a Wonderful World", artist: "Louis Armstrong", level: "A2", why: "\u901F\u5EA6\u5F88\u6162\uFF0C\u9069\u5408\u7559\u610F\u5F62\u5BB9\u8A5E\u548C\u540D\u8A5E\u600E\u9EBC\u642D\u914D\u3002" },
+  { title: "Count On Me", artist: "Bruno Mars", level: "A2", why: "\u5E38\u898B\u7684\u65E5\u5E38\u7247\u8A9E\u4E0D\u5C11\uFF0C\u9069\u5408\u807D\u807D\u770B\u670B\u53CB\u4E4B\u9593\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Lemon Tree", artist: "Fool's Garden", level: "A2", why: "\u7BC0\u594F\u7A69\u3001\u54AC\u5B57\u6E05\u695A\uFF0C\u9069\u5408\u7DF4\u7FD2\u807D\u51FA\u4E00\u500B\u4E00\u500B\u53E5\u5B50\u7684\u505C\u9813\u3002" },
+  { title: "Hey Jude", artist: "The Beatles", level: "B1", why: "\u9F13\u52F5\u4EBA\u7684\u8A9E\u6C23\u5F88\u5178\u578B\uFF0C\u53EF\u4EE5\u7559\u610F\u7948\u4F7F\u53E5\u600E\u9EBC\u7528\u3002" },
+  { title: "Here Comes the Sun", artist: "The Beatles", level: "B1", why: "\u53E5\u5B50\u77ED\u4F46\u6709\u9EDE\u8B8A\u5316\uFF0C\u9069\u5408\u7559\u610F\u73FE\u5728\u9032\u884C\u8207\u6642\u9593\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Imagine", artist: "John Lennon", level: "B1", why: "\u6574\u9996\u570D\u7E5E\u300C\u60F3\u50CF\u300D\u7684\u5047\u8A2D\u8A9E\u6C23\uFF0C\u9069\u5408\u7559\u610F\u689D\u4EF6\u53E5\u7684\u611F\u89BA\u3002" },
+  { title: "Perfect", artist: "Ed Sheeran", level: "B1", why: "\u6558\u4E8B\u611F\u5F37\uFF0C\u9069\u5408\u807D\u807D\u770B\u904E\u53BB\u8207\u73FE\u5728\u7684\u6642\u614B\u600E\u9EBC\u5207\u63DB\u3002" },
+  { title: "Photograph", artist: "Ed Sheeran", level: "B1", why: "\u60C5\u611F\u7D30\u81A9\u3001\u54AC\u5B57\u6E05\u695A\uFF0C\u9069\u5408\u7559\u610F\u5F31\u8B80\u548C\u9023\u97F3\u3002" },
+  { title: "Someone Like You", artist: "Adele", level: "B1", why: "\u60C5\u7DD2\u8D77\u4F0F\u5927\uFF0C\u9069\u5408\u807D\u807D\u5B8C\u6210\u5F0F\u548C\u4E00\u822C\u904E\u53BB\u5F0F\u7684\u642D\u914D\u3002" },
+  { title: "Fix You", artist: "Coldplay", level: "B1", why: "\u7BC0\u594F\u6F38\u9032\uFF0C\u9069\u5408\u7559\u610F\u52A9\u52D5\u8A5E\u548C\u6BD4\u8F03\u9577\u4E00\u9EDE\u7684\u53E5\u5B50\u3002" },
+  { title: "You Raise Me Up", artist: "Josh Groban", level: "B1", why: "\u9577\u97F3\u591A\u3001\u767C\u97F3\u6E05\u695A\uFF0C\u9069\u5408\u7DF4\u7FD2\u6BCD\u97F3\u7684\u62C9\u9577\u8207\u6C23\u606F\u3002" },
+  { title: "Heal the World", artist: "Michael Jackson", level: "B1", why: "\u7948\u4F7F\u53E5\u548C\u547C\u7C72\u7684\u53E3\u543B\u5F88\u591A\uFF0C\u9069\u5408\u7559\u610F let's \u548C make \u7684\u7528\u6CD5\u3002" },
+  { title: "Viva la Vida", artist: "Coldplay", level: "B2", why: "\u6558\u4E8B\u6BD4\u8F03\u6709\u756B\u9762\uFF0C\u9069\u5408\u7559\u610F\u904E\u53BB\u5F0F\u548C\u6BD4\u55BB\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Tears in Heaven", artist: "Eric Clapton", level: "B2", why: "\u554F\u53E5\u548C\u5047\u8A2D\u7684\u8A9E\u6C23\u51FA\u73FE\u5F97\u81EA\u7136\uFF0C\u9069\u5408\u6162\u6162\u807D\u3002" },
+  { title: "Bohemian Rhapsody", artist: "Queen", level: "B2", why: "\u6BB5\u843D\u8B8A\u5316\u5F88\u5927\uFF0C\u9069\u5408\u6311\u6230\u807D\u529B\uFF0C\u7559\u610F\u4E0D\u540C\u6BB5\u7684\u8A9E\u901F\u8207\u53E3\u6C23\u3002" },
+  { title: "The Sound of Silence", artist: "Simon & Garfunkel", level: "B2", why: "\u8A69\u610F\u7684\u7528\u5B57\u591A\uFF0C\u9069\u5408\u7559\u610F\u62BD\u8C61\u540D\u8A5E\u548C\u4FEE\u98FE\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Vincent", artist: "Don McLean", level: "B2", why: "\u6558\u8FF0\u8207\u547C\u544A\u4EA4\u932F\uFF0C\u9069\u5408\u7559\u610F\u7B2C\u4E8C\u4EBA\u7A31\u7684\u8A9E\u6C23\u548C\u9577\u53E5\u3002" }
+];
+var ORDER = ["A2", "B1", "B2"];
+function pickSong(level, random = Math.random) {
+  let i = ORDER.indexOf(level);
+  if (i < 0) i = 0;
+  for (; i >= 0; i--) {
+    const pool = SONGS.filter((s2) => s2.level === ORDER[i]);
+    if (pool.length) return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+  }
+  return SONGS[0];
+}
+
+// src/ui/buddy/orbModel.ts
+var DEFAULT_ORB_POS = { side: "right", yFrac: 0.8 };
+var ORB_SIZE = 52;
+var CLICK_SLOP = 5;
+var EDGE_GAP = 12;
+var TOP_GAP = 8;
+var BOTTOM_GAP = 8;
+var MOBILE_BOTTOM_GAP = 80;
+var POP_W = 360;
+var POP_H = 480;
+var POP_GAP = 8;
+function norm2(p) {
+  return p.replace(/\/+$/, "");
+}
+function orbScope(input) {
+  if (input.viewType && input.viewTypes.includes(input.viewType)) return true;
+  const { path } = input;
+  const folder = norm2(input.folder);
+  if (!path || !folder) return false;
+  if (path === input.buddyPath) return false;
+  return path.startsWith(`${folder}/`) && path.endsWith(".md");
+}
+function orbKey(mobile) {
+  return `buddy.orb.pos.${mobile ? "mobile" : "desktop"}`;
+}
+function yRange(h, size, mobile) {
+  const min = TOP_GAP;
+  const max = Math.max(min, h - size - (mobile ? MOBILE_BOTTOM_GAP : BOTTOM_GAP));
+  return { min, max };
+}
+function snapPosition(x3, y3, w2, h, size, mobile) {
+  const side2 = x3 + size / 2 < w2 / 2 ? "left" : "right";
+  const { min, max } = yRange(h, size, mobile);
+  const yFrac = max === min ? 0 : Math.min(1, Math.max(0, (y3 - min) / (max - min)));
+  return { side: side2, yFrac };
+}
+function placeOrb(pos, w2, h, size, mobile) {
+  const { min, max } = yRange(h, size, mobile);
+  const left = pos.side === "left" ? EDGE_GAP : Math.max(EDGE_GAP, w2 - size - EDGE_GAP);
+  const top = Math.round(min + (max - min) * pos.yFrac);
+  return { left, top };
+}
+function clampDrag(x3, y3, w2, h, size, mobile) {
+  const { min, max } = yRange(h, size, mobile);
+  return {
+    left: Math.min(Math.max(EDGE_GAP, x3), Math.max(EDGE_GAP, w2 - size - EDGE_GAP)),
+    top: Math.min(Math.max(min, y3), max)
+  };
+}
+function parseOrbPos(raw) {
+  if (!raw) return { ...DEFAULT_ORB_POS };
+  try {
+    const v5 = JSON.parse(raw);
+    if (!v5 || v5.side !== "left" && v5.side !== "right") return { ...DEFAULT_ORB_POS };
+    if (typeof v5.yFrac !== "number" || !Number.isFinite(v5.yFrac)) return { ...DEFAULT_ORB_POS };
+    return { side: v5.side, yFrac: Math.min(1, Math.max(0, v5.yFrac)) };
+  } catch (e) {
+    return { ...DEFAULT_ORB_POS };
+  }
+}
+function serializeOrbPos(pos) {
+  return JSON.stringify({ side: pos.side, yFrac: Math.round(pos.yFrac * 1e3) / 1e3 });
+}
+function orbFace(thread) {
+  const turns = liveTurns(thread);
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const t2 = turns[i];
+    if (t2.role === "assistant" && t2.emoji) return t2.emoji;
+  }
+  return "B";
+}
+function badgeCount(today) {
+  return today.filter((i) => !i.done).length;
+}
+function popoverPlacement(orb, w2, h, mobile) {
+  if (mobile) {
+    const height2 = Math.round(h * 0.78);
+    return { left: 0, top: h - height2, width: w2, height: height2, sheet: true };
+  }
+  const width = Math.min(POP_W, w2 - 16);
+  const height = Math.min(POP_H, h - 16);
+  let left = orb.side === "right" ? orb.left + orb.size - width : orb.left;
+  left = Math.min(Math.max(8, left), Math.max(8, w2 - width - 8));
+  let top = orb.top - height - POP_GAP;
+  if (top < 8) top = orb.top + orb.size + POP_GAP;
+  top = Math.min(Math.max(8, top), Math.max(8, h - height - 8));
+  return { left, top, width, height, sheet: false };
+}
+function orbVisibleTurns(turns, pageKey, today, dayOf) {
+  var _a;
+  const live2 = turns.filter((t2) => !t2.deletedAt);
+  const out = [];
+  let hidden = 0;
+  for (let i = 0; i < live2.length; i++) {
+    const turn = live2[i];
+    if (turn.role !== "user") continue;
+    const mine = ((_a = turn.ctx) == null ? void 0 : _a.via) === "orb" && turn.ctx.page === pageKey && dayOf(turn.at) === today;
+    if (!mine) {
+      hidden++;
+      continue;
+    }
+    out.push(turn);
+    const next = live2[i + 1];
+    if ((next == null ? void 0 : next.role) === "assistant") {
+      out.push(next);
+      i++;
+    }
+  }
+  return { turns: out, hidden };
+}
+function orbStarters(kind) {
+  switch (kind) {
+    case "grammar-map":
+      return ["buddy.orb.start.goalProgress", "buddy.orb.start.weekFocus", "buddy.orb.start.stageHeavy"];
+    case "grammar-topic":
+      return ["buddy.orb.start.topicRemember", "buddy.orb.start.topicQuiz", "buddy.orb.start.topicGoal"];
+    case "word":
+      return ["buddy.orb.start.wordRemember", "buddy.orb.start.wordSentence"];
+    default:
+      return ["buddy.orb.start.todayFirst", "buddy.orb.start.stuck"];
+  }
+}
+
+// src/ui/buddy/buddyWiring.ts
+var L = {
+  hint: {
+    flashcards: "\u8907\u7FD2\u55AE\u5B57\u5361",
+    families: "\u770B\u5B57\u65CF\u6A39",
+    verbs: "\u67E5\u52D5\u8A5E\u7528\u6CD5",
+    trivia: "\u770B\u55AE\u5B57\u51B7\u77E5\u8B58",
+    dna: "\u770B\u5B57\u6839\u5B57\u9996",
+    grammar: "\u6587\u6CD5\u5730\u5716\u8207\u6211\u7684\u76EE\u6A19",
+    practice: "\u7DF4\u7FD2\u4E2D\u5FC3",
+    polysemy: "\u4E00\u5B57\u591A\u7FA9\u5730\u5716",
+    buddy: "\u548C Buddy \u804A\u5929"
+  },
+  goal: "\u6211\u7684\u76EE\u6A19",
+  topic: "\u6587\u6CD5\u4E3B\u984C"
+};
+var TRACKS2 = ["grammar", "poly", "vocab", "mix", "para"];
+var MAX_REFS = 60;
+var BuddyWiring = class {
+  constructor(plugin) {
+    this.plugin = plugin;
+    this.orbThread = null;
+    // 照顧心態: the welcome-back card is answered once per session.
+    this.welcomed = false;
+  }
+  // ── 導航 ──────────────────────────────────────────────────────
+  navTargets() {
+    var _a, _b;
+    const p = this.plugin;
+    const out = ENTRY_FILES.map((d) => ({ id: `page:${d.id}`, label: d.name, hint: L.hint[d.id] }));
+    for (const tr of TRACKS2) out.push({ id: `practice:${tr}`, label: t(`buddy.nav.practice.${tr}`), hint: "" });
+    for (const g of ((_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : []).filter((x3) => !x3.doneAt && !x3.deletedAt)) {
+      const title = g.title.zh || g.text;
+      out.push({ id: `goal:${g.id}`, label: title, hint: L.goal });
+      for (const id2 of isStaged(g) ? goalTopicIds(g) : []) {
+        const t2 = topicById(id2);
+        if (t2 && !out.some((x3) => x3.id === `topic:${id2}`)) out.push({ id: `topic:${id2}`, label: t2.title, hint: L.topic });
+      }
+    }
+    return out;
+  }
+  // 18b U2: the 【目前的目標】 block of Buddy's background.
+  goalsContext() {
+    var _a, _b;
+    const p = this.plugin;
+    const providers = p.stageProviders();
+    return goalsContextText({
+      goals: (_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [],
+      now: /* @__PURE__ */ new Date(),
+      progress: (g, stage2) => stageProgress(g, stage2, providers),
+      topicTitle: (id2) => {
+        var _a2;
+        return (_a2 = topicById(id2)) == null ? void 0 : _a2.title;
+      },
+      today: this.stageBar().today
+    });
+  }
+  go(id2) {
+    const p = this.plugin;
+    const at = id2.indexOf(":");
+    const kind = id2.slice(0, at);
+    const rest = id2.slice(at + 1);
+    if (kind === "page" && ENTRY_FILES.some((d) => d.id === rest)) void p.openEntryFile(rest);
+    else if (kind === "practice" && TRACKS2.includes(rest)) void p.openPracticeTab(rest);
+    else if (kind === "goal") void p.openGoal(rest);
+    else if (kind === "topic" && topicById(rest)) void p.grammarPages.open(rest);
+  }
+  // ── 今天 3 件事 + 階段列 ────────────────────────────────────────
+  todayProviders(now2) {
+    const p = this.plugin;
+    const stageState2 = p.stageProviders().wordState;
+    return {
+      // Scheduled (non-new) cards the review queue offers right now.
+      dueCards: () => p.srs.queue().filter((e) => !isNewCard(e)).length,
+      addedToday: (goalId) => {
+        const origin = goalOrigin(goalId);
+        return p.store.entries.filter((e) => !e.deletedAt && e.origin === origin && e.createdAt && localDayOf(new Date(e.createdAt)) === localDayOf(now2)).map((e) => e.word.trim().toLowerCase());
+      },
+      wordState: stageState2,
+      grammarAnsweredToday: (topicIds) => {
+        const today = localDayOf(now2);
+        return p.learner.learnEvents({ track: "grammar" }).filter((e) => localDayOf(new Date(e.at)) === today && topicIds.some((id2) => e.focus.id === id2 || e.focus.id.startsWith(`${id2}/`))).length;
+      }
+    };
+  }
+  stageBar() {
+    var _a, _b, _c, _d, _e, _f, _g;
+    const p = this.plugin;
+    const now2 = /* @__PURE__ */ new Date();
+    const goals = (_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [];
+    const active3 = activeStagedGoals(goals);
+    const dueCount = p.srs.queue().filter((e) => !isNewCard(e)).length;
+    const care = (_c = p.learner) == null ? void 0 : _c.care();
+    const events = (_e = (_d = p.learner) == null ? void 0 : _d.learnEvents()) != null ? _e : [];
+    const view = {
+      goals: active3.map((g) => {
+        var _a2, _b2;
+        const s2 = currentStage(g);
+        const n = s2 ? ((_b2 = (_a2 = g.stages) == null ? void 0 : _a2.indexOf(s2)) != null ? _b2 : 0) + 1 : 0;
+        return { title: g.title.zh || g.text, stage: s2 ? t("buddy.nav.stage", { n, title: s2.title }) : void 0, day: s2 ? t("buddy.nav.day", { d: stageDay(s2, now2), n: stageLength(s2) }) : void 0 };
+      }),
+      today: todayThings(goals, this.todayProviders(now2)),
+      reminder: active3.length ? minutesReminder((_g = (_f = p.store.settings.learner) == null ? void 0 : _f.dailyMinutes) != null ? _g : 15, this.actualMinutes(now2)) : null
+    };
+    if (p.learner) {
+      const card2 = careCardView({ signals: careSignals(events, dueCount, now2), care, events, dueCount, now: now2, welcomed: this.welcomed });
+      view.care = card2;
+      view.careDeps = this.careDeps(card2 == null ? void 0 : card2.kind);
+    }
+    return view;
+  }
+  // What the care card's buttons write. Each reads the care state afresh.
+  careDeps(kind) {
+    const l4 = this.plugin.learner;
+    return {
+      yes: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l4.setCare(agreeReduce(l4.care(), /* @__PURE__ */ new Date()));
+      },
+      no: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l4.setCare(declineCare(l4.care(), /* @__PURE__ */ new Date()));
+      },
+      holiday: (days) => l4.setCare(startHoliday(l4.care(), /* @__PURE__ */ new Date(), days))
+    };
+  }
+  actualMinutes(now2 = /* @__PURE__ */ new Date()) {
+    return this.plugin.learner ? actualDailyMinutes(this.plugin.learner.learnEvents(), now2) : null;
+  }
+  activeGoals() {
+    var _a, _b;
+    return activeStagedGoals((_b = (_a = this.plugin.learner) == null ? void 0 : _a.goals()) != null ? _b : []).map((g) => {
+      var _a2;
+      return { goalId: g.id, stageId: (_a2 = currentStage(g)) == null ? void 0 : _a2.id };
+    });
+  }
+  // ── 小驚喜 ────────────────────────────────────────────────────
+  firstToday(now2) {
+    const today = localDayOf(now2);
+    return !this.plugin.threads.buddyThreads().some((th) => th.turns.some((t2) => t2.role === "user" && !t2.deletedAt && localDayOf(new Date(t2.at)) === today));
+  }
+  surpriseHint(text2) {
+    var _a, _b, _c, _d, _e, _f;
+    const p = this.plugin;
+    const now2 = /* @__PURE__ */ new Date();
+    const tired = looksTired(text2);
+    const prefs = (_a = p.learner) == null ? void 0 : _a.buddyPrefs();
+    const mode = (_c = (_b = p.store.settings.learner) == null ? void 0 : _b.surprise) != null ? _c : "sometimes";
+    const kind = pickSurprise({ mode, lastAt: prefs == null ? void 0 : prefs.surpriseAt, votes: (_d = prefs == null ? void 0 : prefs.votes) != null ? _d : [], signals: { firstToday: this.firstToday(now2), tired }, now: now2, random: Math.random });
+    const song = kind === "song" ? pickSong((_f = (_e = p.store.settings.learner) == null ? void 0 : _e.level) != null ? _f : "", Math.random) : void 0;
+    return kind ? { kind, hint: surpriseHintText(kind, tired, song) } : null;
+  }
+  onSurpriseShown(_kind) {
+    const l4 = this.plugin.learner;
+    const prefs = l4.buddyPrefs();
+    l4.setBuddyPrefs({ votes: [], ...prefs, surpriseAt: (/* @__PURE__ */ new Date()).toISOString() });
+  }
+  onSurpriseVote(kind, verdict) {
+    var _a;
+    const l4 = this.plugin.learner;
+    const prefs = l4.buddyPrefs();
+    l4.setBuddyPrefs({ ...prefs, votes: [...(_a = prefs == null ? void 0 : prefs.votes) != null ? _a : [], { kind, verdict, at: (/* @__PURE__ */ new Date()).toISOString() }] });
+    l4.setBuddyMemory(appendMemory(l4.buddyMemory(), [surpriseVoteMemory(kind, verdict)], /* @__PURE__ */ new Date()));
+  }
+  // ── 整理時的知識點 ─────────────────────────────────────────────
+  // Current stage of each active goal: its grammar objectives, senses, words.
+  refList() {
+    var _a, _b, _c, _d, _e;
+    const p = this.plugin;
+    const out = [];
+    const add4 = (kind, id2, label) => {
+      const key7 = `${kind}:${id2}`;
+      if (out.length < MAX_REFS && !out.some((x3) => x3.id === key7)) out.push({ id: key7, label, ref: { kind, id: id2 } });
+    };
+    for (const g of activeStagedGoals((_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [])) {
+      for (const pr of (_d = (_c = currentStage(g)) == null ? void 0 : _c.practices) != null ? _d : []) {
+        if (pr.kind === "grammar") {
+          for (const tid of pr.topicIds) {
+            const topic = topicById(tid);
+            for (const o of (_e = topic == null ? void 0 : topic.objectives) != null ? _e : []) add4("grammar-objective", `${tid}/${o.id}`, `${topic == null ? void 0 : topic.title}\uFF1A${o.text}`);
+          }
+        } else if (pr.kind === "poly") {
+          for (const sid of pr.senseIds) {
+            const s2 = senseById(sid);
+            if (s2) add4("sense", sid, `${s2.word}\uFF1A${s2.zh}`);
+          }
+        } else if (pr.kind === "vocab") {
+          for (const w2 of pr.words) {
+            const e = p.store.entries.find((x3) => !x3.deletedAt && x3.word.trim().toLowerCase() === w2);
+            if (e) add4("word", e.id, e.word);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  digestRefs() {
+    return this.refList().map((r) => `${r.id} \u2014 ${r.label}`).join("\n");
+  }
+  validRef(id2) {
+    var _a, _b;
+    return (_b = (_a = this.refList().find((r) => r.id === id2)) == null ? void 0 : _a.ref) != null ? _b : null;
+  }
+  // ── 知識點卡 (規劃書 18 P3 §6.2 ③) ─────────────────────────────
+  // Readable name of a knowledge point key; the key itself when unknown.
+  knowledgeLabel(key7) {
+    var _a, _b, _c;
+    const at = key7.indexOf(":");
+    const kind = key7.slice(0, at);
+    const id2 = key7.slice(at + 1);
+    if (kind === "grammar" || kind === "grammar-objective") {
+      const [tid, oid] = id2.split("/");
+      const topic = topicById(tid);
+      if (!topic) return key7;
+      const o = oid ? (_a = topic.objectives) == null ? void 0 : _a.find((x3) => x3.id === oid) : void 0;
+      return o ? `${topic.title}\uFF1A${o.text}` : topic.title;
+    }
+    if (kind === "sense") {
+      const s2 = senseById(id2);
+      return s2 ? `${s2.word}\uFF1A${s2.zh}` : key7;
+    }
+    if (kind === "word") return (_c = (_b = this.plugin.store.entries.find((e) => e.id === id2 && !e.deletedAt)) == null ? void 0 : _b.word) != null ? _c : key7;
+    return key7;
+  }
+  // 「最近 8 題答對 6 題」 for one card; undefined when it has no answers.
+  practiceStatus(key7) {
+    const l4 = this.plugin.learner;
+    if (!l4) return void 0;
+    const recent = l4.learnEvents().filter((e) => refKey(e.focus) === key7).slice(-8);
+    if (!recent.length) return void 0;
+    return t("buddy.notebook.practiceRecent", { n: recent.length, ok: recent.filter((e) => e.result === "correct").length });
+  }
+  practiceKey(key7) {
+    var _a;
+    const p = this.plugin;
+    const at = key7.indexOf(":");
+    const kind = key7.slice(0, at);
+    const id2 = key7.slice(at + 1);
+    if (kind === "sense") {
+      const word = (_a = senseById(id2)) == null ? void 0 : _a.word;
+      if (word) p.learner.setFilter("poly", { words: [word], levels: [], excluded: [] });
+      void p.openPracticeTab("poly");
+    } else if (kind === "word") void p.openPracticeTab("vocab");
+    else void p.openPracticeTab("grammar");
+  }
+  // The daily note's 「這次的收穫」 of one tidied batch.
+  async readNoteSection(path, threadId, start4) {
+    const md = await this.plugin.readNote(path);
+    return md ? batchHarvestText(md, threadId, start4) : void 0;
+  }
+  async openNoteAt(path, threadId, start4) {
+    const p = this.plugin;
+    const file = p.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof import_obsidian70.TFile)) return;
+    const md = await p.readNote(path);
+    const line2 = md ? batchLine(md, threadId, start4) : -1;
+    const leaf = p.app.workspace.getLeaf(false);
+    await leaf.openFile(file, line2 >= 0 ? { eState: { line: line2 } } : void 0);
+  }
+  notebookDeps() {
+    const p = this.plugin;
+    const cs = p.cardService;
+    return {
+      cards: () => cs.views(),
+      goals: () => p.learner.goals(),
+      log: () => p.learner.topicLog(),
+      practiceStatus: (key7) => this.practiceStatus(key7),
+      openNote: (e) => {
+        if (e.notePath) void this.openNoteAt(e.notePath, e.threadId, e.start);
+      },
+      practice: (key7) => this.practiceKey(key7),
+      rename: (key7, title) => cs.rename(key7, title),
+      hide: (key7, hidden) => cs.hide(key7, hidden),
+      merge: (from, into) => cs.merge(from, into),
+      label: (key7) => this.knowledgeLabel(key7)
+    };
+  }
+  // ── Buddy 頁 ──────────────────────────────────────────────────
+  pageHooks() {
+    return {
+      stageBar: () => this.stageBar(),
+      navTargets: () => this.navTargets(),
+      go: (id2) => this.go(id2),
+      openSettings: () => this.openSettings(),
+      notebook: () => this.notebookDeps(),
+      voteSurprise: (threadId, turnId, verdict) => this.plugin.threads.setSurpriseVerdict(threadId, turnId, verdict)
+    };
+  }
+  openSettings() {
+    openPluginSettings(this.plugin.app, this.plugin.manifest.id);
+  }
+  // ── 懸浮球 ────────────────────────────────────────────────────
+  scope(leaf) {
+    var _a;
+    const p = this.plugin;
+    const view = leaf == null ? void 0 : leaf.view;
+    const viewType = view == null ? void 0 : view.getViewType();
+    const path = (_a = view == null ? void 0 : view.file) == null ? void 0 : _a.path;
+    const show = orbScope({
+      path,
+      viewType,
+      folder: p.files.paths().folder,
+      buddyPath: p.files.entryFilePath("buddy"),
+      viewTypes: [GALAXY_VIEW_TYPE, VOCAB_VIEW_TYPE]
+    });
+    if (!show) return { show: false };
+    const paths = p.files.paths();
+    const page = orbPageOf({
+      path,
+      viewType,
+      folder: paths.folder,
+      wordsFolder: paths.words,
+      grammarMapPath: p.files.entryFilePath("grammar"),
+      entries: ENTRY_FILES.map((d) => ({ id: d.id, name: d.name, path: p.files.entryFilePath(d.id), hint: L.hint[d.id] })),
+      views: [
+        { type: GALAXY_VIEW_TYPE, label: t("buddy.place.galaxy") },
+        { type: VOCAB_VIEW_TYPE, label: t("buddy.place.sidebar") }
+      ]
+    });
+    return { show, ...page ? { page } : {} };
+  }
+  // The newest buddy conversation, else one fresh id (kept until it is used).
+  currentThreadId() {
+    var _a;
+    const th = this.plugin.threads;
+    const live2 = th.buddyThreads()[0];
+    if (live2) {
+      this.orbThread = null;
+      return live2.id;
+    }
+    return (_a = this.orbThread) != null ? _a : this.orbThread = th.newBuddyThreadId();
+  }
+  orbDeps() {
+    const p = this.plugin;
+    return {
+      app: p.app,
+      enabled: () => p.ai.status() === "ready",
+      scope: (leaf) => this.scope(leaf),
+      threads: p.threads,
+      ai: p.ai,
+      selection: p.selection,
+      currentThreadId: () => this.currentThreadId(),
+      ask: (threadId, req) => p.threads.askBuddy(threadId, req),
+      stageBar: () => this.stageBar(),
+      navTargets: () => this.navTargets(),
+      go: (id2) => this.go(id2),
+      openBuddyPage: () => void p.openEntryFile("buddy"),
+      openSettings: () => this.openSettings(),
+      activeGoals: () => this.activeGoals(),
+      memory: p.device,
+      isMobile: () => import_obsidian70.Platform.isMobile
+    };
+  }
+};
+
+// src/ui/buddy/BuddyOrb.ts
+var import_obsidian72 = require("obsidian");
+
+// src/ui/buddy/OrbPopover.ts
+var import_obsidian71 = require("obsidian");
+var QUICK = [
+  { taskId: "buddy.q.extend", key: "buddy.orb.q.extend" },
+  { taskId: "buddy.q.why", key: "buddy.orb.q.why" },
+  { taskId: "buddy.q.more", key: "buddy.orb.q.more" },
+  { taskId: "buddy.q.common", key: "buddy.orb.q.common" }
+];
+var OrbPopover = class extends import_obsidian71.Component {
+  constructor(o) {
+    super();
+    this.o = o;
+    this.hidden = 0;
+    this.el = createDiv({ cls: "vt vt-orb-pop", attr: { role: "dialog", "aria-label": t("buddy.orb.title") } });
+  }
+  onload() {
+    document.body.appendChild(this.el);
+    this.register(() => this.el.remove());
+    const head = this.el.createDiv({ cls: "vt-orb-pop-head" });
+    head.createSpan({ cls: "vt-orb-av", text: "B" });
+    const title = head.createDiv({ cls: "vt-orb-pop-title" });
+    title.createEl("b", { text: t("buddy.orb.title") });
+    const where = this.o.page();
+    if (where) title.createEl("small", { text: t("buddy.orb.where", { place: where.label }) });
+    const expand = head.createEl("button", { cls: "vt-orb-icon-btn", text: t("buddy.orb.expand"), attr: { type: "button" } });
+    expand.addEventListener("click", () => this.o.onExpand());
+    const close = head.createEl("button", { cls: "vt-orb-icon-btn", text: "\u2715", attr: { type: "button", "aria-label": t("buddy.orb.close") } });
+    close.addEventListener("click", () => this.o.onClose());
+    this.barEl = this.el.createDiv();
+    this.cardEl = this.el.createDiv({ cls: "vt-orb-card-host" });
+    this.noteEl = this.el.createDiv({ cls: "vt-orb-hidden" });
+    this.noteEl.hide();
+    this.chatHost = this.el.createDiv({ cls: "vt-orb-chat" });
+    this.refresh();
+    this.addChild(
+      new ChatPanel(this.chatHost, {
+        app: this.o.app,
+        threads: this.o.threads,
+        ai: this.o.ai,
+        selection: this.o.selection,
+        threadId: this.o.threadId,
+        surface: "buddy",
+        customTaskId: buddyCustom.id,
+        sourcePath: "",
+        quickTasks: () => [],
+        attachSelection: false,
+        placeholder: t("buddy.orb.placeholder"),
+        state: this.o.chatState,
+        send: (req) => this.send(req),
+        retry: (turnId) => this.o.threads.retryBuddy(this.o.threadId, turnId),
+        visibleTurns: (turns) => this.visible(turns),
+        emptyState: (el2) => this.renderHello(el2),
+        turnPreface: (turn) => buddyTurnPreface(turn),
+        turnFooter: (turn) => goToRow(turn, { targets: () => this.o.navTargets(), go: (id2) => this.o.go(id2) }),
+        onOpenSettings: () => this.o.openSettings()
+      })
+    );
+  }
+  // 18b U1: this page, today, asked from the orb. The hidden count drives the
+  // 「看全部對話」 line above the chat.
+  visible(turns) {
+    const page = this.o.page();
+    if (!page) {
+      this.setHidden(0);
+      return turns;
+    }
+    const day = (iso) => localDay(new Date(iso));
+    const r = orbVisibleTurns(turns, page.key, day((/* @__PURE__ */ new Date()).toISOString()), day);
+    this.setHidden(r.hidden);
+    return r.turns;
+  }
+  setHidden(n) {
+    if (n === this.hidden) return;
+    this.hidden = n;
+    this.noteEl.empty();
+    this.noteEl.toggle(n > 0);
+    if (n <= 0) return;
+    this.noteEl.createSpan({ text: `${t("buddy.orb.hiddenNote")} \xB7 ` });
+    const a2 = this.noteEl.createEl("a", { text: t("buddy.orb.seeAll"), attr: { href: "#" } });
+    a2.addEventListener("click", (e) => {
+      e.preventDefault();
+      this.o.onExpand();
+    });
+  }
+  // 18b U3: nothing said here today and not on a question → opening buttons.
+  renderHello(el2) {
+    const page = this.o.page();
+    if (!page || this.o.question()) return;
+    const box = el2.createDiv({ cls: "vt-orb-hello" });
+    box.createDiv({ cls: "vt-orb-hello-text", text: t("buddy.orb.hello", { place: page.label }) });
+    const chips2 = box.createDiv({ cls: "vt-orb-chips" });
+    for (const key7 of orbStarters(page.kind)) {
+      const text2 = t(key7);
+      const b = chips2.createEl("button", { cls: "vt-orb-chip", text: text2, attr: { type: "button" } });
+      b.addEventListener("click", () => void this.send({ taskId: buddyCustom.id, question: text2 }));
+    }
+  }
+  place(box) {
+    const s2 = this.el.style;
+    s2.left = `${box.left}px`;
+    s2.top = `${box.top}px`;
+    s2.width = `${box.width}px`;
+    s2.height = `${box.height}px`;
+    this.el.toggleClass("is-sheet", box.sheet);
+  }
+  // Re-draw the stage bar and the question card (the practice page moved on).
+  refresh() {
+    renderStageBar(this.barEl, this.o.stageBar(), { go: (id2) => this.o.go(id2), openSettings: () => this.o.openSettings() });
+    this.renderCard(this.o.question());
+  }
+  renderCard(q) {
+    var _a;
+    this.cardEl.empty();
+    if (!q) return;
+    const m2 = questionCardModel(q);
+    const card2 = this.cardEl.createDiv({ cls: "vt-orb-card" });
+    const top = card2.createDiv({ cls: "vt-orb-card-top" });
+    top.createSpan({ text: t("buddy.orb.about") });
+    top.createSpan({ text: [m2.tag, m2.status].filter(Boolean).join(" \xB7 ") });
+    const body = card2.createDiv({ cls: "vt-orb-card-q", text: m2.text });
+    if ((_a = m2.result) == null ? void 0 : _a.given) body.createDiv({ cls: "vt-orb-card-sub", text: `${m2.result.given}${m2.result.correct === false && m2.result.answer ? ` \u2192 ${m2.result.answer}` : ""}` });
+    const chips2 = card2.createDiv({ cls: "vt-orb-chips" });
+    for (const c4 of QUICK) {
+      const text2 = t(c4.key);
+      const b = chips2.createEl("button", { cls: "vt-orb-chip", text: text2, attr: { type: "button" } });
+      b.addEventListener("click", () => void this.send({ taskId: c4.taskId, question: text2 }));
+    }
+  }
+  async send(req) {
+    const question = this.o.question();
+    const page = this.o.page();
+    const ctx = { via: "orb", page: page == null ? void 0 : page.key, ...page ? { place: page.place } : {}, goals: this.o.goals() };
+    if (question) ctx.question = question;
+    await this.o.ask(this.o.threadId, { taskId: req.taskId, question: req.question, ctx });
+  }
+};
+
+// src/ui/buddy/BuddyOrb.ts
+var BADGE_REFRESH_MS = 6e4;
+var BuddyOrb = class extends import_obsidian72.Component {
+  constructor(deps) {
+    super();
+    this.deps = deps;
+    this.leaf = null;
+    this.shown = false;
+    this.pop = null;
+    this.chatState = createChatUiState();
+    this.pos = parseOrbPos(deps.memory.get(orbKey(deps.isMobile())));
+  }
+  onload() {
+    this.el = document.body.createEl("button", { cls: "vt vt-orb", attr: { type: "button", "aria-label": t("buddy.orb.title") } });
+    this.faceEl = this.el.createSpan({ cls: "vt-orb-face", text: "B" });
+    this.dotEl = this.el.createSpan({ cls: "vt-orb-dot" });
+    this.el.hide();
+    this.register(() => this.el.remove());
+    this.bindDrag();
+    const ws = this.deps.app.workspace;
+    const refresh = () => this.refresh();
+    this.registerEvent(ws.on("active-leaf-change", refresh));
+    this.registerEvent(ws.on("layout-change", refresh));
+    this.registerEvent(ws.on("file-open", refresh));
+    this.registerDomEvent(window, "resize", () => this.layout());
+    this.register(onQuestionChange(() => this.onQuestion()));
+    const events = this.deps.threads.events;
+    this.register(events.on("thread:upsert", () => this.refreshFace()));
+    this.registerInterval(window.setInterval(() => this.refreshBadge(), BADGE_REFRESH_MS));
+    this.registerDomEvent(document, "keydown", (e) => {
+      if (e.key === "Escape" && this.pop) this.closePop();
+    });
+    this.registerDomEvent(document, "pointerdown", (e) => {
+      if (!this.pop || this.deps.isMobile()) return;
+      const target = e.target;
+      if (target && (this.pop.el.contains(target) || this.el.contains(target))) return;
+      this.closePop();
+    });
+    refresh();
+  }
+  onunload() {
+    this.closePop();
+  }
+  // The leaf the learner is working in; a non-plugin sidebar leaf (file
+  // explorer, outline) doesn't take the orb away.
+  pickLeaf() {
+    var _a;
+    const ws = this.deps.app.workspace;
+    const active3 = (_a = ws.activeLeaf) != null ? _a : null;
+    if (active3 && this.deps.scope(active3).show) return active3;
+    const main = ws.getMostRecentLeaf(ws.rootSplit);
+    if (active3 && main && active3.getRoot() !== ws.rootSplit) return main;
+    return active3 != null ? active3 : main;
+  }
+  refresh() {
+    var _a, _b;
+    const leaf = this.pickLeaf();
+    const s2 = this.deps.enabled() ? this.deps.scope(leaf) : { show: false };
+    this.leaf = leaf;
+    const prevKey = (_a = this.page) == null ? void 0 : _a.key;
+    this.page = "page" in s2 ? s2.page : void 0;
+    if (this.pop && prevKey !== ((_b = this.page) == null ? void 0 : _b.key)) this.closePop();
+    this.shown = s2.show;
+    if (!this.shown) {
+      this.closePop();
+      this.el.hide();
+      return;
+    }
+    this.el.show();
+    this.layout();
+    this.refreshFace();
+    this.refreshBadge();
+  }
+  refreshFace() {
+    if (!this.shown) return;
+    const th = this.deps.threads.get(this.deps.currentThreadId());
+    this.faceEl.setText(orbFace(th));
+  }
+  refreshBadge() {
+    if (!this.shown) return;
+    const n = badgeCount(this.deps.stageBar().today);
+    this.dotEl.setText(String(n));
+    this.dotEl.toggle(n > 0);
+  }
+  onQuestion() {
+    var _a;
+    if (!this.shown) return;
+    (_a = this.pop) == null ? void 0 : _a.refresh();
+    this.refreshBadge();
+  }
+  layout() {
+    const { innerWidth: w2, innerHeight: h } = window;
+    const at = placeOrb(this.pos, w2, h, ORB_SIZE, this.deps.isMobile());
+    this.el.style.left = `${at.left}px`;
+    this.el.style.top = `${at.top}px`;
+    this.placePop();
+  }
+  bindDrag() {
+    let drag = null;
+    this.el.addEventListener("pointerdown", (e) => {
+      this.el.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, l: this.el.offsetLeft, t: this.el.offsetTop, moved: false };
+    });
+    this.el.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < CLICK_SLOP) return;
+      drag.moved = true;
+      this.el.addClass("is-dragging");
+      const at = clampDrag(drag.l + dx, drag.t + dy, window.innerWidth, window.innerHeight, ORB_SIZE, this.deps.isMobile());
+      this.el.style.left = `${at.left}px`;
+      this.el.style.top = `${at.top}px`;
+    });
+    const end = (cancel) => {
+      if (!drag) return;
+      const { moved } = drag;
+      drag = null;
+      this.el.removeClass("is-dragging");
+      if (moved) {
+        const mobile = this.deps.isMobile();
+        this.pos = snapPosition(this.el.offsetLeft, this.el.offsetTop, window.innerWidth, window.innerHeight, ORB_SIZE, mobile);
+        this.deps.memory.set(orbKey(mobile), serializeOrbPos(this.pos));
+        this.layout();
+      } else if (!cancel) this.togglePop();
+    };
+    this.el.addEventListener("pointerup", () => end(false));
+    this.el.addEventListener("pointercancel", () => end(true));
+  }
+  togglePop() {
+    if (this.pop) return this.closePop();
+    const threadId = this.deps.currentThreadId();
+    const pop = new OrbPopover({
+      app: this.deps.app,
+      threads: this.deps.threads,
+      ai: this.deps.ai,
+      selection: this.deps.selection,
+      threadId,
+      chatState: this.chatState,
+      question: () => this.leaf ? currentQuestion(this.leaf.view.containerEl) : void 0,
+      page: () => this.page,
+      goals: () => this.deps.activeGoals(),
+      stageBar: () => this.deps.stageBar(),
+      navTargets: () => this.deps.navTargets(),
+      go: (id2) => this.deps.go(id2),
+      ask: (id2, req) => this.deps.ask(id2, req),
+      openSettings: () => this.deps.openSettings(),
+      onExpand: () => {
+        this.closePop();
+        this.deps.openBuddyPage(threadId);
+      },
+      onClose: () => this.closePop()
+    });
+    this.pop = this.addChild(pop);
+    this.placePop();
+    this.el.addClass("is-open");
+  }
+  placePop() {
+    if (!this.pop) return;
+    const box = popoverPlacement(
+      { left: this.el.offsetLeft, top: this.el.offsetTop, size: ORB_SIZE, side: this.pos.side },
+      window.innerWidth,
+      window.innerHeight,
+      this.deps.isMobile()
+    );
+    this.pop.place(box);
+  }
+  closePop() {
+    var _a;
+    if (!this.pop) return;
+    this.removeChild(this.pop);
+    this.pop = null;
+    (_a = this.el) == null ? void 0 : _a.removeClass("is-open");
+  }
+};
+
 // src/platform/ObsidianWordlists.ts
-var import_obsidian68 = require("obsidian");
+var import_obsidian73 = require("obsidian");
 var EXTENSIONS = /* @__PURE__ */ new Set(["md", "txt", "csv", "tsv"]);
 function inFolder(path, folder) {
-  return path.startsWith((0, import_obsidian68.normalizePath)(folder) + "/");
+  return path.startsWith((0, import_obsidian73.normalizePath)(folder) + "/");
 }
 var ObsidianWordlists = class {
   constructor(app) {
@@ -48699,7 +53077,7 @@ var ObsidianWordlists = class {
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian68.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian73.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -48864,7 +53242,7 @@ var WordlistService = class extends TypedEmitter {
 };
 
 // src/ui/reading/examHighlight.ts
-var import_obsidian69 = require("obsidian");
+var import_obsidian74 = require("obsidian");
 var EXAM_WORD_CLS = "vt-exam-word";
 var SKIP3 = [
   "code",
@@ -48908,7 +53286,7 @@ function highlightExamWords(el2, lookup, colorOf) {
       const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
       span.dataset.vtTags = seg.tags.join(" ");
       span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
-      (0, import_obsidian69.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
+      (0, import_obsidian74.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
     }
     node.replaceWith(frag);
   }
@@ -49077,10 +53455,10 @@ function planImport(hits, lookup, labelsOf, opts) {
   for (const hit of hits) {
     const labels = labelsOf(hit.tags);
     if (labels.length === 0) continue;
-    const live = lookup.live(hit.word);
-    if (live) {
-      const level = mergeLevel(live.level, labels);
-      if (level !== live.level) plan.retag.push({ entry: live, level });
+    const live2 = lookup.live(hit.word);
+    if (live2) {
+      const level = mergeLevel(live2.level, labels);
+      if (level !== live2.level) plan.retag.push({ entry: live2, level });
       continue;
     }
     const dead = lookup.latestTombstone(hit.word);
@@ -49277,7 +53655,7 @@ async function refreshStaleDictionary(entry, dictionary) {
 }
 
 // src/platform/ObsidianVault.ts
-var import_obsidian70 = require("obsidian");
+var import_obsidian75 = require("obsidian");
 var Unchanged = class {
   constructor(text2) {
     this.text = text2;
@@ -49302,7 +53680,7 @@ var ObsidianVault = class {
   // ── shared ────────────────────────────────────────────────────────────
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian70.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian75.TFile ? this.app.vault.cachedRead(file) : null;
   }
   // ── task G ────────────────────────────────────────────────────────────
   // vault.process(file, fn). Rethrow whatever `fn` throws unchanged:
@@ -49312,7 +53690,7 @@ var ObsidianVault = class {
   // minAppVersion ≥ 1.1.0 in manifest.json.
   async process(path, fn) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian70.TFile)) throw new Error(`File not found: ${path}`);
+    if (!(file instanceof import_obsidian75.TFile)) throw new Error(`File not found: ${path}`);
     try {
       return await this.app.vault.process(file, (text2) => {
         const next = fn(text2);
@@ -49358,19 +53736,19 @@ var ObsidianVault = class {
     component.registerEvent(
       vault.on("delete", (file) => {
         var _a, _b;
-        if (file instanceof import_obsidian70.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
+        if (file instanceof import_obsidian75.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
         else (_b = this.managed) == null ? void 0 : _b.delete(file.path);
       })
     );
     if (workspace.layoutReady) this.markResolved();
   }
   exists(path) {
-    return this.app.vault.getAbstractFileByPath((0, import_obsidian70.normalizePath)(path)) !== null;
+    return this.app.vault.getAbstractFileByPath((0, import_obsidian75.normalizePath)(path)) !== null;
   }
   // Creates missing parent folders; rejects when the file already exists.
   async create(path, content) {
     var _a;
-    const target = (0, import_obsidian70.normalizePath)(path);
+    const target = (0, import_obsidian75.normalizePath)(path);
     if (this.app.vault.getAbstractFileByPath(target)) throw new Error(`File already exists: ${target}`);
     await this.ensureFolder(parentOf(target));
     const file = await this.app.vault.create(target, content);
@@ -49381,8 +53759,8 @@ var ObsidianVault = class {
   // target exists (never overwrites).
   async rename(from, to) {
     var _a;
-    const source = (0, import_obsidian70.normalizePath)(from);
-    const target = (0, import_obsidian70.normalizePath)(to);
+    const source = (0, import_obsidian75.normalizePath)(from);
+    const target = (0, import_obsidian75.normalizePath)(to);
     const file = this.app.vault.getAbstractFileByPath(source);
     if (!file) throw new Error(`File not found: ${source}`);
     if (source === target) return;
@@ -49410,7 +53788,7 @@ var ObsidianVault = class {
     }
     return new Promise((resolve) => {
       let done = false;
-      const finish = () => {
+      const finish2 = () => {
         if (done) return;
         done = true;
         clearTimeout(timer2);
@@ -49418,10 +53796,10 @@ var ObsidianVault = class {
         resolve();
       };
       const timer2 = setTimeout(() => {
-        this.readyWaiters = this.readyWaiters.filter((w2) => w2 !== finish);
-        finish();
+        this.readyWaiters = this.readyWaiters.filter((w2) => w2 !== finish2);
+        finish2();
       }, this.readyTimeoutMs);
-      this.readyWaiters.push(finish);
+      this.readyWaiters.push(finish2);
       const ref = this.watching ? null : this.app.metadataCache.on("resolved", () => this.onResolved());
     });
   }
@@ -49432,17 +53810,17 @@ var ObsidianVault = class {
   }
   markResolved() {
     this.cacheResolved = true;
-    for (const finish of this.readyWaiters.splice(0)) finish();
+    for (const finish2 of this.readyWaiters.splice(0)) finish2();
   }
   onRenamed(file, oldPath) {
     var _a;
     const index2 = this.managed;
     if (!index2) return;
-    if (file instanceof import_obsidian70.TFolder) {
+    if (file instanceof import_obsidian75.TFolder) {
       index2.moveUnder(oldPath, file.path);
     } else if (index2.has(oldPath)) {
       index2.move(oldPath, file.path);
-    } else if (file instanceof import_obsidian70.TFile) {
+    } else if (file instanceof import_obsidian75.TFile) {
       index2.set(file.path, managedRefOf((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter));
     }
   }
@@ -49464,12 +53842,12 @@ var ObsidianVault = class {
     for (let i = 1; i <= parts.length; i++) {
       const path = parts.slice(0, i).join("/");
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian70.TFolder) continue;
+      if (existing instanceof import_obsidian75.TFolder) continue;
       if (existing) throw new Error(`Not a folder: ${path}`);
       try {
         await this.app.vault.createFolder(path);
       } catch (e) {
-        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian70.TFolder)) throw e;
+        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian75.TFolder)) throw e;
       }
     }
   }
@@ -49509,7 +53887,7 @@ function parseFrontmatter(text2) {
   }
   return out;
 }
-var refKey = (kind, id2) => `${kind}
+var refKey2 = (kind, id2) => `${kind}
 ${id2}`;
 var ManagedIndex = class {
   constructor() {
@@ -49522,7 +53900,7 @@ var ManagedIndex = class {
   set(path, ref) {
     this.delete(path);
     if (!ref) return;
-    const key7 = refKey(ref.kind, ref.id);
+    const key7 = refKey2(ref.kind, ref.id);
     this.byPath.set(path, key7);
     let paths = this.byRef.get(key7);
     if (!paths) this.byRef.set(key7, paths = /* @__PURE__ */ new Set());
@@ -49555,7 +53933,7 @@ var ManagedIndex = class {
   }
   // With several (a sync conflict copy), the same one every time.
   find(kind, id2) {
-    const paths = this.byRef.get(refKey(kind, id2));
+    const paths = this.byRef.get(refKey2(kind, id2));
     if (!(paths == null ? void 0 : paths.size)) return null;
     return [...paths].sort((a2, b) => a2.length - b.length || (a2 < b ? -1 : a2 > b ? 1 : 0))[0];
   }
@@ -50585,8 +54963,8 @@ var SeedRecord = class {
 };
 
 // src/ui/blocks/wordReview.ts
-var import_obsidian71 = require("obsidian");
-var WordReviewModal = class extends import_obsidian71.Modal {
+var import_obsidian76 = require("obsidian");
+var WordReviewModal = class extends import_obsidian76.Modal {
   constructor(host, entry) {
     super(host.app);
     this.host = host;
@@ -50617,7 +54995,7 @@ function openWordReview(host, entry) {
 }
 
 // src/ui/reading/PluginNoteChrome.ts
-var import_obsidian72 = require("obsidian");
+var import_obsidian77 = require("obsidian");
 var PLUGIN_NOTE_CLASS = "vt-plugin-note";
 var HIDE_TITLE_CLASS = "vt-hide-inline-title";
 var HIDE_FIRST_HEADING_CLASS = "vt-hide-first-heading";
@@ -50652,7 +55030,7 @@ var PluginNoteChrome = class {
     if (this.disposed) return;
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian72.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian77.MarkdownView)) continue;
       const file = view.file;
       const cache2 = file ? this.app.metadataCache.getFileCache(file) : null;
       const el2 = view.containerEl;
@@ -50674,7 +55052,7 @@ var PluginNoteChrome = class {
 };
 
 // src/ui/reading/openInPreview.ts
-var import_obsidian73 = require("obsidian");
+var import_obsidian78 = require("obsidian");
 function isInFolder(path, folder) {
   if (!/\.md$/i.test(path)) return false;
   const trimmed = folder.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -50699,7 +55077,7 @@ function installOpenInPreview(plugin, folder) {
   let lastActive = null;
   const processLeaf = (leaf) => {
     const view = leaf.view;
-    if (!(view instanceof import_obsidian73.MarkdownView) || !view.file) return;
+    if (!(view instanceof import_obsidian78.MarkdownView) || !view.file) return;
     const next = { leafId: idOf(leaf), path: view.file.path };
     const switchNow = shouldSwitchToPreview(lastActive, next, folder());
     lastActive = next;
@@ -50709,7 +55087,7 @@ function installOpenInPreview(plugin, folder) {
       var _a;
       if (attempt > 20) return;
       const currentView = leaf.view;
-      if (!(currentView instanceof import_obsidian73.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
+      if (!(currentView instanceof import_obsidian78.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
       if (currentView.getMode() !== "source") return;
       const viewState = leaf.getViewState();
       void leaf.setViewState({ ...viewState, state: { ...viewState.state, mode: "preview" } }).then(() => {
@@ -50751,10 +55129,10 @@ function planTap(action, tracked) {
 }
 
 // src/ui/mobile/WordSheet.ts
-var import_obsidian75 = require("obsidian");
+var import_obsidian80 = require("obsidian");
 
 // src/ui/mobile/BottomSheet.ts
-var import_obsidian74 = require("obsidian");
+var import_obsidian79 = require("obsidian");
 
 // src/ui/mobile/sheetGeometry.ts
 var TAP_SLOP_PX = 6;
@@ -50895,7 +55273,7 @@ var BottomSheet = class {
     grab.createDiv({ cls: "vt-sheet-grab" });
     const close = grab.createEl("button", { cls: "vt-sheet-close clickable-icon" });
     close.setAttr("aria-label", opts.closeLabel);
-    (0, import_obsidian74.setIcon)(close, "x");
+    (0, import_obsidian79.setIcon)(close, "x");
     close.addEventListener("click", () => this.close());
     grab.addEventListener("pointerdown", this.onPointerDown);
     grab.addEventListener("pointermove", this.onPointerMove);
@@ -50982,8 +55360,8 @@ var BottomSheet = class {
   }
   revealFocused() {
     var _a, _b;
-    const active2 = (_a = this.panel.ownerDocument) == null ? void 0 : _a.activeElement;
-    if (active2 && this.panel.contains(active2)) (_b = active2.scrollIntoView) == null ? void 0 : _b.call(active2, { block: "nearest" });
+    const active3 = (_a = this.panel.ownerDocument) == null ? void 0 : _a.activeElement;
+    if (active3 && this.panel.contains(active3)) (_b = active3.scrollIntoView) == null ? void 0 : _b.call(active3, { block: "nearest" });
   }
   // ── TEMP (1009-2 round B): keyboard probe, see onKeyboardProbe ───────
   scheduleProbe() {
@@ -51002,8 +55380,8 @@ var BottomSheet = class {
     const css = (el2, name) => el2 && view ? view.getComputedStyle(el2).getPropertyValue(name).trim() || "(unset)" : "(n/a)";
     const vv = this.win.visualViewport;
     const panelRect = (_b = (_a = this.panel).getBoundingClientRect) == null ? void 0 : _b.call(_a);
-    const active2 = doc == null ? void 0 : doc.activeElement;
-    const activeRect = active2 && this.panel.contains(active2) ? (_c = active2.getBoundingClientRect) == null ? void 0 : _c.call(active2) : void 0;
+    const active3 = doc == null ? void 0 : doc.activeElement;
+    const activeRect = active3 && this.panel.contains(active3) ? (_c = active3.getBoundingClientRect) == null ? void 0 : _c.call(active3) : void 0;
     return {
       innerHeight: this.win.innerHeight,
       "visualViewport.height": vv ? Math.round(vv.height) : "(none)",
@@ -51039,7 +55417,7 @@ function isTextInput(target) {
 
 // src/ui/mobile/WordSheet.ts
 var KEYBOARD_PROBE_PATH = "Vocab Tracker \u9375\u76E4\u8A3A\u65B7.md";
-var WordSheet = class extends import_obsidian75.Component {
+var WordSheet = class extends import_obsidian80.Component {
   constructor(plugin, opts = {}) {
     super();
     this.plugin = plugin;
@@ -51276,8 +55654,8 @@ ${block}`);
       const view = this.view;
       if (!this.isOpen || (view == null ? void 0 : view.kind) !== "word") return;
       if (view.entryId && this.wordUi.tabs.get(view.entryId) === "ai") return;
-      const active2 = (_b = (_a2 = this.sheet) == null ? void 0 : _a2.panel.ownerDocument) == null ? void 0 : _b.activeElement;
-      if (active2 && ((_c = this.sheet) == null ? void 0 : _c.panel.contains(active2))) return;
+      const active3 = (_b = (_a2 = this.sheet) == null ? void 0 : _a2.panel.ownerDocument) == null ? void 0 : _b.activeElement;
+      if (active3 && ((_c = this.sheet) == null ? void 0 : _c.panel.contains(active3))) return;
       this.draw();
     }, 0);
   }
@@ -51302,12 +55680,12 @@ ${block}`);
     this.cancelRebind();
     try {
       if (!await this.plugin.threads.rebindParagraph(threadId, ref)) return;
-      new import_obsidian75.Notice(t("paragraph.rebind.done"));
+      new import_obsidian80.Notice(t("paragraph.rebind.done"));
       this.view = { kind: "paragraph", route: { name: "paragraph", threadId } };
       this.show();
     } catch (e) {
       console.error("Vocab Tracker: rebind failed", e);
-      new import_obsidian75.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian80.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 };
@@ -51508,8 +55886,8 @@ var EntryLinkageService = class {
   async sync() {
     await this.deps.learn.ensureLoaded();
     const entries = this.deps.vocab.entries;
-    const live = new Set(entries.map((e) => e.id));
-    for (const id2 of [...this.last.keys()]) if (!live.has(id2)) this.last.delete(id2);
+    const live2 = new Set(entries.map((e) => e.id));
+    for (const id2 of [...this.last.keys()]) if (!live2.has(id2)) this.last.delete(id2);
     for (const e of entries) {
       const before = this.last.get(e.id);
       const now2 = snapshot(e);
@@ -51577,7 +55955,7 @@ function snapshot(e) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var import_obsidian76 = require("obsidian");
+var import_obsidian81 = require("obsidian");
 
 // src/ui/word/deleteEntryImpact.ts
 function deletionImpactLines(impact) {
@@ -51591,7 +55969,7 @@ function deletionImpactLines(impact) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var DeleteEntryModal = class extends import_obsidian76.Modal {
+var DeleteEntryModal = class extends import_obsidian81.Modal {
   constructor(app, word, impact, onResult) {
     super(app);
     this.word = word;
@@ -51620,11 +55998,11 @@ var DeleteEntryModal = class extends import_obsidian76.Modal {
       el2.createEl("p", { text: t("deleteEntry.noLinks"), cls: "vt-settings-muted" });
     }
     if (this.impact.wordPageExists) {
-      new import_obsidian76.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
+      new import_obsidian81.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
         (toggle2) => toggle2.setValue(this.trashWordPage).onChange((v5) => this.trashWordPage = v5)
       );
     }
-    new import_obsidian76.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian81.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("deleteEntry.confirm")).setWarning().onClick(() => {
         this.confirmed = true;
         this.onResult({ trashWordPage: this.trashWordPage });
@@ -51669,7 +56047,7 @@ function rerenderKeepingScroll(view) {
     requestAnimationFrame(() => preview2.applyScroll(line2));
   });
 }
-var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
+var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   constructor() {
     super(...arguments);
     this.vocabData = { entries: [] };
@@ -51756,6 +56134,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       mode: () => resolveAnchorSettings(this.store.settings).mode
     });
     this.device = new ObsidianDeviceState(this.app);
+    this.buddyWiring = new BuddyWiring(this);
     this.threads = new ThreadService({
       storage: this.storage,
       store: this.store,
@@ -51789,7 +56168,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         create: (p, c4) => this.vault.create(p, c4),
         process: (p, fn) => this.vault.process(p, fn),
         findNote: (id2) => this.vault.findManaged("ai-note", id2),
-        onSaved: (path) => new import_obsidian77.Notice(t("buddy.archived", { path })),
+        onSaved: (path) => new import_obsidian82.Notice(t("buddy.archived", { path })),
         digestReady: () => this.ai.status() === "ready",
         isSavedWord: (w2) => this.isWordSaved(w2),
         // 單字頁 of a word in the list; null when it has none yet.
@@ -51804,9 +56183,26 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         var _a;
         return (_a = this.learner) == null ? void 0 : _a.recordAsk(e);
       },
+      // 規劃書 18 P2: 帶你去、小驚喜、整理時的知識點.
+      navTargets: () => this.buddyWiring.navTargets(),
+      surpriseHint: (text2) => this.buddyWiring.surpriseHint(text2),
+      onSurpriseShown: (k) => this.buddyWiring.onSurpriseShown(k),
+      onSurpriseVote: (k, v5) => this.buddyWiring.onSurpriseVote(k, v5),
+      activeGoals: () => this.buddyWiring.activeGoals(),
+      saveTopicLog: (e) => {
+        var _a;
+        return (_a = this.learner) == null ? void 0 : _a.addTopicLog(e);
+      },
+      digestRefs: () => this.buddyWiring.digestRefs(),
+      validRef: (id2) => this.buddyWiring.validRef(id2),
       onDiscussed: (anchor, ok) => {
         var _a;
         return void ((_a = this.glosses) == null ? void 0 : _a.afterDiscussion(anchor, ok));
+      },
+      // 長期記憶 (規劃書 18 P3 §5.3).
+      saveMemory: (n) => {
+        var _a;
+        return (_a = this.learner) == null ? void 0 : _a.setBuddyMemory(appendMemory(this.learner.buddyMemory(), n, /* @__PURE__ */ new Date()));
       }
     });
     this.learn = new LearnStore({ storage: this.storage });
@@ -51907,6 +56303,18 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       },
       dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date()).map((t2) => t2.title)
     });
+    this.cardService = new CardService({
+      ai,
+      learner: this.learner,
+      goals: () => this.learner.goals(),
+      label: (key7) => this.buddyWiring.knowledgeLabel(key7),
+      aiReady: () => this.ai.status() === "ready",
+      readNoteSection: (path, threadId, start4) => this.buddyWiring.readNoteSection(path, threadId, start4)
+    });
+    const rewriteCards = () => {
+      if (this.cardService.views().some((c4) => c4.needsRewrite)) void this.cardService.rewriteDue().catch((e) => console.error("Vocab Tracker: rewriting knowledge cards failed", e));
+    };
+    this.register(this.learner.events.on("topicLog:change", rewriteCards));
     this.goals = new GoalService({
       ai,
       store: {
@@ -51916,17 +56324,15 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       },
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
-      planContext: async () => {
+      planContext: async () => ({ ...await this.planContext("goal.plan"), pace: paceLines(answerPace(this.learner.learnEvents())) }),
+      // 階段小結: what the learner practised and which knowledge points came up.
+      recapContext: async (goalId, stageId) => {
         var _a, _b;
-        const st2 = this.topicStatusMap();
-        const ids = (want) => [...st2].filter(([, s2]) => s2 === want).map(([id2]) => id2);
-        return {
-          level: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "",
-          catalog: catalogPromptList(),
-          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
-          background: await this.buddyBackground("goal.plan"),
-          pace: paceLines(answerPace(this.learner.learnEvents()))
-        };
+        const g = this.learner.goals().find((x3) => x3.id === goalId);
+        const sv = g ? buildStageView(g, this.stageProviders(), /* @__PURE__ */ new Date()) : null;
+        const practices = ((_b = (_a = sv == null ? void 0 : sv.stages.find((s2) => s2.id === stageId)) == null ? void 0 : _a.practices) != null ? _b : []).map((p) => `${p.label}\uFF08${p.done}/${p.total}\uFF09`).join("\n");
+        const cards = cardsOfStage(this.cardService.views(), goalId, stageId).map((c4) => c4.title + (c4.understanding ? `\uFF1A${c4.understanding}` : "")).join("\n");
+        return { practices, cards, background: await this.buddyBackground("goal.recap") };
       },
       difficulty: (id2) => {
         var _a;
@@ -51937,8 +56343,42 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         var _a;
         return (_a = this.topicStatusMap().get(id2)) != null ? _a : "new";
       },
-      addWord: (w2) => this.addGoalWord(w2)
+      addWord: (w2) => this.addGoalWord(w2),
+      stagePlanner: {
+        placement: () => this.learner.placement(),
+        wordState: this.stageWordState(),
+        context: async () => {
+          var _a, _b;
+          return {
+            ...await this.planContext("goal.stages"),
+            dailyMinutes: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15,
+            actualMinutes: this.buddyWiring.actualMinutes()
+          };
+        }
+      }
     });
+    this.goalAdjust = new GoalAdjust({
+      ai,
+      store: { ensureLoaded: () => this.loadLearner(), goals: () => this.learner.goals(), upsertGoal: (g) => this.learner.upsertGoal(g) },
+      aiReady: () => this.ai.status() === "ready",
+      catalog: () => catalogPromptList(),
+      hasTopic: (id2) => !!topicById(id2)
+    });
+    const feeder = new StageWordFeeder({
+      goals: () => this.learner.goals(),
+      entries: () => this.store.entries,
+      wordState: this.stageWordState(),
+      dailyMinutes: () => {
+        var _a, _b;
+        return (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15;
+      },
+      addWord: (w2) => this.addGoalWord(w2, { quiet: true }),
+      care: () => this.learner.care()
+    });
+    const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
+    this.app.workspace.onLayoutReady(feed);
+    this.registerInterval(window.setInterval(feed, 60 * 60 * 1e3));
+    this.register(this.learner.events.on("goal:change", feed));
     this.goalWrite = new GoalWriteService({
       ai,
       aiReady: () => this.ai.status() === "ready",
@@ -51949,7 +56389,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
         }
       },
       folder: () => this.files.paths().goals,
@@ -52014,7 +56454,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -52040,7 +56480,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         process: (p, fn) => this.vault.process(p, fn),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -52107,6 +56547,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     this.returnNav = createReturnNav(this.app, this.locator);
     this.selection = new SelectionTracker(this.app);
     this.registerDomEvent(document, "selectionchange", () => this.selection.update());
+    setBuddyPageHooks(this.buddyWiring.pageHooks());
     this.registerDomEvent(document, "visibilitychange", () => {
       if (document.visibilityState !== "visible") return;
       void this.threads.reload();
@@ -52148,13 +56589,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       openPath: (p) => this.openNote(p)
     });
     this.registerEvent(
-      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian77.TFolder))
+      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian82.TFolder))
     );
-    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian77.TFolder)));
+    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian82.TFolder)));
     this.app.workspace.onLayoutReady(() => {
       this.registerEvent(
         this.app.vault.on("create", (file) => {
-          if (file instanceof import_obsidian77.TFile && file.extension === "md") void this.restoreArticle(file);
+          if (file instanceof import_obsidian82.TFile && file.extension === "md") void this.restoreArticle(file);
         })
       );
       window.setTimeout(() => void this.restoreLostArticles().catch((e) => console.error("Vocab Tracker: restore sweep failed", e)), 5e3);
@@ -52182,7 +56623,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         trivia: this.trivia,
         // The bottom sheet on iPhone.
         openInSidebar: (entry) => this.surfaces.openWordCard(entry.id, "ai"),
-        notify: (m2) => new import_obsidian77.Notice(m2)
+        notify: (m2) => new import_obsidian82.Notice(m2)
       })
     );
     new PluginNoteChrome(this.app).attach(this);
@@ -52220,7 +56661,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         var _a;
         for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
           const view = leaf.view;
-          if (view instanceof import_obsidian77.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
+          if (view instanceof import_obsidian82.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
             rerenderKeepingScroll(view);
           }
         }
@@ -52251,8 +56692,8 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       callback: () => {
         const key7 = previousWeek(this.report.today()).key;
         void this.report.write(key7, { overwrite: true }).then((r) => {
-          if (r === "written") new import_obsidian77.Notice(t("dashboard.report.written", { key: key7 }));
-          else if (r === "empty") new import_obsidian77.Notice(t("dashboard.report.empty"));
+          if (r === "written") new import_obsidian82.Notice(t("dashboard.report.written", { key: key7 }));
+          else if (r === "empty") new import_obsidian82.Notice(t("dashboard.report.empty"));
         });
       }
     });
@@ -52336,7 +56777,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", async (file, oldPath) => {
-        if (!(file instanceof import_obsidian77.TFile)) return;
+        if (!(file instanceof import_obsidian82.TFile)) return;
         const changed = updateSourcePaths(this.vocabData.entries, oldPath, file.path);
         if (changed.length) await this.store.touchMany(changed);
         await this.noteImports.rename(oldPath, file.path);
@@ -52368,12 +56809,14 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       const dnaTimer = window.setTimeout(() => this.morphemes.startAuto(), DNA_AUTO_START_DELAY_MS);
       this.register(() => window.clearTimeout(dnaTimer));
     });
+    this.addChild(new BuddyOrb(this.buddyWiring.orbDeps()));
   }
   // So a debounced write (VocabStore's 500ms coalescing) isn't lost if
   // Obsidian closes right after an edit, before the timer fires.
   async onunload() {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
     disposePronouncer();
+    setBuddyPageHooks(null);
     this.unloaded = true;
     flushUndoables();
     (_a = this.autoLike) == null ? void 0 : _a.dispose();
@@ -52389,7 +56832,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   // recent discussions only go with 「聊聊最近讀的」 and the learner's own
   // questions / suggested topics.
   async buddyBackground(taskId) {
-    var _a, _b;
+    var _a, _b, _c;
     const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
     const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
     const wordOf = (id2) => {
@@ -52397,7 +56840,42 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
     };
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
-    return buddyContext(this.learnerModel.snapshot(), md, recent);
+    let goals = "";
+    try {
+      goals = this.buddyWiring.goalsContext();
+    } catch (e) {
+      console.error("Vocab Tracker: goals context failed", e);
+    }
+    return buddyContext(this.learnerModel.snapshot(), md, recent, (_c = this.learner) == null ? void 0 : _c.buddyMemory(), goals);
+  }
+  // What goal.plan / goal.stages need to know about the learner.
+  async planContext(taskId) {
+    var _a, _b;
+    const st2 = this.topicStatusMap();
+    const ids = (want) => [...st2].filter(([, s2]) => s2 === want).map(([id2]) => id2);
+    return {
+      level: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "",
+      catalog: catalogPromptList(),
+      status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+      background: await this.buddyBackground(taskId)
+    };
+  }
+  stageWordState() {
+    return wordStageStateOf(
+      () => this.store.entries,
+      () => {
+        var _a, _b;
+        return new Set((_b = (_a = this.learner.placement()) == null ? void 0 : _a.knownWords) != null ? _b : []);
+      }
+    );
+  }
+  // 規劃書 18: what the stage progress and the goal page read.
+  stageProviders() {
+    return {
+      grammar: this.goalProviders().grammar,
+      wordState: this.stageWordState(),
+      senseState: (id2) => senseStageState(this.learnerModel.senseStats(id2))
+    };
   }
   // Grammar topic statuses right now (all 85).
   topicStatusMap() {
@@ -52419,7 +56897,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   // created liked, with exam labels, the goal's example sentence and
   // `origin: goal:<id>`, then filled from the dictionary (the goal's
   // Chinese stays when the dictionary has none).
-  async addGoalWord(w2) {
+  async addGoalWord(w2, opts) {
     var _a, _b;
     const k = w2.word.trim().toLowerCase();
     const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
@@ -52429,7 +56907,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      new import_obsidian77.Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian82.Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w2.word.trim(), {
@@ -52441,7 +56919,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    new import_obsidian77.Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian82.Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
   goalModalDeps() {
@@ -52479,11 +56957,11 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     try {
       await this.loadLearner();
       const path = await this.goalWrite.openOrCreate(goalId);
-      if (!path) return void new import_obsidian77.Notice(t("goal.write.noGoal"));
+      if (!path) return void new import_obsidian82.Notice(t("goal.write.noGoal"));
       await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: open writing note failed", e);
-      new import_obsidian77.Notice(t("goal.write.openFailed"));
+      new import_obsidian82.Notice(t("goal.write.openFailed"));
     }
   }
   // Shows a goal on the grammar map's 我的目標 tab.
@@ -52628,7 +57106,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       if (plan.retag.length) await this.store.touchMany(plan.retag.map((r) => r.entry));
       await this.noteImports.mark(file.path, nowIso());
       if (created2.length || plan.retag.length) {
-        new import_obsidian77.Notice(
+        new import_obsidian82.Notice(
           t("exam.import.done", { note: file.basename, added: created2.length, tagged: plan.retag.length })
         );
         this.renderSidebar();
@@ -52678,7 +57156,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     (_a = this.sidebarView()) == null ? void 0 : _a.render();
   }
   registerWordlistEvents() {
-    const reload = (0, import_obsidian77.debounce)(() => void this.wordlists.reload(), 800, true);
+    const reload = (0, import_obsidian82.debounce)(() => void this.wordlists.reload(), 800, true);
     const inLists = (path) => inFolder(path, this.wordlistSettings().folder);
     const onChange = (file, oldPath) => {
       if (inLists(file.path) || oldPath && inLists(oldPath)) reload();
@@ -52686,7 +57164,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     this.registerEvent(this.app.vault.on("create", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("delete", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("rename", (f, oldPath) => onChange(f, oldPath)));
-    const rescanActive = (0, import_obsidian77.debounce)(() => this.refreshExamStrip(), 1500, true);
+    const rescanActive = (0, import_obsidian82.debounce)(() => this.refreshExamStrip(), 1500, true);
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
         var _a;
@@ -52697,8 +57175,8 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     this.wordlists.on("index-changed", () => {
       this.rerenderReadingViews();
       this.refreshExamStrip();
-      const active2 = this.app.workspace.getActiveFile();
-      if (active2) void this.scanNote(active2);
+      const active3 = this.app.workspace.getActiveFile();
+      if (active3) void this.scanNote(active3);
     });
     this.wordlists.on("scanned", ({ path }) => {
       var _a;
@@ -52709,7 +57187,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof import_obsidian77.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof import_obsidian82.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
   }
   refreshExamStrip() {
@@ -52750,7 +57228,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   }
   // Live Preview hint's 「切換到閱讀模式」.
   async switchToReadingView() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian77.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian82.MarkdownView);
     if (!view) return;
     await view.setState({ ...view.getState(), mode: "preview" }, { history: false });
   }
@@ -52783,7 +57261,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       await this.openNote(await this.files.ensure(id2), where);
     } catch (e) {
       console.error(`Vocab Tracker: couldn't open the ${id2} entry file`, e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // The 「單字頁」 button: the word's page, created now if it has none.
@@ -52795,7 +57273,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       if (path) await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: couldn't open the word page", e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // "tab": a new tab, or the tab already showing the note.
@@ -52807,12 +57285,12 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   }
   async openNote(path, where = "current") {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian77.TFile)) return;
+    if (!(file instanceof import_obsidian82.TFile)) return;
     const { workspace } = this.app;
     if (where === "tab") {
       const open = workspace.getLeavesOfType("markdown").find((leaf) => {
         var _a;
-        return leaf.view instanceof import_obsidian77.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
+        return leaf.view instanceof import_obsidian82.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
       });
       if (open) {
         workspace.setActiveLeaf(open, { focus: true });
@@ -52849,13 +57327,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       (p) => !!this.app.vault.getAbstractFileByPath(p)
     );
     const old = rename ? this.app.vault.getAbstractFileByPath(rename[0]) : null;
-    if (rename && old instanceof import_obsidian77.TFile) await this.app.fileManager.renameFile(old, rename[1]);
+    if (rename && old instanceof import_obsidian82.TFile) await this.app.fileManager.renameFile(old, rename[1]);
     if (this.app.vault.getAbstractFileByPath(VOCAB_FILE)) return;
     if (!this.app.vault.getAbstractFileByPath(VOCAB_FOLDER)) {
       await this.app.vault.createFolder(VOCAB_FOLDER);
     }
     const legacy = this.app.vault.getAbstractFileByPath(VOCAB_FILE_LEGACY);
-    if (legacy instanceof import_obsidian77.TFile) {
+    if (legacy instanceof import_obsidian82.TFile) {
       await this.app.fileManager.renameFile(legacy, VOCAB_FILE);
       return;
     }
@@ -52917,13 +57395,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     }
   }
   showWordMenu(evt, word, ctx, exists) {
-    const menu = new import_obsidian77.Menu();
+    const menu = new import_obsidian82.Menu();
     menu.addItem((item) => {
       item.setTitle(t(exists ? "mobile.menu.open" : "mobile.menu.add", { word }));
       item.setIcon(exists ? "book-open" : "plus");
       item.onClick(async () => {
         const added2 = await this.addWordToVocab(word, ctx);
-        if (added2) new import_obsidian77.Notice(t("mobile.menu.added", { word }));
+        if (added2) new import_obsidian82.Notice(t("mobile.menu.added", { word }));
       });
     });
     menu.showAtMouseEvent(evt);
@@ -52943,13 +57421,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
           await this.deleteEntry(entry);
           this.renderSidebar();
         },
-        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian77.Notice(text2)
+        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian82.Notice(text2)
       });
       this.renderSidebar();
       (_a = this.sidebarView()) == null ? void 0 : _a.locateWord(word);
     } catch (e) {
       console.error("Vocab Tracker: couldn't save the word", e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   getWordContext(x3, y3) {
@@ -53064,7 +57542,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     if (!entry.source || !entry.source.path) return;
     const file = this.app.vault.getAbstractFileByPath(entry.source.path);
     if (!file) {
-      new import_obsidian77.Notice("Source note not found: " + entry.source.path);
+      new import_obsidian82.Notice("Source note not found: " + entry.source.path);
       return;
     }
     const leaf = this.app.workspace.getLeaf(false);
@@ -53089,13 +57567,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       await this.store.touch(entry);
       if (opts.quiet) return;
       this.renderSidebar();
-      if (opts.verbose) new import_obsidian77.Notice(`Vocab Tracker: fetched "${entry.word}"`);
+      if (opts.verbose) new import_obsidian82.Notice(`Vocab Tracker: fetched "${entry.word}"`);
     } catch (e) {
       console.error("Vocab Tracker: dictionary fetch failed", e);
       const kind = dictionaryErrorKind(e);
       if (kind === "network") this.unreachable.add(entry.id);
       if (opts.quiet) return;
-      new import_obsidian77.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
+      new import_obsidian82.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
     }
   }
   // See `unreachable`. At most every NETWORK_RETRY_GAP_MS: iPhone fires
@@ -53170,7 +57648,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         return r.content;
       });
       if (result.rebound || result.highlighted) {
-        new import_obsidian77.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
+        new import_obsidian82.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
       }
     } catch (e) {
       console.error("Vocab Tracker: couldn't restore the article's anchors", e);
@@ -53186,7 +57664,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     for (const e of this.store.entries) if (!e.deletedAt && ((_a = e.source) == null ? void 0 : _a.path)) paths.add(e.source.path);
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (file instanceof import_obsidian77.TFile && file.extension === "md") await this.restoreArticle(file, true);
+      if (file instanceof import_obsidian82.TFile && file.extension === "md") await this.restoreArticle(file, true);
     }
   }
   async unhighlightWord(word, path) {

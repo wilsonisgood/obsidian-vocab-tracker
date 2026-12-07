@@ -21,6 +21,8 @@
 @import "./grammar-map.css";
 @import "./grammar-chips.css";
 @import "./goals.css";
+@import "./goalStages.css";
+@import "./placement.css";
 @import "./goalWrite.css";
 @import "./grammar-practice.css";
 @import "./practice-hub.css";
@@ -29,6 +31,10 @@
 @import "./practice-mix.css";
 @import "./report.css";
 @import "./buddy.css";
+@import "./buddyShared.css";
+@import "./orb.css";
+@import "./notebook.css";
+@import "./care.css";
 @import "./noteReview.css";
 @import "../grammar-visual/styles.css";
 /* Last: its is-mobile / is-phone / is-tablet rules override the above. */
