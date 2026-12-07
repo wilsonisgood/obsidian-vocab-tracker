@@ -70,6 +70,8 @@ export interface GoalStage {
   doneAt?: string;
   feedback?: StageFeedback;
   extraDays?: number;
+  // 規劃書 18 §3-G: Buddy's recap of this stage (<= 200 chars).
+  recap?: string;
 }
 
 export interface GoalRecord {

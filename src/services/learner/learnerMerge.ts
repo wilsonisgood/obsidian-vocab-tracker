@@ -1,6 +1,6 @@
 import { PRACTICE_KINDS } from "../../core/model/practice";
 import type { PracticeQuestion, ScenarioTrack } from "../../core/model/practice";
-import { DIARY_PICK_KINDS, FOCUS_KINDS, LEARN_RESULTS, READING_KINDS, TRACKS } from "../../core/model/learner";
+import { BUDDY_MEMORY_KINDS, DIARY_PICK_KINDS, FOCUS_KINDS, MAX_MEMORY_PER_KIND, LEARN_RESULTS, READING_KINDS, TRACKS } from "../../core/model/learner";
 import { localDayOf, mergeReading, readingCutoffDay, sortKinds } from "../../core/learner/reading";
 import { ASK_SURFACES } from "../../core/model/learner";
 import type {
@@ -17,8 +17,12 @@ import type {
   PoolRemoveReason,
   ReadingKind,
   ReadingVisit,
+  BuddyMemory,
+  BuddyMemoryKind,
   BuddyPrefs,
+  CareState,
   SurpriseVote,
+  TopicCard,
   Track,
   TrackFilter,
   WordCefr,
@@ -388,7 +392,96 @@ export function normalizeTopicLog(raw: unknown): TopicLogEntry[] {
   return mergeTopicLog(out, []);
 }
 
-function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs, topicLog?: TopicLogEntry[]): LearnerShard {
+const MAX_TOPIC_CARDS = 300;
+const MEMORY_TEXT_MAX = 120;
+const MEMORY_KIND_SET = new Set<string>(BUDDY_MEMORY_KINDS);
+
+function newer<T extends { updatedAt: string }>(a: T | undefined, b: T | undefined): T | undefined {
+  if (!a || !b) return a ?? b;
+  return ms(b.updatedAt) > ms(a.updatedAt) ? b : a;
+}
+
+export function normalizeTopicCards(raw: unknown): TopicCard[] {
+  const out: TopicCard[] = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj(r) || !str(r.key) || !isIso(r.updatedAt)) continue;
+    const c: TopicCard = { key: r.key, updatedAt: r.updatedAt };
+    if (str(r.title)) c.title = r.title.slice(0, 60);
+    if (r.hidden === true) c.hidden = true;
+    if (str(r.mergedInto) && r.mergedInto !== r.key) c.mergedInto = r.mergedInto;
+    if (str(r.understanding)) c.understanding = r.understanding.slice(0, 120);
+    if (typeof r.basedOn === "number" && Number.isFinite(r.basedOn) && r.basedOn >= 0) c.basedOn = Math.round(r.basedOn);
+    if (isIso(r.at)) c.at = r.at;
+    out.push(c);
+  }
+  return mergeTopicCards(out, []);
+}
+
+// By key, the newer updatedAt wins.
+export function mergeTopicCards(a: readonly TopicCard[], b: readonly TopicCard[]): TopicCard[] {
+  const seen = new Map<string, TopicCard>();
+  for (const c of [...a, ...b]) {
+    const old = seen.get(c.key);
+    if (!old || ms(c.updatedAt) > ms(old.updatedAt)) seen.set(c.key, c);
+  }
+  return [...seen.values()].sort((x, y) => ms(x.updatedAt) - ms(y.updatedAt)).slice(-MAX_TOPIC_CARDS);
+}
+
+export function normalizeBuddyMemory(raw: unknown): BuddyMemory | undefined {
+  if (!isObj(raw) || !isIso(raw.updatedAt)) return undefined;
+  const notes: BuddyMemory["notes"] = [];
+  for (const n of Array.isArray(raw.notes) ? raw.notes : []) {
+    if (isObj(n) && MEMORY_KIND_SET.has(n.kind as string) && str(n.text) && isIso(n.at)) {
+      notes.push({ kind: n.kind as BuddyMemoryKind, text: n.text.slice(0, MEMORY_TEXT_MAX), at: n.at });
+    }
+  }
+  return capMemory({ notes, updatedAt: raw.updatedAt });
+}
+
+// Each kind keeps its newest MAX_MEMORY_PER_KIND notes; oldest first.
+export function capMemory(m: BuddyMemory): BuddyMemory {
+  const sorted = [...m.notes].sort((x, y) => ms(x.at) - ms(y.at));
+  const count = new Map<string, number>();
+  const keep: BuddyMemory["notes"] = [];
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const n = sorted[i];
+    const c = count.get(n.kind) ?? 0;
+    if (c >= MAX_MEMORY_PER_KIND) continue;
+    count.set(n.kind, c + 1);
+    keep.unshift(n);
+  }
+  return { notes: keep, updatedAt: m.updatedAt };
+}
+
+export function mergeBuddyMemory(a: BuddyMemory | undefined, b: BuddyMemory | undefined): BuddyMemory | undefined {
+  return newer(a, b);
+}
+
+export function normalizeCare(raw: unknown): CareState | undefined {
+  if (!isObj(raw) || !isIso(raw.updatedAt)) return undefined;
+  const c: CareState = { updatedAt: raw.updatedAt };
+  if (isIso(raw.reduceUntil)) c.reduceUntil = raw.reduceUntil;
+  if (typeof raw.reduceFactor === "number" && Number.isFinite(raw.reduceFactor) && raw.reduceFactor > 0 && raw.reduceFactor <= 1) c.reduceFactor = raw.reduceFactor;
+  if (isIso(raw.holidayUntil)) c.holidayUntil = raw.holidayUntil;
+  if (isIso(raw.lastAskedAt)) c.lastAskedAt = raw.lastAskedAt;
+  return c;
+}
+
+export function mergeCare(a: CareState | undefined, b: CareState | undefined): CareState | undefined {
+  return newer(a, b);
+}
+
+// Extras of a shard that are absent until first used (規劃書 18).
+interface ShardExtras {
+  topicCards?: TopicCard[];
+  buddyMemory?: BuddyMemory;
+  care?: CareState;
+}
+
+function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs, topicLog?: TopicLogEntry[], extras: ShardExtras = {}): LearnerShard {
+  if (extras.topicCards?.length) shard.topicCards = extras.topicCards;
+  if (extras.buddyMemory) shard.buddyMemory = extras.buddyMemory;
+  if (extras.care) shard.care = extras.care;
   if (topicLog?.length) shard.topicLog = topicLog;
   if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
@@ -425,7 +518,11 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement), normalizeBuddyPrefs(s.buddyPrefs), normalizeTopicLog(s.topicLog));
+  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement), normalizeBuddyPrefs(s.buddyPrefs), normalizeTopicLog(s.topicLog), {
+    topicCards: normalizeTopicCards(s.topicCards),
+    buddyMemory: normalizeBuddyMemory(s.buddyMemory),
+    care: normalizeCare(s.care),
+  });
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -455,7 +552,11 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog(local.topicLog ?? [], remote.topicLog ?? []));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog(local.topicLog ?? [], remote.topicLog ?? []), {
+    topicCards: mergeTopicCards(local.topicCards ?? [], remote.topicCards ?? []),
+    buddyMemory: mergeBuddyMemory(local.buddyMemory, remote.buddyMemory),
+    care: mergeCare(local.care, remote.care),
+  });
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -476,6 +577,9 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
   if (shard.buddyPrefs) rows.push(`B|${shard.buddyPrefs.surpriseAt ?? ""}|${shard.buddyPrefs.votes.map((v) => v.at).join(",")}`);
   for (const t of shard.topicLog ?? []) rows.push(`T|${t.threadId}|${t.start}|${t.at}`);
+  for (const c of shard.topicCards ?? []) rows.push(`K|${c.key}|${c.updatedAt}`);
+  if (shard.buddyMemory) rows.push(`M|${shard.buddyMemory.updatedAt}`);
+  if (shard.care) rows.push(`C|${shard.care.updatedAt}`);
   if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
@@ -496,7 +600,11 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog, {
+    topicCards: shard.topicCards,
+    buddyMemory: shard.buddyMemory,
+    care: shard.care,
+  });
 }
 
 // Questions that no live pool item and no open mistake points at go once

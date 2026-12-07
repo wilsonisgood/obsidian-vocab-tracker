@@ -57,6 +57,7 @@ function stage(raw: unknown): GoalStage | null {
   if (isIso(raw.doneAt)) s.doneAt = raw.doneAt;
   if (FEEDBACKS.includes(raw.feedback as StageFeedback)) s.feedback = raw.feedback as StageFeedback;
   if (typeof raw.extraDays === "number" && Number.isFinite(raw.extraDays) && raw.extraDays > 0) s.extraDays = Math.round(raw.extraDays);
+  if (str(raw.recap)) s.recap = raw.recap.slice(0, 200);
   return s;
 }
 

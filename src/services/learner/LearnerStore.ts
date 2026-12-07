@@ -1,6 +1,6 @@
 import { TypedEmitter } from "../../core/events";
 import { mergeTopicLog, type TopicLogEntry } from "../../core/learner/topicLog";
-import type { BuddyPrefs } from "../../core/model/learner";
+import type { BuddyMemory, BuddyPrefs, CareState, TopicCard } from "../../core/model/learner";
 import type { PlacementResult } from "../../core/learner/placement";
 import type { GoalRecord } from "../../core/goals/model";
 import { migrateGrammar } from "../../core/learner/migrateGrammar";
@@ -18,6 +18,7 @@ import {
   emptyLearnerShard,
   learnerFingerprint,
   mergeLearner,
+  mergeTopicCards,
   normalizeLearnerShard,
   pruneLearner,
   sortEvents,
@@ -41,6 +42,9 @@ export interface LearnerEvents {
   "goal:change": GoalRecord;
   "placement:change": PlacementResult;
   "buddyPrefs:change": BuddyPrefs;
+  "topicCard:change": TopicCard;
+  "buddyMemory:change": BuddyMemory;
+  "care:change": CareState;
   // The in-memory data was replaced by a merge with the disk copy (sync).
   "learner:reloaded": void;
 }
@@ -364,6 +368,38 @@ export class LearnerStore {
 
   addTopicLog(e: TopicLogEntry): void {
     this.data.topicLog = mergeTopicLog(this.data.topicLog ?? [], [e]);
+    this.scheduleWrite();
+  }
+
+  // ── 知識點卡、長期記憶、照顧心態 (規劃書 18 P3) ────────────────
+
+  topicCards(): readonly TopicCard[] {
+    return this.data.topicCards ?? [];
+  }
+
+  upsertTopicCard(c: TopicCard): void {
+    this.data.topicCards = mergeTopicCards(this.data.topicCards ?? [], [c]);
+    this.events.emit("topicCard:change", c);
+    this.scheduleWrite();
+  }
+
+  buddyMemory(): BuddyMemory | undefined {
+    return this.data.buddyMemory;
+  }
+
+  setBuddyMemory(m: BuddyMemory): void {
+    this.data.buddyMemory = m;
+    this.events.emit("buddyMemory:change", m);
+    this.scheduleWrite();
+  }
+
+  care(): CareState | undefined {
+    return this.data.care;
+  }
+
+  setCare(c: CareState): void {
+    this.data.care = c;
+    this.events.emit("care:change", c);
     this.scheduleWrite();
   }
 

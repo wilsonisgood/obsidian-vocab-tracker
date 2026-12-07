@@ -131,6 +131,40 @@ export interface LearnerShard {
   buddyPrefs?: BuddyPrefs;
   // 規劃書 18 P2 §6.2 ②; absent until the first tidy-up with knowledge points.
   topicLog?: TopicLogEntry[];
+  topicCards?: TopicCard[]; // 規劃書 18 §6.2 ③
+  buddyMemory?: BuddyMemory; // §5.3
+  care?: CareState; // §5.2
+}
+
+// 知識點卡 (規劃書 18 §6.2 ③): the learner's edits and the AI's reading of one
+// knowledge point; entries and "appears in" are computed (core/buddy/cards.ts).
+export interface TopicCard {
+  key: string; // FocusRef `${kind}:${id}`, or "free:<slug>"
+  title?: string; // the learner's own name
+  hidden?: boolean;
+  mergedInto?: string; // key of the card this one was merged into
+  understanding?: string; // AI「你現在的理解」, <= 120 chars
+  basedOn?: number; // how many topicLog entries it had seen when written
+  at?: string;
+  updatedAt: string;
+}
+
+// 長期記憶 (§5.3): up to MAX_MEMORY_PER_KIND notes per kind, newest kept.
+export type BuddyMemoryKind = "motivation" | "likes" | "surprise" | "stress";
+export const BUDDY_MEMORY_KINDS: readonly BuddyMemoryKind[] = ["motivation", "likes", "surprise", "stress"];
+export const MAX_MEMORY_PER_KIND = 5;
+export interface BuddyMemory {
+  notes: { kind: BuddyMemoryKind; text: string; at: string }[];
+  updatedAt: string;
+}
+
+// 照顧心態 (§5.2): the learner agreed to a lighter load / a holiday.
+export interface CareState {
+  reduceUntil?: string;
+  reduceFactor?: number;
+  holidayUntil?: string;
+  lastAskedAt?: string;
+  updatedAt: string;
 }
 
 export interface SurpriseVote {
