@@ -23,7 +23,7 @@ import {
   appendBatch, archivePath, batchMarker, buildEntries, digestConversation, fallbackWords, renderBatchSection, renderDayNote,
   type WordLink,
 } from "../../core/learner/buddyArchive";
-import { digestIsEmpty, parseDigest, type Digest } from "../../core/learner/buddyDigest";
+import { digestIsEmpty, parseDigest, type Digest, type DigestMemory } from "../../core/learner/buddyDigest";
 import { answeredPairs, ARCHIVE_TAKE, ARCHIVE_TRIGGER, localDay } from "../../core/learner/buddyGroups";
 import { parseSuggestions } from "../../core/learner/buddySuggestions";
 import { parseEmoji, parseGoTo } from "../../core/learner/buddyMarkers";
@@ -118,6 +118,9 @@ export interface ThreadServiceDeps {
   digestRefs?: () => string;
   // A picked id → its FocusRef; null when it is not a real one.
   validRef?: (id: string) => FocusRef | null;
+  // 長期記憶 (規劃書 18 §5.3): what the digest found of the learner's
+  // motivation, likes, surprise taste and stress. Merge with appendMemory().
+  saveMemory?: (notes: DigestMemory[]) => void;
 }
 
 export interface AskParams {
@@ -546,6 +549,13 @@ export class ThreadService {
     const entries = buildEntries(batch, pairs[ARCHIVE_TAKE]?.user, labelOf);
     const digest = await this.digestOf(entries, cfg);
     const refs = this.knowledgeRefs(batch, digest);
+    if (digest?.memory?.length && this.deps.saveMemory) {
+      try {
+        this.deps.saveMemory(digest.memory);
+      } catch (e) {
+        console.error("Vocab Tracker: save buddy memory failed", e);
+      }
+    }
     const words = digest?.words.length ? digest.words : fallbackWords(entries, cfg.isSavedWord ?? (() => false));
     const section = renderBatchSection({ threadId, start, entries, digest, words, now, wordLink: cfg.wordLink });
 

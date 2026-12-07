@@ -1,4 +1,4 @@
-import { BUDDY_TASKS, buddyDigest } from "./buddy";
+import { BUDDY_TASKS, buddyDigest, goalAdjust } from "./buddy";
 import { diaryWrite } from "./diary";
 import { DNA_TASKS } from "./dna";
 import { EMOJI_TASKS } from "./emoji";
@@ -66,6 +66,7 @@ export function defaultTaskRegistry(): TaskRegistry {
     ...TRIVIA_TASKS,
     ...BUDDY_TASKS,
     buddyDigest,
+    goalAdjust,
     ...DNA_TASKS,
     ...GRAMMAR_EXPLAIN_TASKS,
     ...GRAMMAR_QUESTION_TASKS,

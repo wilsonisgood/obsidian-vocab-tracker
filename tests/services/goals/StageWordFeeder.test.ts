@@ -15,7 +15,7 @@ function goal(id: string, ws: string[], over: Record<string, unknown> = {}, star
   } as unknown as GoalRecord;
 }
 
-function make(goals: GoalRecord[], opts: { entries?: VocabEntry[]; state?: Record<string, WordStageState>; minutes?: number; fail?: string } = {}) {
+function make(goals: GoalRecord[], opts: { entries?: VocabEntry[]; state?: Record<string, WordStageState>; minutes?: number; fail?: string; care?: import("../../../src/core/model/learner").CareState } = {}) {
   const entries: VocabEntry[] = opts.entries ?? [];
   const addWord = vi.fn(async (w: { word: string; origin: string }) => {
     if (w.word === opts.fail) throw new Error("boom");
@@ -27,6 +27,7 @@ function make(goals: GoalRecord[], opts: { entries?: VocabEntry[]; state?: Recor
     wordState: (w) => opts.state?.[w] ?? (entries.some((e) => e.word === w) ? "added" : "none"),
     dailyMinutes: () => opts.minutes ?? 10,
     addWord,
+    care: () => opts.care,
     clock: () => NOW,
   });
   return { feeder, addWord, entries };
@@ -75,5 +76,18 @@ describe("StageWordFeeder", () => {
     expect(addWord.mock.calls.map((c) => c[0].word)).toEqual(["a0", "a1"]);
     expect(err).toHaveBeenCalled();
     err.mockRestore();
+  });
+
+  it("halves the daily words while the learner agreed to a lighter week", async () => {
+    const care = { reduceUntil: "2026-12-12T00:00:00", reduceFactor: 0.5, updatedAt: "2026-12-06T00:00:00" };
+    const { feeder } = make([goal("a", words(10, "a"))], { care });
+    expect((await feeder.run()).added).toBe(3);
+  });
+
+  it("adds nothing during a holiday, and goes back to normal after it", async () => {
+    const holiday = { holidayUntil: "2026-12-09T00:00:00", updatedAt: "2026-12-06T00:00:00" };
+    expect((await make([goal("a", words(10, "a"))], { care: holiday }).feeder.run()).added).toBe(0);
+    const over = { holidayUntil: "2026-12-06T00:00:00", updatedAt: "2026-12-01T00:00:00" };
+    expect((await make([goal("a", words(10, "a"))], { care: over }).feeder.run()).added).toBe(5);
   });
 });

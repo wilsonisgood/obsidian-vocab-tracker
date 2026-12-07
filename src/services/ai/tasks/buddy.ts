@@ -214,17 +214,18 @@ export interface BuddyDigestInput {
 
 export const BUDDY_DIGEST_PROMPT = `你在幫學生整理一段英文學習對話的收穫。對話裡「（…）」括號的內容是介面按鈕的說明，不是學生說的話。
 只輸出 JSON（不要程式碼區塊、不要其他文字），格式：
-{"topics":["…"],"corrections":[{"yours":"…","better":"…","why":"…"}],"understandings":[{"subject":"…","yours":"…","ok":true,"feedback":"…"}],"words":["…"]}
+{"topics":["…"],"corrections":[{"yours":"…","better":"…","why":"…"}],"understandings":[{"subject":"…","yours":"…","ok":true,"feedback":"…"}],"words":["…"],"memory":[{"kind":"motivation","text":"…"}]}
 規則：
 1. topics：2 到 3 個這段對話聊到的主題（英文單字、專有名詞或簡短中文），給標題用。
 2. corrections：學生自己寫的英文有哪些句子可以更自然；yours 引用原句，better 是更自然的寫法，why 用幾個關鍵詞說明原因（如「過去式、介系詞」）。學生沒寫英文就給空陣列，不要編造。
 3. understandings：Buddy（學習夥伴）請學生說出理解的字或段落；subject 是那個字，yours 是學生的理解，ok 表示大致正確，feedback 一句補充。沒有就給空陣列。
 4. words：對話中聊到的英文單字（原形、小寫），最多 12 個。
-5. 只根據對話內容，沒有的就給空陣列，不要編造。`;
+5. memory：學生在對話裡「自己說出」的學習動機（motivation，例如為了旅行、考試）、喜歡的話題（likes）、對小驚喜（笑話、名言、詩詞、歌曲）的喜好（surprise）、對學習壓力的感受（stress）。kind 只能是這四個英文字之一；text 是繁體中文一句話，30 字以內，用第三人稱事實，不加評語。對話裡沒有明確說到就給空陣列，不要猜、不要編造。
+6. 只根據對話內容，沒有的就給空陣列，不要編造。`;
 
 // Appended when the plugin hands over a knowledge-point list.
 export const BUDDY_DIGEST_KNOWLEDGE = `
-6. 另外多一欄 "knowledge":["…"]（加在 JSON 最後）：這段對話碰到〔知識點清單〕裡的哪些知識點，只能照抄清單裡的 id，最多 8 個；沒碰到就給空陣列，不要自己編 id。`;
+7. 另外多一欄 "knowledge":["…"]（加在 JSON 最後）：這段對話碰到〔知識點清單〕裡的哪些知識點，只能照抄清單裡的 id，最多 8 個；沒碰到就給空陣列，不要自己編 id。`;
 
 export const buddyDigest: AiTask<BuddyDigestInput, string> = {
   id: "buddy.digest",
@@ -238,6 +239,54 @@ export const buddyDigest: AiTask<BuddyDigestInput, string> = {
       profile: ctx.profile,
       history: [],
       user: `〔對話〕\n${input.conversation}` + (input.refs?.trim() ? `\n\n〔知識點清單〕\n${input.refs.trim()}` : ""),
+      tier: "fast",
+      maxTokens: 1500,
+    });
+  },
+  parse(r: AiResult): string {
+    return r.text;
+  },
+};
+
+// ── 跟 Buddy 改目標 (規劃書 18 P3 §6, goal.adjust) ──
+
+export interface GoalAdjustInput {
+  // goalAdjustContext(): the goal and its stages, one block per stage.
+  goal: string;
+  // What the learner said.
+  say: string;
+  // `id — title（pattern）` lines the topicIds may come from.
+  catalog: string;
+}
+
+export const GOAL_ADJUST_PROMPT = `你是學生的英文學習夥伴 Buddy。學生在看自己目標的階段計畫，想跟你討論怎麼調整。
+〔目標〕列出目標和各階段（id、標題、學完能…、天數、練習、是否已開始）；〔學生說〕是他的話；〔文法主題清單〕每行一個主題，id 在最前面。
+
+${WARM_TONE}
+
+只輸出 JSON（不要程式碼區塊、不要其他文字），格式：
+{"reply":"…","changes":[{"stageId":"…","title":"…","canDo":"…","days":7,"addWords":["…"],"removeWords":["…"],"topicIds":["…"]}]}
+規則：
+1. reply：用一兩句話回他，說明你打算怎麼調整、為什麼；他只是閒聊或沒有要改的就只回話，changes 給空陣列。
+2. changes 只能改「還沒開始」的階段（標記為「未開始」的）；已開始或已完成的階段不能動，他要求時在 reply 溫和說明為什麼先不動。
+3. 每個 change 的 stageId 照抄〔目標〕裡的 id；其他欄位只放要改的（沒要改就整個省略）：
+   title 階段名稱 8 字內；canDo 繁體中文一句；days 3–14；addWords／removeWords 小寫英文單字；topicIds 是這個階段「改成」的文法主題，只能用清單裡的 id。
+4. 他說「太重」就減量（少幾個字、少一個主題、多幾天）；說想先學某個情境就把那個情境的內容換進未開始的階段。不要整個計畫重來。
+5. 中文用繁體中文（台灣用語）。`;
+
+export const goalAdjust: AiTask<GoalAdjustInput, string> = {
+  id: "goal.adjust",
+  version: 1,
+  surface: "buddy",
+  tier: "fast",
+  maxTokens: 1500,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_ADJUST_PROMPT,
+      cached: input.catalog.trim() ? [`〔文法主題清單〕\n${input.catalog.trim()}`] : [],
+      profile: ctx.profile,
+      history: [],
+      user: `〔目標〕\n${input.goal.trim()}\n\n〔學生說〕\n${input.say.trim()}`,
       tier: "fast",
       maxTokens: 1500,
     });
