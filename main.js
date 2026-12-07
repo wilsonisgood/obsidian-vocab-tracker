@@ -35,7 +35,7 @@ __export(main_exports, {
   default: () => VocabTrackerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian77 = require("obsidian");
+var import_obsidian78 = require("obsidian");
 
 // src/core/text/wordRe.ts
 function escapeRe(s2) {
@@ -1322,6 +1322,9 @@ var en = {
   "settings.learner.level.name": "Level (CEFR)",
   "settings.learner.level.none": "Not set",
   "settings.learner.goal.name": "Goal",
+  "settings.learner.dailyMinutes.name": "Daily practice time",
+  "settings.learner.dailyMinutes.desc": "Sets how many new words a goal stage adds each day.",
+  "settings.learner.dailyMinutes.opt": "{n} min",
   "settings.learner.goal.general": "General reading",
   "settings.learner.goal.toefl": "TOEFL",
   "settings.learner.goal.toeic": "TOEIC",
@@ -1886,6 +1889,54 @@ var en = {
   "goal.delete.title": "Delete \u201C{title}\u201D?",
   "goal.delete.body": "Only the goal goes. Your answers, mistakes and the words you added stay.",
   "goal.delete.yes": "Delete",
+  "placement.title": "A quick look at where you are",
+  "placement.intro": `About 3 minutes, no pressure. No guessing: if you're not sure, tap "Not sure". Stop whenever you like.`,
+  "placement.wordQ": "Do you know this word?",
+  "placement.wordNote": "Words you know are remembered, not added to your flashcards.",
+  "placement.grammarQ": "How does this pattern feel?",
+  "placement.grammarNote": "Just a hint for planning your stages, not a mark of what you've learned.",
+  "placement.opt.word.known": "I know it",
+  "placement.opt.word.unsure": "Not sure",
+  "placement.opt.word.unknown": "Don't know it",
+  "placement.opt.grammar.known": "I use it",
+  "placement.opt.grammar.unsure": "I can read it",
+  "placement.opt.grammar.unknown": "Never seen it",
+  "placement.wordStage": "Words {tier}",
+  "placement.grammarStage": "Patterns",
+  "placement.stop": "That's enough, finish",
+  "placement.doneTitle": "All done, nice work",
+  "placement.doneLead": "Based on your answers, here's roughly where you are:",
+  "placement.tierLine": "{tier}: you know about {n} words (of {total})",
+  "placement.noVocab": "No words this time.",
+  "placement.next": "Great, let's plan the stages",
+  "goal.stage.title": "Stages",
+  "goal.stage.learnAble": "You'll be able to: {s}",
+  "goal.stage.go": "Practice",
+  "goal.stage.plan": "Split into stages (about one a week)",
+  "goal.stage.planning": "Buddy is planning the stages\u2026",
+  "goal.stage.planNext": "Plan the next round",
+  "goal.stage.roundDone": "This round is all done. Plan the next one?",
+  "goal.stage.stageDone": "Finish this stage",
+  "goal.stage.howMuch": "This week's amount:",
+  "goal.stage.tooMuch": "Too much",
+  "goal.stage.right": "Just right",
+  "goal.stage.tooLittle": "Too little",
+  "goal.stage.extend": "Add 2 days",
+  "goal.stage.pause": "Pause",
+  "goal.stage.paused": "Paused",
+  "goal.stage.resume": "Resume",
+  "goal.stage.resumeFail": "Three goals are already running. Pause one first",
+  "goal.stage.noPractice": "No practice in this stage yet",
+  "goal.stage.text.aiOff": "Turn on AI first so Buddy can plan the stages.",
+  "goal.stage.text.noPlacement": "Do a quick starting check first so Buddy knows where to begin.",
+  "goal.stage.text.tooManyActive": "Three goals are already running. Pause one first.",
+  "goal.stage.text.rejected": "That didn't work out. Try again in a bit.",
+  "goal.stage.text.error": "Something went wrong while planning. Try again in a bit.",
+  "goal.stage.label.vocab": "Words: {list}",
+  "goal.stage.label.poly": "Multi-meaning words: {list}",
+  "goal.stage.label.grammar": "Grammar: {list}",
+  "goal.stage.label.work": "Writing: {text}",
+  "goal.stage.day": "Day {day} of about {n}",
   "grammar.map.buddy.name": "Buddy",
   "grammar.map.buddy.aiOff": "Turn on AI and Buddy will look at what you practised lately and leave you a note here.",
   "grammar.map.buddy.failed": "Couldn't update \u2014 will try again next time",
@@ -2462,6 +2513,9 @@ var zhTW = {
   "settings.learner.level.name": "\u7A0B\u5EA6\uFF08CEFR\uFF09",
   "settings.learner.level.none": "\u672A\u8A2D\u5B9A",
   "settings.learner.goal.name": "\u76EE\u6A19",
+  "settings.learner.dailyMinutes.name": "\u6BCF\u5929\u60F3\u7DF4\u591A\u4E45",
+  "settings.learner.dailyMinutes.desc": "\u7528\u4F86\u6C7A\u5B9A\u76EE\u6A19\u968E\u6BB5\u6BCF\u5929\u52A0\u5165\u5E7E\u500B\u65B0\u5B57\u3002",
+  "settings.learner.dailyMinutes.opt": "{n} \u5206\u9418",
   "settings.learner.goal.general": "\u4E00\u822C\u95B1\u8B80",
   "settings.learner.goal.toefl": "\u6258\u798F",
   "settings.learner.goal.toeic": "\u591A\u76CA",
@@ -3025,6 +3079,54 @@ var zhTW = {
   "goal.delete.title": "\u522A\u9664\u300C{title}\u300D\uFF1F",
   "goal.delete.body": "\u53EA\u6703\u522A\u6389\u9019\u500B\u76EE\u6A19\u3002\u7B54\u984C\u7D00\u9304\u3001\u932F\u984C\u548C\u5DF2\u52A0\u5165\u7684\u55AE\u5B57\u90FD\u6703\u4FDD\u7559\u3002",
   "goal.delete.yes": "\u522A\u9664",
+  "placement.title": "\u5148\u770B\u770B\u4F60\u73FE\u5728\u7684\u7A0B\u5EA6",
+  "placement.intro": "\u5927\u7D04 3 \u5206\u9418\uFF0C\u4E0D\u662F\u8003\u8A66\u3002\u4E0D\u7528\u731C\uFF0C\u4E0D\u78BA\u5B9A\u5C31\u6309\u300C\u4E0D\u78BA\u5B9A\u300D\uFF1B\u60F3\u505C\u96A8\u6642\u53EF\u4EE5\u7D50\u675F\u3002",
+  "placement.wordQ": "\u9019\u500B\u5B57\u4F60\u8A8D\u5F97\u55CE\uFF1F",
+  "placement.wordNote": "\u300C\u8A8D\u5F97\u300D\u7684\u5B57\u6703\u8A18\u8D77\u4F86\uFF0C\u4E0D\u6703\u653E\u9032\u55AE\u5B57\u5361\u3002",
+  "placement.grammarQ": "\u9019\u500B\u53E5\u578B\u4F60\u7684\u611F\u89BA\u662F\uFF1F",
+  "placement.grammarNote": "\u53EA\u662F\u7D66\u6211\u6392\u968E\u6BB5\u6642\u53C3\u8003\uFF0C\u4E0D\u7B97\u5B78\u6703\u3002",
+  "placement.opt.word.known": "\u8A8D\u5F97",
+  "placement.opt.word.unsure": "\u4E0D\u78BA\u5B9A",
+  "placement.opt.word.unknown": "\u4E0D\u8A8D\u5F97",
+  "placement.opt.grammar.known": "\u6703\u7528",
+  "placement.opt.grammar.unsure": "\u770B\u5F97\u61C2",
+  "placement.opt.grammar.unknown": "\u6C92\u770B\u904E",
+  "placement.wordStage": "\u55AE\u5B57 {tier}",
+  "placement.grammarStage": "\u53E5\u578B",
+  "placement.stop": "\u5148\u5230\u9019\u88E1\uFF0C\u7D50\u675F",
+  "placement.doneTitle": "\u597D\u4E86\uFF0C\u8F9B\u82E6\u4E86",
+  "placement.doneLead": "\u4F9D\u4F60\u7B54\u7684\u90E8\u5206\uFF0C\u5927\u6982\u7684\u72C0\u6CC1\u662F\uFF1A",
+  "placement.tierLine": "{tier}\uFF1A\u7D04\u8A8D\u5F97 {n} \u500B\u5B57\uFF08\u5171 {total} \u500B\uFF09",
+  "placement.noVocab": "\u9019\u6B21\u6C92\u6709\u505A\u55AE\u5B57\u3002",
+  "placement.next": "\u597D\uFF0C\u63A5\u8457\u6392\u968E\u6BB5",
+  "goal.stage.title": "\u968E\u6BB5",
+  "goal.stage.learnAble": "\u5B78\u5B8C\u80FD\uFF1A{s}",
+  "goal.stage.go": "\u53BB\u7DF4",
+  "goal.stage.plan": "\u6392\u6210\u5E7E\u500B\u968E\u6BB5\uFF08\u7D04\u4E00\u9031\u4E00\u500B\uFF09",
+  "goal.stage.planning": "Buddy \u6B63\u5728\u6392\u968E\u6BB5\u2026",
+  "goal.stage.planNext": "\u6392\u4E0B\u4E00\u8F2A",
+  "goal.stage.roundDone": "\u9019\u4E00\u8F2A\u90FD\u505A\u5B8C\u4E86\uFF0C\u8981\u6392\u4E0B\u4E00\u8F2A\u55CE\uFF1F",
+  "goal.stage.stageDone": "\u9019\u500B\u968E\u6BB5\u5B8C\u6210",
+  "goal.stage.howMuch": "\u9019\u9031\u7684\u91CF\uFF1A",
+  "goal.stage.tooMuch": "\u592A\u591A",
+  "goal.stage.right": "\u525B\u597D",
+  "goal.stage.tooLittle": "\u592A\u5C11",
+  "goal.stage.extend": "\u5EF6\u9577 2 \u5929",
+  "goal.stage.pause": "\u66AB\u505C",
+  "goal.stage.paused": "\u66AB\u505C\u4E2D",
+  "goal.stage.resume": "\u6062\u5FA9",
+  "goal.stage.resumeFail": "\u5DF2\u7D93\u6709\u4E09\u500B\u76EE\u6A19\u5728\u9032\u884C\uFF0C\u5148\u66AB\u505C\u4E00\u500B",
+  "goal.stage.noPractice": "\u9019\u500B\u968E\u6BB5\u9084\u6C92\u6709\u7DF4\u7FD2",
+  "goal.stage.text.aiOff": "\u8981\u5148\u6253\u958B AI\uFF0CBuddy \u624D\u80FD\u5E6B\u4F60\u6392\u968E\u6BB5\u3002",
+  "goal.stage.text.noPlacement": "\u5148\u505A\u4E00\u4E0B\u8D77\u9EDE\u6AA2\u6E2C\uFF0CBuddy \u624D\u77E5\u9053\u5F9E\u54EA\u88E1\u958B\u59CB\u3002",
+  "goal.stage.text.tooManyActive": "\u5DF2\u7D93\u6709\u4E09\u500B\u76EE\u6A19\u5728\u9032\u884C\uFF0C\u5148\u66AB\u505C\u4E00\u500B\u3002",
+  "goal.stage.text.rejected": "\u9019\u6B21\u6C92\u6392\u6210\uFF0C\u665A\u9EDE\u518D\u8A66\u4E00\u6B21\u3002",
+  "goal.stage.text.error": "\u6392\u968E\u6BB5\u6642\u51FA\u4E86\u9EDE\u554F\u984C\uFF0C\u665A\u9EDE\u518D\u8A66\u4E00\u6B21\u3002",
+  "goal.stage.label.vocab": "\u55AE\u5B57\uFF1A{list}",
+  "goal.stage.label.poly": "\u591A\u7FA9\u8A5E\uFF1A{list}",
+  "goal.stage.label.grammar": "\u6587\u6CD5\uFF1A{list}",
+  "goal.stage.label.work": "\u4F5C\u54C1\uFF1A{text}",
+  "goal.stage.day": "\u7B2C {day} \u5929 / \u7D04 {n} \u5929",
   "grammar.map.buddy.name": "Buddy",
   "grammar.map.buddy.aiOff": "\u958B\u555F AI \u5F8C\uFF0CBuddy \u6703\u5728\u9019\u88E1\u770B\u770B\u4F60\u6700\u8FD1\u7DF4\u4E86\u4EC0\u9EBC\uFF0C\u7559\u4E00\u6BB5\u8A71\u7D66\u4F60\u3002",
   "grammar.map.buddy.failed": "\u66F4\u65B0\u5931\u6557\uFF0C\u4E0B\u6B21\u518D\u8A66",
@@ -5643,12 +5745,12 @@ function build() {
     [2, STAGE2],
     [3, STAGE3]
   ];
-  for (const [stage, defs] of stages) {
+  for (const [stage2, defs] of stages) {
     defs.forEach((d, i) => {
       var _a, _b;
       out.push({
         id: d.id,
-        stage,
+        stage: stage2,
         order: (i + 1) * 10,
         difficulty: d.d,
         title: d.title,
@@ -6061,7 +6163,7 @@ var ROUTE_BY_ID = new Map(ROUTES.map((r) => [r.id, r]));
 var MAIN = /* @__PURE__ */ new Map();
 for (const r of ROUTES) r.stages.forEach((s2, index2) => s2.topicIds.forEach((id2) => MAIN.set(id2, { route: r, stage: s2, index: index2 })));
 var STAGE_BY_ID = /* @__PURE__ */ new Map();
-for (const r of ROUTES) r.stages.forEach((stage, index2) => STAGE_BY_ID.set(stage.id, { route: r, stage, index: index2 }));
+for (const r of ROUTES) r.stages.forEach((stage2, index2) => STAGE_BY_ID.set(stage2.id, { route: r, stage: stage2, index: index2 }));
 function stageById(id2) {
   return STAGE_BY_ID.get(id2);
 }
@@ -6071,9 +6173,9 @@ function routeById(id2) {
 function routeOf(topicId) {
   return MAIN.get(topicId);
 }
-function stageTopics(stage) {
+function stageTopics(stage2) {
   var _a;
-  return [...stage.topicIds, ...(_a = stage.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
+  return [...stage2.topicIds, ...(_a = stage2.shared) != null ? _a : []].map((id2) => topicById(id2)).filter((t2) => !!t2);
 }
 function routeTopicIds(r) {
   return [...new Set(r.stages.flatMap((s2) => {
@@ -6264,16 +6366,16 @@ var ChatPanel = class extends import_obsidian9.Component {
         continue;
       }
       const next = turns[i + 1];
-      const answer = (next == null ? void 0 : next.role) === "assistant" ? next : void 0;
-      const pairBusy = (answer == null ? void 0 : answer.status) === "streaming";
+      const answer2 = (next == null ? void 0 : next.role) === "assistant" ? next : void 0;
+      const pairBusy = (answer2 == null ? void 0 : answer2.status) === "streaming";
       const pair = createDiv({ cls: "vt-chat-pair" });
       blocks.push(pair);
       if (!pairBusy) pair.appendChild(this.deletePairButton(turn));
       pair.appendChild(this.userBubble(turn));
       const preface = (_b = (_a = this.opts).turnPreface) == null ? void 0 : _b.call(_a, turn);
       if (preface) pair.appendChild(preface);
-      if (answer) {
-        pair.appendChild(this.answerBubble(answer));
+      if (answer2) {
+        pair.appendChild(this.answerBubble(answer2));
         i++;
       }
     }
@@ -8041,16 +8143,16 @@ function lastTurnAt(thread) {
   const turns = liveTurns(thread);
   return turns.length ? turns[turns.length - 1].at : thread.createdAt;
 }
-function taskLabelKeys(thread, labelOf) {
+function taskLabelKeys(thread, labelOf2) {
   const out = [];
   for (const turn of liveTurns(thread)) {
     if (turn.role !== "user" || !turn.taskId) continue;
-    const label = labelOf(turn.taskId);
+    const label = labelOf2(turn.taskId);
     if (label && !out.includes(label)) out.push(label);
   }
   return out;
 }
-function paragraphRows(threads, content, labelOf) {
+function paragraphRows(threads, content, labelOf2) {
   const spans = content === null ? [] : splitParagraphSpans(content);
   const rows = [];
   for (const thread of threads) {
@@ -8059,7 +8161,7 @@ function paragraphRows(threads, content, labelOf) {
     const where = content === null ? null : resolveIn(content, anchor);
     const base2 = {
       threadId: thread.id,
-      labels: taskLabelKeys(thread, labelOf),
+      labels: taskLabelKeys(thread, labelOf2),
       count: questionCount(thread),
       lastAt: lastTurnAt(thread),
       createdAt: thread.createdAt,
@@ -9249,8 +9351,8 @@ function filterForTopics(ids) {
 }
 function stageFilter(routeId, step) {
   var _a;
-  const stage = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
-  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage ? [stage.id] : [] });
+  const stage2 = (_a = routeById(routeId)) == null ? void 0 : _a.stages[step];
+  return parseGrammarFilter({ stages: [], topics: [], routes: [routeId], steps: stage2 ? [stage2.id] : [] });
 }
 function recentSightingTopics(sightings, now2, days = SIGHTING_DAYS) {
   const since = now2.getTime() - days * 24 * 60 * 60 * 1e3;
@@ -11957,14 +12059,14 @@ function constant_default(x3) {
 }
 
 // ../../../node_modules/d3-selection/src/selection/data.js
-function bindIndex(parent, group, enter, update, exit, data) {
+function bindIndex(parent, group, enter2, update, exit, data) {
   var i = 0, node, groupLength = group.length, dataLength = data.length;
   for (; i < dataLength; ++i) {
     if (node = group[i]) {
       node.__data__ = data[i];
       update[i] = node;
     } else {
-      enter[i] = new EnterNode(parent, data[i]);
+      enter2[i] = new EnterNode(parent, data[i]);
     }
   }
   for (; i < groupLength; ++i) {
@@ -11973,7 +12075,7 @@ function bindIndex(parent, group, enter, update, exit, data) {
     }
   }
 }
-function bindKey(parent, group, enter, update, exit, data, key7) {
+function bindKey(parent, group, enter2, update, exit, data, key7) {
   var i, node, nodeByKeyValue = /* @__PURE__ */ new Map(), groupLength = group.length, dataLength = data.length, keyValues = new Array(groupLength), keyValue;
   for (i = 0; i < groupLength; ++i) {
     if (node = group[i]) {
@@ -11992,7 +12094,7 @@ function bindKey(parent, group, enter, update, exit, data, key7) {
       node.__data__ = data[i];
       nodeByKeyValue.delete(keyValue);
     } else {
-      enter[i] = new EnterNode(parent, data[i]);
+      enter2[i] = new EnterNode(parent, data[i]);
     }
   }
   for (i = 0; i < groupLength; ++i) {
@@ -12008,8 +12110,8 @@ function data_default(value, key7) {
   if (!arguments.length) return Array.from(this, datum);
   var bind = key7 ? bindKey : bindIndex, parents = this._parents, groups = this._groups;
   if (typeof value !== "function") value = constant_default(value);
-  for (var m2 = groups.length, update = new Array(m2), enter = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
-    var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
+  for (var m2 = groups.length, update = new Array(m2), enter2 = new Array(m2), exit = new Array(m2), j = 0; j < m2; ++j) {
+    var parent = parents[j], group = groups[j], groupLength = group.length, data = arraylike(value.call(parent, parent && parent.__data__, j, parents)), dataLength = data.length, enterGroup = enter2[j] = new Array(dataLength), updateGroup = update[j] = new Array(dataLength), exitGroup = exit[j] = new Array(groupLength);
     bind(parent, group, enterGroup, updateGroup, exitGroup, data, key7);
     for (var i0 = 0, i1 = 0, previous, next; i0 < dataLength; ++i0) {
       if (previous = enterGroup[i0]) {
@@ -12020,7 +12122,7 @@ function data_default(value, key7) {
     }
   }
   update = new Selection(update, parents);
-  update._enter = enter;
+  update._enter = enter2;
   update._exit = exit;
   return update;
 }
@@ -12035,12 +12137,12 @@ function exit_default() {
 
 // ../../../node_modules/d3-selection/src/selection/join.js
 function join_default(onenter, onupdate, onexit) {
-  var enter = this.enter(), update = this, exit = this.exit();
+  var enter2 = this.enter(), update = this, exit = this.exit();
   if (typeof onenter === "function") {
-    enter = onenter(enter);
-    if (enter) enter = enter.selection();
+    enter2 = onenter(enter2);
+    if (enter2) enter2 = enter2.selection();
   } else {
-    enter = enter.append(onenter + "");
+    enter2 = enter2.append(onenter + "");
   }
   if (onupdate != null) {
     update = onupdate(update);
@@ -12048,7 +12150,7 @@ function join_default(onenter, onupdate, onexit) {
   }
   if (onexit == null) exit.remove();
   else onexit(exit);
-  return enter && update ? enter.merge(update).order() : update;
+  return enter2 && update ? enter2.merge(update).order() : update;
 }
 
 // ../../../node_modules/d3-selection/src/selection/merge.js
@@ -16350,9 +16452,9 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
     const topicsEl = bench.createDiv({ cls: "vt-gx-topics" });
     this.register(dragScroll(topicsEl));
     for (const topic of buildTopics(families)) this.renderTopicButton(topicsEl, topic, topic.id === selected.id);
-    const stage = bench.createDiv({ cls: "vt-gx-stage" });
-    this.renderGalaxyToolbar(stage, selected, entry);
-    const graphHost = stage.createDiv({ cls: "vt-gx-graph" });
+    const stage2 = bench.createDiv({ cls: "vt-gx-stage" });
+    this.renderGalaxyToolbar(stage2, selected, entry);
+    const graphHost = stage2.createDiv({ cls: "vt-gx-graph" });
     const sameFamily = this.galaxyGraphFamilyId === selected.id && this.galaxyGraph && this.galaxySvgEl;
     if (sameFamily) {
       graphHost.appendChild(this.galaxySvgEl);
@@ -16454,8 +16556,8 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
       this.render();
     });
   }
-  renderGalaxyToolbar(stage, selected, entry) {
-    const bar2 = stage.createDiv({ cls: "vt-gx-toolbar" });
+  renderGalaxyToolbar(stage2, selected, entry) {
+    const bar2 = stage2.createDiv({ cls: "vt-gx-toolbar" });
     this.register(dragScroll(bar2));
     const expanding = this.galaxyExpandCtrl.has(selected.id);
     const aiBtn = bar2.createEl("button", { cls: ["vt-gx-pill", "is-ai"], attr: { type: "button" }, text: expanding ? t("galaxy.stop") : t("galaxy.aiExpand") });
@@ -17969,9 +18071,9 @@ function parseTimeline(text2) {
     if (!line2) continue;
     const i = line2.search(/[:：]/);
     if (i <= 0) continue;
-    const stage = line2.slice(0, i).trim();
+    const stage2 = line2.slice(0, i).trim();
     const form = line2.slice(i + 1).trim();
-    if (stage) out.push({ stage, form });
+    if (stage2) out.push({ stage: stage2, form });
   }
   return out;
 }
@@ -18333,10 +18435,10 @@ var DnaBlock = class extends import_obsidian31.MarkdownRenderChild {
       const section4 = main.createDiv({ cls: "vt-dna-section" });
       section4.createDiv({ cls: "vt-dna-label", text: t("dna.timelineLabel") });
       const ol = section4.createEl("ol", { cls: "vt-dna-tl" });
-      for (const stage of m2.timeline) {
+      for (const stage2 of m2.timeline) {
         const li = ol.createEl("li");
-        li.createDiv({ cls: "vt-dna-tl-stage", text: stage.stage });
-        li.createDiv({ cls: "vt-dna-tl-form", text: stage.form });
+        li.createDiv({ cls: "vt-dna-tl-stage", text: stage2.stage });
+        li.createDiv({ cls: "vt-dna-tl-form", text: stage2.form });
       }
     }
     if (m2.fact) {
@@ -20042,9 +20144,9 @@ var GoalWriteBlock = class extends import_obsidian34.MarkdownRenderChild {
       text: t("goal.write.latest", { n: latest.no, score: latest.score, stamp: latest.stamp })
     });
     if (!latest.weak.length) return;
-    const practice = this.root.createDiv({ cls: "vt-gw-practice" });
-    practice.createDiv({ cls: "vt-gr-small", text: t("goal.write.practiceHead") });
-    const row = practice.createDiv({ cls: "vt-gr-btn-row" });
+    const practice2 = this.root.createDiv({ cls: "vt-gw-practice" });
+    practice2.createDiv({ cls: "vt-gr-small", text: t("goal.write.practiceHead") });
+    const row = practice2.createDiv({ cls: "vt-gr-btn-row" });
     for (const id2 of latest.weak) {
       const title = (_a = this.deps.topicTitle(id2)) != null ? _a : id2;
       learnButton(row, { label: t("goal.write.practice", { title }), icon: "play", ghost: true, onClick: () => this.deps.practice(id2) });
@@ -20153,14 +20255,14 @@ function parseRouteMemory(raw) {
   if (typeof v5 !== "object" || v5 === null || Array.isArray(v5)) return null;
   const o = v5;
   const open = Array.isArray(o.open) ? [...new Set(o.open.filter((x3) => typeof x3 === "string" && !!routeById(x3)))] : [];
-  const stage = {};
+  const stage2 = {};
   if (typeof o.stage === "object" && o.stage !== null) {
     for (const [id2, n] of Object.entries(o.stage)) {
       const r = routeById(id2);
-      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage[id2] = n;
+      if (r && typeof n === "number" && Number.isInteger(n) && n >= 0 && n < r.stages.length) stage2[id2] = n;
     }
   }
-  const m2 = { open, stage, recentOpen: o.recentOpen === true };
+  const m2 = { open, stage: stage2, recentOpen: o.recentOpen === true };
   if (o.tab === "goals") m2.tab = "goals";
   if (typeof o.goal === "string" && o.goal) m2.goal = o.goal;
   return m2;
@@ -20174,8 +20276,8 @@ function initialMemory(params, difficultyOf) {
   }
   return { open, stage: {}, recentOpen: false };
 }
-function stageState(stage, statusOf2) {
-  const st2 = stageTopics(stage).map((x3) => statusOf2(x3.id));
+function stageState(stage2, statusOf2) {
+  const st2 = stageTopics(stage2).map((x3) => statusOf2(x3.id));
   if (st2.length && st2.every((s2) => s2 === "mastered")) return "full";
   return st2.some((s2) => s2 !== "new") ? "part" : "none";
 }
@@ -20881,15 +20983,15 @@ function parseScenarioQuestion(raw, opts = {}) {
   const ref = resolveRef(raw, opts.refs);
   if (!ref) return null;
   let stem = str3(raw.stem);
-  let answer = str3(raw.answer);
+  let answer2 = str3(raw.answer);
   const explanation = str3(raw.explanation);
-  if (!stem || !answer || !explanation) return null;
+  if (!stem || !answer2 || !explanation) return null;
   const options = uniq(strList(raw.options));
   if (options.length < 3 || options.length > 4) return null;
-  if (!options.includes(answer)) {
-    const hit = options.find((o) => o.toLowerCase() === answer.toLowerCase());
+  if (!options.includes(answer2)) {
+    const hit = options.find((o) => o.toLowerCase() === answer2.toLowerCase());
     if (!hit) return null;
-    answer = hit;
+    answer2 = hit;
   }
   if (type === "choice") {
     const gaps = stem.match(GAP_RE);
@@ -20902,7 +21004,7 @@ function parseScenarioQuestion(raw, opts = {}) {
     if (!isFullSentence(stem)) return null;
   }
   const distractors = Object.fromEntries(
-    Object.entries(parseDistractors(raw.distractors)).filter(([k]) => k !== answer && options.includes(k))
+    Object.entries(parseDistractors(raw.distractors)).filter(([k]) => k !== answer2 && options.includes(k))
   );
   const q = {
     topicId: ref.topicId,
@@ -20910,7 +21012,7 @@ function parseScenarioQuestion(raw, opts = {}) {
     type,
     stem,
     options,
-    answer,
+    answer: answer2,
     explanation,
     errorTag: normalizeErrorTag(raw.errorTag)
   };
@@ -22287,9 +22389,6 @@ function goalSummary(goal, p) {
     questions: questions2
   };
 }
-function missingTopicIds(goal, p) {
-  return goalSummary(goal, p).grammar.missing.map((i) => goal.skills[i].topicId);
-}
 function rangeText(e) {
   return e.lo === e.hi ? String(e.lo) : `${e.lo}\u2013${e.hi}`;
 }
@@ -22298,6 +22397,1011 @@ function skillColor(goal, skillIndex) {
   const order = goal.skills.map((s2, i) => s2.kind === "grammar" ? i : -1).filter((i) => i >= 0);
   const k = order.indexOf(skillIndex);
   return GOAL_COLORS[(k < 0 ? 0 : k) % GOAL_COLORS.length];
+}
+
+// src/core/poly/data.ts
+function w(word, category, senses, phrases = []) {
+  return { word, category, phrases, senses: senses.map(([id2, zh, example, cue, level]) => ({ id: id2, word, zh, example, cue, level })) };
+}
+var POLY_WORDS = [
+  w("of", "A", [
+    ["of.belong", "\u7684\uFF08\u6240\u5C6C\uFF09", "the roof of the house", "\u540D\u8A5E + of + \u540D\u8A5E\uFF08\u5F8C\u8005\u64C1\u6709\u524D\u8005\uFF09\uFF0C\u53EF\u63DB\u6210 's", 1],
+    ["of.part", "\u5176\u4E2D\u7684\uFF08\u90E8\u5206\uFF09", "one of my friends", "one\uFF0Fsome\uFF0Fmost\uFF0Feach + of + the \u6216\u4EE3\u540D\u8A5E\u8907\u6578", 1],
+    ["of.quantity", "\uFF08\u6578\u91CF\uFF0F\u5BB9\u5668\uFF09\u7684", "a cup of tea, a lot of", "\u55AE\u4F4D\u3001\u5BB9\u5668\u3001a lot\uFF0Fa number + of + \u540D\u8A5E", 1],
+    ["of.material", "\u7531\u2026\u69CB\u6210", "made of wood", "made of + \u6750\u6599\uFF08\u9084\u770B\u5F97\u51FA\u539F\u6A23\uFF09", 1],
+    ["of.about", "\u95DC\u65BC\uFF08\u807D\u8AAA\uFF0F\u60F3\u5230\uFF09", "hear of, think of", "hear\uFF0Fthink\uFF0Fspeak\uFF0Fdream + of", 2],
+    ["of.cause", "\u56E0\u70BA\uFF08\u6B7B\u56E0\uFF0F\u75C5\u56E0\uFF09", "die of cancer", "die of + \u75BE\u75C5\u3001\u98E2\u9913\u7B49", 2],
+    ["of.apposition", "\u5C31\u662F\uFF08\u540C\u4F4D\uFF09", "the city of Paris, the idea of moving", "the + \u985E\u5225\u540D\u8A5E + of + \u5C08\u6709\u540D\u8A5E\u6216 V-ing\uFF0C\u524D\u5F8C\u6307\u540C\u4E00\u4EF6\u4E8B", 2],
+    ["of.object", "\u5C0D\u2026\u7684\uFF08\u53D7\u8A5E\u95DC\u4FC2\uFF09", "fear of dogs, love of music", "\u60C5\u7DD2\u6216\u52D5\u4F5C\u540D\u8A5E\uFF08fear\uFF0Flove\uFF0Floss\uFF09+ of + \u5C0D\u8C61", 2],
+    ["of.remove", "\u53BB\u9664\u3001\u6C92\u6709", "free of charge, rob sb of", "free\uFF0Frid\uFF0Frob\uFF0Fshort + of", 3],
+    ["of.quality", "\u5177\u6709\u2026\u7279\u8CEA", "a man of courage", "a + \u4EBA + of + \u62BD\u8C61\u540D\u8A5E", 3]
+  ], ["be afraid of", "consist of", "instead of", "because of", "get rid of"]),
+  w("in", "A", [
+    ["in.place", "\u5728\u2026\u88E1\u9762", "in the box", "in + \u6709\u7BC4\u570D\u7684\u7A7A\u9593\uFF08\u623F\u9593\u3001\u76D2\u5B50\u3001\u57CE\u5E02\u3001\u570B\u5BB6\uFF09", 1],
+    ["in.period", "\u5728\uFF08\u6708\uFF0F\u5E74\uFF0F\u5B63\u7BC0\uFF0F\u6642\u6BB5\uFF09", "in May, in the morning", "in + \u6708\u4EFD\u3001\u5E74\u4EFD\u3001\u5B63\u7BC0\u3001the morning", 1],
+    ["in.medium", "\u7528\uFF08\u8A9E\u8A00\uFF0F\u6750\u6599\uFF09", "in English, in ink", "in + \u8A9E\u8A00\u3001\u58A8\u6C34\u3001\u984F\u8272\u3001\u8072\u97F3", 1],
+    ["in.after", "\u518D\u904E\u2026\uFF08\u672A\u4F86\uFF09", "I'll be back in two hours", "\u672A\u4F86\u5F0F + in + \u6642\u9593\u9577\u5EA6\uFF08\u5F9E\u73FE\u5728\u8D77\u7B97\uFF09", 2],
+    ["in.within", "\u5728\u2026\u4E4B\u5167\u5B8C\u6210", "finish it in a week", "\u5B8C\u6210\u67D0\u4E8B + in + \u6642\u9593\u9577\u5EA6\uFF08\u82B1\u591A\u4E45\u505A\u5B8C\uFF09", 2],
+    ["in.state", "\u8655\u65BC\uFF08\u72C0\u614B\uFF09", "in trouble, in love", "be + in + \u62BD\u8C61\u540D\u8A5E\uFF08trouble\u3001love\u3001a hurry\uFF09", 2],
+    ["in.wearing", "\u7A7F\u8457", "the girl in red", "\u4EBA + in + \u984F\u8272\u6216\u8863\u670D", 2],
+    ["in.field", "\u5728\uFF08\u9818\u57DF\uFF09", "a degree in physics", "degree\uFF0Fexperience\uFF0Finterest + in + \u5B78\u79D1", 2],
+    ["in.home", "\u5728\u5BB6\uFF0F\u9032\u4F86\uFF08\u526F\u8A5E\uFF09", "Is she in? Come in.", "\u53E5\u5C3E\u55AE\u7368\u7684 in\uFF0C\u524D\u9762\u662F be \u6216 come\uFF0Fgo \u7B49\u79FB\u52D5\u52D5\u8A5E", 2]
+  ], ["in time", "in fact", "in case", "give in", "fill in"]),
+  w("on", "A", [
+    ["on.surface", "\u5728\u2026\u4E0A\u9762\uFF08\u63A5\u89F8\uFF09", "on the table", "on + \u5E73\u9762\uFF08\u684C\u5B50\u3001\u5730\u677F\u3001\u5730\u9762\uFF09", 1],
+    ["on.attached", "\u9644\u8457\u5728", "a picture on the wall", "on + \u76F4\u7ACB\u9762\uFF08\u7246\u3001\u9580\u3001\u5929\u82B1\u677F\uFF09", 1],
+    ["on.day", "\u5728\uFF08\u67D0\u5929\uFF0F\u65E5\u671F\uFF09", "on Monday, on May 5", "on + \u661F\u671F\u3001\u65E5\u671F\u3001\u7279\u5B9A\u67D0\u5929", 1],
+    ["on.medium", "\u900F\u904E\uFF08\u5A92\u9AD4\uFF0F\u88DD\u7F6E\uFF09", "on TV, on the phone", "on + TV\uFF0Fthe radio\uFF0Fthe phone\uFF0Fthe internet", 1],
+    ["on.about", "\u95DC\u65BC\uFF08\u4E3B\u984C\u8F03\u5C08\u696D\uFF09", "a book on history", "\u66F8\u3001\u6F14\u8B1B\u3001\u6587\u7AE0 + on + \u5B78\u8853\u4E3B\u984C", 2],
+    ["on.continue", "\u7E7C\u7E8C\uFF08\u526F\u8A5E\uFF09", "go on, keep on", "go\uFF0Fkeep\uFF0Fcarry + on\uFF0C\u5F8C\u9762\u5E38\u63A5 V-ing \u6216 with", 2],
+    ["on.active", "\u958B\u8457\u3001\u4E0A\u6F14\u4E2D", "The light is on. What's on tonight?", "be + on\uFF0C\u4E3B\u8A5E\u662F\u71C8\u3001\u6A5F\u5668\u3001\u7BC0\u76EE", 2],
+    ["on.basis", "\u9760\u3001\u6839\u64DA", "live on rice, based on", "live\uFF0Fdepend\uFF0Frely\uFF0Fbased + on", 2],
+    ["on.burden", "\u7531\u2026\u8CA0\u64D4", "Dinner's on me.", "It's\uFF0FThis is + on + \u4EBA\uFF08\u8ACB\u5BA2\uFF09", 2],
+    ["on.upon", "\u4E00\u2026\u5C31", "on arrival", "\u53E5\u9996 on + \u52D5\u4F5C\u540D\u8A5E\u6216 V-ing\uFF08on arrival\u3001on hearing\uFF09", 3]
+  ], ["on time", "on purpose", "put on", "turn on", "on and off"]),
+  w("at", "A", [
+    ["at.point", "\u5728\uFF08\u5B9A\u9EDE\uFF09", "at the door, at school", "at + \u7576\u6210\u4E00\u500B\u9EDE\u7684\u5730\u9EDE\uFF08\u9580\u53E3\u3001\u8ECA\u7AD9\u3001\u5730\u5740\uFF09", 1],
+    ["at.time", "\u5728\uFF08\u6642\u523B\uFF09", "at 7, at night", "at + \u6642\u523B\u3001noon\uFF0Fnight", 1],
+    ["at.skill", "\u5C0D\u2026\uFF08\u64C5\u9577\u8207\u5426\uFF09", "good at math", "good\uFF0Fbad\uFF0Fgreat + at + \u540D\u8A5E\u6216 V-ing", 1],
+    ["at.target", "\u671D\u3001\u5C0D\u6E96", "look at, throw at", "look\uFF0Fpoint\uFF0Fthrow\uFF0Fshout + at + \u76EE\u6A19", 1],
+    ["at.rate", "\u4EE5\uFF08\u901F\u5EA6\uFF0F\u50F9\u683C\uFF09", "at 60 km/h, at a low price", "at + \u6578\u5B57 + \u55AE\u4F4D\uFF08\u901F\u5EA6\u3001\u50F9\u9322\u3001\u6EAB\u5EA6\uFF09", 2],
+    ["at.state", "\u8655\u65BC\uFF08\u6D3B\u52D5\uFF0F\u72C0\u614B\uFF09", "at work, at risk", "at + \u7121\u51A0\u8A5E\u540D\u8A5E\uFF08work\u3001war\u3001rest\u3001risk\uFF09", 2],
+    ["at.reaction", "\u56E0\u2026\uFF08\u53CD\u61C9\uFF09", "surprised at, laugh at", "surprised\uFF0Fshocked\uFF0Fangry\uFF0Flaugh + at + \u4E8B\u60C5", 2]
+  ], ["at least", "at once", "at all", "at first", "at last"]),
+  w("for", "A", [
+    ["for.recipient", "\u7D66\u3001\u70BA\u4E86\uFF08\u67D0\u4EBA\uFF09", "a gift for you", "\u6771\u897F + for + \u4EBA", 1],
+    ["for.purpose", "\u70BA\u4E86\uFF08\u76EE\u7684\uFF09", "go for a walk", "for + \u6D3B\u52D5\u540D\u8A5E\uFF08a walk\u3001lunch\u3001help\uFF09", 1],
+    ["for.duration", "\u6301\u7E8C\uFF08\u4E00\u6BB5\u6642\u9593\uFF09", "for three years", "for + \u6642\u9593\u9577\u5EA6\uFF0C\u5E38\u914D\u5B8C\u6210\u5F0F", 1],
+    ["for.exchange", "\u63DB\u53D6\u3001\u50F9\u9322\u3001\u539F\u56E0", "buy it for $5, thanks for", "\u91D1\u9322\u3001thank\uFF0Fpay\uFF0Fblame + for + \u4E8B\u7269", 1],
+    ["for.support", "\u652F\u6301\u3001\u8D0A\u6210", "vote for, Are you for it?", "vote\uFF0Fbe + for\uFF0C\u8DDF against \u76F8\u5C0D", 2],
+    ["for.destination", "\u524D\u5F80", "leave for Tokyo", "leave\uFF0Fhead\uFF0Fthe train + for + \u5730\u540D", 2],
+    ["for.considering", "\u4EE5\u2026\u800C\u8A00", "tall for his age", "\u5F62\u5BB9\u8A5E + for + \u5E74\u7D00\u6216\u8EAB\u5206\uFF08\u8DDF\u4E00\u822C\u6A19\u6E96\u6BD4\uFF09", 2],
+    ["for.represent", "\u4EE3\u8868", 'B for Bob, the word for "cat"', "\u5B57\u6BCD\u6216\u8A5E + for + \u540D\u7A31\uFF1Bthe word for\u2026", 2],
+    ["for.because", "\u56E0\u70BA\uFF08\u66F8\u9762\u9023\u63A5\u8A5E\uFF09", "..., for it was late", "\u9017\u865F\u5F8C\u7684 for + \u5B8C\u6574\u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3]
+  ], ["look for", "wait for", "for example", "for good", "care for"]),
+  w("to", "A", [
+    ["to.direction", "\u5230\u3001\u5F80", "go to school", "\u79FB\u52D5\u52D5\u8A5E + to + \u5730\u9EDE", 1],
+    ["to.recipient", "\u7D66\u3001\u5C0D", "give it to her, talk to", "give\uFF0Fsend\uFF0Ftalk\uFF0Fexplain + to + \u4EBA", 1],
+    ["to.until", "\u5230\uFF08\u7BC4\u570D\u7D42\u9EDE\uFF09", "from 9 to 5", "from A to B\uFF08\u6642\u9593\u3001\u6578\u5B57\u3001\u7BC4\u570D\uFF09", 1],
+    ["to.purpose", "\u70BA\u4E86\uFF08to V\uFF09", "I came to help.", "\u5B8C\u6574\u53E5\u5B50 + to + \u539F\u5F62\u52D5\u8A5E\uFF08\u8AAA\u660E\u76EE\u7684\uFF09", 1],
+    ["to.reaction", "\u4EE4\u2026\uFF08\u7D50\u679C\uFF09", "to my surprise", "to + \u6240\u6709\u683C + \u60C5\u7DD2\u540D\u8A5E\uFF0C\u5E38\u653E\u53E5\u9996", 2],
+    ["to.compare", "\u6BD4\u3001\u5C0D\u6BD4", "prefer A to B, 3 to 1", "prefer\uFF0Fsimilar\uFF0Fcompared + to\uFF1B\u6BD4\u5206 3 to 1", 2],
+    ["to.belonging", "\u5C6C\u65BC\u3001\u5C0D\u61C9", "the key to the door", "key\uFF0Fanswer\uFF0Fsolution + to + \u540D\u8A5E", 2],
+    ["to.clock", "\u5DEE\uFF08\u5E7E\u5206\uFF0C\u82F1\u5F0F\uFF09", "ten to five", "\u5206\u9418\u6578 + to + \u6574\u9EDE", 2]
+  ], ["look forward to", "used to", "get used to", "according to", "come to"]),
+  w("with", "A", [
+    ["with.together", "\u548C\u2026\u4E00\u8D77", "live with my parents", "\u4EBA + with + \u4EBA\uFF08\u4E00\u8D77\u505A\u4E8B\uFF09", 1],
+    ["with.tool", "\u7528\uFF08\u5DE5\u5177\uFF09", "cut with a knife", "\u52D5\u4F5C + with + \u5DE5\u5177", 1],
+    ["with.having", "\u6709\u3001\u5E36\u8457", "a girl with long hair", "\u540D\u8A5E + with + \u7279\u5FB5\uFF08\u982D\u9AEE\u3001\u7A97\u6236\uFF09", 1],
+    ["with.manner", "\u5E36\u8457\uFF08\u614B\u5EA6\uFF0F\u60C5\u7DD2\uFF09", "with care", "with + \u62BD\u8C61\u540D\u8A5E\uFF08care\u3001a smile\u3001ease\uFF09", 2],
+    ["with.cause", "\u56E0\u70BA\uFF08\u8EAB\u9AD4\u53CD\u61C9\uFF09", "shaking with cold", "\u8EAB\u9AD4\u53CD\u61C9\uFF08shake\uFF0Fcry\uFF0Fturn red\uFF09+ with + \u60C5\u7DD2\u6216\u51B7\u71B1", 2],
+    ["with.regarding", "\u5C0D\u65BC\u3001\u95DC\u65BC", "What's wrong with it?", "wrong\uFF0Fpatient\uFF0Fcareful\uFF0Fhappy + with", 2],
+    ["with.against", "\u8DDF\u2026\uFF08\u5C0D\u6297\uFF09", "argue with, fight with", "argue\uFF0Ffight\uFF0Fcompete + with", 2],
+    ["with.agree", "\u7406\u89E3\u3001\u7AD9\u5728\u540C\u4E00\u908A", "I'm with you.", "be + with + \u4EBA\uFF0C\u4E0D\u662F\u5BE6\u969B\u5728\u4E00\u8D77", 3]
+  ], ["deal with", "agree with", "be fed up with", "with regard to", "put up with"]),
+  w("by", "A", [
+    ["by.agent", "\u88AB\u3001\u7531\uFF08\u88AB\u52D5\uFF09", "written by her", "be + p.p. + by + \u505A\u7684\u4EBA", 1],
+    ["by.means", "\u642D\u3001\u900F\u904E", "by bus, by doing", "by + \u7121\u51A0\u8A5E\u4EA4\u901A\u5DE5\u5177\uFF0C\u6216 by + V-ing", 1],
+    ["by.near", "\u5728\u65C1\u908A", "by the window", "\u975C\u6B62\u7684\u4EBA\u6216\u7269 + by + \u5730\u9EDE\uFF08\u7A97\u3001\u6D77\u3001\u9580\uFF09", 1],
+    ["by.deadline", "\u6700\u665A\u5728\u2026\u4E4B\u524D", "by Friday", "by + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D will\uFF0Fmust\uFF0Fhave to", 2],
+    ["by.amount", "\u5DEE\u4E86\uFF08\u591A\u5C11\uFF09", "won by two points", "\u589E\u6E1B\u3001\u8F38\u8D0F + by + \u6578\u91CF", 2],
+    ["by.unit", "\u4EE5\u2026\u8A08\u3001\u9010\u4E00", "by the hour, one by one", "by the + \u55AE\u4F4D\uFF1Bone by one", 2],
+    ["by.past", "\u7D93\u904E\u3001\u9806\u9053", "walk by, drop by", "walk\uFF0Fgo\uFF0Fdrive\uFF0Fdrop + by", 2],
+    ["by.rule", "\u4F9D\u7167", "by law", "by + law\uFF0Fthe rules\uFF0Fthe book", 3]
+  ], ["by the way", "by accident", "by heart", "by yourself", "stand by"]),
+  w("from", "A", [
+    ["from.origin", "\u5F9E\uFF08\u5730\u9EDE\uFF09", "walk from home", "\u79FB\u52D5 + from + \u5730\u9EDE\uFF0C\u5E38\u914D to", 1],
+    ["from.source", "\u4F86\u81EA\uFF08\u51FA\u8EAB\uFF0F\u4F86\u6E90\uFF09", "a letter from Tom", "\u6771\u897F + from + \u4EBA\u6216\u5730\u65B9\uFF1Bbe from", 1],
+    ["from.start", "\u5F9E\uFF08\u6642\u9593\u8D77\u9EDE\uFF09", "from Monday", "from + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D to\uFF0Funtil\uFF0Fon", 1],
+    ["from.material", "\u7531\u2026\u88FD\u6210\uFF08\u770B\u4E0D\u51FA\u539F\u6599\uFF09", "made from grapes", "made from + \u539F\u6599\uFF08\u5DF2\u7D93\u770B\u4E0D\u51FA\u4F86\uFF09", 2],
+    ["from.cause", "\u7531\u65BC", "suffer from", "suffer\uFF0Fdie\uFF0Fresult + from", 2],
+    ["from.prevent", "\u9632\u6B62\u3001\u4F7F\u4E0D\u80FD", "stop sb from doing", "stop\uFF0Fkeep\uFF0Fprotect\uFF0Fprevent + \u4EBA + from", 2],
+    ["from.distinguish", "\u5340\u5206", "tell A from B", "tell\uFF0Fknow\uFF0Fdifferent + from", 2],
+    ["from.view", "\u5F9E\u2026\u770B\u4F86", "from my point of view", "from + \u67D0\u4EBA\u7684 point of view\uFF0Fperspective", 2]
+  ], ["apart from", "far from", "from now on", "hear from", "result from"]),
+  w("about", "A", [
+    ["about.topic", "\u95DC\u65BC", "a movie about cats", "\u52D5\u8A5E\u6216\u540D\u8A5E + about + \u4E3B\u984C", 1],
+    ["about.approx", "\u5927\u7D04", "about ten people", "about + \u6578\u5B57", 1],
+    ["about.suggest", "\u2026\u600E\u9EBC\u6A23\uFF08\u63D0\u8B70\uFF09", "How about tea?", "How\uFF0FWhat + about + \u540D\u8A5E\u6216 V-ing", 1],
+    ["about.ready", "\u5373\u5C07", "be about to leave", "be + about to + \u539F\u5F62\u52D5\u8A5E", 2],
+    ["about.around", "\u5230\u8655\u3001\u56DB\u5468", "walk about", "\u79FB\u52D5\u52D5\u8A5E + about\uFF0C\u6C92\u6709\u53D7\u8A5E\uFF08\u82F1\u5F0F\uFF09", 3]
+  ], ["talk about", "worry about", "care about", "bring about", "what about"]),
+  w("over", "A", [
+    ["over.above", "\u5728\u2026\u4E0A\u65B9\uFF08\u4E0D\u63A5\u89F8\uFF09", "a bridge over the river", "\u975C\u6B62 + over + \u7269\uFF08\u5728\u4E0A\u65B9\uFF0C\u6C92\u78B0\u5230\uFF09", 1],
+    ["over.across", "\u8D8A\u904E", "jump over the wall", "\u79FB\u52D5 + over + \u969C\u7919", 1],
+    ["over.more", "\u8D85\u904E", "over 18", "over + \u6578\u5B57\u6216\u5E74\u9F61", 1],
+    ["over.finished", "\u7D50\u675F", "The game is over.", "be + over\uFF0C\u4E3B\u8A5E\u662F\u6D3B\u52D5", 1],
+    ["over.during", "\u5728\u2026\u671F\u9593", "over the weekend", "over + \u4E00\u6BB5\u6642\u9593\uFF08the weekend\u3001the years\uFF09", 2],
+    ["over.about", "\u70BA\u4E86\uFF08\u722D\u57F7\uFF09", "argue over money", "argue\uFF0Ffight\uFF0Fworry + over + \u4E8B", 2],
+    ["over.covering", "\u904D\u53CA", "all over the world", "all over + \u5730\u65B9", 2],
+    ["over.via", "\u900F\u904E\uFF08\u96FB\u8A71\u7B49\uFF09", "over the phone", "over + the phone\uFF0Fthe radio\uFF0Fthe internet", 2],
+    ["over.again", "\u91CD\u4F86", "do it over", "do\uFF0Fstart + it over\uFF0C\u5728\u53E5\u5C3E", 2],
+    ["over.recover", "\u514B\u670D\u3001\u6062\u5FA9", "get over a cold", "get over + \u75C5\u3001\u5931\u6200\u3001\u9A5A\u5687", 2]
+  ], ["take over", "think over", "turn over", "over and over", "look over"]),
+  w("up", "A", [
+    ["up.direction", "\u5F80\u4E0A", "climb up", "\u79FB\u52D5 + up\uFF08+ \u6A13\u68AF\u3001\u5C71\uFF09", 1],
+    ["up.awake", "\u8D77\u5E8A\u3001\u9192\u8457", "get up, stay up", "get\uFF0Fwake\uFF0Fstay + up", 1],
+    ["up.increase", "\u589E\u52A0", "Prices went up.", "\u6578\u91CF\u4E3B\u8A5E\uFF08\u50F9\u683C\u3001\u6EAB\u5EA6\uFF09+ go\uFF0Fbe + up", 1],
+    ["up.complete", "\u5B8C\u5168\u3001\u505A\u5B8C", "eat up, use up", "\u52D5\u4F5C + up\uFF0C\u8868\u793A\u505A\u5B8C\uFF08eat\u3001use\u3001fill\uFF09", 2],
+    ["up.approach", "\u9760\u8FD1", "come up to me", "come\uFF0Fwalk + up to + \u4EBA", 2],
+    ["up.happening", "\u767C\u751F", "What's up? Something came up.", "What's up?\uFF1Bsomething came up", 2],
+    ["up.timeout", "\u6642\u9593\u5230", "Time's up.", "Time's up.", 2],
+    ["up.raise", "\u63D0\u51FA", "bring up a topic", "bring\uFF0Fcome + up + \u8A71\u984C", 2]
+  ], ["give up", "pick up", "set up", "make up", "look up"]),
+  w("out", "A", [
+    ["out.exit", "\u51FA\u53BB", "go out", "\u79FB\u52D5 + out\uFF08of + \u5730\u65B9\uFF09", 1],
+    ["out.away", "\u4E0D\u5728", "She's out.", "be + out\uFF0C\u4E3B\u8A5E\u662F\u4EBA", 1],
+    ["out.appear", "\u51FA\u73FE\u3001\u516C\u958B", "The sun came out.", "\u592A\u967D\u3001\u65B0\u66F8\u3001\u771F\u76F8 + come out", 2],
+    ["out.end", "\u7528\u5B8C\u3001\u8CE3\u5B8C", "run out, sold out", "run\uFF0Fsell + out\uFF1Bbe out of + \u6771\u897F", 2],
+    ["out.loud", "\u51FA\u8072", "read out loud", "read\uFF0Fsay\uFF0Flaugh + out loud", 2],
+    ["out.completely", "\u5FB9\u5E95", "tired out, clean out", "\u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E + out\uFF0C\u5F37\u8ABF\u5FB9\u5E95\uFF08tired out\uFF09", 2],
+    ["out.solve", "\u60F3\u51FA\u3001\u89E3\u51FA", "figure out, work out", "figure\uFF0Fwork\uFF0Ffind + out + \u7B54\u6848", 2],
+    ["out.extinguish", "\u7184\u6EC5", "The fire went out.", "\u706B\u6216\u71C8 + go out\uFF1Bput out", 2],
+    ["out.exclude", "\u6392\u9664", "leave out", "leave\uFF0Fcross\uFF0Frule + out", 2]
+  ], ["find out", "carry out", "point out", "stand out", "out of order"]),
+  w("off", "A", [
+    ["off.away", "\u96E2\u958B\u3001\u4E0B\uFF08\u8ECA\uFF09", "get off the bus", "get\uFF0Fgo + off + \u4EA4\u901A\u5DE5\u5177\u6216\u5730\u65B9", 1],
+    ["off.remove", "\u812B\u6389\u3001\u62FF\u6389", "take off your shoes", "take + \u8863\u7269 + off", 1],
+    ["off.switch", "\u95DC\u6389", "turn off", "turn\uFF0Fswitch + off + \u6A5F\u5668", 1],
+    ["off.discount", "\u6298\u6263", "20% off", "\u767E\u5206\u6BD4\u6216\u91D1\u984D + off", 1],
+    ["off.cancel", "\u53D6\u6D88", "call off", "call + off + \u6D3B\u52D5", 2],
+    ["off.rest", "\u4F11\u5047", "a day off", "a day\uFF0Ftime\uFF0Fa week + off", 2],
+    ["off.start", "\u51FA\u767C", "set off", "set\uFF0Fhead + off", 2],
+    ["off.distance", "\u8DDD\u96E2\uFF08\u7A7A\u9593\uFF0F\u6642\u9593\uFF09", "a week off", "\u8DDD\u96E2\u6216\u6642\u9593 + off\uFF0C\u8868\u793A\u9084\u6709\u591A\u9060", 3],
+    ["off.bad", "\u4E0D\u5C0D\u52C1\u3001\u58DE\u6389", "The milk is off.", "\u98DF\u7269 + be off", 3]
+  ], ["put off", "show off", "see off", "well off", "off and on"]),
+  w("through", "A", [
+    ["through.across", "\u7A7F\u904E", "through the tunnel", "\u79FB\u52D5 + through + \u96A7\u9053\u3001\u9580\u3001\u68EE\u6797", 1],
+    ["through.whole", "\u5F9E\u982D\u5230\u5C3E", "through the night", "through + the night\uFF0Fthe day \u7B49\u6642\u6BB5", 2],
+    ["through.means", "\u85C9\u7531", "through a friend", "through + \u4EBA\u6216\u7BA1\u9053\uFF08\u53D6\u5F97\u3001\u8A8D\u8B58\uFF09", 2],
+    ["through.until", "\u5230\uFF08\u542B\uFF09\uFF0C\u7F8E\u5F0F", "Monday through Friday", "\u661F\u671F\u6216\u6708\u4EFD + through + \u661F\u671F\u6216\u6708\u4EFD", 2],
+    ["through.experience", "\u7D93\u6B77", "go through a hard time", "go\uFF0Flive + through + \u56F0\u96E3", 2],
+    ["through.finish", "\u505A\u5B8C\u3001\u7D50\u675F", "I'm through with it.", "be + through\uFF08with\uFF09+ \u4E8B\u60C5", 3]
+  ], ["get through", "look through", "think through", "fall through", "see through"]),
+  w("get", "B", [
+    ["get.obtain", "\u5F97\u5230", "get a job", "get + \u540D\u8A5E\uFF08\u5DE5\u4F5C\u3001\u5206\u6578\u3001\u6A5F\u6703\uFF09", 1],
+    ["get.buy", "\u8CB7", "get some milk", "get + \u5546\u5E97\u88E1\u7684\u6771\u897F\uFF0C\u5E38\u914D some", 1],
+    ["get.receive", "\u6536\u5230", "get a message", "get + \u8A0A\u606F\u3001\u4FE1\u3001\u79AE\u7269\uFF08\u5225\u4EBA\u7D66\u7684\uFF09", 1],
+    ["get.become", "\u8B8A\u5F97", "get angry", "get + \u5F62\u5BB9\u8A5E\u6216\u6BD4\u8F03\u7D1A", 1],
+    ["get.arrive", "\u5230\u9054", "get home", "get + to + \u5730\u9EDE\uFF1Bget + here\uFF0Fhome\uFF0Fthere", 1],
+    ["get.understand", "\u61C2", "I don't get it.", "get + it\uFF0Fthe joke\uFF0Fthe point\uFF0C\u5E38\u7528\u5426\u5B9A", 2],
+    ["get.fetch", "\u53BB\u62FF", "Get me a chair.", "get + \u4EBA + \u6771\u897F\uFF08\u53BB\u62FF\u4F86\u7D66\uFF09", 2],
+    ["get.causative", "\u4F7F\u3001\u53EB\uFF08\u67D0\u4EBA\uFF0F\u67D0\u4E8B\uFF09", "get sb to help, get it fixed", "get + \u4EBA + to V\uFF1Bget + \u7269 + p.p.", 2],
+    ["get.passive", "\u88AB\uFF08get + p.p.\uFF09", "get hurt", "get + p.p.\uFF08\u610F\u5916\u3001\u7A81\u7136\u767C\u751F\uFF09", 2],
+    ["get.catch", "\u5F97\uFF08\u75C5\uFF09\u3001\u642D\uFF08\u8ECA\uFF09", "get a cold, get the bus", "get + \u75C5\u540D\uFF1Bget + the bus\uFF0Fa taxi", 2],
+    ["get.annoy", "\u60F9\u60F1", "It really gets me.", "\u4E8B\u60C5\u7576\u4E3B\u8A5E + get + \u4EBA\uFF08\u53E3\u8A9E\uFF09", 3]
+  ], ["get up", "get over", "get along", "get on", "get rid of"]),
+  w("take", "B", [
+    ["take.carry", "\u5E36\u8D70", "take an umbrella", "take + \u7269\uFF08+ with you\uFF0Fto \u5730\u9EDE\uFF09", 1],
+    ["take.grab", "\u62FF\u3001\u63E1", "take my hand", "take + \u624B\u6216\u6771\u897F\uFF08\u4F38\u624B\u62FF\uFF09", 1],
+    ["take.time", "\u82B1\uFF08\u6642\u9593\uFF09", "It takes ten minutes.", "It takes (\u4EBA) + \u6642\u9593 + to V", 1],
+    ["take.transport", "\u642D", "take a bus", "take + the bus\uFF0Fa taxi\uFF0Fthe train", 1],
+    ["take.action", "\u505A\uFF08\u52D5\u4F5C\uFF09", "take a shower, take a photo", "take a + \u52D5\u4F5C\u540D\u8A5E\uFF08shower\u3001photo\u3001walk\u3001break\uFF09", 1],
+    ["take.medicine", "\u670D\u7528", "take medicine", "take + \u85E5\u3001\u7DAD\u4ED6\u547D", 1],
+    ["take.course", "\u4FEE\u3001\u8003", "take a class, take a test", "take + class\uFF0Fcourse\uFF0Ftest", 1],
+    ["take.accept", "\u63A5\u53D7", "take advice, take cards", "take + advice\uFF0Fcards\uFF0Fa job\uFF0Fan offer", 2],
+    ["take.need", "\u9700\u8981", "It takes courage.", "It takes + \u80FD\u529B\u540D\u8A5E\uFF08courage\u3001patience\uFF09+ to V", 2],
+    ["take.view", "\u770B\u5F85\u3001\u627F\u53D7", "take it seriously", "take + it\uFF0Fsth + \u526F\u8A5E\uFF08seriously\u3001personally\uFF09", 2],
+    ["take.steal", "\u62FF\u8D70\u3001\u5077", "Someone took my bike.", "\u6C92\u7D93\u904E\u540C\u610F\u7684 take\uFF0C\u5E38\u898B Someone took\u2026", 2],
+    ["take.hold", "\u5BB9\u7D0D", "The car takes five.", "\u5BB9\u5668\u6216\u4EA4\u901A\u5DE5\u5177 + take + \u6578\u91CF", 3]
+  ], ["take off", "take after", "take up", "take over", "take in"]),
+  w("make", "B", [
+    ["make.create", "\u505A\u3001\u88FD\u9020", "make a cake", "make + \u5BE6\u9AD4\u6210\u54C1", 1],
+    ["make.cause", "\u4F7F\uFF08\u611F\u89BA\uFF0F\u72C0\u614B\uFF09", "make me happy", "make + \u4EBA + \u5F62\u5BB9\u8A5E", 1],
+    ["make.earn", "\u8CFA", "make money", "make + money \u6216\u91D1\u984D", 1],
+    ["make.action", "\u505A\uFF08\u52D5\u4F5C\u540D\u8A5E\uFF09", "make a decision, make a mistake", "make a + decision\uFF0Fmistake\uFF0Fcall\uFF0Fplan", 1],
+    ["make.prepare", "\u6E96\u5099\uFF08\u98EF\uFF0F\u5E8A\uFF09", "make dinner, make the bed", "make + \u9910\u9EDE\uFF1Bmake the bed", 1],
+    ["make.force", "\u8FEB\u4F7F", "make sb do", "make + \u4EBA + \u539F\u5F62\u52D5\u8A5E\uFF08\u88AB\u52D5\u662F be made to V\uFF09", 2],
+    ["make.total", "\u7B49\u65BC\u3001\u5408\u8A08", "2 and 2 make 4", "\u6578\u5B57 + make + \u6578\u5B57", 2],
+    ["make.reach", "\u8D95\u4E0A\u3001\u9054\u6210", "make it on time, make the team", "make it\uFF1Bmake + the team\uFF0Fthe deadline", 2],
+    ["make.become", "\u6703\u6210\u70BA", "She'll make a good teacher.", "\u4EBA + will make + a\uFF0Fan + \u89D2\u8272", 3],
+    ["make.judge", "\u7406\u89E3\u3001\u770B\u5F85", "What do you make of it?", "What do you make of + \u4E8B\u60C5\uFF1F", 3]
+  ], ["make up", "make out", "make sense", "make up for", "make sure"]),
+  w("have", "B", [
+    ["have.own", "\u6709", "have a car", "have + \u7269\u54C1\u3001\u5BB6\u4EBA\u3001\u7279\u5FB5", 1],
+    ["have.eat", "\u5403\u3001\u559D", "have lunch", "have + \u9910\u540D\u6216\u98DF\u7269", 1],
+    ["have.experience", "\u7D93\u6B77\u3001\u60A3", "have a good time, have a cold", "have + a good time\uFF0Fa problem\uFF0F\u75C5\u540D", 1],
+    ["have.must", "\u5FC5\u9808\uFF08have to\uFF09", "have to go", "have to + \u539F\u5F62\u52D5\u8A5E", 1],
+    ["have.perfect", "\u5DF2\u7D93\uFF08\u5B8C\u6210\u5F0F\uFF09", "I have finished.", "have + p.p.", 2],
+    ["have.causative", "\u8ACB\u4EBA\u505A", "have my hair cut", "have + \u7269 + p.p.\uFF1Bhave + \u4EBA + \u539F\u5F62\u52D5\u8A5E", 2],
+    ["have.action", "\u505A\u4E00\u4E0B", "have a look, have a try", "have a + look\uFF0Ftry\uFF0Ftalk\uFF0Frest", 2],
+    ["have.host", "\u8ACB\uFF08\u5BA2\u4EBA\uFF09\u4F86", "have friends over", "have + \u4EBA + over\uFF0Fround", 2],
+    ["have.birth", "\u751F", "have a baby", "have + a baby", 2],
+    ["have.allow", "\u5BB9\u8A31\uFF08\u591A\u7528\u5426\u5B9A\uFF09", "I won't have it.", "won't\uFF0Fcan't + have + it\uFF0Fthat", 3]
+  ], ["have got", "have to do with", "had better", "have on", "have a word"]),
+  w("do", "B", [
+    ["do.perform", "\u505A", "do homework", "do + homework\uFF0Fa job\uFF0Fsomething", 1],
+    ["do.aux", "\u52A9\u52D5\u8A5E\uFF08\u7591\u554F\uFF0F\u5426\u5B9A\uFF09", "Do you like it?", "\u53E5\u9996 Do\uFF0FDoes\uFF0FDid\uFF0C\u6216 don't\uFF0Fdoesn't", 1],
+    ["do.chore", "\u6574\u7406\u3001\u8655\u7406", "do the dishes", "do the + \u5BB6\u4E8B\u540D\u8A5E\uFF08dishes\u3001laundry\uFF09", 1],
+    ["do.emphasis", "\u771F\u7684\uFF08\u5F37\u8ABF\uFF09", "I do like it.", "\u80AF\u5B9A\u53E5\u88E1\u7684 do\uFF0Fdoes\uFF0Fdid + \u539F\u5F62\u52D5\u8A5E\uFF08\u91CD\u8B80\uFF09", 2],
+    ["do.substitute", "\u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", "So do I.", "So\uFF0FNeither + do + \u4E3B\u8A5E\uFF1B\u53E5\u5C3E do \u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", 2],
+    ["do.manage", "\u9032\u5C55\u3001\u8868\u73FE", "How are you doing? do well", "How + be + \u4EBA + doing\uFF1F\uFF1Bdo well\uFF0Fbadly", 2],
+    ["do.enough", "\u5920\u7528\u3001\u53EF\u4EE5", "That'll do.", "That will do.\uFF0FThat'll do.", 3]
+  ], ["do without", "do up", "have to do with", "do sb a favor", "could do with"]),
+  w("go", "B", [
+    ["go.move", "\u53BB", "go to work", "go + to + \u5730\u9EDE\uFF1Bgo + V-ing", 1],
+    ["go.leave", "\u96E2\u958B", "I have to go.", "have to\uFF0Fmust + go\uFF0C\u6C92\u6709\u76EE\u7684\u5730", 1],
+    ["go.future", "\u6253\u7B97\uFF08be going to\uFF09", "I'm going to call.", "be going to + \u539F\u5F62\u52D5\u8A5E", 1],
+    ["go.become", "\u8B8A\u6210\uFF08\u591A\u70BA\u8CA0\u9762\uFF09", "go bad, go crazy", "go + \u5F62\u5BB9\u8A5E\uFF08bad\u3001crazy\u3001bald\uFF09", 2],
+    ["go.progress", "\u9032\u884C\uFF08\u5F97\u5982\u4F55\uFF09", "How did it go?", "How did + \u4E8B\u60C5 + go\uFF1F\uFF1Bgo well", 2],
+    ["go.fit", "\u653E\u5728\u3001\u642D\u914D", "Where does this go?", "Where does + \u7269 + go\uFF1F\uFF1Bgo with + \u7269", 2],
+    ["go.disappear", "\u6D88\u5931", "My headache's gone.", "\u75BC\u75DB\u6216\u6771\u897F + be gone\uFF0Fgo", 2],
+    ["go.work", "\u904B\u8F49", "The car won't go.", "\u6A5F\u5668 + won't\uFF0Fdoesn't + go", 3],
+    ["go.say", "\u8AAA\uFF08\u53E3\u8A9E\uFF09\u3001\u767C\u51FA\u8072\u97F3", 'And he goes, "No way!"', "\u4EBA + goes + \u5F15\u865F\uFF08\u53E3\u8A9E\u8F49\u8FF0\uFF09\uFF1B\u52D5\u7269\u53EB\u8072", 3]
+  ], ["go on", "go out", "go over", "go through", "go off"]),
+  w("come", "B", [
+    ["come.move", "\u4F86", "Come here.", "come + here \u6216\u5230\u8AAA\u8A71\u8005\u7684\u4F4D\u7F6E", 1],
+    ["come.arrive", "\u5230\u4F86", "Spring has come.", "\u5B63\u7BC0\u3001\u65E5\u5B50\u3001\u6642\u523B + has come", 1],
+    ["come.from", "\u4F86\u81EA", "I come from Taipei.", "come from + \u5730\u65B9\u6216\u4F86\u6E90", 1],
+    ["come.become", "\u8B8A\u6210", "come true, come loose", "come + true\uFF0Floose\uFF0Fundone", 2],
+    ["come.available", "\u6709\uFF08\u6B3E\u5F0F\uFF09", "It comes in red.", "\u5546\u54C1 + come in + \u984F\u8272\u3001\u5C3A\u5BF8", 2],
+    ["come.rank", "\u540D\u5217", "come first", "come + first\uFF0Fsecond\uFF0Flast", 2],
+    ["come.reach", "\u9054\u5230\u3001\u7E3D\u8A08", "come to an agreement, The bill comes to $50.", "come to + an agreement\uFF0Fa decision\uFF1B\u5E33\u55AE come to + \u91D1\u984D", 2]
+  ], ["come up", "come across", "come out", "come up with", "how come"]),
+  w("give", "B", [
+    ["give.hand", "\u7D66", "give me the book", "give + \u4EBA + \u7269", 1],
+    ["give.do", "\u505A\u51FA\uFF08\u52D5\u4F5C\uFF09", "give a speech, give a smile", "give + a speech\uFF0Fa smile\uFF0Fa call\uFF0Fa hug", 1],
+    ["give.pay", "\u4ED8", "I'll give you $10 for it.", "give + \u4EBA + \u91D1\u984D + for + \u7269", 2],
+    ["give.host", "\u8209\u8FA6", "give a party", "give + a party\uFF0Fa concert", 2],
+    ["give.cause", "\u5E36\u4F86\uFF08\u611F\u89BA\uFF0F\u75C5\uFF09", "give me a headache", "\u7269 + give + \u4EBA + \u75C5\u75DB\u6216\u611F\u89BA", 2],
+    ["give.devote", "\u4ED8\u51FA", "give your time", "give + time\uFF0Fyour life\uFF0Feffort\uFF08+ to\uFF09", 2],
+    ["give.collapse", "\u584C\u3001\u6490\u4E0D\u4F4F", "The chair gave way.", "\u7269 + give way\uFF1B\u7E69\u5B50\u3001\u5730\u677F + give", 3]
+  ], ["give up", "give in", "give away", "give back", "give off"]),
+  w("put", "B", [
+    ["put.place", "\u653E", "put it on the desk", "put + \u7269 + \u5730\u9EDE\u4ECB\u7CFB\u8A5E", 1],
+    ["put.write", "\u5BEB\u4E0A", "Put your name here.", "put + \u540D\u5B57\u6216\u8CC7\u6599 + here\uFF0Fon the form", 2],
+    ["put.express", "\u8868\u9054", "to put it simply", "put + it + \u526F\u8A5E\uFF08simply\u3001another way\uFF09", 2],
+    ["put.state", "\u4F7F\u8655\u65BC", "put sb at ease, put sb in danger", "put + \u4EBA + at\uFF0Fin + \u72C0\u614B", 2],
+    ["put.invest", "\u6295\u5165", "put effort into", "put + \u6642\u9593\u3001\u7CBE\u529B\u3001\u9322 + into", 2],
+    ["put.rank", "\u628A\u2026\u6392\u5728", "put family first", "put + \u7269 + first\uFF0Fbefore", 2]
+  ], ["put on", "put off", "put up with", "put out", "put away"]),
+  w("set", "B", [
+    ["set.adjust", "\u8A2D\u5B9A", "set the alarm", "set + \u9B27\u9418\u3001\u6642\u9418\u3001\u6EAB\u5EA6", 1],
+    ["set.decide", "\u8A02\u5B9A", "set a date, set a goal", "set + a date\uFF0Fa goal\uFF0Fa price\uFF0Fa rule", 1],
+    ["set.sun", "\uFF08\u65E5\u6708\uFF09\u843D\u4E0B", "The sun sets.", "\u592A\u967D\u3001\u6708\u4EAE + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
+    ["set.group", "\u4E00\u7D44\uFF08\u540D\u8A5E\uFF09", "a set of keys", "a set of + \u8907\u6578\u540D\u8A5E", 1],
+    ["set.place", "\u653E\u4E0B", "set the box down", "set + \u7269 + down\uFF0Fon\uFF08\u5C0F\u5FC3\u653E\u4E0B\uFF09", 2],
+    ["set.table", "\u64FA\uFF08\u9910\u684C\uFF09", "set the table", "set the table", 2],
+    ["set.story", "\uFF08\u6545\u4E8B\uFF09\u80CC\u666F\u8A2D\u5728", "The story is set in Paris.", "\u6545\u4E8B\u6216\u96FB\u5F71 + be set in + \u6642\u7A7A", 2],
+    ["set.cause", "\u4F7F\uFF08\u958B\u59CB\u67D0\u72C0\u614B\uFF09", "set sb free, set fire to", "set + \u4EBA\u6216\u7269 + free\uFF0Fon fire\uFF1Bset fire to", 2],
+    ["set.ready", "\u6E96\u5099\u597D\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Are you all set?", "be (all) set\uFF08+ for\uFF09", 2],
+    ["set.record", "\u5275\uFF08\u7D00\u9304\uFF09", "set a record", "set a + record\uFF0Fan example", 2],
+    ["set.harden", "\u51DD\u56FA", "The jelly set.", "\u6DB2\u9AD4\u3001\u6C34\u6CE5 + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
+  ], ["set up", "set off", "set out", "set aside", "set back"]),
+  w("run", "B", [
+    ["run.move", "\u8DD1", "run fast", "\u4E3B\u8A5E\u662F\u4EBA\u6216\u52D5\u7269\uFF0C\u6C92\u6709\u53D7\u8A5E\u6216\u63A5\u5730\u9EDE", 1],
+    ["run.manage", "\u7D93\u71DF", "run a shop", "run + \u5E97\u3001\u516C\u53F8\u3001\u7D44\u7E54", 2],
+    ["run.operate", "\u904B\u8F49", "The engine is running.", "\u5F15\u64CE\u3001\u6A5F\u5668 + be running", 2],
+    ["run.flow", "\u6D41", "running water, My nose is running.", "\u6C34\u3001\u9F3B\u6C34\u3001\u984F\u6599 + run", 2],
+    ["run.service", "\uFF08\u73ED\u6B21\uFF09\u884C\u99DB", "Buses run every ten minutes.", "\u516C\u8ECA\u3001\u706B\u8ECA + run + \u983B\u7387", 2],
+    ["run.campaign", "\u7AF6\u9078", "run for president", "run for + \u8077\u4F4D", 2],
+    ["run.program", "\u57F7\u884C\uFF08\u7A0B\u5F0F\uFF09", "run the app", "run + \u7A0B\u5F0F\u3001\u6E2C\u8A66", 2],
+    ["run.extend", "\u5EF6\u4F38", "The road runs along the river.", "\u8DEF\u3001\u6CB3\u3001\u908A\u754C + run + along\uFF0Fthrough", 3],
+    ["run.last", "\u6301\u7E8C\u3001\u4E0A\u6F14", "The show ran for three years.", "\u8868\u6F14\u3001\u5408\u7D04 + run for + \u6642\u9593", 3],
+    ["run.become", "\u8B8A\u5F97\uFF08low / dry\uFF09", "run low on gas", "run + low\uFF0Fshort\uFF0Fdry", 3],
+    ["run.streak", "\u4E00\u9023\u4E32\uFF08\u540D\u8A5E\uFF09", "a run of bad luck", "a run of + \u540D\u8A5E", 3]
+  ], ["run out of", "run into", "run away", "run over", "in the long run"]),
+  w("keep", "B", [
+    ["keep.hold", "\u4FDD\u7559\u3001\u7559\u8457", "Keep the change.", "keep + \u7269\uFF08\u4E0D\u9084\u3001\u7559\u8457\uFF09", 1],
+    ["keep.store", "\u5B58\u653E", "keep it in the fridge", "keep + \u7269 + \u5730\u9EDE", 1],
+    ["keep.continue", "\u4E00\u76F4\uFF08\u505A\uFF09", "keep walking", "keep (on) + V-ing", 1],
+    ["keep.stay", "\u4FDD\u6301\uFF08\u72C0\u614B\uFF09", "keep quiet, keep warm", "keep + \u5F62\u5BB9\u8A5E\uFF1Bkeep + \u7269 + \u5F62\u5BB9\u8A5E", 1],
+    ["keep.promise", "\u9075\u5B88\u3001\u4FDD\u5B88", "keep a promise, keep a secret", "keep + a promise\uFF0Fa secret\uFF0Fyour word", 2],
+    ["keep.raise", "\u98FC\u990A", "keep chickens", "keep + \u52D5\u7269", 2],
+    ["keep.prevent", "\u4F7F\u4E0D\u80FD", "keep sb from sleeping", "keep + \u4EBA + from + V-ing", 2],
+    ["keep.record", "\u8A18\uFF08\u65E5\u8A18\uFF0F\u5E33\uFF09", "keep a diary", "keep + a diary\uFF0Frecords", 2],
+    ["keep.delay", "\u803D\u64F1", "What kept you?", "What kept + \u4EBA\uFF1F", 3],
+    ["keep.last", "\uFF08\u98DF\u7269\uFF09\u653E\u5F97\u4F4F", "Milk doesn't keep long.", "\u98DF\u7269 + keep\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
+  ], ["keep up", "keep on", "keep away", "keep an eye on", "keep in touch"]),
+  w("turn", "B", [
+    ["turn.rotate", "\u8F49\u52D5", "turn the key", "turn + \u9470\u5319\u3001\u9580\u628A\u3001\u982D", 1],
+    ["turn.direction", "\u8F49\u5F4E", "turn left", "turn + left\uFF0Fright\uFF0Faround", 1],
+    ["turn.switch", "\u958B\u3001\u95DC", "turn on, turn off", "turn + on\uFF0Foff\uFF0Fup\uFF0Fdown + \u6A5F\u5668", 1],
+    ["turn.page", "\u7FFB", "turn the page", "turn + the page(s)", 1],
+    ["turn.chance", "\u8F2A\u5230\uFF08\u540D\u8A5E\uFF09", "It's your turn.", "\u6240\u6709\u683C + turn\uFF1Btake turns", 1],
+    ["turn.become", "\u8B8A\u6210\u3001\u5230\uFF08\u5E74\u7D00\uFF09", "turn red, turn 18", "turn + \u984F\u8272\u5F62\u5BB9\u8A5E\u6216\u5E74\u7D00", 2],
+    ["turn.change", "\u628A\u2026\u8B8A\u6210", "turn water into ice", "turn + \u7269 + into + \u7269", 2],
+    ["turn.refuse", "\u62D2\u7D55", "turn down an offer", "turn down + \u9080\u8ACB\u3001\u63D0\u8B70", 2]
+  ], ["turn up", "turn out", "turn in", "turn around", "take turns"]),
+  w("break", "B", [
+    ["break.smash", "\u6253\u7834", "break a glass", "break + \u6613\u788E\u7269", 1],
+    ["break.damage", "\u5F04\u58DE", "break my phone", "break + \u6A5F\u5668\u3001\u73A9\u5177\uFF08\u58DE\u6389\uFF0C\u4E0D\u4E00\u5B9A\u788E\uFF09", 1],
+    ["break.injury", "\u9AA8\u6298", "break your arm", "break + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u9AA8\u982D\uFF09", 1],
+    ["break.rest", "\u4F11\u606F\uFF08\u540D\u8A5E\uFF09", "take a break", "take\uFF0Fhave a break", 1],
+    ["break.rule", "\u9055\u53CD", "break the law, break a promise", "break + the law\uFF0Fa rule\uFF0Fa promise", 2],
+    ["break.end", "\u6253\u7834\uFF08\u7D00\u9304\uFF0F\u6C89\u9ED8\uFF09", "break the record", "break + a record\uFF0Fthe silence\uFF0Fa habit", 2],
+    ["break.news", "\u544A\u77E5\uFF08\u58DE\u6D88\u606F\uFF09", "break the news", "break + the news\uFF08+ to \u4EBA\uFF09", 2],
+    ["break.start", "\uFF08\u5929\uFF09\u4EAE\u3001\uFF08\u66B4\u98A8\uFF09\u4F86", "Day breaks.", "day\uFF0Fdawn\uFF0Fa storm + break", 3],
+    ["break.money", "\u63DB\u958B\uFF08\u9214\u7968\uFF09", "break a $20 bill", "break + \u9214\u7968\u9762\u984D", 3],
+    ["break.chance", "\u597D\u904B\u3001\u6A5F\u6703\uFF08\u540D\u8A5E\uFF09", "a lucky break", "a + lucky\uFF0Fbig + break", 3]
+  ], ["break down", "break up", "break in", "break out", "break into"]),
+  w("hold", "B", [
+    ["hold.carry", "\u62FF\u8457", "hold a cup", "hold + \u7269\uFF08\u62FF\u5728\u624B\u88E1\uFF09", 1],
+    ["hold.hug", "\u62B1", "hold the baby", "hold + \u4EBA\uFF1Bhold hands", 1],
+    ["hold.contain", "\u5BB9\u7D0D", "The room holds 50.", "\u5BB9\u5668\u6216\u5834\u5730 + hold + \u6578\u91CF", 2],
+    ["hold.event", "\u8209\u8FA6", "hold a meeting", "hold + a meeting\uFF0Fa party\uFF0Fan election", 2],
+    ["hold.wait", "\u7B49\u4E00\u4E0B\uFF08\u96FB\u8A71\uFF09", "Hold on. Hold the line.", "Hold on.\uFF1Bhold the line", 2],
+    ["hold.keep", "\u4FDD\u6301\uFF08\u59FF\u52E2\uFF09", "Hold still.", "hold + still\uFF0Fyour breath", 2],
+    ["hold.position", "\u64D4\u4EFB\u3001\u6301\u6709", "hold a post, hold a record", "hold + \u8077\u4F4D\u3001\u7D00\u9304\u3001\u5B78\u4F4D", 3],
+    ["hold.believe", "\u8A8D\u70BA\uFF08\u66F8\u9762\uFF09", "Some hold that...", "\u4EBA + hold + that \u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3],
+    ["hold.true", "\u4ECD\u7136\u6210\u7ACB", "The rule still holds.", "\u898F\u5247\u6216\u8AAA\u6CD5 + hold (true)", 3]
+  ], ["hold on", "hold back", "hold up", "get hold of", "hold your breath"]),
+  w("bring", "B", [
+    ["bring.carry", "\u5E36\u4F86", "bring your lunch", "bring + \u7269\uFF08\u5230\u8AAA\u8A71\u8005\u9019\u88E1\uFF09", 1],
+    ["bring.cause", "\u5E36\u4F86\uFF08\u7D50\u679C\uFF09", "bring joy, bring change", "\u4E8B\u60C5 + bring + \u62BD\u8C61\u7D50\u679C\uFF08joy\u3001change\uFF09", 2],
+    ["bring.raise", "\u990A\u80B2\u3001\u63D0\u8D77\uFF08bring up\uFF09", "bring up a child, bring up a topic", "bring up + \u5C0F\u5B69\u6216\u8A71\u984C", 2],
+    ["bring.recall", "\u52FE\u8D77\uFF08\u56DE\u61B6\uFF09", "It brings back memories.", "bring back + memories", 2],
+    ["bring.force", "\u72E0\u4E0B\u5FC3\uFF08\u5426\u5B9A\uFF09", "I can't bring myself to say it.", "can't bring + oneself + to V", 3]
+  ], ["bring about", "bring out", "bring in", "bring down", "bring along"]),
+  w("look", "B", [
+    ["look.see", "\u770B", "look at the board", "look at + \u7269", 1],
+    ["look.seem", "\u770B\u8D77\u4F86", "You look tired.", "look + \u5F62\u5BB9\u8A5E\uFF1Blook like + \u540D\u8A5E", 1],
+    ["look.search", "\u627E", "look for my keys", "look for + \u7269", 1],
+    ["look.check", "\u67E5", "look it up, look into it", "look up\uFF0Flook into + \u8CC7\u6599\u3001\u554F\u984C", 2],
+    ["look.glance", "\u4E00\u773C\u3001\u5916\u8868\uFF08\u540D\u8A5E\uFF09", "take a look, her new look", "take\uFF0Fhave a look\uFF1B\u540D\u8A5E look\uFF08\u5916\u8868\uFF09", 2],
+    ["look.face", "\uFF08\u623F\u9593\uFF09\u671D\u5411", "The room looks onto the garden.", "\u623F\u9593\u6216\u7A97 + look onto\uFF0Fout on", 3]
+  ], ["look after", "look forward to", "look up to", "look out", "look down on"]),
+  w("catch", "B", [
+    ["catch.grab", "\u63A5\u4F4F", "catch the ball", "catch + \u4E1F\u904E\u4F86\u7684\u6771\u897F", 1],
+    ["catch.capture", "\u6293\u5230", "catch a thief", "catch + \u4EBA\u6216\u52D5\u7269\uFF08\u902E\u5230\uFF09", 1],
+    ["catch.transport", "\u8D95\u4E0A\uFF08\u8ECA\uFF09", "catch the bus", "catch + \u73ED\u6B21\uFF08bus\u3001train\u3001flight\uFF09", 1],
+    ["catch.illness", "\u67D3\u4E0A", "catch a cold", "catch + \u75C5\u540D\uFF08a cold\u3001the flu\uFF09", 2],
+    ["catch.hear", "\u807D\u6E05\u695A", "I didn't catch your name.", "didn't catch + \u8A71\u6216\u540D\u5B57", 2],
+    ["catch.discover", "\u649E\u898B", "caught cheating", "catch + \u4EBA + V-ing\uFF1Bbe caught + V-ing", 2],
+    ["catch.snag", "\u52FE\u4F4F\u3001\u593E\u4F4F", "caught on a nail", "get\uFF0Fbe caught + on\uFF0Fin + \u7269", 2],
+    ["catch.attention", "\u5438\u5F15", "catch my eye", "catch + your eye\uFF0Fattention", 2],
+    ["catch.fire", "\u8457\u706B", "catch fire", "catch fire\uFF08\u7121\u51A0\u8A5E\uFF09", 3],
+    ["catch.trick", "\u9677\u9631\u3001\u689D\u4EF6\uFF08\u540D\u8A5E\uFF09", "What's the catch?", "What's the catch?\uFF1Bthe catch is\u2026", 3]
+  ], ["catch up", "catch on", "catch sb off guard", "catch a glimpse", "catch your breath"]),
+  w("carry", "B", [
+    ["carry.hold", "\u642C\u3001\u63D0", "carry a bag", "carry + \u7269\uFF08\u908A\u8D70\u908A\u62FF\uFF09", 1],
+    ["carry.have", "\u96A8\u8EAB\u5E36", "carry cash", "carry + \u73FE\u91D1\u3001\u8B49\u4EF6\uFF08\u96A8\u8EAB\uFF09", 2],
+    ["carry.transport", "\u904B\u9001\u3001\u8F09", "The bus carries 40 people.", "\u4EA4\u901A\u5DE5\u5177 + carry + \u4E58\u5BA2\u6216\u8CA8", 2],
+    ["carry.stock", "\uFF08\u5E97\uFF09\u6709\u8CE3", "Do you carry batteries?", "\u5E97\u5BB6 + carry + \u5546\u54C1", 3],
+    ["carry.disease", "\u5E36\uFF08\u75C5\u539F\uFF09", "Mosquitoes carry disease.", "\u52D5\u7269 + carry + \u75BE\u75C5", 3],
+    ["carry.weight", "\u6709\u4EFD\u91CF", "His opinion carries weight.", "\u610F\u898B\u6216\u8A71 + carry weight", 3]
+  ], ["carry on", "carry out", "get carried away", "carry over"]),
+  w("pick", "B", [
+    ["pick.choose", "\u9078", "pick a number", "pick + \u4E00\u500B\uFF08\u865F\u78BC\u3001\u4EBA\u3001\u984F\u8272\uFF09", 1],
+    ["pick.flower", "\u6458", "pick apples", "pick + \u82B1\u3001\u6C34\u679C", 1],
+    ["pick.lift", "\u62FF\u8D77\uFF08pick up\uFF09", "pick up the phone", "pick up + \u7269\uFF08\u5F9E\u684C\u4E0A\u3001\u5730\u4E0A\uFF09", 1],
+    ["pick.collect", "\u63A5\uFF08\u4EBA\uFF09", "pick you up at six", "pick + \u4EBA + up\uFF08\u958B\u8ECA\u63A5\uFF09", 1],
+    ["pick.learn", "\u5B78\u6703\uFF08\u9806\u4FBF\uFF09", "pick up some French", "pick up + \u8A9E\u8A00\u3001\u6280\u80FD", 2],
+    ["pick.fight", "\u6311\u8D77", "pick a fight", "pick a + fight\uFF0Fquarrel", 2],
+    ["pick.lock", "\u64AC\u958B", "pick a lock", "pick + a lock", 3]
+  ], ["pick out", "pick on", "pick up on", "pick and choose"]),
+  w("work", "B", [
+    ["work.job", "\u5DE5\u4F5C", "work at a bank", "\u4EBA + work + at\uFF0Ffor\uFF0Fas", 1],
+    ["work.function", "\u904B\u4F5C", "The phone doesn't work.", "\u6A5F\u5668 + work\uFF0Fdoesn't work", 1],
+    ["work.effective", "\u6709\u6548\u3001\u884C\u5F97\u901A", "The plan worked.", "\u8A08\u756B\u6216\u65B9\u6CD5 + work", 2],
+    ["work.solve", "\u89E3\u6C7A\u3001\u7B97\u51FA\uFF08work out\uFF09", "work out the answer", "work out + \u7B54\u6848\u3001\u554F\u984C", 2],
+    ["work.exercise", "\u904B\u52D5\uFF08work out\uFF09", "I work out every day.", "\u4EBA + work out\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
+    ["work.creation", "\u4F5C\u54C1\uFF08\u540D\u8A5E\uFF09", "a work of art", "a work of + art\uFF1Bthe works of + \u4F5C\u8005", 2],
+    ["work.operate", "\u64CD\u4F5C", "work the machine", "work + \u6A5F\u5668\uFF08\u64CD\u4F5C\uFF09", 3]
+  ], ["work on", "work out", "work for", "at work", "work up"]),
+  w("play", "B", [
+    ["play.game", "\u73A9", "play games", "play + games \u6216\u904A\u6232\u540D\uFF08chess\uFF09", 1],
+    ["play.sport", "\u6253\u3001\u8E22\uFF08\u7403\uFF09", "play tennis", "play + \u7403\u985E\uFF08\u7121\u51A0\u8A5E\uFF09", 1],
+    ["play.instrument", "\u5F48\u3001\u62C9", "play the piano", "play + the + \u6A02\u5668", 1],
+    ["play.media", "\u64AD\u653E", "play a song", "play + \u6B4C\u3001\u5F71\u7247\u3001\u9304\u97F3", 1],
+    ["play.role", "\u626E\u6F14", "play the hero", "play + \u89D2\u8272\uFF08the hero\u3001a role\uFF09", 2],
+    ["play.part", "\u8D77\u4F5C\u7528", "play a part in", "play a part\uFF0Frole + in", 2],
+    ["play.drama", "\u6232\u5287\uFF08\u540D\u8A5E\uFF09", "a play by Shakespeare", "a play\uFF08\u53EF\u6578\u540D\u8A5E\uFF09", 2],
+    ["play.pretend", "\u88DD", "play dumb", "play + dumb\uFF0Fdead", 3]
+  ], ["play down", "play along", "play it safe", "play with"]),
+  w("stand", "B", [
+    ["stand.upright", "\u7AD9", "stand up", "\u4EBA + stand (up)", 1],
+    ["stand.tolerate", "\u5FCD\u53D7\uFF08\u5426\u5B9A\uFF09", "I can't stand it.", "can't stand + \u4EBA\u6216 V-ing", 2],
+    ["stand.represent", "\u4EE3\u8868\u3001\u652F\u6301\uFF08stand for\uFF09", "UN stands for...", "\u7E2E\u5BEB + stand for\uFF1Bstand for + \u50F9\u503C\u89C0", 2],
+    ["stand.view", "\u7ACB\u5834\uFF08\u540D\u8A5E\uFF09", "take a stand", "take a stand\uFF1B\u6240\u6709\u683C + stand on", 2],
+    ["stand.located", "\u4F4D\u65BC", "The church stands on a hill.", "\u5EFA\u7BC9 + stand + \u5730\u9EDE", 3],
+    ["stand.remain", "\u4ECD\u7136\u6709\u6548", "The offer still stands.", "\u63D0\u8B70\u6216\u7D00\u9304 + still stand(s)", 3],
+    ["stand.chance", "\u6709\uFF08\u6A5F\u6703\uFF09", "stand a chance", "stand a chance\uFF0C\u5E38\u7528\u5426\u5B9A", 3]
+  ], ["stand out", "stand by", "stand up for", "stand in for"]),
+  w("drop", "B", [
+    ["drop.fall", "\u6389\u843D", "The apple dropped.", "\u7269 + drop\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
+    ["drop.letfall", "\u5F04\u6389", "drop the cup", "\u4EBA + drop + \u7269", 1],
+    ["drop.bit", "\u4E00\u6EF4\uFF08\u540D\u8A5E\uFF09", "a drop of water", "a drop of + \u6DB2\u9AD4", 1],
+    ["drop.decrease", "\u4E0B\u964D", "Prices dropped.", "\u6578\u91CF\u4E3B\u8A5E + drop", 2],
+    ["drop.quit", "\u653E\u68C4\u3001\u9000\uFF08\u8AB2\uFF09", "drop a class", "drop + \u8AB2\u3001\u8A08\u756B", 2],
+    ["drop.deliver", "\u653E\u4E0B\u3001\u8F09\u5230", "drop me off", "drop + \u4EBA + off\uFF08+ at \u5730\u9EDE\uFF09", 2],
+    ["drop.visit", "\u9806\u9053\u62DC\u8A2A", "drop by", "drop by\uFF0Fdrop in", 2],
+    ["drop.mention", "\u4E0D\u7D93\u610F\u63D0\u5230", "drop a hint", "drop a + hint\uFF0Fname", 3]
+  ], ["drop out", "drop in", "drop off", "drop it"]),
+  w("pass", "B", [
+    ["pass.goby", "\u7D93\u904E", "pass the bank", "pass + \u5730\u9EDE\u6216\u4EBA\uFF08\u7D93\u904E\uFF09", 1],
+    ["pass.hand", "\u905E", "pass the salt", "pass + \u4EBA + \u7269\uFF08\u905E\uFF09", 1],
+    ["pass.exam", "\u901A\u904E\uFF08\u8003\u8A66\uFF09", "pass the test", "pass + a test\uFF0Fan exam", 1],
+    ["pass.time", "\u5EA6\u904E\u3001\uFF08\u6642\u9593\uFF09\u904E\u53BB", "Time passes quickly.", "\u6642\u9593 + pass\uFF1Bpass the time", 2],
+    ["pass.overtake", "\u8D85\uFF08\u8ECA\uFF09", "pass a truck", "\u8ECA + pass + \u8ECA", 2],
+    ["pass.decline", "\u4E0D\u8981\u4E86", "I'll pass.", "I'll pass.\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
+    ["pass.die", "\u904E\u4E16\uFF08pass away\uFF09", "He passed away.", "pass away", 2],
+    ["pass.ticket", "\u901A\u884C\u8B49\uFF08\u540D\u8A5E\uFF09", "a bus pass", "a + \u4EA4\u901A\u6216\u5165\u5834 + pass", 2],
+    ["pass.law", "\u901A\u904E\uFF08\u6CD5\u6848\uFF09", "pass a law", "\u8B70\u6703 + pass + \u6CD5\u6848", 3]
+  ], ["pass out", "pass on", "pass by", "pass down"]),
+  w("draw", "B", [
+    ["draw.picture", "\u756B", "draw a cat", "draw + \u5716\u50CF", 1],
+    ["draw.pull", "\u62C9", "draw the curtains", "draw + the curtains\uFF0Fa chair", 2],
+    ["draw.attract", "\u5438\u5F15", "draw a crowd", "draw + a crowd\uFF0Fattention", 2],
+    ["draw.conclude", "\u5F97\u51FA", "draw a conclusion", "draw a + conclusion\uFF0Flesson", 2],
+    ["draw.withdraw", "\u63D0\uFF08\u6B3E\uFF09\u3001\u62BD\u51FA", "draw money", "draw + money\uFF0Fa gun\uFF0Fa card", 3],
+    ["draw.tie", "\u5E73\u624B", "The game was a draw.", "\u6BD4\u8CFD + end in a draw\uFF1B\u540D\u8A5E draw", 3],
+    ["draw.lots", "\u62BD\u7C64", "draw lots", "draw lots\uFF0Fstraws", 3]
+  ], ["draw up", "draw on", "draw back", "draw attention to"]),
+  w("cut", "B", [
+    ["cut.slice", "\u5207", "cut the bread", "cut + \u98DF\u7269\u3001\u7D19", 1],
+    ["cut.injury", "\u5272\u50B7", "cut my finger", "cut + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u610F\u5916\uFF09", 1],
+    ["cut.hair", "\u526A", "cut your hair", "cut + hair\uFF1Bhave + hair + cut", 1],
+    ["cut.reduce", "\u524A\u6E1B", "cut costs", "cut + costs\uFF0Fprices\uFF0Fspending", 2],
+    ["cut.remove", "\u522A\u6389", "cut a scene", "cut + \u5834\u666F\u3001\u6BB5\u843D", 2],
+    ["cut.stop", "\u505C\u6B62\uFF08cut it out\uFF09", "Cut it out!", "Cut it out!", 3],
+    ["cut.skip", "\u8E7A\uFF08\u8AB2\uFF09", "cut class", "cut + class\uFF0Fschool", 3],
+    ["cut.share", "\u4E00\u4EFD\uFF08\u540D\u8A5E\uFF09", "my cut of the money", "\u6240\u6709\u683C + cut\uFF08of \u9322\uFF09", 3]
+  ], ["cut down", "cut off", "cut in", "cut back", "short cut"]),
+  w("raise", "B", [
+    ["raise.lift", "\u8209\u8D77", "raise your hand", "raise + your hand\uFF0Fa glass", 1],
+    ["raise.increase", "\u63D0\u9AD8", "raise prices", "raise + \u50F9\u683C\u3001\u85AA\u6C34\u3001\u7A0B\u5EA6", 2],
+    ["raise.child", "\u990A\u80B2", "raise three kids", "raise + \u5C0F\u5B69\u3001\u5BB6\u5EAD", 2],
+    ["raise.question", "\u63D0\u51FA", "raise a question", "raise + a question\uFF0Fan issue\uFF0Fa concern", 2],
+    ["raise.money", "\u52DF\uFF08\u6B3E\uFF09", "raise money", "raise + money\uFF0Ffunds", 2],
+    ["raise.awareness", "\u5F15\u8D77\uFF08\u610F\u8B58\uFF09", "raise awareness", "raise + awareness", 2],
+    ["raise.pay", "\u52A0\u85AA\uFF08\u540D\u8A5E\uFF09", "get a raise", "get\uFF0Fask for + a raise", 3]
+  ], []),
+  w("miss", "B", [
+    ["miss.target", "\u6C92\u6253\u4E2D", "miss the goal", "miss + \u76EE\u6A19\uFF08\u7403\u9580\u3001\u9776\uFF09", 1],
+    ["miss.transport", "\u932F\u904E", "miss the bus", "miss + \u73ED\u6B21\u3001\u7D04\u6703", 1],
+    ["miss.longing", "\u60F3\u5FF5", "I miss you.", "miss + \u4EBA\u6216\u5730\u65B9\uFF08\u60F3\u5FF5\uFF09", 1],
+    ["miss.notice", "\u6C92\u6CE8\u610F\u5230", "You can't miss it.", "can't miss it\uFF1Bmiss + \u7D30\u7BC0", 2],
+    ["miss.absent", "\u7F3A\uFF08\u8AB2\uFF0F\u73ED\uFF09", "miss school", "miss + school\uFF0Fwork\uFF0Fclass", 2],
+    ["miss.lack", "\u5C11\u4E86\uFF08missing\uFF09", "A page is missing.", "be missing\uFF1B\u7269 + is missing", 2],
+    ["miss.avoid", "\u907F\u958B", "narrowly missed the car", "narrowly\uFF0Fjust + missed + \u7269", 3]
+  ], ["miss out", "miss the point", "hit or miss"]),
+  w("cover", "B", [
+    ["cover.over", "\u84CB\u4F4F", "cover the pot", "cover + \u7269 + with", 1],
+    ["cover.front", "\u5C01\u9762\uFF08\u540D\u8A5E\uFF09", "the cover of the book", "the cover of + \u66F8\u3001\u96DC\u8A8C", 1],
+    ["cover.include", "\u6DB5\u84CB", "The test covers units 1\u20133.", "\u8003\u8A66\u6216\u8AB2\u7A0B + cover + \u5167\u5BB9", 2],
+    ["cover.report", "\u5831\u5C0E", "cover the election", "\u8A18\u8005\u6216\u5A92\u9AD4 + cover + \u4E8B\u4EF6", 2],
+    ["cover.pay", "\u652F\u4ED8", "cover the cost", "\u9322 + cover + the cost", 2],
+    ["cover.distance", "\u8D70\u5B8C\uFF08\u8DDD\u96E2\uFF09", "cover 10 km", "cover + \u8DDD\u96E2", 3],
+    ["cover.substitute", "\u4EE3\u73ED\u3001\u63A9\u8B77\uFF08cover for\uFF09", "cover for a coworker", "cover for + \u4EBA", 3],
+    ["cover.song", "\u7FFB\u5531", "a cover of the song", "a cover of + \u6B4C", 3]
+  ], ["cover up", "take cover", "under cover"]),
+  w("see", "B", [
+    ["see.vision", "\u770B\u5230", "I see a bird.", "see + \u7269\uFF08\u81EA\u7136\u770B\u5230\uFF09", 1],
+    ["see.understand", "\u61C2", "I see.", "I see.\uFF1Bsee what\uFF0Fwhy", 1],
+    ["see.consult", "\u770B\uFF08\u91AB\u751F\uFF09", "see a doctor", "see + a doctor\uFF0Fa dentist", 1],
+    ["see.meet", "\u898B\u9762", "See you tomorrow.", "see + \u4EBA + \u6642\u9593\uFF1BSee you", 2],
+    ["see.check", "\u67E5\u770B\u3001\u78BA\u8A8D", "I'll see if she's home.", "see + if\uFF0Fwhether", 2],
+    ["see.date", "\u4EA4\u5F80", "Are you seeing anyone?", "be seeing + \u4EBA\uFF08\u9032\u884C\u5F0F\uFF09", 2],
+    ["see.escort", "\u9001\uFF08\u4EBA\uFF09", "I'll see you out.", "see + \u4EBA + out\uFF0Foff\uFF0Fhome", 3],
+    ["see.witness", "\uFF08\u6642\u4EE3\uFF0F\u5730\u65B9\uFF09\u7D93\u6B77", "This city has seen two wars.", "\u5E74\u4EE3\u6216\u5730\u9EDE + have seen + \u4E8B\u4EF6", 3]
+  ], ["see off", "see to", "see through", "let me see", "see you"]),
+  w("fall", "B", [
+    ["fall.drop", "\u6389\u843D\u3001\u8DCC\u5012", "fall down", "\u4EBA\u6216\u7269 + fall (down\uFF0Foff)", 1],
+    ["fall.season", "\u79CB\u5929\uFF08\u7F8E\u5F0F\u540D\u8A5E\uFF09", "in the fall", "in (the) fall", 1],
+    ["fall.become", "\u8B8A\u6210\uFF08\u67D0\u72C0\u614B\uFF09", "fall asleep, fall ill", "fall + asleep\uFF0Fill\uFF0Fsilent", 2],
+    ["fall.decrease", "\u4E0B\u964D", "Prices fell.", "\u6578\u91CF\u4E3B\u8A5E + fall", 2],
+    ["fall.date", "\uFF08\u65E5\u671F\uFF09\u843D\u5728", "It falls on a Sunday.", "\u65E5\u5B50 + fall on + \u661F\u671F", 2],
+    ["fall.love", "\u611B\u4E0A", "fall in love", "fall in love\uFF08+ with\uFF09", 2]
+  ], ["fall behind", "fall apart", "fall for", "fall through", "fall out"]),
+  w("find", "B", [
+    ["find.locate", "\u627E\u5230", "find my keys", "find + \u907A\u5931\u7684\u7269", 1],
+    ["find.discover", "\u767C\u73FE\uFF08\u4E8B\u5BE6\uFF09", "I found that...", "find + that \u5B50\u53E5\uFF1Bfind out", 2],
+    ["find.consider", "\u89BA\u5F97", "I find it hard.", "find + it \u6216\u7269 + \u5F62\u5BB9\u8A5E", 2],
+    ["find.court", "\u5224\u6C7A", "be found guilty", "be found + guilty\uFF0Finnocent", 3]
+  ], ["find out", "find your way"]),
+  w("feel", "B", [
+    ["feel.emotion", "\u611F\u89BA\uFF08\u60C5\u7DD2\uFF09", "feel happy", "feel + \u60C5\u7DD2\u5F62\u5BB9\u8A5E", 1],
+    ["feel.touch", "\u6478\u8D77\u4F86", "It feels soft.", "\u7269 + feel(s) + \u5F62\u5BB9\u8A5E", 1],
+    ["feel.touchdo", "\u6478", "Feel the fabric.", "feel + \u7269\uFF08\u7528\u624B\u6478\uFF09", 2],
+    ["feel.think", "\u8A8D\u70BA", "I feel we should wait.", "feel + that \u5B50\u53E5", 2],
+    ["feel.want", "\u60F3\u8981\uFF08feel like\uFF09", "feel like pizza", "feel like + \u540D\u8A5E\u6216 V-ing", 2]
+  ], ["feel free", "feel for", "feel up to", "feel at home"]),
+  w("point", "C", [
+    ["point.score", "\u5206\u6578", "win by two points", "\u6578\u5B57 + points\uFF1Bwin by", 1],
+    ["point.decimal", "\u5C0F\u6578\u9EDE", "3.5 = three point five", "\u6578\u5B57 + point + \u6578\u5B57", 1],
+    ["point.gesture", "\u6307\uFF08\u52D5\u8A5E\uFF09", "point at the map", "point + at\uFF0Fto", 1],
+    ["point.idea", "\u91CD\u9EDE\u3001\u8AD6\u9EDE", "That's a good point.", "a good point\uFF1Bmake a point", 1],
+    ["point.moment", "\u6642\u523B\u3001\u5730\u6B65", "at that point", "at + this\uFF0Fthat\uFF0Fsome + point", 2],
+    ["point.purpose", "\u610F\u7FA9\u3001\u7528\u8655", "What's the point?", "What's the point (of)?\uFF1Bno point in V-ing", 2],
+    ["point.tip", "\u5C16\u7AEF", "the point of a knife", "the point of + \u5C16\u92B3\u7269", 2],
+    ["point.place", "\u5730\u9EDE", "a meeting point", "\u540D\u8A5E + point\uFF08meeting\u3001starting\uFF09", 2],
+    ["point.feature", "\u7279\u9EDE", "her strong point", "strong\uFF0Fweak + point", 2]
+  ], ["point out", "to the point", "on the point of", "point of view"]),
+  w("case", "C", [
+    ["case.box", "\u76D2\u3001\u7BB1", "a pencil case", "\u540D\u8A5E + case\uFF08pencil\u3001phone\uFF09", 1],
+    ["case.situation", "\u60C5\u6CC1", "in that case", "in that\uFF0Fthis\uFF0Fany + case", 1],
+    ["case.instance", "\u4F8B\u5B50", "a case of bad luck", "a case of + \u72C0\u6CC1", 2],
+    ["case.law", "\u6848\u4EF6", "a murder case", "\u72AF\u7F6A\u540D\u8A5E + case\uFF1Ba court case", 2],
+    ["case.justin", "\u4EE5\u9632\uFF08just in case\uFF09", "Take it just in case.", "just in case\uFF1Bin case + \u5B50\u53E5", 2],
+    ["case.medical", "\u75C5\u4F8B", "100 new cases", "\u6578\u5B57 + cases\uFF1Ba case of + \u75C5\u540D", 3],
+    ["case.argument", "\u7406\u7531\u3001\u8AD6\u8B49", "make a case for", "make a case for\uFF0Fagainst", 3]
+  ], []),
+  w("mind", "C", [
+    ["mind.brain", "\u982D\u8166\u3001\u5FC3\u601D", "a sharp mind", "\u5F62\u5BB9\u8A5E + mind", 1],
+    ["mind.opinion", "\u4E3B\u610F", "change my mind", "change\uFF0Fmake up + \u6240\u6709\u683C + mind", 1],
+    ["mind.object", "\u4ECB\u610F\uFF08\u52D5\u8A5E\uFF09", "Do you mind if...?", "Do you mind\uFF0FWould you mind + V-ing\uFF0Fif", 1],
+    ["mind.memory", "\u8A18\u4F4F", "keep in mind", "keep\uFF0Fbear + in mind", 2],
+    ["mind.care", "\u6CE8\u610F\uFF08\u52D5\u8A5E\uFF09", "Mind the gap.", "\u7948\u4F7F\u53E5 Mind + \u5371\u96AA\u7269", 2],
+    ["mind.look", "\u7167\u770B\uFF08\u82F1\u5F0F\u52D5\u8A5E\uFF09", "mind the kids", "mind + \u5C0F\u5B69\u3001\u5E97\uFF08\u7167\u770B\uFF09", 3]
+  ], ["make up your mind", "never mind", "out of your mind", "on my mind"]),
+  w("matter", "C", [
+    ["matter.issue", "\u4E8B\u60C5", "a private matter", "a + \u5F62\u5BB9\u8A5E + matter", 1],
+    ["matter.important", "\u8981\u7DCA\uFF08\u52D5\u8A5E\uFF09", "It doesn't matter.", "\u4E3B\u8A5E + matter(s)\uFF1BIt doesn't matter", 1],
+    ["matter.problem", "\u600E\u9EBC\u4E86", "What's the matter?", "What's the matter (with)?", 1],
+    ["matter.nomatter", "\u7121\u8AD6", "no matter what", "no matter + wh-", 2],
+    ["matter.only", "\u53EA\u662F\u2026\u7684\u554F\u984C", "a matter of time", "a matter of + time\uFF0Ftaste", 2],
+    ["matter.substance", "\u7269\u8CEA", "solid matter", "\u5F62\u5BB9\u8A5E + matter\uFF08\u79D1\u5B78\uFF09", 3]
+  ], ["as a matter of fact", "for that matter"]),
+  w("way", "C", [
+    ["way.route", "\u8DEF", "on my way home", "way + to\uFF0Fhome\uFF1Bon the way", 1],
+    ["way.method", "\u65B9\u6CD5", "a way to learn", "a way + to V \u6216 of V-ing", 1],
+    ["way.manner", "\u65B9\u5F0F\u3001\u6A23\u5B50", "the way she talks", "the way + \u5B50\u53E5", 2],
+    ["way.aspect", "\u65B9\u9762", "in some ways", "in + many\uFF0Fsome\uFF0Fa + way(s)", 2],
+    ["way.distance", "\u8DDD\u96E2", "a long way", "a long way (from)", 2],
+    ["way.nope", "\u4E0D\u53EF\u80FD\uFF08No way\uFF09", "No way!", "No way!", 2],
+    ["way.very", "\u9060\u9060\u5730\uFF08\u526F\u8A5E\uFF09", "way too much", "way + too \u6216\u5F62\u5BB9\u8A5E\u3001\u6BD4\u8F03\u7D1A", 3],
+    ["way.wish", "\u5982\u9858", "get your way", "get\uFF0Fhave + \u6240\u6709\u683C + way", 3]
+  ], ["by the way", "in the way", "on the way", "give way", "all the way"]),
+  w("order", "C", [
+    ["order.request", "\u9EDE\u9910\u3001\u8A02\u8CFC", "order a pizza", "order + \u98DF\u7269\u3001\u5546\u54C1\uFF1Bplace an order", 1],
+    ["order.sequence", "\u9806\u5E8F", "in alphabetical order", "in + \u5F62\u5BB9\u8A5E + order", 1],
+    ["order.purpose", "\u70BA\u4E86\uFF08in order to\uFF09", "in order to pass", "in order to\uFF0Fthat", 1],
+    ["order.command", "\u547D\u4EE4", "give an order", "give\uFF0Ffollow + orders", 2],
+    ["order.tidy", "\u6574\u9F4A", "put things in order", "put in order\uFF1Bin good order", 2],
+    ["order.working", "\u6B63\u5E38\u904B\u4F5C\uFF08out of order\uFF09", "The machine is out of order.", "out of order\uFF08\u6A5F\u5668\uFF09", 2],
+    ["order.peace", "\u79E9\u5E8F", "law and order", "law and order\uFF1Bkeep order", 3]
+  ], []),
+  w("deal", "C", [
+    ["deal.bargain", "\u5212\u7B97", "a good deal", "a good\uFF0Fgreat + deal\uFF08\u5212\u7B97\uFF09", 1],
+    ["deal.handle", "\u8655\u7406\uFF08deal with\uFF09", "deal with problems", "deal with + \u554F\u984C\u6216\u4EBA", 1],
+    ["deal.agreement", "\u4EA4\u6613\u3001\u5354\u8B70", "make a deal", "make\uFF0Fclose + a deal", 2],
+    ["deal.amount", "\u5927\u91CF\uFF08a great deal\uFF09", "a great deal of time", "a great\uFF0Fgood deal of + \u4E0D\u53EF\u6578\u540D\u8A5E", 2],
+    ["deal.big", "\u5927\u4E8B", "It's no big deal.", "big deal\uFF1Bno big deal", 2],
+    ["deal.cards", "\u767C\uFF08\u724C\uFF09", "deal the cards", "deal + cards", 3]
+  ], []),
+  w("state", "C", [
+    ["state.region", "\u5DDE", "the state of Texas", "the state of + \u5730\u540D\uFF1B\u5DDE\u540D", 1],
+    ["state.condition", "\u72C0\u614B", "in a bad state", "in a + \u5F62\u5BB9\u8A5E + state\uFF1Bstate of mind", 2],
+    ["state.say", "\u9673\u8FF0\uFF08\u52D5\u8A5E\uFF09", "state your name", "state + \u540D\u8A5E\u6216 that \u5B50\u53E5\uFF08\u6B63\u5F0F\uFF09", 2],
+    ["state.government", "\u570B\u5BB6\u3001\u653F\u5E9C", "state-owned", "the state\uFF1Bstate + \u540D\u8A5E\uFF08\u7576\u4FEE\u98FE\uFF09", 3]
+  ], []),
+  w("interest", "C", [
+    ["interest.curiosity", "\u8208\u8DA3", "an interest in music", "interest in + \u4E8B\u7269", 1],
+    ["interest.attract", "\u4F7F\u611F\u8208\u8DA3\uFF08\u52D5\u8A5E\uFF09", "It interests me.", "\u4E8B\u7269 + interest + \u4EBA", 2],
+    ["interest.money", "\u5229\u606F", "interest rate", "interest rate\uFF1Bpay interest", 2],
+    ["interest.benefit", "\u5229\u76CA", "in your best interest", "in + \u6240\u6709\u683C + (best) interest", 3]
+  ], []),
+  w("rest", "C", [
+    ["rest.relax", "\u4F11\u606F", "get some rest", "get\uFF0Ftake + rest", 1],
+    ["rest.remainder", "\u5176\u9918", "the rest of the day", "the rest of + \u540D\u8A5E", 1],
+    ["rest.lean", "\u9760\u3001\u64F1", "rest your head on", "rest + \u7269 + on", 3],
+    ["rest.peace", "\u5B89\u606F", "rest in peace", "rest in peace", 3]
+  ], []),
+  w("account", "C", [
+    ["account.bank", "\u5E33\u6236\u3001\u5E33\u865F", "a bank account", "bank\uFF0Femail + account", 1],
+    ["account.report", "\u63CF\u8FF0\u3001\u5831\u5C0E", "an account of the trip", "an account of + \u4E8B\u4EF6", 2],
+    ["account.consider", "\u8003\u616E\uFF08take into account\uFF09", "take it into account", "take + \u7269 + into account", 2],
+    ["account.explain", "\u89E3\u91CB\uFF08account for\uFF09", "That accounts for it.", "\u4E8B\u5BE6 + account for + \u73FE\u8C61", 2],
+    ["account.proportion", "\u5360\uFF08account for\uFF09", "accounts for 30%", "\u6578\u5B57\u4E3B\u8A5E + account for + \u6BD4\u4F8B", 3],
+    ["account.because", "\u7531\u65BC\uFF08on account of\uFF09", "on account of the rain", "on account of + \u540D\u8A5E", 3]
+  ], []),
+  w("charge", "C", [
+    ["charge.power", "\u5145\u96FB", "charge my phone", "charge + \u96FB\u6C60\u3001\u624B\u6A5F", 1],
+    ["charge.fee", "\u8CBB\u7528", "free of charge", "free of charge\uFF1Ba charge for", 2],
+    ["charge.ask", "\u6536\u8CBB\uFF08\u52D5\u8A5E\uFF09", "They charge $5.", "charge + \u4EBA + \u91D1\u984D + for", 2],
+    ["charge.responsible", "\u8CA0\u8CAC\uFF08in charge of\uFF09", "in charge of sales", "in charge of + \u4E8B", 2],
+    ["charge.accuse", "\u6307\u63A7", "charged with theft", "charge + \u4EBA + with + \u7F6A", 3],
+    ["charge.card", "\u8A18\u5E33\u3001\u5237\u5361", "Charge it to my card.", "charge + \u7269 + to + \u5E33\u6236", 3],
+    ["charge.rush", "\u885D\u5411", "The bull charged.", "\u4EBA\u6216\u52D5\u7269 + charge\uFF08+ at\uFF09", 3]
+  ], []),
+  w("figure", "C", [
+    ["figure.number", "\u6578\u5B57", "sales figures", "\u6578\u5B57\u4E3B\u984C + figures\uFF08sales\u3001official\uFF09", 2],
+    ["figure.body", "\u8EAB\u6750", "keep my figure", "\u6240\u6709\u683C + figure\uFF08\u8EAB\u6750\u8A9E\u5883\uFF09", 2],
+    ["figure.person", "\u4EBA\u7269", "a public figure", "\u5F62\u5BB9\u8A5E + figure\uFF08public\u3001key\uFF09", 2],
+    ["figure.solve", "\u60F3\u51FA\uFF08figure out\uFF09", "figure it out", "figure out + \u7B54\u6848", 2],
+    ["figure.diagram", "\u5716\uFF08Figure 3\uFF09", "see Figure 3", "Figure + \u6578\u5B57", 3],
+    ["figure.think", "\u8A8D\u70BA\uFF08\u53E3\u8A9E\uFF09", "I figured you'd be late.", "I figured + \u5B50\u53E5", 3]
+  ], []),
+  w("issue", "C", [
+    ["issue.problem", "\u554F\u984C", "I have an issue with...", "have an issue with", 2],
+    ["issue.topic", "\u8B70\u984C", "a political issue", "\u5F62\u5BB9\u8A5E + issue\uFF08political\u3001social\uFF09", 2],
+    ["issue.edition", "\uFF08\u520A\u7269\uFF09\u671F", "the latest issue", "the + \u5E8F\u6578\u6216 latest + issue\uFF08\u520A\u7269\u8A9E\u5883\uFF09", 2],
+    ["issue.give", "\u767C\u7D66\u3001\u767C\u5E03\uFF08\u52D5\u8A5E\uFF09", "issue passports, issue a warning", "issue + \u6587\u4EF6\u3001\u8B66\u544A", 3]
+  ], []),
+  w("face", "C", [
+    ["face.face", "\u81C9", "wash your face", "\u6240\u6709\u683C + face\uFF08\u8EAB\u9AD4\uFF09", 1],
+    ["face.direction", "\u9762\u5411\uFF08\u52D5\u8A5E\uFF09", "The house faces south.", "\u5EFA\u7BC9 + face + \u65B9\u4F4D", 2],
+    ["face.confront", "\u9762\u5C0D", "face the problem", "face + \u56F0\u96E3\u3001\u4E8B\u5BE6", 2],
+    ["face.expression", "\u9B3C\u81C9\u3001\u8868\u60C5", "make a face", "make\uFF0Fpull a face", 2],
+    ["face.dignity", "\u9762\u5B50", "lose face", "lose\uFF0Fsave face", 3],
+    ["face.surface", "\u8868\u9762\u3001\u9336\u9762", "the face of a clock", "the face of + \u6642\u9418\u3001\u61F8\u5D16", 3]
+  ], ["face to face", "face up to", "in the face of", "on the face of it"]),
+  w("present", "C", [
+    ["present.gift", "\u79AE\u7269", "a birthday present", "give\uFF0Fget a present", 1],
+    ["present.now", "\u73FE\u5728\uFF08\u540D\u8A5E\uFF09", "at present", "at present\uFF1Bthe present", 1],
+    ["present.here", "\u51FA\u5E2D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Ten people were present.", "be present\uFF08+ at\uFF09\uFF1B\u653E\u5728\u540D\u8A5E\u5F8C", 2],
+    ["present.current", "\u76EE\u524D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "the present situation", "the present + \u540D\u8A5E\uFF08\u653E\u5728\u540D\u8A5E\u524D\uFF09", 2],
+    ["present.show", "\u5448\u73FE\u3001\u5831\u544A\uFF08\u52D5\u8A5E\uFF09", "present your idea", "present + \u60F3\u6CD5\u3001\u5831\u544A\uFF08\u91CD\u97F3\u5728\u5F8C\uFF09", 2],
+    ["present.award", "\u9812\u767C\uFF08\u52D5\u8A5E\uFF09", "present an award", "present + \u4EBA + with + \u734E", 3]
+  ], []),
+  w("right", "D", [
+    ["right.correct", "\u5C0D\u7684", "the right answer", "be right\uFF1Bthe right + \u7B54\u6848", 1],
+    ["right.side", "\u53F3\u908A", "turn right", "turn right\uFF1Bon the right", 1],
+    ["right.immediately", "\u99AC\u4E0A", "right now, right away", "right + now\uFF0Faway", 1],
+    ["right.exactly", "\u6B63\u597D", "right here", "right + here\uFF0Fthere\uFF0Fbehind", 2],
+    ["right.suitable", "\u5408\u9069\u7684", "the right person", "the right + \u4EBA\u6216\u6642\u9593", 2],
+    ["right.legal", "\u6B0A\u5229\uFF08\u540D\u8A5E\uFF09", "human rights", "the right to V\uFF1Brights\uFF08\u8907\u6578\uFF09", 2],
+    ["right.okay", "\u597D\u3001\u5C0D\u5427\uFF08\u53E3\u8A9E\uFF09", "Right, let's go.", "\u53E5\u9996\u55AE\u7368 Right,\uFF1B\u53E5\u5C3E ..., right?", 2]
+  ], []),
+  w("light", "D", [
+    ["light.lamp", "\u5149\u3001\u71C8", "turn on the light", "turn on the light\uFF1Bthe light of", 1],
+    ["light.weight", "\u8F15\u7684", "a light bag", "light + \u53EF\u62FF\u7684\u6771\u897F", 1],
+    ["light.color", "\u6DFA\u8272\u7684", "light blue", "light + \u984F\u8272", 1],
+    ["light.traffic", "\u7D05\u7DA0\u71C8", "stop at the light", "at the (traffic) lights", 1],
+    ["light.amount", "\u5C11\u91CF\u7684", "light rain", "light + rain\uFF0Fbreakfast\uFF0Ftraffic", 2],
+    ["light.fire", "\u9EDE\u71C3\uFF08\u52D5\u8A5E\uFF09", "light a candle", "light + \u706B\u3001\u881F\u71ED", 2],
+    ["light.easy", "\u8F15\u9B06\u7684", "light reading", "light + reading\uFF0Fmusic", 3]
+  ], []),
+  w("kind", "D", [
+    ["kind.nice", "\u89AA\u5207\u7684", "You're so kind.", "be kind (to)\uFF1BIt's kind of you", 1],
+    ["kind.type", "\u7A2E\u985E", "what kind of music", "what\uFF0Fthis\uFF0Fall + kind(s) of + \u540D\u8A5E", 1],
+    ["kind.sortof", "\u6709\u9EDE\uFF08kind of\uFF09", "kind of tired", "kind of + \u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E\uFF08\u53E3\u8A9E\u526F\u8A5E\uFF09", 2]
+  ], []),
+  w("fine", "D", [
+    ["fine.ok", "\u597D\u3001\u6C92\u554F\u984C", "I'm fine.", "\u4EBA + be fine\uFF1BThat's fine", 1],
+    ["fine.weather", "\u6674\u6717", "a fine day", "fine + day\uFF0Fweather", 2],
+    ["fine.penalty", "\u7F70\u6B3E", "a parking fine", "a fine\uFF1Bpay a fine\uFF1Bget fined", 2],
+    ["fine.thin", "\u7D30\u7684", "fine hair", "fine + hair\uFF0Fline\uFF0Fsand", 3]
+  ], []),
+  w("mean", "D", [
+    ["mean.signify", "\u610F\u601D\u662F", "What does it mean?", "What does X mean?\uFF1BX means + \u610F\u601D", 1],
+    ["mean.intend", "\u6545\u610F\u3001\u6253\u7B97", "I didn't mean to.", "mean + to V", 2],
+    ["mean.unkind", "\u523B\u8584\u7684", "Don't be mean.", "be mean + to + \u4EBA", 2],
+    ["mean.important", "\u5C0D\u2026\u5F88\u91CD\u8981", "It means a lot to me.", "mean + a lot\uFF0Feverything + to", 2],
+    ["mean.average", "\u5E73\u5747\uFF08\u6578\u5B78\uFF09", "the mean score", "the mean + \u6578\u503C", 3]
+  ], []),
+  w("fair", "D", [
+    ["fair.just", "\u516C\u5E73\u7684", "That's not fair.", "be fair\uFF1Bfair + \u898F\u5247\u6216\u50F9\u683C", 1],
+    ["fair.event", "\u5C55\u89BD\u6703\u3001\u5E02\u96C6", "a book fair", "a + \u7A2E\u985E + fair\uFF08book\u3001job\uFF09", 2],
+    ["fair.average", "\u9084\u53EF\u4EE5\u7684", "a fair chance", "fair + chance\uFF0Famount\uFF08\u4E0D\u932F\u4F46\u666E\u901A\uFF09", 3],
+    ["fair.light", "\u767D\u7699\u7684\u3001\u91D1\u8272\u7684", "fair skin", "fair + skin\uFF0Fhair", 3]
+  ], []),
+  w("hard", "D", [
+    ["hard.solid", "\u786C\u7684", "a hard bed", "hard + \u7269\u9AD4", 1],
+    ["hard.difficult", "\u96E3\u7684", "a hard test", "hard + to V\uFF1Bhard + \u4EFB\u52D9", 1],
+    ["hard.effort", "\u52AA\u529B\u5730\uFF08\u526F\u8A5E\uFF09", "work hard", "\u52D5\u8A5E + hard\uFF08work\u3001study\uFF09", 1],
+    ["hard.strict", "\u56B4\u53B2\u7684\uFF08hard on\uFF09", "Don't be so hard on him.", "be hard on + \u4EBA", 2],
+    ["hard.heavy", "\u731B\u70C8\u5730\uFF08\u526F\u8A5E\uFF09", "It's raining hard.", "rain\uFF0Fhit + hard", 2]
+  ], []),
+  w("last", "D", [
+    ["last.final", "\u6700\u5F8C\u7684", "the last bus", "the last + \u540D\u8A5E\uFF08\u4E00\u4E32\u7684\u6700\u5F8C\uFF09", 1],
+    ["last.previous", "\u4E0A\u4E00\u500B", "last week", "last + \u6642\u9593\uFF08\u7121 the\uFF09", 1],
+    ["last.continue", "\u6301\u7E8C\uFF08\u52D5\u8A5E\uFF09", "The movie lasts two hours.", "\u4E8B\u60C5 + last + \u6642\u9593", 2],
+    ["last.unlikely", "\u6700\u4E0D\u53EF\u80FD\u7684", "the last person to lie", "the last + \u4EBA + to V", 3]
+  ], []),
+  w("just", "D", [
+    ["just.only", "\u53EA", "just one", "just + \u6578\u91CF\u6216\u540D\u8A5E", 1],
+    ["just.exactly", "\u6B63\u597D", "just like you", "just + like\uFF0Fas\uFF0Fwhat", 1],
+    ["just.recent", "\u525B\u525B", "I just ate.", "have + just + p.p.\uFF1Bjust + \u904E\u53BB\u5F0F", 1],
+    ["just.barely", "\u52C9\u5F37", "just made it", "just + \u52D5\u8A5E\uFF08made it\u3001enough\uFF09", 2],
+    ["just.emphasis", "\u771F\u7684\u3001\u7C21\u76F4", "It's just amazing.", "just + \u5F37\u70C8\u5F62\u5BB9\u8A5E", 2],
+    ["just.fair", "\u516C\u6B63\u7684", "a just decision", "just + \u540D\u8A5E\uFF08decision\u3001cause\uFF09", 3]
+  ], []),
+  w("still", "D", [
+    ["still.continue", "\u4ECD\u7136", "still raining", "\u4E3B\u8A5E + still + \u52D5\u8A5E\uFF08\u4ECD\u5728\u9032\u884C\uFF09", 1],
+    ["still.motionless", "\u975C\u6B62\u7684", "Sit still.", "sit\uFF0Fstand\uFF0Fkeep + still", 2],
+    ["still.however", "\u4E0D\u904E", "It's cheap. Still, I don't need it.", "\u53E5\u9996 Still,", 2],
+    ["still.more", "\u66F4\uFF08still better\uFF09", "still better", "still + \u6BD4\u8F03\u7D1A", 3]
+  ], []),
+  w("even", "D", [
+    ["even.emphasis", "\u751A\u81F3", "Even kids know that.", "even + \u540D\u8A5E\u6216\u52D5\u8A5E\uFF08\u51FA\u4E4E\u610F\u6599\uFF09", 1],
+    ["even.more", "\u66F4\uFF08even better\uFF09", "even better", "even + \u6BD4\u8F03\u7D1A", 2],
+    ["even.flat", "\u5E73\u7684", "an even surface", "even + \u8868\u9762", 2],
+    ["even.number", "\u5076\u6578", "an even number", "even + number", 2],
+    ["even.equal", "\u626F\u5E73", "Now we're even.", "be even", 3]
+  ], ["even if", "even though", "even so", "break even"]),
+  w("well", "D", [
+    ["well.good", "\u597D\u5730", "She sings well.", "\u52D5\u8A5E + well", 1],
+    ["well.healthy", "\u5065\u5EB7\u7684", "I'm not well.", "be\uFF0Ffeel + (not) well", 1],
+    ["well.filler", "\u55EF\uFF08\u53E3\u8A9E\uFF09", "Well, I think...", "\u53E5\u9996 Well,", 1],
+    ["well.thorough", "\u5145\u5206\u5730", "Shake well.", "\u52D5\u8A5E + well\uFF08shake\u3001cook\uFF0C\u5F37\u8ABF\u5145\u5206\uFF09", 2],
+    ["well.also", "\u4E5F\uFF08as well\uFF09", "I'll come as well.", "\u53E5\u5C3E as well", 2],
+    ["well.water", "\u4E95\uFF08\u540D\u8A5E\uFF09", "a deep well", "a well\uFF08\u540D\u8A5E\uFF09", 3]
+  ], []),
+  w("close", "D", [
+    ["close.shut", "\u95DC\uFF08\u52D5\u8A5E\uFF09", "close the door", "close + \u9580\u3001\u7A97\u3001\u5E97", 1],
+    ["close.near", "\u8FD1\u7684", "close to school", "close to + \u5730\u9EDE", 1],
+    ["close.intimate", "\u89AA\u5BC6\u7684", "a close friend", "close + friend\uFF0Ffamily", 2],
+    ["close.careful", "\u4ED4\u7D30\u7684", "take a close look", "close + look\uFF0Fattention", 2],
+    ["close.almost", "\u5DEE\u4E00\u9EDE\u3001\u52E2\u5747\u529B\u6575", "a close game", "close + game\uFF0Fcall\uFF1B\u6BD4\u5206\u63A5\u8FD1", 2],
+    ["close.end", "\u7D50\u675F\uFF08\u52D5\u8A5E\uFF09", "close the meeting", "close + a meeting\uFF0Fan account\uFF08\u6B63\u5F0F\uFF09", 3]
+  ], []),
+  w("free", "D", [
+    ["free.cost", "\u514D\u8CBB\u7684", "free tickets", "free + \u6771\u897F\uFF1Bfor free", 1],
+    ["free.available", "\u6709\u7A7A\u7684", "Are you free tonight?", "be free + \u6642\u9593", 1],
+    ["free.liberty", "\u81EA\u7531\u7684", "free to choose", "free to V", 1],
+    ["free.without", "\u4E0D\u542B", "sugar-free", "\u540D\u8A5E + -free", 2],
+    ["free.release", "\u91CB\u653E\uFF08\u52D5\u8A5E\uFF09", "free the bird", "free + \u4EBA\u6216\u52D5\u7269\uFF08\u52D5\u8A5E\uFF09", 2]
+  ], []),
+  w("as", "E", [
+    ["as.role", "\u4F5C\u70BA", "work as a nurse", "as + \u8077\u696D\u6216\u8EAB\u5206\u540D\u8A5E", 1],
+    ["as.compare", "\u8DDF\u2026\u4E00\u6A23\uFF08as\u2026as\uFF09", "as tall as me", "as + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E + as", 1],
+    ["as.when", "\u7576\u2026\u6642", "As I left, it rained.", "As + \u5B50\u53E5,\uFF08\u540C\u6642\u767C\u751F\u7684\u904E\u53BB\u4E8B\u4EF6\uFF09", 2],
+    ["as.because", "\u56E0\u70BA", "As it's late, let's go.", "As + \u5B50\u53E5,\uFF08\u539F\u56E0\uFF0C\u4E3B\u53E5\u662F\u7D50\u8AD6\uFF09", 2],
+    ["as.like", "\u6B63\u5982", "As I said, ...", "as + I said\uFF0Fyou know", 2],
+    ["as.proportion", "\u96A8\u8457", "As time passed, ...", "As + \u4E3B\u8A5E + \u8B8A\u5316\u52D5\u8A5E\uFF08passed\u3001grew\uFF09", 2],
+    ["as.though", "\u96D6\u7136\uFF08\u5012\u88DD\uFF09", "Tired as he was, he kept going.", "\u5F62\u5BB9\u8A5E + as + \u4E3B\u8A5E + be", 3]
+  ], []),
+  w("since", "E", [
+    ["since.time", "\u81EA\u5F9E", "since 2020", "since + \u6642\u9593\u9EDE\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
+    ["since.because", "\u65E2\u7136\u3001\u56E0\u70BA", "Since you're here, help me.", "Since + \u5B50\u53E5,\uFF08\u4E3B\u53E5\u662F\u8ACB\u6C42\u6216\u7D50\u8AD6\uFF09", 2]
+  ], []),
+  w("while", "E", [
+    ["while.during", "\u7576\u2026\u7684\u6642\u5019", "while I was cooking", "while + \u9032\u884C\u5F0F\u5B50\u53E5", 1],
+    ["while.period", "\u4E00\u6703\u5152\uFF08\u540D\u8A5E\uFF09", "wait a while", "a while\uFF1Bfor a while", 1],
+    ["while.contrast", "\u800C\uFF08\u5C0D\u6BD4\uFF09", "I like tea, while she likes coffee.", "\u5B50\u53E5, while + \u5C0D\u6BD4\u5B50\u53E5", 2],
+    ["while.although", "\u96D6\u7136", "While I agree, ...", "While + \u5B50\u53E5, \u4E3B\u53E5\uFF08\u8B93\u6B65\uFF09", 3]
+  ], []),
+  w("so", "E", [
+    ["so.very", "\u5F88", "so happy", "so + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E", 1],
+    ["so.therefore", "\u6240\u4EE5", "It rained, so we stayed.", "\u5B50\u53E5, so + \u7D50\u679C\u5B50\u53E5", 1],
+    ["so.filler", "\u90A3\u9EBC\uFF08\u958B\u8A71\u984C\uFF09", "So, what's next?", "\u53E5\u9996 So,", 1],
+    ["so.purpose", "\u4EE5\u4FBF\uFF08so that\uFF09", "so that we can see", "so (that) + \u4E3B\u8A5E + can\uFF0Fwill", 2],
+    ["so.substitute", "\u9019\u6A23\uFF08\u4EE3\u66FF\u5B50\u53E5\uFF09", "I think so.", "think\uFF0Fhope\uFF0Fguess + so", 2],
+    ["so.also", "\u4E5F\u662F\uFF08So do I\uFF09", "So do I.", "So + \u52A9\u52D5\u8A5E + \u4E3B\u8A5E", 2]
+  ], []),
+  w("that", "E", [
+    ["that.demonstrative", "\u90A3\u500B", "that book", "that + \u540D\u8A5E\uFF1B\u55AE\u7368\u7684 that", 1],
+    ["that.noun", "\uFF08\u540D\u8A5E\u5B50\u53E5\uFF0C\u5E38\u7701\u7565\uFF09", "I know that he's right.", "know\uFF0Fsay\uFF0Fthink + that + \u5B8C\u6574\u5B50\u53E5", 1],
+    ["that.relative", "\u95DC\u4FC2\u4EE3\u540D\u8A5E", "the book that I read", "\u540D\u8A5E + that + \u7F3A\u4E3B\u8A5E\u6216\u53D7\u8A5E\u7684\u5B50\u53E5", 2],
+    ["that.degree", "\u90A3\u9EBC\uFF08\u7A0B\u5EA6\uFF09", "It's not that bad.", "not that + \u5F62\u5BB9\u8A5E", 2],
+    ["that.result", "\u4EE5\u81F4\u65BC\uFF08so\u2026that\uFF09", "so tired that I slept", "so\uFF0Fsuch + \u2026 + that + \u5B50\u53E5", 2]
+  ], []),
+  w("like", "E", [
+    ["like.enjoy", "\u559C\u6B61", "I like it.", "\u4E3B\u8A5E + like + \u540D\u8A5E\u6216 V-ing", 1],
+    ["like.similar", "\u50CF", "like a bird", "be\uFF0Flook + like + \u540D\u8A5E\uFF1Blike a\u2026", 1],
+    ["like.want", "\u60F3\u8981\uFF08would like\uFF09", "I'd like tea.", "would like + \u540D\u8A5E\u6216 to V", 1],
+    ["like.example", "\u4F8B\u5982", "fruits like apples", "\u8907\u6578\u540D\u8A5E + like + \u4F8B\u5B50", 2],
+    ["like.asif", "\u597D\u50CF", "It looks like rain.", "look\uFF0Fseem\uFF0Fsound + like + \u5B50\u53E5", 2],
+    ["like.filler", "\u5C31\u662F\u2026\uFF08\u53E3\u8A9E\u586B\u5145\uFF09", "It was, like, huge.", "\u53E5\u4E2D , like,\uFF08\u53E3\u8A9E\uFF09", 3]
+  ], []),
+  w("once", "E", [
+    ["once.onetime", "\u4E00\u6B21", "once a week", "once + a + \u671F\u9593", 1],
+    ["once.past", "\u66FE\u7D93", "I once lived there.", "\u4E3B\u8A5E + once + \u904E\u53BB\u5F0F", 1],
+    ["once.assoon", "\u4E00\u65E6", "Once you start, ...", "Once + \u5B50\u53E5,\uFF08\u689D\u4EF6\uFF09", 2],
+    ["once.atonce", "\u7ACB\u523B\uFF08at once\uFF09", "Come at once.", "at once", 2]
+  ], []),
+  w("yet", "E", [
+    ["yet.notyet", "\u9084\uFF08\u6C92\uFF09", "not yet", "\u5426\u5B9A\u53E5 + yet\uFF08\u53E5\u5C3E\uFF09", 1],
+    ["yet.question", "\u5DF2\u7D93\u2026\u4E86\u55CE\uFF08\u7591\u554F\uFF09", "Have you eaten yet?", "\u7591\u554F\u53E5 + yet\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
+    ["yet.but", "\u7136\u800C", "simple yet effective", "\u5F62\u5BB9\u8A5E + yet + \u5F62\u5BB9\u8A5E\uFF1B, yet + \u5B50\u53E5", 2],
+    ["yet.more", "\u53C8\u4E00\u500B\u3001\u66F4", "yet another problem", "yet + another\uFF0Fagain\uFF0F\u6BD4\u8F03\u7D1A", 3]
+  ], [])
+];
+
+// src/core/poly/catalog.ts
+var POLY_CATEGORIES = ["A", "B", "C", "D", "E"];
+var byWord2 = new Map(POLY_WORDS.map((w2) => [w2.word, w2]));
+var bySense = new Map(POLY_WORDS.flatMap((w2) => w2.senses.map((s2) => [s2.id, s2])));
+function polyWord(word) {
+  return byWord2.get(word.trim().toLowerCase());
+}
+function senseById(id2) {
+  return bySense.get(id2);
+}
+function wordsInCategory(category) {
+  return POLY_WORDS.filter((w2) => w2.category === category);
+}
+var isLevel = (n) => n === 1 || n === 2 || n === 3;
+function parsePolyFilter(v5) {
+  const out = { words: [], levels: [], excluded: [] };
+  if (!v5 || typeof v5 !== "object") return out;
+  const o = v5;
+  if (Array.isArray(o.words)) {
+    out.words = [...new Set(o.words.filter((x3) => typeof x3 === "string" && byWord2.has(x3)))];
+  }
+  if (Array.isArray(o.levels)) out.levels = [...new Set(o.levels.filter(isLevel))].sort();
+  if (Array.isArray(o.excluded)) {
+    out.excluded = [...new Set(o.excluded.filter((x3) => typeof x3 === "string" && bySense.has(x3)))];
+  }
+  return out;
+}
+function sensesInFilter(f) {
+  var _a, _b;
+  const tested = [];
+  const reference = [];
+  const excluded = new Set(f.excluded);
+  for (const word of f.words) {
+    for (const s2 of (_b = (_a = polyWord(word)) == null ? void 0 : _a.senses) != null ? _b : []) {
+      const inLevel = f.levels.length === 0 || f.levels.includes(s2.level);
+      (inLevel && !excluded.has(s2.id) ? tested : reference).push(s2);
+    }
+  }
+  return { tested, reference };
+}
+
+// src/core/goals/stages.ts
+var MAX_ACTIVE_STAGED = 3;
+var MAX_STAGES_PER_ROUND = 5;
+var STAGE_DONE_RATIO = 0.8;
+var isStaged = (g) => {
+  var _a, _b;
+  return ((_b = (_a = g.stages) == null ? void 0 : _a.length) != null ? _b : 0) > 0;
+};
+var isActiveStaged = (g) => isStaged(g) && !g.pausedAt && !g.doneAt && !g.deletedAt;
+var activeStagedGoals = (goals) => goals.filter(isActiveStaged);
+function canActivate(goals, goalId) {
+  const active2 = activeStagedGoals(goals);
+  return active2.some((g) => g.id === goalId) || active2.length < MAX_ACTIVE_STAGED;
+}
+var currentStage = (g) => {
+  var _a;
+  return (_a = g.stages) == null ? void 0 : _a.find((s2) => !s2.doneAt);
+};
+function currentRound(g) {
+  var _a;
+  const cur = currentStage(g);
+  if (cur) return cur.round;
+  const list2 = (_a = g.stages) != null ? _a : [];
+  return list2.length ? list2[list2.length - 1].round : 0;
+}
+var roundDone = (g) => isStaged(g) && g.stages.every((s2) => !!s2.doneAt);
+function workDone(g, stage2) {
+  var _a;
+  if (!stage2.startedAt) return false;
+  const from = Date.parse(stage2.startedAt);
+  return ((_a = g.writings) != null ? _a : []).some((w2) => Date.parse(w2.at) >= from);
+}
+function stageProgress(g, stage2, p) {
+  const items = [];
+  for (const pr of stage2.practices) {
+    if (pr.kind === "vocab") {
+      const done = pr.words.filter((w2) => {
+        const s2 = p.wordState(w2);
+        return s2 === "known" || s2 === "studied";
+      }).length;
+      items.push({ kind: "vocab", done, total: pr.words.length });
+    } else if (pr.kind === "poly") {
+      items.push({ kind: "poly", done: pr.senseIds.filter((id2) => p.senseState(id2) === "mastered").length, total: pr.senseIds.length });
+    } else if (pr.kind === "grammar") {
+      const done = pr.topicIds.filter((topicId) => p.grammar.status({ kind: "grammar", topicId, why: "", level: "precise" }) === "mastered").length;
+      items.push({ kind: "grammar", done, total: pr.topicIds.length });
+    } else {
+      items.push({ kind: "work", done: workDone(g, stage2) ? 1 : 0, total: 1 });
+    }
+  }
+  const parts = items.map((i) => i.total > 0 ? i.done / i.total : 1);
+  const ratio = parts.length ? parts.reduce((a2, b) => a2 + b, 0) / parts.length : 0;
+  return { items, ratio };
+}
+var DAY_MS3 = 864e5;
+function stageDay(stage2, now2) {
+  if (!stage2.startedAt) return 1;
+  const start4 = new Date(stage2.startedAt);
+  const a2 = new Date(start4.getFullYear(), start4.getMonth(), start4.getDate()).getTime();
+  const b = new Date(now2.getFullYear(), now2.getMonth(), now2.getDate()).getTime();
+  return Math.max(1, Math.round((b - a2) / DAY_MS3) + 1);
+}
+var stageLength = (stage2) => {
+  var _a;
+  return stage2.days + ((_a = stage2.extraDays) != null ? _a : 0);
+};
+function newWordsPerDay(minutes) {
+  if (minutes === 10) return 5;
+  if (minutes === 15) return 8;
+  if (minutes === 20) return 12;
+  return Math.min(20, Math.max(3, Math.round(minutes * 0.55)));
+}
+function splitQuota(total2, goals) {
+  const out = /* @__PURE__ */ new Map();
+  if (!goals.length) return out;
+  const weights = goals.map((g) => {
+    var _a;
+    return (_a = g.share) != null ? _a : 0;
+  });
+  const given = weights.filter((w3) => w3 > 0);
+  const even = given.length ? given.reduce((a2, b) => a2 + b, 0) / given.length : 1;
+  const w2 = weights.map((x3) => x3 > 0 ? x3 : even);
+  const sum = w2.reduce((a2, b) => a2 + b, 0);
+  const raw = w2.map((x3) => total2 * x3 / sum);
+  const floor = raw.map(Math.floor);
+  let left = total2 - floor.reduce((a2, b) => a2 + b, 0);
+  const order = raw.map((r, i) => ({ i, f: r - Math.floor(r) })).sort((a2, b) => b.f - a2.f || a2.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    floor[i]++;
+    left--;
+  }
+  goals.forEach((g, i) => out.set(g.id, floor[i]));
+  return out;
+}
+var sameLocalDay = (a2, b) => a2.getFullYear() === b.getFullYear() && a2.getMonth() === b.getMonth() && a2.getDate() === b.getDate();
+function addedTodayFor(goalId, entries, now2) {
+  const origin = goalOrigin(goalId);
+  let n = 0;
+  for (const e of entries) {
+    if (e.origin !== origin || !e.createdAt) continue;
+    const at = new Date(e.createdAt);
+    if (!Number.isNaN(at.getTime()) && sameLocalDay(at, now2)) n++;
+  }
+  return n;
+}
+function pickStageWords(stage2, wordState, cap) {
+  const out = [];
+  for (const pr of stage2.practices) {
+    if (pr.kind !== "vocab") continue;
+    for (const w2 of pr.words) {
+      if (out.length >= cap) return out;
+      if (wordState(w2) === "none" && !out.includes(w2)) out.push(w2);
+    }
+  }
+  return out;
+}
+function goalTopicIds(g) {
+  var _a;
+  if (isStaged(g)) {
+    const cur = currentStage(g);
+    const ids = [];
+    for (const pr of (_a = cur == null ? void 0 : cur.practices) != null ? _a : []) if (pr.kind === "grammar") {
+      for (const t2 of pr.topicIds) if (!ids.includes(t2)) ids.push(t2);
+    }
+    return ids;
+  }
+  return grammarSkills(g).map((x3) => x3.skill.topicId);
+}
+
+// src/ui/goals/stageView.ts
+var PREVIEW_WORDS = 4;
+function labelOf(pr, p) {
+  if (pr.kind === "vocab") {
+    const head = pr.words.slice(0, PREVIEW_WORDS).join("\u3001");
+    return t("goal.stage.label.vocab", { list: `${head}${pr.words.length > PREVIEW_WORDS ? "\u2026" : ""}` });
+  }
+  if (pr.kind === "poly") {
+    const names = pr.senseIds.map((id2) => {
+      const s2 = senseById(id2);
+      return s2 ? `${s2.word}\uFF08${s2.zh}\uFF09` : id2;
+    });
+    return t("goal.stage.label.poly", { list: `${names.slice(0, 3).join("\u3001")}${names.length > 3 ? "\u2026" : ""}` });
+  }
+  if (pr.kind === "grammar") {
+    const names = pr.topicIds.map((topicId) => p.grammar.label({ kind: "grammar", topicId, why: "", level: "precise" }));
+    return t("goal.stage.label.grammar", { list: names.join("\u3001") });
+  }
+  return t("goal.stage.label.work", { text: pr.prompt });
+}
+var dayText = (stage2, now2) => t("goal.stage.day", { day: stageDay(stage2, now2), n: stageLength(stage2) });
+function buildStageView(goal, p, now2) {
+  var _a;
+  if (!isStaged(goal)) return null;
+  const cur = currentStage(goal);
+  const stages = goal.stages.map((s2) => {
+    const prog = stageProgress(goal, s2, p);
+    const state = s2.doneAt ? "done" : s2 === cur ? "current" : "future";
+    const practices = s2.practices.map((pr, i) => {
+      const it = prog.items[i];
+      const v5 = { kind: pr.kind, label: labelOf(pr, p), done: it.done, total: it.total, ratio: it.total > 0 ? Math.min(1, it.done / it.total) : 0 };
+      if (pr.kind === "poly") v5.senseIds = [...pr.senseIds];
+      return v5;
+    });
+    const view = {
+      id: s2.id,
+      title: s2.title,
+      canDo: s2.canDo,
+      state,
+      day: stageDay(s2, now2),
+      length: stageLength(s2),
+      practices,
+      ratio: prog.ratio,
+      canComplete: state === "current" && prog.ratio >= STAGE_DONE_RATIO
+    };
+    if (state === "current") view.dayText = dayText(s2, now2);
+    return view;
+  });
+  const out = { stages, paused: !!goal.pausedAt, roundDone: roundDone(goal), round: (_a = cur == null ? void 0 : cur.round) != null ? _a : goal.stages[goal.stages.length - 1].round };
+  if (cur) out.currentId = cur.id;
+  return out;
 }
 
 // src/ui/goals/goalPageModel.ts
@@ -22377,6 +23481,39 @@ function sameRouteTopics(goal, routeTopicsOf) {
   for (const id2 of have) for (const t2 of routeTopicsOf(id2)) if (!have.has(t2) && !out.includes(t2)) out.push(t2);
   return out;
 }
+var STAGE_TEXT = {
+  get aiOff() {
+    return t("goal.stage.text.aiOff");
+  },
+  get noPlacement() {
+    return t("goal.stage.text.noPlacement");
+  },
+  get tooManyActive() {
+    return t("goal.stage.text.tooManyActive");
+  },
+  get rejected() {
+    return t("goal.stage.text.rejected");
+  },
+  get error() {
+    return t("goal.stage.text.error");
+  }
+};
+function planFailText(o) {
+  if (o.ok) return null;
+  switch (o.reason) {
+    case "ai-off":
+      return STAGE_TEXT.aiOff;
+    case "no-placement":
+      return STAGE_TEXT.noPlacement;
+    case "too-many-active":
+      return STAGE_TEXT.tooManyActive;
+    case "rejected":
+      return o.message || STAGE_TEXT.rejected;
+    default:
+      return STAGE_TEXT.error;
+  }
+}
+var buddyText = (g) => g.stagesNote || g.buddy || void 0;
 
 // src/ui/goals/GoalPage.ts
 var SVG_NS2 = "http://www.w3.org/2000/svg";
@@ -22404,6 +23541,12 @@ var GoalPage = class {
     // Rows opened this time the page is up (not remembered, §2.9).
     this.openRows = /* @__PURE__ */ new Set();
     this.replanning = false;
+    // Stage UI state (not remembered): sections flipped from their default,
+    // stages asking for 這週的量, goals being planned, one-line notices.
+    this.flipped = /* @__PURE__ */ new Set();
+    this.askFeedback = /* @__PURE__ */ new Set();
+    this.planning = /* @__PURE__ */ new Set();
+    this.notice = /* @__PURE__ */ new Map();
   }
   // `selected`: the goal the tab remembers; `onSelect` stores a new pick.
   render(root2, selected, onSelect, rerender) {
@@ -22428,16 +23571,24 @@ var GoalPage = class {
       rerender();
     };
     this.renderTitle(page, goal, sum, rerender);
+    const sv = buildStageView(goal, this.deps.stageProviders(), /* @__PURE__ */ new Date());
+    if (sv) {
+      this.renderStages(page, goal, sv, rerender);
+      this.renderSample(page, goal, mem, saveMem);
+      this.renderStageActions(page, goal, sv, rerender);
+      return;
+    }
     this.renderSample(page, goal, mem, saveMem);
     this.renderGrammar(page, goal, sum, providers, mem, saveMem, rerender);
     this.renderVocab(page, goal, sum, providers, mem, saveMem, rerender);
-    this.renderActions(page, goal, sum);
+    this.renderActions(page, goal, sum, rerender);
   }
   // ── Buddy ─────────────────────────────────────────────────────
   renderBuddy(page, goal) {
-    var _a, _b;
+    var _a;
     const busy = this.deps.goals.isPersonalizing(goal.id);
-    if (!goal.buddy && !busy) {
+    const said = buddyText(goal);
+    if (!said && !busy) {
       if (goal.source === "ai" && !this.deps.goals.aiReady()) page.createDiv({ cls: "vt-gr-note", text: t("goal.buddy.aiOff") });
       return;
     }
@@ -22445,9 +23596,9 @@ var GoalPage = class {
     box.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
     const tx = box.createDiv({ cls: "vt-gr-buddy-tx" });
     tx.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
-    tx.createEl("p", { text: (_a = goal.buddy) != null ? _a : t("goal.buddy.writing") });
+    tx.createEl("p", { text: said != null ? said : t("goal.buddy.writing") });
     const foot = [t("goal.buddy.about", { title: goal.title.zh || goal.text })];
-    if ((_b = goal.basis) == null ? void 0 : _b.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("\u3001") }));
+    if ((_a = goal.basis) == null ? void 0 : _a.length) foot.push(t("goal.buddy.basis", { list: goal.basis.join("\u3001") }));
     if (busy) foot.push(t("goal.buddy.rewriting"));
     tx.createDiv({ cls: "vt-gr-small", text: foot.join(" \xB7 ") });
   }
@@ -22702,7 +23853,7 @@ var GoalPage = class {
     }
   }
   // ── Action row ────────────────────────────────────────────────
-  renderActions(page, goal, sum) {
+  renderActions(page, goal, sum, rerender) {
     const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions" });
     const k = sum.grammar.missing.length;
     if (k) {
@@ -22713,6 +23864,149 @@ var GoalPage = class {
     learnButton(row, { label: t("goal.write.button"), icon: "pencil", cta: allDone, onClick: () => this.deps.write(goal.id) });
     if (allDone) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.practice.allDone") });
     if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
+    if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+    else learnButton(row, { label: t("goal.stage.plan"), icon: "list-ordered", ghost: true, onClick: () => this.runPlan(goal.id, true, rerender) });
+    this.noticeLine(row, goal.id);
+  }
+  // ── Stages (規劃書 18 P1) ─────────────────────────────────────
+  isBusy(goalId) {
+    return this.planning.has(goalId) || this.deps.stages.isPlanning(goalId);
+  }
+  noticeLine(parent, goalId) {
+    const n = this.notice.get(goalId);
+    if (n) parent.createSpan({ cls: "vt-gr-small vt-goal-stage-notice", attr: { role: "status" }, text: n });
+  }
+  // first = planStages (needs the placement); else planNextRound.
+  runPlan(goalId, first, rerender) {
+    const go = () => {
+      this.planning.add(goalId);
+      this.notice.delete(goalId);
+      rerender();
+      const run = first ? this.deps.stages.planStages(goalId) : this.deps.stages.planNextRound(goalId);
+      void run.then((o) => {
+        const msg = planFailText(o);
+        if (msg) this.notice.set(goalId, msg);
+      }).catch((err) => {
+        console.error("Vocab Tracker: couldn't plan stages", err);
+        this.notice.set(goalId, planFailText({ ok: false, reason: "error" }));
+      }).finally(() => {
+        this.planning.delete(goalId);
+        rerender();
+      });
+    };
+    if (first && !this.deps.hasPlacement()) this.deps.startPlacement(go);
+    else go();
+  }
+  renderStages(page, goal, sv, rerender) {
+    const box = page.createDiv({ cls: ["vt-goal-stages", sv.paused ? "is-paused" : ""] });
+    box.createDiv({ cls: "vt-goal-grp", text: t("goal.stage.title") });
+    for (const st2 of sv.stages) {
+      const key7 = `${goal.id}/${st2.id}`;
+      const open = st2.state === "current" !== this.flipped.has(key7);
+      const el2 = box.createDiv({ cls: ["vt-goal-stage", `is-${st2.state}`, open ? "is-open" : "is-folded"] });
+      const h = el2.createEl("button", { cls: "vt-goal-stage-head", attr: { type: "button", "aria-expanded": String(open) } });
+      h.createSpan({ cls: "vt-goal-stage-mark", text: st2.state === "done" ? "\u2713" : st2.state === "current" ? "\u25CF" : "\u25CB", attr: { "aria-hidden": "true" } });
+      const tx = h.createSpan({ cls: "vt-goal-stage-tx" });
+      tx.createEl("b", { text: st2.title });
+      tx.createSpan({ cls: "vt-gr-small", text: t("goal.stage.learnAble", { s: st2.canDo }) });
+      if (st2.dayText) h.createSpan({ cls: "vt-goal-stage-day", text: st2.dayText });
+      h.createSpan({ cls: "vt-gr-chev", text: "\u25B6", attr: { "aria-hidden": "true" } });
+      h.addEventListener("click", () => {
+        if (this.flipped.has(key7)) this.flipped.delete(key7);
+        else this.flipped.add(key7);
+        rerender();
+      });
+      if (!open) continue;
+      const body = el2.createDiv({ cls: "vt-goal-stage-body" });
+      if (!st2.practices.length) body.createSpan({ cls: "vt-gr-small", text: t("goal.stage.noPractice") });
+      for (const pv of st2.practices) this.renderPractice(body, goal, pv);
+    }
+  }
+  renderPractice(body, goal, pv) {
+    const row = body.createDiv({ cls: ["vt-goal-practice", `is-${pv.kind}`, pv.total > 0 && pv.done >= pv.total ? "is-done" : ""] });
+    const top = row.createDiv({ cls: "vt-goal-practice-top" });
+    top.createSpan({ cls: "vt-goal-practice-label", text: pv.label });
+    top.createSpan({ cls: "vt-goal-practice-num", text: `${pv.done}/${pv.total}` });
+    const bar2 = row.createDiv({ cls: "vt-goal-practice-bar", attr: { role: "img", "aria-label": `${pv.done}/${pv.total}` } });
+    bar2.createDiv({ cls: "vt-goal-practice-fill", attr: { style: `width: ${Math.round(pv.ratio * 100)}%` } });
+    const go = () => {
+      var _a;
+      if (pv.kind === "vocab") this.deps.reviewVocab(goal.id);
+      else if (pv.kind === "grammar") this.deps.practiceStage(goal.id);
+      else if (pv.kind === "poly") this.deps.openPoly((_a = pv.senseIds) != null ? _a : []);
+      else this.deps.write(goal.id);
+    };
+    learnButton(top, { label: t("goal.stage.go"), icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+  }
+  renderStageActions(page, goal, sv, rerender) {
+    const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions vt-goal-stage-actions" });
+    if (sv.paused) {
+      row.createSpan({ cls: "vt-goal-stage-paused", text: t("goal.stage.paused") });
+      learnButton(row, {
+        label: t("goal.stage.resume"),
+        icon: "play",
+        cta: true,
+        onClick: () => {
+          if (this.deps.stages.resume(goal.id)) this.notice.delete(goal.id);
+          else this.notice.set(goal.id, t("goal.stage.resumeFail"));
+          rerender();
+        }
+      });
+      this.noticeLine(row, goal.id);
+      return;
+    }
+    const cur = sv.stages.find((s2) => s2.id === sv.currentId);
+    if (sv.roundDone) {
+      row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.roundDone") });
+      if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+      else learnButton(row, { label: t("goal.stage.planNext"), icon: "list-ordered", cta: true, onClick: () => this.runPlan(goal.id, false, rerender) });
+    } else if (cur) {
+      if (this.askFeedback.has(cur.id)) {
+        row.createSpan({ cls: "vt-gr-small", text: t("goal.stage.howMuch") });
+        const pick = (fb, label, cta) => learnButton(row, {
+          label,
+          cta,
+          onClick: () => {
+            this.askFeedback.delete(cur.id);
+            this.notice.delete(goal.id);
+            this.deps.stages.completeStage(goal.id, cur.id, fb);
+            rerender();
+          }
+        });
+        pick("tooMuch", t("goal.stage.tooMuch"), false);
+        pick("right", t("goal.stage.right"), true);
+        pick("tooLittle", t("goal.stage.tooLittle"), false);
+      } else if (cur.canComplete) {
+        learnButton(row, {
+          label: t("goal.stage.stageDone"),
+          icon: "check",
+          cta: true,
+          onClick: () => {
+            this.askFeedback.add(cur.id);
+            rerender();
+          }
+        });
+      }
+      learnButton(row, {
+        label: t("goal.stage.extend"),
+        icon: "calendar-plus",
+        ghost: true,
+        onClick: () => {
+          this.deps.stages.extendStage(goal.id, cur.id, 2);
+          rerender();
+        }
+      });
+    }
+    learnButton(row, {
+      label: t("goal.stage.pause"),
+      icon: "pause",
+      ghost: true,
+      onClick: () => {
+        this.deps.stages.pause(goal.id);
+        rerender();
+      }
+    });
+    this.noticeLine(row, goal.id);
   }
 };
 
@@ -22994,26 +24288,26 @@ var GrammarMapBlock = class extends import_obsidian36.MarkdownRenderChild {
     const body = el2.createDiv({ cls: "vt-gr-route-body" });
     const si = shownStage(card2, memory);
     const steps = body.createDiv({ cls: "vt-gr-steps", attr: { role: "group", "aria-label": t("grammar.map.steps") } });
-    route2.stages.forEach((stage2, i) => {
+    route2.stages.forEach((stage3, i) => {
       const st2 = card2.states[i];
       const b = steps.createEl("button", {
         cls: ["vt-gr-step", st2 === "full" ? "is-done" : st2 === "part" ? "is-part" : "is-none"],
-        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage2.title}` }
+        attr: { type: "button", "aria-pressed": String(i === si), title: `${stageMark(i)} ${stage3.title}` }
       });
       b.createSpan({ cls: "vt-gr-step-c", text: st2 === "full" ? "\u2713" : String(i + 1) });
-      b.createSpan({ cls: "vt-gr-step-l", text: stage2.title });
+      b.createSpan({ cls: "vt-gr-step-l", text: stage3.title });
       b.addEventListener("click", () => this.saveMemory({ ...memory, stage: { ...memory.stage, [route2.id]: i } }));
     });
-    const stage = route2.stages[si];
+    const stage2 = route2.stages[si];
     const panel = body.createDiv({ cls: "vt-gr-stage-panel" });
     const name = panel.createDiv({ cls: "vt-gr-small" });
-    name.createSpan({ text: `${stageMark(si)} ${stage.title}` });
+    name.createSpan({ text: `${stageMark(si)} ${stage2.title}` });
     if (si === card2.recommended) name.createSpan({ cls: "vt-gr-badge", text: t("grammar.map.recommended") });
-    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage.canDo }) });
-    for (const ex2 of stage.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
-    if (stage.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage.tryIt }) });
+    panel.createDiv({ cls: "vt-gr-stage-can", text: t("grammar.map.canDo", { text: stage2.canDo }) });
+    for (const ex2 of stage2.examples) panel.createDiv({ cls: "vt-gr-stage-ex", text: ex2 });
+    if (stage2.tryIt) panel.createDiv({ cls: "vt-gr-small", text: t("grammar.map.tryIt", { text: stage2.tryIt }) });
     const chips2 = panel.createDiv({ cls: "vt-gr-topic-chips" });
-    const topics = stageTopics(stage);
+    const topics = stageTopics(stage2);
     for (const topic of topics) {
       const status = statusOf2(topic.id);
       const c4 = chips2.createEl("button", {
@@ -25303,14 +26597,14 @@ function wordRef(ctx, word, entryId) {
 }
 function renderRound(round, ctx, heading) {
   var _a;
-  const { question, answer } = round;
+  const { question, answer: answer2 } = round;
   const label = question.taskId ? ctx.taskLabel(question.taskId) : void 0;
   const title = [ctx.formatDate(question.at), label].filter(Boolean).join(" \xB7 ");
   const quote2 = [];
   if ((_a = question.selection) == null ? void 0 : _a.trim()) quote2.push(`\u300C${oneLine(question.selection)}\u300D`);
   quote2.push(`**Q** ${normalizeNewlines(question.content).trim()}`);
-  const parts = [`${heading} ${title}`, blockquote(quote2.join("\n")), "", balanceFences(normalizeNewlines(stripGrammarTrailer(answer.content)).trim())];
-  if (answer.status === "aborted") parts.push("", italic(ctx.labels.aborted));
+  const parts = [`${heading} ${title}`, blockquote(quote2.join("\n")), "", balanceFences(normalizeNewlines(stripGrammarTrailer(answer2.content)).trim())];
+  if (answer2.status === "aborted") parts.push("", italic(ctx.labels.aborted));
   return parts.join("\n");
 }
 function renderRounds(rounds, ctx, heading) {
@@ -28749,828 +30043,6 @@ function rememberedTab(tabs, raw) {
 // src/ui/blocks/practice/vocabTab.ts
 var import_obsidian39 = require("obsidian");
 
-// src/core/poly/data.ts
-function w(word, category, senses, phrases = []) {
-  return { word, category, phrases, senses: senses.map(([id2, zh, example, cue, level]) => ({ id: id2, word, zh, example, cue, level })) };
-}
-var POLY_WORDS = [
-  w("of", "A", [
-    ["of.belong", "\u7684\uFF08\u6240\u5C6C\uFF09", "the roof of the house", "\u540D\u8A5E + of + \u540D\u8A5E\uFF08\u5F8C\u8005\u64C1\u6709\u524D\u8005\uFF09\uFF0C\u53EF\u63DB\u6210 's", 1],
-    ["of.part", "\u5176\u4E2D\u7684\uFF08\u90E8\u5206\uFF09", "one of my friends", "one\uFF0Fsome\uFF0Fmost\uFF0Feach + of + the \u6216\u4EE3\u540D\u8A5E\u8907\u6578", 1],
-    ["of.quantity", "\uFF08\u6578\u91CF\uFF0F\u5BB9\u5668\uFF09\u7684", "a cup of tea, a lot of", "\u55AE\u4F4D\u3001\u5BB9\u5668\u3001a lot\uFF0Fa number + of + \u540D\u8A5E", 1],
-    ["of.material", "\u7531\u2026\u69CB\u6210", "made of wood", "made of + \u6750\u6599\uFF08\u9084\u770B\u5F97\u51FA\u539F\u6A23\uFF09", 1],
-    ["of.about", "\u95DC\u65BC\uFF08\u807D\u8AAA\uFF0F\u60F3\u5230\uFF09", "hear of, think of", "hear\uFF0Fthink\uFF0Fspeak\uFF0Fdream + of", 2],
-    ["of.cause", "\u56E0\u70BA\uFF08\u6B7B\u56E0\uFF0F\u75C5\u56E0\uFF09", "die of cancer", "die of + \u75BE\u75C5\u3001\u98E2\u9913\u7B49", 2],
-    ["of.apposition", "\u5C31\u662F\uFF08\u540C\u4F4D\uFF09", "the city of Paris, the idea of moving", "the + \u985E\u5225\u540D\u8A5E + of + \u5C08\u6709\u540D\u8A5E\u6216 V-ing\uFF0C\u524D\u5F8C\u6307\u540C\u4E00\u4EF6\u4E8B", 2],
-    ["of.object", "\u5C0D\u2026\u7684\uFF08\u53D7\u8A5E\u95DC\u4FC2\uFF09", "fear of dogs, love of music", "\u60C5\u7DD2\u6216\u52D5\u4F5C\u540D\u8A5E\uFF08fear\uFF0Flove\uFF0Floss\uFF09+ of + \u5C0D\u8C61", 2],
-    ["of.remove", "\u53BB\u9664\u3001\u6C92\u6709", "free of charge, rob sb of", "free\uFF0Frid\uFF0Frob\uFF0Fshort + of", 3],
-    ["of.quality", "\u5177\u6709\u2026\u7279\u8CEA", "a man of courage", "a + \u4EBA + of + \u62BD\u8C61\u540D\u8A5E", 3]
-  ], ["be afraid of", "consist of", "instead of", "because of", "get rid of"]),
-  w("in", "A", [
-    ["in.place", "\u5728\u2026\u88E1\u9762", "in the box", "in + \u6709\u7BC4\u570D\u7684\u7A7A\u9593\uFF08\u623F\u9593\u3001\u76D2\u5B50\u3001\u57CE\u5E02\u3001\u570B\u5BB6\uFF09", 1],
-    ["in.period", "\u5728\uFF08\u6708\uFF0F\u5E74\uFF0F\u5B63\u7BC0\uFF0F\u6642\u6BB5\uFF09", "in May, in the morning", "in + \u6708\u4EFD\u3001\u5E74\u4EFD\u3001\u5B63\u7BC0\u3001the morning", 1],
-    ["in.medium", "\u7528\uFF08\u8A9E\u8A00\uFF0F\u6750\u6599\uFF09", "in English, in ink", "in + \u8A9E\u8A00\u3001\u58A8\u6C34\u3001\u984F\u8272\u3001\u8072\u97F3", 1],
-    ["in.after", "\u518D\u904E\u2026\uFF08\u672A\u4F86\uFF09", "I'll be back in two hours", "\u672A\u4F86\u5F0F + in + \u6642\u9593\u9577\u5EA6\uFF08\u5F9E\u73FE\u5728\u8D77\u7B97\uFF09", 2],
-    ["in.within", "\u5728\u2026\u4E4B\u5167\u5B8C\u6210", "finish it in a week", "\u5B8C\u6210\u67D0\u4E8B + in + \u6642\u9593\u9577\u5EA6\uFF08\u82B1\u591A\u4E45\u505A\u5B8C\uFF09", 2],
-    ["in.state", "\u8655\u65BC\uFF08\u72C0\u614B\uFF09", "in trouble, in love", "be + in + \u62BD\u8C61\u540D\u8A5E\uFF08trouble\u3001love\u3001a hurry\uFF09", 2],
-    ["in.wearing", "\u7A7F\u8457", "the girl in red", "\u4EBA + in + \u984F\u8272\u6216\u8863\u670D", 2],
-    ["in.field", "\u5728\uFF08\u9818\u57DF\uFF09", "a degree in physics", "degree\uFF0Fexperience\uFF0Finterest + in + \u5B78\u79D1", 2],
-    ["in.home", "\u5728\u5BB6\uFF0F\u9032\u4F86\uFF08\u526F\u8A5E\uFF09", "Is she in? Come in.", "\u53E5\u5C3E\u55AE\u7368\u7684 in\uFF0C\u524D\u9762\u662F be \u6216 come\uFF0Fgo \u7B49\u79FB\u52D5\u52D5\u8A5E", 2]
-  ], ["in time", "in fact", "in case", "give in", "fill in"]),
-  w("on", "A", [
-    ["on.surface", "\u5728\u2026\u4E0A\u9762\uFF08\u63A5\u89F8\uFF09", "on the table", "on + \u5E73\u9762\uFF08\u684C\u5B50\u3001\u5730\u677F\u3001\u5730\u9762\uFF09", 1],
-    ["on.attached", "\u9644\u8457\u5728", "a picture on the wall", "on + \u76F4\u7ACB\u9762\uFF08\u7246\u3001\u9580\u3001\u5929\u82B1\u677F\uFF09", 1],
-    ["on.day", "\u5728\uFF08\u67D0\u5929\uFF0F\u65E5\u671F\uFF09", "on Monday, on May 5", "on + \u661F\u671F\u3001\u65E5\u671F\u3001\u7279\u5B9A\u67D0\u5929", 1],
-    ["on.medium", "\u900F\u904E\uFF08\u5A92\u9AD4\uFF0F\u88DD\u7F6E\uFF09", "on TV, on the phone", "on + TV\uFF0Fthe radio\uFF0Fthe phone\uFF0Fthe internet", 1],
-    ["on.about", "\u95DC\u65BC\uFF08\u4E3B\u984C\u8F03\u5C08\u696D\uFF09", "a book on history", "\u66F8\u3001\u6F14\u8B1B\u3001\u6587\u7AE0 + on + \u5B78\u8853\u4E3B\u984C", 2],
-    ["on.continue", "\u7E7C\u7E8C\uFF08\u526F\u8A5E\uFF09", "go on, keep on", "go\uFF0Fkeep\uFF0Fcarry + on\uFF0C\u5F8C\u9762\u5E38\u63A5 V-ing \u6216 with", 2],
-    ["on.active", "\u958B\u8457\u3001\u4E0A\u6F14\u4E2D", "The light is on. What's on tonight?", "be + on\uFF0C\u4E3B\u8A5E\u662F\u71C8\u3001\u6A5F\u5668\u3001\u7BC0\u76EE", 2],
-    ["on.basis", "\u9760\u3001\u6839\u64DA", "live on rice, based on", "live\uFF0Fdepend\uFF0Frely\uFF0Fbased + on", 2],
-    ["on.burden", "\u7531\u2026\u8CA0\u64D4", "Dinner's on me.", "It's\uFF0FThis is + on + \u4EBA\uFF08\u8ACB\u5BA2\uFF09", 2],
-    ["on.upon", "\u4E00\u2026\u5C31", "on arrival", "\u53E5\u9996 on + \u52D5\u4F5C\u540D\u8A5E\u6216 V-ing\uFF08on arrival\u3001on hearing\uFF09", 3]
-  ], ["on time", "on purpose", "put on", "turn on", "on and off"]),
-  w("at", "A", [
-    ["at.point", "\u5728\uFF08\u5B9A\u9EDE\uFF09", "at the door, at school", "at + \u7576\u6210\u4E00\u500B\u9EDE\u7684\u5730\u9EDE\uFF08\u9580\u53E3\u3001\u8ECA\u7AD9\u3001\u5730\u5740\uFF09", 1],
-    ["at.time", "\u5728\uFF08\u6642\u523B\uFF09", "at 7, at night", "at + \u6642\u523B\u3001noon\uFF0Fnight", 1],
-    ["at.skill", "\u5C0D\u2026\uFF08\u64C5\u9577\u8207\u5426\uFF09", "good at math", "good\uFF0Fbad\uFF0Fgreat + at + \u540D\u8A5E\u6216 V-ing", 1],
-    ["at.target", "\u671D\u3001\u5C0D\u6E96", "look at, throw at", "look\uFF0Fpoint\uFF0Fthrow\uFF0Fshout + at + \u76EE\u6A19", 1],
-    ["at.rate", "\u4EE5\uFF08\u901F\u5EA6\uFF0F\u50F9\u683C\uFF09", "at 60 km/h, at a low price", "at + \u6578\u5B57 + \u55AE\u4F4D\uFF08\u901F\u5EA6\u3001\u50F9\u9322\u3001\u6EAB\u5EA6\uFF09", 2],
-    ["at.state", "\u8655\u65BC\uFF08\u6D3B\u52D5\uFF0F\u72C0\u614B\uFF09", "at work, at risk", "at + \u7121\u51A0\u8A5E\u540D\u8A5E\uFF08work\u3001war\u3001rest\u3001risk\uFF09", 2],
-    ["at.reaction", "\u56E0\u2026\uFF08\u53CD\u61C9\uFF09", "surprised at, laugh at", "surprised\uFF0Fshocked\uFF0Fangry\uFF0Flaugh + at + \u4E8B\u60C5", 2]
-  ], ["at least", "at once", "at all", "at first", "at last"]),
-  w("for", "A", [
-    ["for.recipient", "\u7D66\u3001\u70BA\u4E86\uFF08\u67D0\u4EBA\uFF09", "a gift for you", "\u6771\u897F + for + \u4EBA", 1],
-    ["for.purpose", "\u70BA\u4E86\uFF08\u76EE\u7684\uFF09", "go for a walk", "for + \u6D3B\u52D5\u540D\u8A5E\uFF08a walk\u3001lunch\u3001help\uFF09", 1],
-    ["for.duration", "\u6301\u7E8C\uFF08\u4E00\u6BB5\u6642\u9593\uFF09", "for three years", "for + \u6642\u9593\u9577\u5EA6\uFF0C\u5E38\u914D\u5B8C\u6210\u5F0F", 1],
-    ["for.exchange", "\u63DB\u53D6\u3001\u50F9\u9322\u3001\u539F\u56E0", "buy it for $5, thanks for", "\u91D1\u9322\u3001thank\uFF0Fpay\uFF0Fblame + for + \u4E8B\u7269", 1],
-    ["for.support", "\u652F\u6301\u3001\u8D0A\u6210", "vote for, Are you for it?", "vote\uFF0Fbe + for\uFF0C\u8DDF against \u76F8\u5C0D", 2],
-    ["for.destination", "\u524D\u5F80", "leave for Tokyo", "leave\uFF0Fhead\uFF0Fthe train + for + \u5730\u540D", 2],
-    ["for.considering", "\u4EE5\u2026\u800C\u8A00", "tall for his age", "\u5F62\u5BB9\u8A5E + for + \u5E74\u7D00\u6216\u8EAB\u5206\uFF08\u8DDF\u4E00\u822C\u6A19\u6E96\u6BD4\uFF09", 2],
-    ["for.represent", "\u4EE3\u8868", 'B for Bob, the word for "cat"', "\u5B57\u6BCD\u6216\u8A5E + for + \u540D\u7A31\uFF1Bthe word for\u2026", 2],
-    ["for.because", "\u56E0\u70BA\uFF08\u66F8\u9762\u9023\u63A5\u8A5E\uFF09", "..., for it was late", "\u9017\u865F\u5F8C\u7684 for + \u5B8C\u6574\u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3]
-  ], ["look for", "wait for", "for example", "for good", "care for"]),
-  w("to", "A", [
-    ["to.direction", "\u5230\u3001\u5F80", "go to school", "\u79FB\u52D5\u52D5\u8A5E + to + \u5730\u9EDE", 1],
-    ["to.recipient", "\u7D66\u3001\u5C0D", "give it to her, talk to", "give\uFF0Fsend\uFF0Ftalk\uFF0Fexplain + to + \u4EBA", 1],
-    ["to.until", "\u5230\uFF08\u7BC4\u570D\u7D42\u9EDE\uFF09", "from 9 to 5", "from A to B\uFF08\u6642\u9593\u3001\u6578\u5B57\u3001\u7BC4\u570D\uFF09", 1],
-    ["to.purpose", "\u70BA\u4E86\uFF08to V\uFF09", "I came to help.", "\u5B8C\u6574\u53E5\u5B50 + to + \u539F\u5F62\u52D5\u8A5E\uFF08\u8AAA\u660E\u76EE\u7684\uFF09", 1],
-    ["to.reaction", "\u4EE4\u2026\uFF08\u7D50\u679C\uFF09", "to my surprise", "to + \u6240\u6709\u683C + \u60C5\u7DD2\u540D\u8A5E\uFF0C\u5E38\u653E\u53E5\u9996", 2],
-    ["to.compare", "\u6BD4\u3001\u5C0D\u6BD4", "prefer A to B, 3 to 1", "prefer\uFF0Fsimilar\uFF0Fcompared + to\uFF1B\u6BD4\u5206 3 to 1", 2],
-    ["to.belonging", "\u5C6C\u65BC\u3001\u5C0D\u61C9", "the key to the door", "key\uFF0Fanswer\uFF0Fsolution + to + \u540D\u8A5E", 2],
-    ["to.clock", "\u5DEE\uFF08\u5E7E\u5206\uFF0C\u82F1\u5F0F\uFF09", "ten to five", "\u5206\u9418\u6578 + to + \u6574\u9EDE", 2]
-  ], ["look forward to", "used to", "get used to", "according to", "come to"]),
-  w("with", "A", [
-    ["with.together", "\u548C\u2026\u4E00\u8D77", "live with my parents", "\u4EBA + with + \u4EBA\uFF08\u4E00\u8D77\u505A\u4E8B\uFF09", 1],
-    ["with.tool", "\u7528\uFF08\u5DE5\u5177\uFF09", "cut with a knife", "\u52D5\u4F5C + with + \u5DE5\u5177", 1],
-    ["with.having", "\u6709\u3001\u5E36\u8457", "a girl with long hair", "\u540D\u8A5E + with + \u7279\u5FB5\uFF08\u982D\u9AEE\u3001\u7A97\u6236\uFF09", 1],
-    ["with.manner", "\u5E36\u8457\uFF08\u614B\u5EA6\uFF0F\u60C5\u7DD2\uFF09", "with care", "with + \u62BD\u8C61\u540D\u8A5E\uFF08care\u3001a smile\u3001ease\uFF09", 2],
-    ["with.cause", "\u56E0\u70BA\uFF08\u8EAB\u9AD4\u53CD\u61C9\uFF09", "shaking with cold", "\u8EAB\u9AD4\u53CD\u61C9\uFF08shake\uFF0Fcry\uFF0Fturn red\uFF09+ with + \u60C5\u7DD2\u6216\u51B7\u71B1", 2],
-    ["with.regarding", "\u5C0D\u65BC\u3001\u95DC\u65BC", "What's wrong with it?", "wrong\uFF0Fpatient\uFF0Fcareful\uFF0Fhappy + with", 2],
-    ["with.against", "\u8DDF\u2026\uFF08\u5C0D\u6297\uFF09", "argue with, fight with", "argue\uFF0Ffight\uFF0Fcompete + with", 2],
-    ["with.agree", "\u7406\u89E3\u3001\u7AD9\u5728\u540C\u4E00\u908A", "I'm with you.", "be + with + \u4EBA\uFF0C\u4E0D\u662F\u5BE6\u969B\u5728\u4E00\u8D77", 3]
-  ], ["deal with", "agree with", "be fed up with", "with regard to", "put up with"]),
-  w("by", "A", [
-    ["by.agent", "\u88AB\u3001\u7531\uFF08\u88AB\u52D5\uFF09", "written by her", "be + p.p. + by + \u505A\u7684\u4EBA", 1],
-    ["by.means", "\u642D\u3001\u900F\u904E", "by bus, by doing", "by + \u7121\u51A0\u8A5E\u4EA4\u901A\u5DE5\u5177\uFF0C\u6216 by + V-ing", 1],
-    ["by.near", "\u5728\u65C1\u908A", "by the window", "\u975C\u6B62\u7684\u4EBA\u6216\u7269 + by + \u5730\u9EDE\uFF08\u7A97\u3001\u6D77\u3001\u9580\uFF09", 1],
-    ["by.deadline", "\u6700\u665A\u5728\u2026\u4E4B\u524D", "by Friday", "by + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D will\uFF0Fmust\uFF0Fhave to", 2],
-    ["by.amount", "\u5DEE\u4E86\uFF08\u591A\u5C11\uFF09", "won by two points", "\u589E\u6E1B\u3001\u8F38\u8D0F + by + \u6578\u91CF", 2],
-    ["by.unit", "\u4EE5\u2026\u8A08\u3001\u9010\u4E00", "by the hour, one by one", "by the + \u55AE\u4F4D\uFF1Bone by one", 2],
-    ["by.past", "\u7D93\u904E\u3001\u9806\u9053", "walk by, drop by", "walk\uFF0Fgo\uFF0Fdrive\uFF0Fdrop + by", 2],
-    ["by.rule", "\u4F9D\u7167", "by law", "by + law\uFF0Fthe rules\uFF0Fthe book", 3]
-  ], ["by the way", "by accident", "by heart", "by yourself", "stand by"]),
-  w("from", "A", [
-    ["from.origin", "\u5F9E\uFF08\u5730\u9EDE\uFF09", "walk from home", "\u79FB\u52D5 + from + \u5730\u9EDE\uFF0C\u5E38\u914D to", 1],
-    ["from.source", "\u4F86\u81EA\uFF08\u51FA\u8EAB\uFF0F\u4F86\u6E90\uFF09", "a letter from Tom", "\u6771\u897F + from + \u4EBA\u6216\u5730\u65B9\uFF1Bbe from", 1],
-    ["from.start", "\u5F9E\uFF08\u6642\u9593\u8D77\u9EDE\uFF09", "from Monday", "from + \u6642\u9593\u9EDE\uFF0C\u5E38\u914D to\uFF0Funtil\uFF0Fon", 1],
-    ["from.material", "\u7531\u2026\u88FD\u6210\uFF08\u770B\u4E0D\u51FA\u539F\u6599\uFF09", "made from grapes", "made from + \u539F\u6599\uFF08\u5DF2\u7D93\u770B\u4E0D\u51FA\u4F86\uFF09", 2],
-    ["from.cause", "\u7531\u65BC", "suffer from", "suffer\uFF0Fdie\uFF0Fresult + from", 2],
-    ["from.prevent", "\u9632\u6B62\u3001\u4F7F\u4E0D\u80FD", "stop sb from doing", "stop\uFF0Fkeep\uFF0Fprotect\uFF0Fprevent + \u4EBA + from", 2],
-    ["from.distinguish", "\u5340\u5206", "tell A from B", "tell\uFF0Fknow\uFF0Fdifferent + from", 2],
-    ["from.view", "\u5F9E\u2026\u770B\u4F86", "from my point of view", "from + \u67D0\u4EBA\u7684 point of view\uFF0Fperspective", 2]
-  ], ["apart from", "far from", "from now on", "hear from", "result from"]),
-  w("about", "A", [
-    ["about.topic", "\u95DC\u65BC", "a movie about cats", "\u52D5\u8A5E\u6216\u540D\u8A5E + about + \u4E3B\u984C", 1],
-    ["about.approx", "\u5927\u7D04", "about ten people", "about + \u6578\u5B57", 1],
-    ["about.suggest", "\u2026\u600E\u9EBC\u6A23\uFF08\u63D0\u8B70\uFF09", "How about tea?", "How\uFF0FWhat + about + \u540D\u8A5E\u6216 V-ing", 1],
-    ["about.ready", "\u5373\u5C07", "be about to leave", "be + about to + \u539F\u5F62\u52D5\u8A5E", 2],
-    ["about.around", "\u5230\u8655\u3001\u56DB\u5468", "walk about", "\u79FB\u52D5\u52D5\u8A5E + about\uFF0C\u6C92\u6709\u53D7\u8A5E\uFF08\u82F1\u5F0F\uFF09", 3]
-  ], ["talk about", "worry about", "care about", "bring about", "what about"]),
-  w("over", "A", [
-    ["over.above", "\u5728\u2026\u4E0A\u65B9\uFF08\u4E0D\u63A5\u89F8\uFF09", "a bridge over the river", "\u975C\u6B62 + over + \u7269\uFF08\u5728\u4E0A\u65B9\uFF0C\u6C92\u78B0\u5230\uFF09", 1],
-    ["over.across", "\u8D8A\u904E", "jump over the wall", "\u79FB\u52D5 + over + \u969C\u7919", 1],
-    ["over.more", "\u8D85\u904E", "over 18", "over + \u6578\u5B57\u6216\u5E74\u9F61", 1],
-    ["over.finished", "\u7D50\u675F", "The game is over.", "be + over\uFF0C\u4E3B\u8A5E\u662F\u6D3B\u52D5", 1],
-    ["over.during", "\u5728\u2026\u671F\u9593", "over the weekend", "over + \u4E00\u6BB5\u6642\u9593\uFF08the weekend\u3001the years\uFF09", 2],
-    ["over.about", "\u70BA\u4E86\uFF08\u722D\u57F7\uFF09", "argue over money", "argue\uFF0Ffight\uFF0Fworry + over + \u4E8B", 2],
-    ["over.covering", "\u904D\u53CA", "all over the world", "all over + \u5730\u65B9", 2],
-    ["over.via", "\u900F\u904E\uFF08\u96FB\u8A71\u7B49\uFF09", "over the phone", "over + the phone\uFF0Fthe radio\uFF0Fthe internet", 2],
-    ["over.again", "\u91CD\u4F86", "do it over", "do\uFF0Fstart + it over\uFF0C\u5728\u53E5\u5C3E", 2],
-    ["over.recover", "\u514B\u670D\u3001\u6062\u5FA9", "get over a cold", "get over + \u75C5\u3001\u5931\u6200\u3001\u9A5A\u5687", 2]
-  ], ["take over", "think over", "turn over", "over and over", "look over"]),
-  w("up", "A", [
-    ["up.direction", "\u5F80\u4E0A", "climb up", "\u79FB\u52D5 + up\uFF08+ \u6A13\u68AF\u3001\u5C71\uFF09", 1],
-    ["up.awake", "\u8D77\u5E8A\u3001\u9192\u8457", "get up, stay up", "get\uFF0Fwake\uFF0Fstay + up", 1],
-    ["up.increase", "\u589E\u52A0", "Prices went up.", "\u6578\u91CF\u4E3B\u8A5E\uFF08\u50F9\u683C\u3001\u6EAB\u5EA6\uFF09+ go\uFF0Fbe + up", 1],
-    ["up.complete", "\u5B8C\u5168\u3001\u505A\u5B8C", "eat up, use up", "\u52D5\u4F5C + up\uFF0C\u8868\u793A\u505A\u5B8C\uFF08eat\u3001use\u3001fill\uFF09", 2],
-    ["up.approach", "\u9760\u8FD1", "come up to me", "come\uFF0Fwalk + up to + \u4EBA", 2],
-    ["up.happening", "\u767C\u751F", "What's up? Something came up.", "What's up?\uFF1Bsomething came up", 2],
-    ["up.timeout", "\u6642\u9593\u5230", "Time's up.", "Time's up.", 2],
-    ["up.raise", "\u63D0\u51FA", "bring up a topic", "bring\uFF0Fcome + up + \u8A71\u984C", 2]
-  ], ["give up", "pick up", "set up", "make up", "look up"]),
-  w("out", "A", [
-    ["out.exit", "\u51FA\u53BB", "go out", "\u79FB\u52D5 + out\uFF08of + \u5730\u65B9\uFF09", 1],
-    ["out.away", "\u4E0D\u5728", "She's out.", "be + out\uFF0C\u4E3B\u8A5E\u662F\u4EBA", 1],
-    ["out.appear", "\u51FA\u73FE\u3001\u516C\u958B", "The sun came out.", "\u592A\u967D\u3001\u65B0\u66F8\u3001\u771F\u76F8 + come out", 2],
-    ["out.end", "\u7528\u5B8C\u3001\u8CE3\u5B8C", "run out, sold out", "run\uFF0Fsell + out\uFF1Bbe out of + \u6771\u897F", 2],
-    ["out.loud", "\u51FA\u8072", "read out loud", "read\uFF0Fsay\uFF0Flaugh + out loud", 2],
-    ["out.completely", "\u5FB9\u5E95", "tired out, clean out", "\u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E + out\uFF0C\u5F37\u8ABF\u5FB9\u5E95\uFF08tired out\uFF09", 2],
-    ["out.solve", "\u60F3\u51FA\u3001\u89E3\u51FA", "figure out, work out", "figure\uFF0Fwork\uFF0Ffind + out + \u7B54\u6848", 2],
-    ["out.extinguish", "\u7184\u6EC5", "The fire went out.", "\u706B\u6216\u71C8 + go out\uFF1Bput out", 2],
-    ["out.exclude", "\u6392\u9664", "leave out", "leave\uFF0Fcross\uFF0Frule + out", 2]
-  ], ["find out", "carry out", "point out", "stand out", "out of order"]),
-  w("off", "A", [
-    ["off.away", "\u96E2\u958B\u3001\u4E0B\uFF08\u8ECA\uFF09", "get off the bus", "get\uFF0Fgo + off + \u4EA4\u901A\u5DE5\u5177\u6216\u5730\u65B9", 1],
-    ["off.remove", "\u812B\u6389\u3001\u62FF\u6389", "take off your shoes", "take + \u8863\u7269 + off", 1],
-    ["off.switch", "\u95DC\u6389", "turn off", "turn\uFF0Fswitch + off + \u6A5F\u5668", 1],
-    ["off.discount", "\u6298\u6263", "20% off", "\u767E\u5206\u6BD4\u6216\u91D1\u984D + off", 1],
-    ["off.cancel", "\u53D6\u6D88", "call off", "call + off + \u6D3B\u52D5", 2],
-    ["off.rest", "\u4F11\u5047", "a day off", "a day\uFF0Ftime\uFF0Fa week + off", 2],
-    ["off.start", "\u51FA\u767C", "set off", "set\uFF0Fhead + off", 2],
-    ["off.distance", "\u8DDD\u96E2\uFF08\u7A7A\u9593\uFF0F\u6642\u9593\uFF09", "a week off", "\u8DDD\u96E2\u6216\u6642\u9593 + off\uFF0C\u8868\u793A\u9084\u6709\u591A\u9060", 3],
-    ["off.bad", "\u4E0D\u5C0D\u52C1\u3001\u58DE\u6389", "The milk is off.", "\u98DF\u7269 + be off", 3]
-  ], ["put off", "show off", "see off", "well off", "off and on"]),
-  w("through", "A", [
-    ["through.across", "\u7A7F\u904E", "through the tunnel", "\u79FB\u52D5 + through + \u96A7\u9053\u3001\u9580\u3001\u68EE\u6797", 1],
-    ["through.whole", "\u5F9E\u982D\u5230\u5C3E", "through the night", "through + the night\uFF0Fthe day \u7B49\u6642\u6BB5", 2],
-    ["through.means", "\u85C9\u7531", "through a friend", "through + \u4EBA\u6216\u7BA1\u9053\uFF08\u53D6\u5F97\u3001\u8A8D\u8B58\uFF09", 2],
-    ["through.until", "\u5230\uFF08\u542B\uFF09\uFF0C\u7F8E\u5F0F", "Monday through Friday", "\u661F\u671F\u6216\u6708\u4EFD + through + \u661F\u671F\u6216\u6708\u4EFD", 2],
-    ["through.experience", "\u7D93\u6B77", "go through a hard time", "go\uFF0Flive + through + \u56F0\u96E3", 2],
-    ["through.finish", "\u505A\u5B8C\u3001\u7D50\u675F", "I'm through with it.", "be + through\uFF08with\uFF09+ \u4E8B\u60C5", 3]
-  ], ["get through", "look through", "think through", "fall through", "see through"]),
-  w("get", "B", [
-    ["get.obtain", "\u5F97\u5230", "get a job", "get + \u540D\u8A5E\uFF08\u5DE5\u4F5C\u3001\u5206\u6578\u3001\u6A5F\u6703\uFF09", 1],
-    ["get.buy", "\u8CB7", "get some milk", "get + \u5546\u5E97\u88E1\u7684\u6771\u897F\uFF0C\u5E38\u914D some", 1],
-    ["get.receive", "\u6536\u5230", "get a message", "get + \u8A0A\u606F\u3001\u4FE1\u3001\u79AE\u7269\uFF08\u5225\u4EBA\u7D66\u7684\uFF09", 1],
-    ["get.become", "\u8B8A\u5F97", "get angry", "get + \u5F62\u5BB9\u8A5E\u6216\u6BD4\u8F03\u7D1A", 1],
-    ["get.arrive", "\u5230\u9054", "get home", "get + to + \u5730\u9EDE\uFF1Bget + here\uFF0Fhome\uFF0Fthere", 1],
-    ["get.understand", "\u61C2", "I don't get it.", "get + it\uFF0Fthe joke\uFF0Fthe point\uFF0C\u5E38\u7528\u5426\u5B9A", 2],
-    ["get.fetch", "\u53BB\u62FF", "Get me a chair.", "get + \u4EBA + \u6771\u897F\uFF08\u53BB\u62FF\u4F86\u7D66\uFF09", 2],
-    ["get.causative", "\u4F7F\u3001\u53EB\uFF08\u67D0\u4EBA\uFF0F\u67D0\u4E8B\uFF09", "get sb to help, get it fixed", "get + \u4EBA + to V\uFF1Bget + \u7269 + p.p.", 2],
-    ["get.passive", "\u88AB\uFF08get + p.p.\uFF09", "get hurt", "get + p.p.\uFF08\u610F\u5916\u3001\u7A81\u7136\u767C\u751F\uFF09", 2],
-    ["get.catch", "\u5F97\uFF08\u75C5\uFF09\u3001\u642D\uFF08\u8ECA\uFF09", "get a cold, get the bus", "get + \u75C5\u540D\uFF1Bget + the bus\uFF0Fa taxi", 2],
-    ["get.annoy", "\u60F9\u60F1", "It really gets me.", "\u4E8B\u60C5\u7576\u4E3B\u8A5E + get + \u4EBA\uFF08\u53E3\u8A9E\uFF09", 3]
-  ], ["get up", "get over", "get along", "get on", "get rid of"]),
-  w("take", "B", [
-    ["take.carry", "\u5E36\u8D70", "take an umbrella", "take + \u7269\uFF08+ with you\uFF0Fto \u5730\u9EDE\uFF09", 1],
-    ["take.grab", "\u62FF\u3001\u63E1", "take my hand", "take + \u624B\u6216\u6771\u897F\uFF08\u4F38\u624B\u62FF\uFF09", 1],
-    ["take.time", "\u82B1\uFF08\u6642\u9593\uFF09", "It takes ten minutes.", "It takes (\u4EBA) + \u6642\u9593 + to V", 1],
-    ["take.transport", "\u642D", "take a bus", "take + the bus\uFF0Fa taxi\uFF0Fthe train", 1],
-    ["take.action", "\u505A\uFF08\u52D5\u4F5C\uFF09", "take a shower, take a photo", "take a + \u52D5\u4F5C\u540D\u8A5E\uFF08shower\u3001photo\u3001walk\u3001break\uFF09", 1],
-    ["take.medicine", "\u670D\u7528", "take medicine", "take + \u85E5\u3001\u7DAD\u4ED6\u547D", 1],
-    ["take.course", "\u4FEE\u3001\u8003", "take a class, take a test", "take + class\uFF0Fcourse\uFF0Ftest", 1],
-    ["take.accept", "\u63A5\u53D7", "take advice, take cards", "take + advice\uFF0Fcards\uFF0Fa job\uFF0Fan offer", 2],
-    ["take.need", "\u9700\u8981", "It takes courage.", "It takes + \u80FD\u529B\u540D\u8A5E\uFF08courage\u3001patience\uFF09+ to V", 2],
-    ["take.view", "\u770B\u5F85\u3001\u627F\u53D7", "take it seriously", "take + it\uFF0Fsth + \u526F\u8A5E\uFF08seriously\u3001personally\uFF09", 2],
-    ["take.steal", "\u62FF\u8D70\u3001\u5077", "Someone took my bike.", "\u6C92\u7D93\u904E\u540C\u610F\u7684 take\uFF0C\u5E38\u898B Someone took\u2026", 2],
-    ["take.hold", "\u5BB9\u7D0D", "The car takes five.", "\u5BB9\u5668\u6216\u4EA4\u901A\u5DE5\u5177 + take + \u6578\u91CF", 3]
-  ], ["take off", "take after", "take up", "take over", "take in"]),
-  w("make", "B", [
-    ["make.create", "\u505A\u3001\u88FD\u9020", "make a cake", "make + \u5BE6\u9AD4\u6210\u54C1", 1],
-    ["make.cause", "\u4F7F\uFF08\u611F\u89BA\uFF0F\u72C0\u614B\uFF09", "make me happy", "make + \u4EBA + \u5F62\u5BB9\u8A5E", 1],
-    ["make.earn", "\u8CFA", "make money", "make + money \u6216\u91D1\u984D", 1],
-    ["make.action", "\u505A\uFF08\u52D5\u4F5C\u540D\u8A5E\uFF09", "make a decision, make a mistake", "make a + decision\uFF0Fmistake\uFF0Fcall\uFF0Fplan", 1],
-    ["make.prepare", "\u6E96\u5099\uFF08\u98EF\uFF0F\u5E8A\uFF09", "make dinner, make the bed", "make + \u9910\u9EDE\uFF1Bmake the bed", 1],
-    ["make.force", "\u8FEB\u4F7F", "make sb do", "make + \u4EBA + \u539F\u5F62\u52D5\u8A5E\uFF08\u88AB\u52D5\u662F be made to V\uFF09", 2],
-    ["make.total", "\u7B49\u65BC\u3001\u5408\u8A08", "2 and 2 make 4", "\u6578\u5B57 + make + \u6578\u5B57", 2],
-    ["make.reach", "\u8D95\u4E0A\u3001\u9054\u6210", "make it on time, make the team", "make it\uFF1Bmake + the team\uFF0Fthe deadline", 2],
-    ["make.become", "\u6703\u6210\u70BA", "She'll make a good teacher.", "\u4EBA + will make + a\uFF0Fan + \u89D2\u8272", 3],
-    ["make.judge", "\u7406\u89E3\u3001\u770B\u5F85", "What do you make of it?", "What do you make of + \u4E8B\u60C5\uFF1F", 3]
-  ], ["make up", "make out", "make sense", "make up for", "make sure"]),
-  w("have", "B", [
-    ["have.own", "\u6709", "have a car", "have + \u7269\u54C1\u3001\u5BB6\u4EBA\u3001\u7279\u5FB5", 1],
-    ["have.eat", "\u5403\u3001\u559D", "have lunch", "have + \u9910\u540D\u6216\u98DF\u7269", 1],
-    ["have.experience", "\u7D93\u6B77\u3001\u60A3", "have a good time, have a cold", "have + a good time\uFF0Fa problem\uFF0F\u75C5\u540D", 1],
-    ["have.must", "\u5FC5\u9808\uFF08have to\uFF09", "have to go", "have to + \u539F\u5F62\u52D5\u8A5E", 1],
-    ["have.perfect", "\u5DF2\u7D93\uFF08\u5B8C\u6210\u5F0F\uFF09", "I have finished.", "have + p.p.", 2],
-    ["have.causative", "\u8ACB\u4EBA\u505A", "have my hair cut", "have + \u7269 + p.p.\uFF1Bhave + \u4EBA + \u539F\u5F62\u52D5\u8A5E", 2],
-    ["have.action", "\u505A\u4E00\u4E0B", "have a look, have a try", "have a + look\uFF0Ftry\uFF0Ftalk\uFF0Frest", 2],
-    ["have.host", "\u8ACB\uFF08\u5BA2\u4EBA\uFF09\u4F86", "have friends over", "have + \u4EBA + over\uFF0Fround", 2],
-    ["have.birth", "\u751F", "have a baby", "have + a baby", 2],
-    ["have.allow", "\u5BB9\u8A31\uFF08\u591A\u7528\u5426\u5B9A\uFF09", "I won't have it.", "won't\uFF0Fcan't + have + it\uFF0Fthat", 3]
-  ], ["have got", "have to do with", "had better", "have on", "have a word"]),
-  w("do", "B", [
-    ["do.perform", "\u505A", "do homework", "do + homework\uFF0Fa job\uFF0Fsomething", 1],
-    ["do.aux", "\u52A9\u52D5\u8A5E\uFF08\u7591\u554F\uFF0F\u5426\u5B9A\uFF09", "Do you like it?", "\u53E5\u9996 Do\uFF0FDoes\uFF0FDid\uFF0C\u6216 don't\uFF0Fdoesn't", 1],
-    ["do.chore", "\u6574\u7406\u3001\u8655\u7406", "do the dishes", "do the + \u5BB6\u4E8B\u540D\u8A5E\uFF08dishes\u3001laundry\uFF09", 1],
-    ["do.emphasis", "\u771F\u7684\uFF08\u5F37\u8ABF\uFF09", "I do like it.", "\u80AF\u5B9A\u53E5\u88E1\u7684 do\uFF0Fdoes\uFF0Fdid + \u539F\u5F62\u52D5\u8A5E\uFF08\u91CD\u8B80\uFF09", 2],
-    ["do.substitute", "\u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", "So do I.", "So\uFF0FNeither + do + \u4E3B\u8A5E\uFF1B\u53E5\u5C3E do \u4EE3\u66FF\u524D\u9762\u7684\u52D5\u8A5E", 2],
-    ["do.manage", "\u9032\u5C55\u3001\u8868\u73FE", "How are you doing? do well", "How + be + \u4EBA + doing\uFF1F\uFF1Bdo well\uFF0Fbadly", 2],
-    ["do.enough", "\u5920\u7528\u3001\u53EF\u4EE5", "That'll do.", "That will do.\uFF0FThat'll do.", 3]
-  ], ["do without", "do up", "have to do with", "do sb a favor", "could do with"]),
-  w("go", "B", [
-    ["go.move", "\u53BB", "go to work", "go + to + \u5730\u9EDE\uFF1Bgo + V-ing", 1],
-    ["go.leave", "\u96E2\u958B", "I have to go.", "have to\uFF0Fmust + go\uFF0C\u6C92\u6709\u76EE\u7684\u5730", 1],
-    ["go.future", "\u6253\u7B97\uFF08be going to\uFF09", "I'm going to call.", "be going to + \u539F\u5F62\u52D5\u8A5E", 1],
-    ["go.become", "\u8B8A\u6210\uFF08\u591A\u70BA\u8CA0\u9762\uFF09", "go bad, go crazy", "go + \u5F62\u5BB9\u8A5E\uFF08bad\u3001crazy\u3001bald\uFF09", 2],
-    ["go.progress", "\u9032\u884C\uFF08\u5F97\u5982\u4F55\uFF09", "How did it go?", "How did + \u4E8B\u60C5 + go\uFF1F\uFF1Bgo well", 2],
-    ["go.fit", "\u653E\u5728\u3001\u642D\u914D", "Where does this go?", "Where does + \u7269 + go\uFF1F\uFF1Bgo with + \u7269", 2],
-    ["go.disappear", "\u6D88\u5931", "My headache's gone.", "\u75BC\u75DB\u6216\u6771\u897F + be gone\uFF0Fgo", 2],
-    ["go.work", "\u904B\u8F49", "The car won't go.", "\u6A5F\u5668 + won't\uFF0Fdoesn't + go", 3],
-    ["go.say", "\u8AAA\uFF08\u53E3\u8A9E\uFF09\u3001\u767C\u51FA\u8072\u97F3", 'And he goes, "No way!"', "\u4EBA + goes + \u5F15\u865F\uFF08\u53E3\u8A9E\u8F49\u8FF0\uFF09\uFF1B\u52D5\u7269\u53EB\u8072", 3]
-  ], ["go on", "go out", "go over", "go through", "go off"]),
-  w("come", "B", [
-    ["come.move", "\u4F86", "Come here.", "come + here \u6216\u5230\u8AAA\u8A71\u8005\u7684\u4F4D\u7F6E", 1],
-    ["come.arrive", "\u5230\u4F86", "Spring has come.", "\u5B63\u7BC0\u3001\u65E5\u5B50\u3001\u6642\u523B + has come", 1],
-    ["come.from", "\u4F86\u81EA", "I come from Taipei.", "come from + \u5730\u65B9\u6216\u4F86\u6E90", 1],
-    ["come.become", "\u8B8A\u6210", "come true, come loose", "come + true\uFF0Floose\uFF0Fundone", 2],
-    ["come.available", "\u6709\uFF08\u6B3E\u5F0F\uFF09", "It comes in red.", "\u5546\u54C1 + come in + \u984F\u8272\u3001\u5C3A\u5BF8", 2],
-    ["come.rank", "\u540D\u5217", "come first", "come + first\uFF0Fsecond\uFF0Flast", 2],
-    ["come.reach", "\u9054\u5230\u3001\u7E3D\u8A08", "come to an agreement, The bill comes to $50.", "come to + an agreement\uFF0Fa decision\uFF1B\u5E33\u55AE come to + \u91D1\u984D", 2]
-  ], ["come up", "come across", "come out", "come up with", "how come"]),
-  w("give", "B", [
-    ["give.hand", "\u7D66", "give me the book", "give + \u4EBA + \u7269", 1],
-    ["give.do", "\u505A\u51FA\uFF08\u52D5\u4F5C\uFF09", "give a speech, give a smile", "give + a speech\uFF0Fa smile\uFF0Fa call\uFF0Fa hug", 1],
-    ["give.pay", "\u4ED8", "I'll give you $10 for it.", "give + \u4EBA + \u91D1\u984D + for + \u7269", 2],
-    ["give.host", "\u8209\u8FA6", "give a party", "give + a party\uFF0Fa concert", 2],
-    ["give.cause", "\u5E36\u4F86\uFF08\u611F\u89BA\uFF0F\u75C5\uFF09", "give me a headache", "\u7269 + give + \u4EBA + \u75C5\u75DB\u6216\u611F\u89BA", 2],
-    ["give.devote", "\u4ED8\u51FA", "give your time", "give + time\uFF0Fyour life\uFF0Feffort\uFF08+ to\uFF09", 2],
-    ["give.collapse", "\u584C\u3001\u6490\u4E0D\u4F4F", "The chair gave way.", "\u7269 + give way\uFF1B\u7E69\u5B50\u3001\u5730\u677F + give", 3]
-  ], ["give up", "give in", "give away", "give back", "give off"]),
-  w("put", "B", [
-    ["put.place", "\u653E", "put it on the desk", "put + \u7269 + \u5730\u9EDE\u4ECB\u7CFB\u8A5E", 1],
-    ["put.write", "\u5BEB\u4E0A", "Put your name here.", "put + \u540D\u5B57\u6216\u8CC7\u6599 + here\uFF0Fon the form", 2],
-    ["put.express", "\u8868\u9054", "to put it simply", "put + it + \u526F\u8A5E\uFF08simply\u3001another way\uFF09", 2],
-    ["put.state", "\u4F7F\u8655\u65BC", "put sb at ease, put sb in danger", "put + \u4EBA + at\uFF0Fin + \u72C0\u614B", 2],
-    ["put.invest", "\u6295\u5165", "put effort into", "put + \u6642\u9593\u3001\u7CBE\u529B\u3001\u9322 + into", 2],
-    ["put.rank", "\u628A\u2026\u6392\u5728", "put family first", "put + \u7269 + first\uFF0Fbefore", 2]
-  ], ["put on", "put off", "put up with", "put out", "put away"]),
-  w("set", "B", [
-    ["set.adjust", "\u8A2D\u5B9A", "set the alarm", "set + \u9B27\u9418\u3001\u6642\u9418\u3001\u6EAB\u5EA6", 1],
-    ["set.decide", "\u8A02\u5B9A", "set a date, set a goal", "set + a date\uFF0Fa goal\uFF0Fa price\uFF0Fa rule", 1],
-    ["set.sun", "\uFF08\u65E5\u6708\uFF09\u843D\u4E0B", "The sun sets.", "\u592A\u967D\u3001\u6708\u4EAE + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
-    ["set.group", "\u4E00\u7D44\uFF08\u540D\u8A5E\uFF09", "a set of keys", "a set of + \u8907\u6578\u540D\u8A5E", 1],
-    ["set.place", "\u653E\u4E0B", "set the box down", "set + \u7269 + down\uFF0Fon\uFF08\u5C0F\u5FC3\u653E\u4E0B\uFF09", 2],
-    ["set.table", "\u64FA\uFF08\u9910\u684C\uFF09", "set the table", "set the table", 2],
-    ["set.story", "\uFF08\u6545\u4E8B\uFF09\u80CC\u666F\u8A2D\u5728", "The story is set in Paris.", "\u6545\u4E8B\u6216\u96FB\u5F71 + be set in + \u6642\u7A7A", 2],
-    ["set.cause", "\u4F7F\uFF08\u958B\u59CB\u67D0\u72C0\u614B\uFF09", "set sb free, set fire to", "set + \u4EBA\u6216\u7269 + free\uFF0Fon fire\uFF1Bset fire to", 2],
-    ["set.ready", "\u6E96\u5099\u597D\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Are you all set?", "be (all) set\uFF08+ for\uFF09", 2],
-    ["set.record", "\u5275\uFF08\u7D00\u9304\uFF09", "set a record", "set a + record\uFF0Fan example", 2],
-    ["set.harden", "\u51DD\u56FA", "The jelly set.", "\u6DB2\u9AD4\u3001\u6C34\u6CE5 + set\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
-  ], ["set up", "set off", "set out", "set aside", "set back"]),
-  w("run", "B", [
-    ["run.move", "\u8DD1", "run fast", "\u4E3B\u8A5E\u662F\u4EBA\u6216\u52D5\u7269\uFF0C\u6C92\u6709\u53D7\u8A5E\u6216\u63A5\u5730\u9EDE", 1],
-    ["run.manage", "\u7D93\u71DF", "run a shop", "run + \u5E97\u3001\u516C\u53F8\u3001\u7D44\u7E54", 2],
-    ["run.operate", "\u904B\u8F49", "The engine is running.", "\u5F15\u64CE\u3001\u6A5F\u5668 + be running", 2],
-    ["run.flow", "\u6D41", "running water, My nose is running.", "\u6C34\u3001\u9F3B\u6C34\u3001\u984F\u6599 + run", 2],
-    ["run.service", "\uFF08\u73ED\u6B21\uFF09\u884C\u99DB", "Buses run every ten minutes.", "\u516C\u8ECA\u3001\u706B\u8ECA + run + \u983B\u7387", 2],
-    ["run.campaign", "\u7AF6\u9078", "run for president", "run for + \u8077\u4F4D", 2],
-    ["run.program", "\u57F7\u884C\uFF08\u7A0B\u5F0F\uFF09", "run the app", "run + \u7A0B\u5F0F\u3001\u6E2C\u8A66", 2],
-    ["run.extend", "\u5EF6\u4F38", "The road runs along the river.", "\u8DEF\u3001\u6CB3\u3001\u908A\u754C + run + along\uFF0Fthrough", 3],
-    ["run.last", "\u6301\u7E8C\u3001\u4E0A\u6F14", "The show ran for three years.", "\u8868\u6F14\u3001\u5408\u7D04 + run for + \u6642\u9593", 3],
-    ["run.become", "\u8B8A\u5F97\uFF08low / dry\uFF09", "run low on gas", "run + low\uFF0Fshort\uFF0Fdry", 3],
-    ["run.streak", "\u4E00\u9023\u4E32\uFF08\u540D\u8A5E\uFF09", "a run of bad luck", "a run of + \u540D\u8A5E", 3]
-  ], ["run out of", "run into", "run away", "run over", "in the long run"]),
-  w("keep", "B", [
-    ["keep.hold", "\u4FDD\u7559\u3001\u7559\u8457", "Keep the change.", "keep + \u7269\uFF08\u4E0D\u9084\u3001\u7559\u8457\uFF09", 1],
-    ["keep.store", "\u5B58\u653E", "keep it in the fridge", "keep + \u7269 + \u5730\u9EDE", 1],
-    ["keep.continue", "\u4E00\u76F4\uFF08\u505A\uFF09", "keep walking", "keep (on) + V-ing", 1],
-    ["keep.stay", "\u4FDD\u6301\uFF08\u72C0\u614B\uFF09", "keep quiet, keep warm", "keep + \u5F62\u5BB9\u8A5E\uFF1Bkeep + \u7269 + \u5F62\u5BB9\u8A5E", 1],
-    ["keep.promise", "\u9075\u5B88\u3001\u4FDD\u5B88", "keep a promise, keep a secret", "keep + a promise\uFF0Fa secret\uFF0Fyour word", 2],
-    ["keep.raise", "\u98FC\u990A", "keep chickens", "keep + \u52D5\u7269", 2],
-    ["keep.prevent", "\u4F7F\u4E0D\u80FD", "keep sb from sleeping", "keep + \u4EBA + from + V-ing", 2],
-    ["keep.record", "\u8A18\uFF08\u65E5\u8A18\uFF0F\u5E33\uFF09", "keep a diary", "keep + a diary\uFF0Frecords", 2],
-    ["keep.delay", "\u803D\u64F1", "What kept you?", "What kept + \u4EBA\uFF1F", 3],
-    ["keep.last", "\uFF08\u98DF\u7269\uFF09\u653E\u5F97\u4F4F", "Milk doesn't keep long.", "\u98DF\u7269 + keep\uFF0C\u6C92\u6709\u53D7\u8A5E", 3]
-  ], ["keep up", "keep on", "keep away", "keep an eye on", "keep in touch"]),
-  w("turn", "B", [
-    ["turn.rotate", "\u8F49\u52D5", "turn the key", "turn + \u9470\u5319\u3001\u9580\u628A\u3001\u982D", 1],
-    ["turn.direction", "\u8F49\u5F4E", "turn left", "turn + left\uFF0Fright\uFF0Faround", 1],
-    ["turn.switch", "\u958B\u3001\u95DC", "turn on, turn off", "turn + on\uFF0Foff\uFF0Fup\uFF0Fdown + \u6A5F\u5668", 1],
-    ["turn.page", "\u7FFB", "turn the page", "turn + the page(s)", 1],
-    ["turn.chance", "\u8F2A\u5230\uFF08\u540D\u8A5E\uFF09", "It's your turn.", "\u6240\u6709\u683C + turn\uFF1Btake turns", 1],
-    ["turn.become", "\u8B8A\u6210\u3001\u5230\uFF08\u5E74\u7D00\uFF09", "turn red, turn 18", "turn + \u984F\u8272\u5F62\u5BB9\u8A5E\u6216\u5E74\u7D00", 2],
-    ["turn.change", "\u628A\u2026\u8B8A\u6210", "turn water into ice", "turn + \u7269 + into + \u7269", 2],
-    ["turn.refuse", "\u62D2\u7D55", "turn down an offer", "turn down + \u9080\u8ACB\u3001\u63D0\u8B70", 2]
-  ], ["turn up", "turn out", "turn in", "turn around", "take turns"]),
-  w("break", "B", [
-    ["break.smash", "\u6253\u7834", "break a glass", "break + \u6613\u788E\u7269", 1],
-    ["break.damage", "\u5F04\u58DE", "break my phone", "break + \u6A5F\u5668\u3001\u73A9\u5177\uFF08\u58DE\u6389\uFF0C\u4E0D\u4E00\u5B9A\u788E\uFF09", 1],
-    ["break.injury", "\u9AA8\u6298", "break your arm", "break + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u9AA8\u982D\uFF09", 1],
-    ["break.rest", "\u4F11\u606F\uFF08\u540D\u8A5E\uFF09", "take a break", "take\uFF0Fhave a break", 1],
-    ["break.rule", "\u9055\u53CD", "break the law, break a promise", "break + the law\uFF0Fa rule\uFF0Fa promise", 2],
-    ["break.end", "\u6253\u7834\uFF08\u7D00\u9304\uFF0F\u6C89\u9ED8\uFF09", "break the record", "break + a record\uFF0Fthe silence\uFF0Fa habit", 2],
-    ["break.news", "\u544A\u77E5\uFF08\u58DE\u6D88\u606F\uFF09", "break the news", "break + the news\uFF08+ to \u4EBA\uFF09", 2],
-    ["break.start", "\uFF08\u5929\uFF09\u4EAE\u3001\uFF08\u66B4\u98A8\uFF09\u4F86", "Day breaks.", "day\uFF0Fdawn\uFF0Fa storm + break", 3],
-    ["break.money", "\u63DB\u958B\uFF08\u9214\u7968\uFF09", "break a $20 bill", "break + \u9214\u7968\u9762\u984D", 3],
-    ["break.chance", "\u597D\u904B\u3001\u6A5F\u6703\uFF08\u540D\u8A5E\uFF09", "a lucky break", "a + lucky\uFF0Fbig + break", 3]
-  ], ["break down", "break up", "break in", "break out", "break into"]),
-  w("hold", "B", [
-    ["hold.carry", "\u62FF\u8457", "hold a cup", "hold + \u7269\uFF08\u62FF\u5728\u624B\u88E1\uFF09", 1],
-    ["hold.hug", "\u62B1", "hold the baby", "hold + \u4EBA\uFF1Bhold hands", 1],
-    ["hold.contain", "\u5BB9\u7D0D", "The room holds 50.", "\u5BB9\u5668\u6216\u5834\u5730 + hold + \u6578\u91CF", 2],
-    ["hold.event", "\u8209\u8FA6", "hold a meeting", "hold + a meeting\uFF0Fa party\uFF0Fan election", 2],
-    ["hold.wait", "\u7B49\u4E00\u4E0B\uFF08\u96FB\u8A71\uFF09", "Hold on. Hold the line.", "Hold on.\uFF1Bhold the line", 2],
-    ["hold.keep", "\u4FDD\u6301\uFF08\u59FF\u52E2\uFF09", "Hold still.", "hold + still\uFF0Fyour breath", 2],
-    ["hold.position", "\u64D4\u4EFB\u3001\u6301\u6709", "hold a post, hold a record", "hold + \u8077\u4F4D\u3001\u7D00\u9304\u3001\u5B78\u4F4D", 3],
-    ["hold.believe", "\u8A8D\u70BA\uFF08\u66F8\u9762\uFF09", "Some hold that...", "\u4EBA + hold + that \u5B50\u53E5\uFF08\u66F8\u9762\uFF09", 3],
-    ["hold.true", "\u4ECD\u7136\u6210\u7ACB", "The rule still holds.", "\u898F\u5247\u6216\u8AAA\u6CD5 + hold (true)", 3]
-  ], ["hold on", "hold back", "hold up", "get hold of", "hold your breath"]),
-  w("bring", "B", [
-    ["bring.carry", "\u5E36\u4F86", "bring your lunch", "bring + \u7269\uFF08\u5230\u8AAA\u8A71\u8005\u9019\u88E1\uFF09", 1],
-    ["bring.cause", "\u5E36\u4F86\uFF08\u7D50\u679C\uFF09", "bring joy, bring change", "\u4E8B\u60C5 + bring + \u62BD\u8C61\u7D50\u679C\uFF08joy\u3001change\uFF09", 2],
-    ["bring.raise", "\u990A\u80B2\u3001\u63D0\u8D77\uFF08bring up\uFF09", "bring up a child, bring up a topic", "bring up + \u5C0F\u5B69\u6216\u8A71\u984C", 2],
-    ["bring.recall", "\u52FE\u8D77\uFF08\u56DE\u61B6\uFF09", "It brings back memories.", "bring back + memories", 2],
-    ["bring.force", "\u72E0\u4E0B\u5FC3\uFF08\u5426\u5B9A\uFF09", "I can't bring myself to say it.", "can't bring + oneself + to V", 3]
-  ], ["bring about", "bring out", "bring in", "bring down", "bring along"]),
-  w("look", "B", [
-    ["look.see", "\u770B", "look at the board", "look at + \u7269", 1],
-    ["look.seem", "\u770B\u8D77\u4F86", "You look tired.", "look + \u5F62\u5BB9\u8A5E\uFF1Blook like + \u540D\u8A5E", 1],
-    ["look.search", "\u627E", "look for my keys", "look for + \u7269", 1],
-    ["look.check", "\u67E5", "look it up, look into it", "look up\uFF0Flook into + \u8CC7\u6599\u3001\u554F\u984C", 2],
-    ["look.glance", "\u4E00\u773C\u3001\u5916\u8868\uFF08\u540D\u8A5E\uFF09", "take a look, her new look", "take\uFF0Fhave a look\uFF1B\u540D\u8A5E look\uFF08\u5916\u8868\uFF09", 2],
-    ["look.face", "\uFF08\u623F\u9593\uFF09\u671D\u5411", "The room looks onto the garden.", "\u623F\u9593\u6216\u7A97 + look onto\uFF0Fout on", 3]
-  ], ["look after", "look forward to", "look up to", "look out", "look down on"]),
-  w("catch", "B", [
-    ["catch.grab", "\u63A5\u4F4F", "catch the ball", "catch + \u4E1F\u904E\u4F86\u7684\u6771\u897F", 1],
-    ["catch.capture", "\u6293\u5230", "catch a thief", "catch + \u4EBA\u6216\u52D5\u7269\uFF08\u902E\u5230\uFF09", 1],
-    ["catch.transport", "\u8D95\u4E0A\uFF08\u8ECA\uFF09", "catch the bus", "catch + \u73ED\u6B21\uFF08bus\u3001train\u3001flight\uFF09", 1],
-    ["catch.illness", "\u67D3\u4E0A", "catch a cold", "catch + \u75C5\u540D\uFF08a cold\u3001the flu\uFF09", 2],
-    ["catch.hear", "\u807D\u6E05\u695A", "I didn't catch your name.", "didn't catch + \u8A71\u6216\u540D\u5B57", 2],
-    ["catch.discover", "\u649E\u898B", "caught cheating", "catch + \u4EBA + V-ing\uFF1Bbe caught + V-ing", 2],
-    ["catch.snag", "\u52FE\u4F4F\u3001\u593E\u4F4F", "caught on a nail", "get\uFF0Fbe caught + on\uFF0Fin + \u7269", 2],
-    ["catch.attention", "\u5438\u5F15", "catch my eye", "catch + your eye\uFF0Fattention", 2],
-    ["catch.fire", "\u8457\u706B", "catch fire", "catch fire\uFF08\u7121\u51A0\u8A5E\uFF09", 3],
-    ["catch.trick", "\u9677\u9631\u3001\u689D\u4EF6\uFF08\u540D\u8A5E\uFF09", "What's the catch?", "What's the catch?\uFF1Bthe catch is\u2026", 3]
-  ], ["catch up", "catch on", "catch sb off guard", "catch a glimpse", "catch your breath"]),
-  w("carry", "B", [
-    ["carry.hold", "\u642C\u3001\u63D0", "carry a bag", "carry + \u7269\uFF08\u908A\u8D70\u908A\u62FF\uFF09", 1],
-    ["carry.have", "\u96A8\u8EAB\u5E36", "carry cash", "carry + \u73FE\u91D1\u3001\u8B49\u4EF6\uFF08\u96A8\u8EAB\uFF09", 2],
-    ["carry.transport", "\u904B\u9001\u3001\u8F09", "The bus carries 40 people.", "\u4EA4\u901A\u5DE5\u5177 + carry + \u4E58\u5BA2\u6216\u8CA8", 2],
-    ["carry.stock", "\uFF08\u5E97\uFF09\u6709\u8CE3", "Do you carry batteries?", "\u5E97\u5BB6 + carry + \u5546\u54C1", 3],
-    ["carry.disease", "\u5E36\uFF08\u75C5\u539F\uFF09", "Mosquitoes carry disease.", "\u52D5\u7269 + carry + \u75BE\u75C5", 3],
-    ["carry.weight", "\u6709\u4EFD\u91CF", "His opinion carries weight.", "\u610F\u898B\u6216\u8A71 + carry weight", 3]
-  ], ["carry on", "carry out", "get carried away", "carry over"]),
-  w("pick", "B", [
-    ["pick.choose", "\u9078", "pick a number", "pick + \u4E00\u500B\uFF08\u865F\u78BC\u3001\u4EBA\u3001\u984F\u8272\uFF09", 1],
-    ["pick.flower", "\u6458", "pick apples", "pick + \u82B1\u3001\u6C34\u679C", 1],
-    ["pick.lift", "\u62FF\u8D77\uFF08pick up\uFF09", "pick up the phone", "pick up + \u7269\uFF08\u5F9E\u684C\u4E0A\u3001\u5730\u4E0A\uFF09", 1],
-    ["pick.collect", "\u63A5\uFF08\u4EBA\uFF09", "pick you up at six", "pick + \u4EBA + up\uFF08\u958B\u8ECA\u63A5\uFF09", 1],
-    ["pick.learn", "\u5B78\u6703\uFF08\u9806\u4FBF\uFF09", "pick up some French", "pick up + \u8A9E\u8A00\u3001\u6280\u80FD", 2],
-    ["pick.fight", "\u6311\u8D77", "pick a fight", "pick a + fight\uFF0Fquarrel", 2],
-    ["pick.lock", "\u64AC\u958B", "pick a lock", "pick + a lock", 3]
-  ], ["pick out", "pick on", "pick up on", "pick and choose"]),
-  w("work", "B", [
-    ["work.job", "\u5DE5\u4F5C", "work at a bank", "\u4EBA + work + at\uFF0Ffor\uFF0Fas", 1],
-    ["work.function", "\u904B\u4F5C", "The phone doesn't work.", "\u6A5F\u5668 + work\uFF0Fdoesn't work", 1],
-    ["work.effective", "\u6709\u6548\u3001\u884C\u5F97\u901A", "The plan worked.", "\u8A08\u756B\u6216\u65B9\u6CD5 + work", 2],
-    ["work.solve", "\u89E3\u6C7A\u3001\u7B97\u51FA\uFF08work out\uFF09", "work out the answer", "work out + \u7B54\u6848\u3001\u554F\u984C", 2],
-    ["work.exercise", "\u904B\u52D5\uFF08work out\uFF09", "I work out every day.", "\u4EBA + work out\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
-    ["work.creation", "\u4F5C\u54C1\uFF08\u540D\u8A5E\uFF09", "a work of art", "a work of + art\uFF1Bthe works of + \u4F5C\u8005", 2],
-    ["work.operate", "\u64CD\u4F5C", "work the machine", "work + \u6A5F\u5668\uFF08\u64CD\u4F5C\uFF09", 3]
-  ], ["work on", "work out", "work for", "at work", "work up"]),
-  w("play", "B", [
-    ["play.game", "\u73A9", "play games", "play + games \u6216\u904A\u6232\u540D\uFF08chess\uFF09", 1],
-    ["play.sport", "\u6253\u3001\u8E22\uFF08\u7403\uFF09", "play tennis", "play + \u7403\u985E\uFF08\u7121\u51A0\u8A5E\uFF09", 1],
-    ["play.instrument", "\u5F48\u3001\u62C9", "play the piano", "play + the + \u6A02\u5668", 1],
-    ["play.media", "\u64AD\u653E", "play a song", "play + \u6B4C\u3001\u5F71\u7247\u3001\u9304\u97F3", 1],
-    ["play.role", "\u626E\u6F14", "play the hero", "play + \u89D2\u8272\uFF08the hero\u3001a role\uFF09", 2],
-    ["play.part", "\u8D77\u4F5C\u7528", "play a part in", "play a part\uFF0Frole + in", 2],
-    ["play.drama", "\u6232\u5287\uFF08\u540D\u8A5E\uFF09", "a play by Shakespeare", "a play\uFF08\u53EF\u6578\u540D\u8A5E\uFF09", 2],
-    ["play.pretend", "\u88DD", "play dumb", "play + dumb\uFF0Fdead", 3]
-  ], ["play down", "play along", "play it safe", "play with"]),
-  w("stand", "B", [
-    ["stand.upright", "\u7AD9", "stand up", "\u4EBA + stand (up)", 1],
-    ["stand.tolerate", "\u5FCD\u53D7\uFF08\u5426\u5B9A\uFF09", "I can't stand it.", "can't stand + \u4EBA\u6216 V-ing", 2],
-    ["stand.represent", "\u4EE3\u8868\u3001\u652F\u6301\uFF08stand for\uFF09", "UN stands for...", "\u7E2E\u5BEB + stand for\uFF1Bstand for + \u50F9\u503C\u89C0", 2],
-    ["stand.view", "\u7ACB\u5834\uFF08\u540D\u8A5E\uFF09", "take a stand", "take a stand\uFF1B\u6240\u6709\u683C + stand on", 2],
-    ["stand.located", "\u4F4D\u65BC", "The church stands on a hill.", "\u5EFA\u7BC9 + stand + \u5730\u9EDE", 3],
-    ["stand.remain", "\u4ECD\u7136\u6709\u6548", "The offer still stands.", "\u63D0\u8B70\u6216\u7D00\u9304 + still stand(s)", 3],
-    ["stand.chance", "\u6709\uFF08\u6A5F\u6703\uFF09", "stand a chance", "stand a chance\uFF0C\u5E38\u7528\u5426\u5B9A", 3]
-  ], ["stand out", "stand by", "stand up for", "stand in for"]),
-  w("drop", "B", [
-    ["drop.fall", "\u6389\u843D", "The apple dropped.", "\u7269 + drop\uFF0C\u6C92\u6709\u53D7\u8A5E", 1],
-    ["drop.letfall", "\u5F04\u6389", "drop the cup", "\u4EBA + drop + \u7269", 1],
-    ["drop.bit", "\u4E00\u6EF4\uFF08\u540D\u8A5E\uFF09", "a drop of water", "a drop of + \u6DB2\u9AD4", 1],
-    ["drop.decrease", "\u4E0B\u964D", "Prices dropped.", "\u6578\u91CF\u4E3B\u8A5E + drop", 2],
-    ["drop.quit", "\u653E\u68C4\u3001\u9000\uFF08\u8AB2\uFF09", "drop a class", "drop + \u8AB2\u3001\u8A08\u756B", 2],
-    ["drop.deliver", "\u653E\u4E0B\u3001\u8F09\u5230", "drop me off", "drop + \u4EBA + off\uFF08+ at \u5730\u9EDE\uFF09", 2],
-    ["drop.visit", "\u9806\u9053\u62DC\u8A2A", "drop by", "drop by\uFF0Fdrop in", 2],
-    ["drop.mention", "\u4E0D\u7D93\u610F\u63D0\u5230", "drop a hint", "drop a + hint\uFF0Fname", 3]
-  ], ["drop out", "drop in", "drop off", "drop it"]),
-  w("pass", "B", [
-    ["pass.goby", "\u7D93\u904E", "pass the bank", "pass + \u5730\u9EDE\u6216\u4EBA\uFF08\u7D93\u904E\uFF09", 1],
-    ["pass.hand", "\u905E", "pass the salt", "pass + \u4EBA + \u7269\uFF08\u905E\uFF09", 1],
-    ["pass.exam", "\u901A\u904E\uFF08\u8003\u8A66\uFF09", "pass the test", "pass + a test\uFF0Fan exam", 1],
-    ["pass.time", "\u5EA6\u904E\u3001\uFF08\u6642\u9593\uFF09\u904E\u53BB", "Time passes quickly.", "\u6642\u9593 + pass\uFF1Bpass the time", 2],
-    ["pass.overtake", "\u8D85\uFF08\u8ECA\uFF09", "pass a truck", "\u8ECA + pass + \u8ECA", 2],
-    ["pass.decline", "\u4E0D\u8981\u4E86", "I'll pass.", "I'll pass.\uFF0C\u6C92\u6709\u53D7\u8A5E", 2],
-    ["pass.die", "\u904E\u4E16\uFF08pass away\uFF09", "He passed away.", "pass away", 2],
-    ["pass.ticket", "\u901A\u884C\u8B49\uFF08\u540D\u8A5E\uFF09", "a bus pass", "a + \u4EA4\u901A\u6216\u5165\u5834 + pass", 2],
-    ["pass.law", "\u901A\u904E\uFF08\u6CD5\u6848\uFF09", "pass a law", "\u8B70\u6703 + pass + \u6CD5\u6848", 3]
-  ], ["pass out", "pass on", "pass by", "pass down"]),
-  w("draw", "B", [
-    ["draw.picture", "\u756B", "draw a cat", "draw + \u5716\u50CF", 1],
-    ["draw.pull", "\u62C9", "draw the curtains", "draw + the curtains\uFF0Fa chair", 2],
-    ["draw.attract", "\u5438\u5F15", "draw a crowd", "draw + a crowd\uFF0Fattention", 2],
-    ["draw.conclude", "\u5F97\u51FA", "draw a conclusion", "draw a + conclusion\uFF0Flesson", 2],
-    ["draw.withdraw", "\u63D0\uFF08\u6B3E\uFF09\u3001\u62BD\u51FA", "draw money", "draw + money\uFF0Fa gun\uFF0Fa card", 3],
-    ["draw.tie", "\u5E73\u624B", "The game was a draw.", "\u6BD4\u8CFD + end in a draw\uFF1B\u540D\u8A5E draw", 3],
-    ["draw.lots", "\u62BD\u7C64", "draw lots", "draw lots\uFF0Fstraws", 3]
-  ], ["draw up", "draw on", "draw back", "draw attention to"]),
-  w("cut", "B", [
-    ["cut.slice", "\u5207", "cut the bread", "cut + \u98DF\u7269\u3001\u7D19", 1],
-    ["cut.injury", "\u5272\u50B7", "cut my finger", "cut + \u8EAB\u9AD4\u90E8\u4F4D\uFF08\u610F\u5916\uFF09", 1],
-    ["cut.hair", "\u526A", "cut your hair", "cut + hair\uFF1Bhave + hair + cut", 1],
-    ["cut.reduce", "\u524A\u6E1B", "cut costs", "cut + costs\uFF0Fprices\uFF0Fspending", 2],
-    ["cut.remove", "\u522A\u6389", "cut a scene", "cut + \u5834\u666F\u3001\u6BB5\u843D", 2],
-    ["cut.stop", "\u505C\u6B62\uFF08cut it out\uFF09", "Cut it out!", "Cut it out!", 3],
-    ["cut.skip", "\u8E7A\uFF08\u8AB2\uFF09", "cut class", "cut + class\uFF0Fschool", 3],
-    ["cut.share", "\u4E00\u4EFD\uFF08\u540D\u8A5E\uFF09", "my cut of the money", "\u6240\u6709\u683C + cut\uFF08of \u9322\uFF09", 3]
-  ], ["cut down", "cut off", "cut in", "cut back", "short cut"]),
-  w("raise", "B", [
-    ["raise.lift", "\u8209\u8D77", "raise your hand", "raise + your hand\uFF0Fa glass", 1],
-    ["raise.increase", "\u63D0\u9AD8", "raise prices", "raise + \u50F9\u683C\u3001\u85AA\u6C34\u3001\u7A0B\u5EA6", 2],
-    ["raise.child", "\u990A\u80B2", "raise three kids", "raise + \u5C0F\u5B69\u3001\u5BB6\u5EAD", 2],
-    ["raise.question", "\u63D0\u51FA", "raise a question", "raise + a question\uFF0Fan issue\uFF0Fa concern", 2],
-    ["raise.money", "\u52DF\uFF08\u6B3E\uFF09", "raise money", "raise + money\uFF0Ffunds", 2],
-    ["raise.awareness", "\u5F15\u8D77\uFF08\u610F\u8B58\uFF09", "raise awareness", "raise + awareness", 2],
-    ["raise.pay", "\u52A0\u85AA\uFF08\u540D\u8A5E\uFF09", "get a raise", "get\uFF0Fask for + a raise", 3]
-  ], []),
-  w("miss", "B", [
-    ["miss.target", "\u6C92\u6253\u4E2D", "miss the goal", "miss + \u76EE\u6A19\uFF08\u7403\u9580\u3001\u9776\uFF09", 1],
-    ["miss.transport", "\u932F\u904E", "miss the bus", "miss + \u73ED\u6B21\u3001\u7D04\u6703", 1],
-    ["miss.longing", "\u60F3\u5FF5", "I miss you.", "miss + \u4EBA\u6216\u5730\u65B9\uFF08\u60F3\u5FF5\uFF09", 1],
-    ["miss.notice", "\u6C92\u6CE8\u610F\u5230", "You can't miss it.", "can't miss it\uFF1Bmiss + \u7D30\u7BC0", 2],
-    ["miss.absent", "\u7F3A\uFF08\u8AB2\uFF0F\u73ED\uFF09", "miss school", "miss + school\uFF0Fwork\uFF0Fclass", 2],
-    ["miss.lack", "\u5C11\u4E86\uFF08missing\uFF09", "A page is missing.", "be missing\uFF1B\u7269 + is missing", 2],
-    ["miss.avoid", "\u907F\u958B", "narrowly missed the car", "narrowly\uFF0Fjust + missed + \u7269", 3]
-  ], ["miss out", "miss the point", "hit or miss"]),
-  w("cover", "B", [
-    ["cover.over", "\u84CB\u4F4F", "cover the pot", "cover + \u7269 + with", 1],
-    ["cover.front", "\u5C01\u9762\uFF08\u540D\u8A5E\uFF09", "the cover of the book", "the cover of + \u66F8\u3001\u96DC\u8A8C", 1],
-    ["cover.include", "\u6DB5\u84CB", "The test covers units 1\u20133.", "\u8003\u8A66\u6216\u8AB2\u7A0B + cover + \u5167\u5BB9", 2],
-    ["cover.report", "\u5831\u5C0E", "cover the election", "\u8A18\u8005\u6216\u5A92\u9AD4 + cover + \u4E8B\u4EF6", 2],
-    ["cover.pay", "\u652F\u4ED8", "cover the cost", "\u9322 + cover + the cost", 2],
-    ["cover.distance", "\u8D70\u5B8C\uFF08\u8DDD\u96E2\uFF09", "cover 10 km", "cover + \u8DDD\u96E2", 3],
-    ["cover.substitute", "\u4EE3\u73ED\u3001\u63A9\u8B77\uFF08cover for\uFF09", "cover for a coworker", "cover for + \u4EBA", 3],
-    ["cover.song", "\u7FFB\u5531", "a cover of the song", "a cover of + \u6B4C", 3]
-  ], ["cover up", "take cover", "under cover"]),
-  w("see", "B", [
-    ["see.vision", "\u770B\u5230", "I see a bird.", "see + \u7269\uFF08\u81EA\u7136\u770B\u5230\uFF09", 1],
-    ["see.understand", "\u61C2", "I see.", "I see.\uFF1Bsee what\uFF0Fwhy", 1],
-    ["see.consult", "\u770B\uFF08\u91AB\u751F\uFF09", "see a doctor", "see + a doctor\uFF0Fa dentist", 1],
-    ["see.meet", "\u898B\u9762", "See you tomorrow.", "see + \u4EBA + \u6642\u9593\uFF1BSee you", 2],
-    ["see.check", "\u67E5\u770B\u3001\u78BA\u8A8D", "I'll see if she's home.", "see + if\uFF0Fwhether", 2],
-    ["see.date", "\u4EA4\u5F80", "Are you seeing anyone?", "be seeing + \u4EBA\uFF08\u9032\u884C\u5F0F\uFF09", 2],
-    ["see.escort", "\u9001\uFF08\u4EBA\uFF09", "I'll see you out.", "see + \u4EBA + out\uFF0Foff\uFF0Fhome", 3],
-    ["see.witness", "\uFF08\u6642\u4EE3\uFF0F\u5730\u65B9\uFF09\u7D93\u6B77", "This city has seen two wars.", "\u5E74\u4EE3\u6216\u5730\u9EDE + have seen + \u4E8B\u4EF6", 3]
-  ], ["see off", "see to", "see through", "let me see", "see you"]),
-  w("fall", "B", [
-    ["fall.drop", "\u6389\u843D\u3001\u8DCC\u5012", "fall down", "\u4EBA\u6216\u7269 + fall (down\uFF0Foff)", 1],
-    ["fall.season", "\u79CB\u5929\uFF08\u7F8E\u5F0F\u540D\u8A5E\uFF09", "in the fall", "in (the) fall", 1],
-    ["fall.become", "\u8B8A\u6210\uFF08\u67D0\u72C0\u614B\uFF09", "fall asleep, fall ill", "fall + asleep\uFF0Fill\uFF0Fsilent", 2],
-    ["fall.decrease", "\u4E0B\u964D", "Prices fell.", "\u6578\u91CF\u4E3B\u8A5E + fall", 2],
-    ["fall.date", "\uFF08\u65E5\u671F\uFF09\u843D\u5728", "It falls on a Sunday.", "\u65E5\u5B50 + fall on + \u661F\u671F", 2],
-    ["fall.love", "\u611B\u4E0A", "fall in love", "fall in love\uFF08+ with\uFF09", 2]
-  ], ["fall behind", "fall apart", "fall for", "fall through", "fall out"]),
-  w("find", "B", [
-    ["find.locate", "\u627E\u5230", "find my keys", "find + \u907A\u5931\u7684\u7269", 1],
-    ["find.discover", "\u767C\u73FE\uFF08\u4E8B\u5BE6\uFF09", "I found that...", "find + that \u5B50\u53E5\uFF1Bfind out", 2],
-    ["find.consider", "\u89BA\u5F97", "I find it hard.", "find + it \u6216\u7269 + \u5F62\u5BB9\u8A5E", 2],
-    ["find.court", "\u5224\u6C7A", "be found guilty", "be found + guilty\uFF0Finnocent", 3]
-  ], ["find out", "find your way"]),
-  w("feel", "B", [
-    ["feel.emotion", "\u611F\u89BA\uFF08\u60C5\u7DD2\uFF09", "feel happy", "feel + \u60C5\u7DD2\u5F62\u5BB9\u8A5E", 1],
-    ["feel.touch", "\u6478\u8D77\u4F86", "It feels soft.", "\u7269 + feel(s) + \u5F62\u5BB9\u8A5E", 1],
-    ["feel.touchdo", "\u6478", "Feel the fabric.", "feel + \u7269\uFF08\u7528\u624B\u6478\uFF09", 2],
-    ["feel.think", "\u8A8D\u70BA", "I feel we should wait.", "feel + that \u5B50\u53E5", 2],
-    ["feel.want", "\u60F3\u8981\uFF08feel like\uFF09", "feel like pizza", "feel like + \u540D\u8A5E\u6216 V-ing", 2]
-  ], ["feel free", "feel for", "feel up to", "feel at home"]),
-  w("point", "C", [
-    ["point.score", "\u5206\u6578", "win by two points", "\u6578\u5B57 + points\uFF1Bwin by", 1],
-    ["point.decimal", "\u5C0F\u6578\u9EDE", "3.5 = three point five", "\u6578\u5B57 + point + \u6578\u5B57", 1],
-    ["point.gesture", "\u6307\uFF08\u52D5\u8A5E\uFF09", "point at the map", "point + at\uFF0Fto", 1],
-    ["point.idea", "\u91CD\u9EDE\u3001\u8AD6\u9EDE", "That's a good point.", "a good point\uFF1Bmake a point", 1],
-    ["point.moment", "\u6642\u523B\u3001\u5730\u6B65", "at that point", "at + this\uFF0Fthat\uFF0Fsome + point", 2],
-    ["point.purpose", "\u610F\u7FA9\u3001\u7528\u8655", "What's the point?", "What's the point (of)?\uFF1Bno point in V-ing", 2],
-    ["point.tip", "\u5C16\u7AEF", "the point of a knife", "the point of + \u5C16\u92B3\u7269", 2],
-    ["point.place", "\u5730\u9EDE", "a meeting point", "\u540D\u8A5E + point\uFF08meeting\u3001starting\uFF09", 2],
-    ["point.feature", "\u7279\u9EDE", "her strong point", "strong\uFF0Fweak + point", 2]
-  ], ["point out", "to the point", "on the point of", "point of view"]),
-  w("case", "C", [
-    ["case.box", "\u76D2\u3001\u7BB1", "a pencil case", "\u540D\u8A5E + case\uFF08pencil\u3001phone\uFF09", 1],
-    ["case.situation", "\u60C5\u6CC1", "in that case", "in that\uFF0Fthis\uFF0Fany + case", 1],
-    ["case.instance", "\u4F8B\u5B50", "a case of bad luck", "a case of + \u72C0\u6CC1", 2],
-    ["case.law", "\u6848\u4EF6", "a murder case", "\u72AF\u7F6A\u540D\u8A5E + case\uFF1Ba court case", 2],
-    ["case.justin", "\u4EE5\u9632\uFF08just in case\uFF09", "Take it just in case.", "just in case\uFF1Bin case + \u5B50\u53E5", 2],
-    ["case.medical", "\u75C5\u4F8B", "100 new cases", "\u6578\u5B57 + cases\uFF1Ba case of + \u75C5\u540D", 3],
-    ["case.argument", "\u7406\u7531\u3001\u8AD6\u8B49", "make a case for", "make a case for\uFF0Fagainst", 3]
-  ], []),
-  w("mind", "C", [
-    ["mind.brain", "\u982D\u8166\u3001\u5FC3\u601D", "a sharp mind", "\u5F62\u5BB9\u8A5E + mind", 1],
-    ["mind.opinion", "\u4E3B\u610F", "change my mind", "change\uFF0Fmake up + \u6240\u6709\u683C + mind", 1],
-    ["mind.object", "\u4ECB\u610F\uFF08\u52D5\u8A5E\uFF09", "Do you mind if...?", "Do you mind\uFF0FWould you mind + V-ing\uFF0Fif", 1],
-    ["mind.memory", "\u8A18\u4F4F", "keep in mind", "keep\uFF0Fbear + in mind", 2],
-    ["mind.care", "\u6CE8\u610F\uFF08\u52D5\u8A5E\uFF09", "Mind the gap.", "\u7948\u4F7F\u53E5 Mind + \u5371\u96AA\u7269", 2],
-    ["mind.look", "\u7167\u770B\uFF08\u82F1\u5F0F\u52D5\u8A5E\uFF09", "mind the kids", "mind + \u5C0F\u5B69\u3001\u5E97\uFF08\u7167\u770B\uFF09", 3]
-  ], ["make up your mind", "never mind", "out of your mind", "on my mind"]),
-  w("matter", "C", [
-    ["matter.issue", "\u4E8B\u60C5", "a private matter", "a + \u5F62\u5BB9\u8A5E + matter", 1],
-    ["matter.important", "\u8981\u7DCA\uFF08\u52D5\u8A5E\uFF09", "It doesn't matter.", "\u4E3B\u8A5E + matter(s)\uFF1BIt doesn't matter", 1],
-    ["matter.problem", "\u600E\u9EBC\u4E86", "What's the matter?", "What's the matter (with)?", 1],
-    ["matter.nomatter", "\u7121\u8AD6", "no matter what", "no matter + wh-", 2],
-    ["matter.only", "\u53EA\u662F\u2026\u7684\u554F\u984C", "a matter of time", "a matter of + time\uFF0Ftaste", 2],
-    ["matter.substance", "\u7269\u8CEA", "solid matter", "\u5F62\u5BB9\u8A5E + matter\uFF08\u79D1\u5B78\uFF09", 3]
-  ], ["as a matter of fact", "for that matter"]),
-  w("way", "C", [
-    ["way.route", "\u8DEF", "on my way home", "way + to\uFF0Fhome\uFF1Bon the way", 1],
-    ["way.method", "\u65B9\u6CD5", "a way to learn", "a way + to V \u6216 of V-ing", 1],
-    ["way.manner", "\u65B9\u5F0F\u3001\u6A23\u5B50", "the way she talks", "the way + \u5B50\u53E5", 2],
-    ["way.aspect", "\u65B9\u9762", "in some ways", "in + many\uFF0Fsome\uFF0Fa + way(s)", 2],
-    ["way.distance", "\u8DDD\u96E2", "a long way", "a long way (from)", 2],
-    ["way.nope", "\u4E0D\u53EF\u80FD\uFF08No way\uFF09", "No way!", "No way!", 2],
-    ["way.very", "\u9060\u9060\u5730\uFF08\u526F\u8A5E\uFF09", "way too much", "way + too \u6216\u5F62\u5BB9\u8A5E\u3001\u6BD4\u8F03\u7D1A", 3],
-    ["way.wish", "\u5982\u9858", "get your way", "get\uFF0Fhave + \u6240\u6709\u683C + way", 3]
-  ], ["by the way", "in the way", "on the way", "give way", "all the way"]),
-  w("order", "C", [
-    ["order.request", "\u9EDE\u9910\u3001\u8A02\u8CFC", "order a pizza", "order + \u98DF\u7269\u3001\u5546\u54C1\uFF1Bplace an order", 1],
-    ["order.sequence", "\u9806\u5E8F", "in alphabetical order", "in + \u5F62\u5BB9\u8A5E + order", 1],
-    ["order.purpose", "\u70BA\u4E86\uFF08in order to\uFF09", "in order to pass", "in order to\uFF0Fthat", 1],
-    ["order.command", "\u547D\u4EE4", "give an order", "give\uFF0Ffollow + orders", 2],
-    ["order.tidy", "\u6574\u9F4A", "put things in order", "put in order\uFF1Bin good order", 2],
-    ["order.working", "\u6B63\u5E38\u904B\u4F5C\uFF08out of order\uFF09", "The machine is out of order.", "out of order\uFF08\u6A5F\u5668\uFF09", 2],
-    ["order.peace", "\u79E9\u5E8F", "law and order", "law and order\uFF1Bkeep order", 3]
-  ], []),
-  w("deal", "C", [
-    ["deal.bargain", "\u5212\u7B97", "a good deal", "a good\uFF0Fgreat + deal\uFF08\u5212\u7B97\uFF09", 1],
-    ["deal.handle", "\u8655\u7406\uFF08deal with\uFF09", "deal with problems", "deal with + \u554F\u984C\u6216\u4EBA", 1],
-    ["deal.agreement", "\u4EA4\u6613\u3001\u5354\u8B70", "make a deal", "make\uFF0Fclose + a deal", 2],
-    ["deal.amount", "\u5927\u91CF\uFF08a great deal\uFF09", "a great deal of time", "a great\uFF0Fgood deal of + \u4E0D\u53EF\u6578\u540D\u8A5E", 2],
-    ["deal.big", "\u5927\u4E8B", "It's no big deal.", "big deal\uFF1Bno big deal", 2],
-    ["deal.cards", "\u767C\uFF08\u724C\uFF09", "deal the cards", "deal + cards", 3]
-  ], []),
-  w("state", "C", [
-    ["state.region", "\u5DDE", "the state of Texas", "the state of + \u5730\u540D\uFF1B\u5DDE\u540D", 1],
-    ["state.condition", "\u72C0\u614B", "in a bad state", "in a + \u5F62\u5BB9\u8A5E + state\uFF1Bstate of mind", 2],
-    ["state.say", "\u9673\u8FF0\uFF08\u52D5\u8A5E\uFF09", "state your name", "state + \u540D\u8A5E\u6216 that \u5B50\u53E5\uFF08\u6B63\u5F0F\uFF09", 2],
-    ["state.government", "\u570B\u5BB6\u3001\u653F\u5E9C", "state-owned", "the state\uFF1Bstate + \u540D\u8A5E\uFF08\u7576\u4FEE\u98FE\uFF09", 3]
-  ], []),
-  w("interest", "C", [
-    ["interest.curiosity", "\u8208\u8DA3", "an interest in music", "interest in + \u4E8B\u7269", 1],
-    ["interest.attract", "\u4F7F\u611F\u8208\u8DA3\uFF08\u52D5\u8A5E\uFF09", "It interests me.", "\u4E8B\u7269 + interest + \u4EBA", 2],
-    ["interest.money", "\u5229\u606F", "interest rate", "interest rate\uFF1Bpay interest", 2],
-    ["interest.benefit", "\u5229\u76CA", "in your best interest", "in + \u6240\u6709\u683C + (best) interest", 3]
-  ], []),
-  w("rest", "C", [
-    ["rest.relax", "\u4F11\u606F", "get some rest", "get\uFF0Ftake + rest", 1],
-    ["rest.remainder", "\u5176\u9918", "the rest of the day", "the rest of + \u540D\u8A5E", 1],
-    ["rest.lean", "\u9760\u3001\u64F1", "rest your head on", "rest + \u7269 + on", 3],
-    ["rest.peace", "\u5B89\u606F", "rest in peace", "rest in peace", 3]
-  ], []),
-  w("account", "C", [
-    ["account.bank", "\u5E33\u6236\u3001\u5E33\u865F", "a bank account", "bank\uFF0Femail + account", 1],
-    ["account.report", "\u63CF\u8FF0\u3001\u5831\u5C0E", "an account of the trip", "an account of + \u4E8B\u4EF6", 2],
-    ["account.consider", "\u8003\u616E\uFF08take into account\uFF09", "take it into account", "take + \u7269 + into account", 2],
-    ["account.explain", "\u89E3\u91CB\uFF08account for\uFF09", "That accounts for it.", "\u4E8B\u5BE6 + account for + \u73FE\u8C61", 2],
-    ["account.proportion", "\u5360\uFF08account for\uFF09", "accounts for 30%", "\u6578\u5B57\u4E3B\u8A5E + account for + \u6BD4\u4F8B", 3],
-    ["account.because", "\u7531\u65BC\uFF08on account of\uFF09", "on account of the rain", "on account of + \u540D\u8A5E", 3]
-  ], []),
-  w("charge", "C", [
-    ["charge.power", "\u5145\u96FB", "charge my phone", "charge + \u96FB\u6C60\u3001\u624B\u6A5F", 1],
-    ["charge.fee", "\u8CBB\u7528", "free of charge", "free of charge\uFF1Ba charge for", 2],
-    ["charge.ask", "\u6536\u8CBB\uFF08\u52D5\u8A5E\uFF09", "They charge $5.", "charge + \u4EBA + \u91D1\u984D + for", 2],
-    ["charge.responsible", "\u8CA0\u8CAC\uFF08in charge of\uFF09", "in charge of sales", "in charge of + \u4E8B", 2],
-    ["charge.accuse", "\u6307\u63A7", "charged with theft", "charge + \u4EBA + with + \u7F6A", 3],
-    ["charge.card", "\u8A18\u5E33\u3001\u5237\u5361", "Charge it to my card.", "charge + \u7269 + to + \u5E33\u6236", 3],
-    ["charge.rush", "\u885D\u5411", "The bull charged.", "\u4EBA\u6216\u52D5\u7269 + charge\uFF08+ at\uFF09", 3]
-  ], []),
-  w("figure", "C", [
-    ["figure.number", "\u6578\u5B57", "sales figures", "\u6578\u5B57\u4E3B\u984C + figures\uFF08sales\u3001official\uFF09", 2],
-    ["figure.body", "\u8EAB\u6750", "keep my figure", "\u6240\u6709\u683C + figure\uFF08\u8EAB\u6750\u8A9E\u5883\uFF09", 2],
-    ["figure.person", "\u4EBA\u7269", "a public figure", "\u5F62\u5BB9\u8A5E + figure\uFF08public\u3001key\uFF09", 2],
-    ["figure.solve", "\u60F3\u51FA\uFF08figure out\uFF09", "figure it out", "figure out + \u7B54\u6848", 2],
-    ["figure.diagram", "\u5716\uFF08Figure 3\uFF09", "see Figure 3", "Figure + \u6578\u5B57", 3],
-    ["figure.think", "\u8A8D\u70BA\uFF08\u53E3\u8A9E\uFF09", "I figured you'd be late.", "I figured + \u5B50\u53E5", 3]
-  ], []),
-  w("issue", "C", [
-    ["issue.problem", "\u554F\u984C", "I have an issue with...", "have an issue with", 2],
-    ["issue.topic", "\u8B70\u984C", "a political issue", "\u5F62\u5BB9\u8A5E + issue\uFF08political\u3001social\uFF09", 2],
-    ["issue.edition", "\uFF08\u520A\u7269\uFF09\u671F", "the latest issue", "the + \u5E8F\u6578\u6216 latest + issue\uFF08\u520A\u7269\u8A9E\u5883\uFF09", 2],
-    ["issue.give", "\u767C\u7D66\u3001\u767C\u5E03\uFF08\u52D5\u8A5E\uFF09", "issue passports, issue a warning", "issue + \u6587\u4EF6\u3001\u8B66\u544A", 3]
-  ], []),
-  w("face", "C", [
-    ["face.face", "\u81C9", "wash your face", "\u6240\u6709\u683C + face\uFF08\u8EAB\u9AD4\uFF09", 1],
-    ["face.direction", "\u9762\u5411\uFF08\u52D5\u8A5E\uFF09", "The house faces south.", "\u5EFA\u7BC9 + face + \u65B9\u4F4D", 2],
-    ["face.confront", "\u9762\u5C0D", "face the problem", "face + \u56F0\u96E3\u3001\u4E8B\u5BE6", 2],
-    ["face.expression", "\u9B3C\u81C9\u3001\u8868\u60C5", "make a face", "make\uFF0Fpull a face", 2],
-    ["face.dignity", "\u9762\u5B50", "lose face", "lose\uFF0Fsave face", 3],
-    ["face.surface", "\u8868\u9762\u3001\u9336\u9762", "the face of a clock", "the face of + \u6642\u9418\u3001\u61F8\u5D16", 3]
-  ], ["face to face", "face up to", "in the face of", "on the face of it"]),
-  w("present", "C", [
-    ["present.gift", "\u79AE\u7269", "a birthday present", "give\uFF0Fget a present", 1],
-    ["present.now", "\u73FE\u5728\uFF08\u540D\u8A5E\uFF09", "at present", "at present\uFF1Bthe present", 1],
-    ["present.here", "\u51FA\u5E2D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "Ten people were present.", "be present\uFF08+ at\uFF09\uFF1B\u653E\u5728\u540D\u8A5E\u5F8C", 2],
-    ["present.current", "\u76EE\u524D\u7684\uFF08\u5F62\u5BB9\u8A5E\uFF09", "the present situation", "the present + \u540D\u8A5E\uFF08\u653E\u5728\u540D\u8A5E\u524D\uFF09", 2],
-    ["present.show", "\u5448\u73FE\u3001\u5831\u544A\uFF08\u52D5\u8A5E\uFF09", "present your idea", "present + \u60F3\u6CD5\u3001\u5831\u544A\uFF08\u91CD\u97F3\u5728\u5F8C\uFF09", 2],
-    ["present.award", "\u9812\u767C\uFF08\u52D5\u8A5E\uFF09", "present an award", "present + \u4EBA + with + \u734E", 3]
-  ], []),
-  w("right", "D", [
-    ["right.correct", "\u5C0D\u7684", "the right answer", "be right\uFF1Bthe right + \u7B54\u6848", 1],
-    ["right.side", "\u53F3\u908A", "turn right", "turn right\uFF1Bon the right", 1],
-    ["right.immediately", "\u99AC\u4E0A", "right now, right away", "right + now\uFF0Faway", 1],
-    ["right.exactly", "\u6B63\u597D", "right here", "right + here\uFF0Fthere\uFF0Fbehind", 2],
-    ["right.suitable", "\u5408\u9069\u7684", "the right person", "the right + \u4EBA\u6216\u6642\u9593", 2],
-    ["right.legal", "\u6B0A\u5229\uFF08\u540D\u8A5E\uFF09", "human rights", "the right to V\uFF1Brights\uFF08\u8907\u6578\uFF09", 2],
-    ["right.okay", "\u597D\u3001\u5C0D\u5427\uFF08\u53E3\u8A9E\uFF09", "Right, let's go.", "\u53E5\u9996\u55AE\u7368 Right,\uFF1B\u53E5\u5C3E ..., right?", 2]
-  ], []),
-  w("light", "D", [
-    ["light.lamp", "\u5149\u3001\u71C8", "turn on the light", "turn on the light\uFF1Bthe light of", 1],
-    ["light.weight", "\u8F15\u7684", "a light bag", "light + \u53EF\u62FF\u7684\u6771\u897F", 1],
-    ["light.color", "\u6DFA\u8272\u7684", "light blue", "light + \u984F\u8272", 1],
-    ["light.traffic", "\u7D05\u7DA0\u71C8", "stop at the light", "at the (traffic) lights", 1],
-    ["light.amount", "\u5C11\u91CF\u7684", "light rain", "light + rain\uFF0Fbreakfast\uFF0Ftraffic", 2],
-    ["light.fire", "\u9EDE\u71C3\uFF08\u52D5\u8A5E\uFF09", "light a candle", "light + \u706B\u3001\u881F\u71ED", 2],
-    ["light.easy", "\u8F15\u9B06\u7684", "light reading", "light + reading\uFF0Fmusic", 3]
-  ], []),
-  w("kind", "D", [
-    ["kind.nice", "\u89AA\u5207\u7684", "You're so kind.", "be kind (to)\uFF1BIt's kind of you", 1],
-    ["kind.type", "\u7A2E\u985E", "what kind of music", "what\uFF0Fthis\uFF0Fall + kind(s) of + \u540D\u8A5E", 1],
-    ["kind.sortof", "\u6709\u9EDE\uFF08kind of\uFF09", "kind of tired", "kind of + \u5F62\u5BB9\u8A5E\u6216\u52D5\u8A5E\uFF08\u53E3\u8A9E\u526F\u8A5E\uFF09", 2]
-  ], []),
-  w("fine", "D", [
-    ["fine.ok", "\u597D\u3001\u6C92\u554F\u984C", "I'm fine.", "\u4EBA + be fine\uFF1BThat's fine", 1],
-    ["fine.weather", "\u6674\u6717", "a fine day", "fine + day\uFF0Fweather", 2],
-    ["fine.penalty", "\u7F70\u6B3E", "a parking fine", "a fine\uFF1Bpay a fine\uFF1Bget fined", 2],
-    ["fine.thin", "\u7D30\u7684", "fine hair", "fine + hair\uFF0Fline\uFF0Fsand", 3]
-  ], []),
-  w("mean", "D", [
-    ["mean.signify", "\u610F\u601D\u662F", "What does it mean?", "What does X mean?\uFF1BX means + \u610F\u601D", 1],
-    ["mean.intend", "\u6545\u610F\u3001\u6253\u7B97", "I didn't mean to.", "mean + to V", 2],
-    ["mean.unkind", "\u523B\u8584\u7684", "Don't be mean.", "be mean + to + \u4EBA", 2],
-    ["mean.important", "\u5C0D\u2026\u5F88\u91CD\u8981", "It means a lot to me.", "mean + a lot\uFF0Feverything + to", 2],
-    ["mean.average", "\u5E73\u5747\uFF08\u6578\u5B78\uFF09", "the mean score", "the mean + \u6578\u503C", 3]
-  ], []),
-  w("fair", "D", [
-    ["fair.just", "\u516C\u5E73\u7684", "That's not fair.", "be fair\uFF1Bfair + \u898F\u5247\u6216\u50F9\u683C", 1],
-    ["fair.event", "\u5C55\u89BD\u6703\u3001\u5E02\u96C6", "a book fair", "a + \u7A2E\u985E + fair\uFF08book\u3001job\uFF09", 2],
-    ["fair.average", "\u9084\u53EF\u4EE5\u7684", "a fair chance", "fair + chance\uFF0Famount\uFF08\u4E0D\u932F\u4F46\u666E\u901A\uFF09", 3],
-    ["fair.light", "\u767D\u7699\u7684\u3001\u91D1\u8272\u7684", "fair skin", "fair + skin\uFF0Fhair", 3]
-  ], []),
-  w("hard", "D", [
-    ["hard.solid", "\u786C\u7684", "a hard bed", "hard + \u7269\u9AD4", 1],
-    ["hard.difficult", "\u96E3\u7684", "a hard test", "hard + to V\uFF1Bhard + \u4EFB\u52D9", 1],
-    ["hard.effort", "\u52AA\u529B\u5730\uFF08\u526F\u8A5E\uFF09", "work hard", "\u52D5\u8A5E + hard\uFF08work\u3001study\uFF09", 1],
-    ["hard.strict", "\u56B4\u53B2\u7684\uFF08hard on\uFF09", "Don't be so hard on him.", "be hard on + \u4EBA", 2],
-    ["hard.heavy", "\u731B\u70C8\u5730\uFF08\u526F\u8A5E\uFF09", "It's raining hard.", "rain\uFF0Fhit + hard", 2]
-  ], []),
-  w("last", "D", [
-    ["last.final", "\u6700\u5F8C\u7684", "the last bus", "the last + \u540D\u8A5E\uFF08\u4E00\u4E32\u7684\u6700\u5F8C\uFF09", 1],
-    ["last.previous", "\u4E0A\u4E00\u500B", "last week", "last + \u6642\u9593\uFF08\u7121 the\uFF09", 1],
-    ["last.continue", "\u6301\u7E8C\uFF08\u52D5\u8A5E\uFF09", "The movie lasts two hours.", "\u4E8B\u60C5 + last + \u6642\u9593", 2],
-    ["last.unlikely", "\u6700\u4E0D\u53EF\u80FD\u7684", "the last person to lie", "the last + \u4EBA + to V", 3]
-  ], []),
-  w("just", "D", [
-    ["just.only", "\u53EA", "just one", "just + \u6578\u91CF\u6216\u540D\u8A5E", 1],
-    ["just.exactly", "\u6B63\u597D", "just like you", "just + like\uFF0Fas\uFF0Fwhat", 1],
-    ["just.recent", "\u525B\u525B", "I just ate.", "have + just + p.p.\uFF1Bjust + \u904E\u53BB\u5F0F", 1],
-    ["just.barely", "\u52C9\u5F37", "just made it", "just + \u52D5\u8A5E\uFF08made it\u3001enough\uFF09", 2],
-    ["just.emphasis", "\u771F\u7684\u3001\u7C21\u76F4", "It's just amazing.", "just + \u5F37\u70C8\u5F62\u5BB9\u8A5E", 2],
-    ["just.fair", "\u516C\u6B63\u7684", "a just decision", "just + \u540D\u8A5E\uFF08decision\u3001cause\uFF09", 3]
-  ], []),
-  w("still", "D", [
-    ["still.continue", "\u4ECD\u7136", "still raining", "\u4E3B\u8A5E + still + \u52D5\u8A5E\uFF08\u4ECD\u5728\u9032\u884C\uFF09", 1],
-    ["still.motionless", "\u975C\u6B62\u7684", "Sit still.", "sit\uFF0Fstand\uFF0Fkeep + still", 2],
-    ["still.however", "\u4E0D\u904E", "It's cheap. Still, I don't need it.", "\u53E5\u9996 Still,", 2],
-    ["still.more", "\u66F4\uFF08still better\uFF09", "still better", "still + \u6BD4\u8F03\u7D1A", 3]
-  ], []),
-  w("even", "D", [
-    ["even.emphasis", "\u751A\u81F3", "Even kids know that.", "even + \u540D\u8A5E\u6216\u52D5\u8A5E\uFF08\u51FA\u4E4E\u610F\u6599\uFF09", 1],
-    ["even.more", "\u66F4\uFF08even better\uFF09", "even better", "even + \u6BD4\u8F03\u7D1A", 2],
-    ["even.flat", "\u5E73\u7684", "an even surface", "even + \u8868\u9762", 2],
-    ["even.number", "\u5076\u6578", "an even number", "even + number", 2],
-    ["even.equal", "\u626F\u5E73", "Now we're even.", "be even", 3]
-  ], ["even if", "even though", "even so", "break even"]),
-  w("well", "D", [
-    ["well.good", "\u597D\u5730", "She sings well.", "\u52D5\u8A5E + well", 1],
-    ["well.healthy", "\u5065\u5EB7\u7684", "I'm not well.", "be\uFF0Ffeel + (not) well", 1],
-    ["well.filler", "\u55EF\uFF08\u53E3\u8A9E\uFF09", "Well, I think...", "\u53E5\u9996 Well,", 1],
-    ["well.thorough", "\u5145\u5206\u5730", "Shake well.", "\u52D5\u8A5E + well\uFF08shake\u3001cook\uFF0C\u5F37\u8ABF\u5145\u5206\uFF09", 2],
-    ["well.also", "\u4E5F\uFF08as well\uFF09", "I'll come as well.", "\u53E5\u5C3E as well", 2],
-    ["well.water", "\u4E95\uFF08\u540D\u8A5E\uFF09", "a deep well", "a well\uFF08\u540D\u8A5E\uFF09", 3]
-  ], []),
-  w("close", "D", [
-    ["close.shut", "\u95DC\uFF08\u52D5\u8A5E\uFF09", "close the door", "close + \u9580\u3001\u7A97\u3001\u5E97", 1],
-    ["close.near", "\u8FD1\u7684", "close to school", "close to + \u5730\u9EDE", 1],
-    ["close.intimate", "\u89AA\u5BC6\u7684", "a close friend", "close + friend\uFF0Ffamily", 2],
-    ["close.careful", "\u4ED4\u7D30\u7684", "take a close look", "close + look\uFF0Fattention", 2],
-    ["close.almost", "\u5DEE\u4E00\u9EDE\u3001\u52E2\u5747\u529B\u6575", "a close game", "close + game\uFF0Fcall\uFF1B\u6BD4\u5206\u63A5\u8FD1", 2],
-    ["close.end", "\u7D50\u675F\uFF08\u52D5\u8A5E\uFF09", "close the meeting", "close + a meeting\uFF0Fan account\uFF08\u6B63\u5F0F\uFF09", 3]
-  ], []),
-  w("free", "D", [
-    ["free.cost", "\u514D\u8CBB\u7684", "free tickets", "free + \u6771\u897F\uFF1Bfor free", 1],
-    ["free.available", "\u6709\u7A7A\u7684", "Are you free tonight?", "be free + \u6642\u9593", 1],
-    ["free.liberty", "\u81EA\u7531\u7684", "free to choose", "free to V", 1],
-    ["free.without", "\u4E0D\u542B", "sugar-free", "\u540D\u8A5E + -free", 2],
-    ["free.release", "\u91CB\u653E\uFF08\u52D5\u8A5E\uFF09", "free the bird", "free + \u4EBA\u6216\u52D5\u7269\uFF08\u52D5\u8A5E\uFF09", 2]
-  ], []),
-  w("as", "E", [
-    ["as.role", "\u4F5C\u70BA", "work as a nurse", "as + \u8077\u696D\u6216\u8EAB\u5206\u540D\u8A5E", 1],
-    ["as.compare", "\u8DDF\u2026\u4E00\u6A23\uFF08as\u2026as\uFF09", "as tall as me", "as + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E + as", 1],
-    ["as.when", "\u7576\u2026\u6642", "As I left, it rained.", "As + \u5B50\u53E5,\uFF08\u540C\u6642\u767C\u751F\u7684\u904E\u53BB\u4E8B\u4EF6\uFF09", 2],
-    ["as.because", "\u56E0\u70BA", "As it's late, let's go.", "As + \u5B50\u53E5,\uFF08\u539F\u56E0\uFF0C\u4E3B\u53E5\u662F\u7D50\u8AD6\uFF09", 2],
-    ["as.like", "\u6B63\u5982", "As I said, ...", "as + I said\uFF0Fyou know", 2],
-    ["as.proportion", "\u96A8\u8457", "As time passed, ...", "As + \u4E3B\u8A5E + \u8B8A\u5316\u52D5\u8A5E\uFF08passed\u3001grew\uFF09", 2],
-    ["as.though", "\u96D6\u7136\uFF08\u5012\u88DD\uFF09", "Tired as he was, he kept going.", "\u5F62\u5BB9\u8A5E + as + \u4E3B\u8A5E + be", 3]
-  ], []),
-  w("since", "E", [
-    ["since.time", "\u81EA\u5F9E", "since 2020", "since + \u6642\u9593\u9EDE\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
-    ["since.because", "\u65E2\u7136\u3001\u56E0\u70BA", "Since you're here, help me.", "Since + \u5B50\u53E5,\uFF08\u4E3B\u53E5\u662F\u8ACB\u6C42\u6216\u7D50\u8AD6\uFF09", 2]
-  ], []),
-  w("while", "E", [
-    ["while.during", "\u7576\u2026\u7684\u6642\u5019", "while I was cooking", "while + \u9032\u884C\u5F0F\u5B50\u53E5", 1],
-    ["while.period", "\u4E00\u6703\u5152\uFF08\u540D\u8A5E\uFF09", "wait a while", "a while\uFF1Bfor a while", 1],
-    ["while.contrast", "\u800C\uFF08\u5C0D\u6BD4\uFF09", "I like tea, while she likes coffee.", "\u5B50\u53E5, while + \u5C0D\u6BD4\u5B50\u53E5", 2],
-    ["while.although", "\u96D6\u7136", "While I agree, ...", "While + \u5B50\u53E5, \u4E3B\u53E5\uFF08\u8B93\u6B65\uFF09", 3]
-  ], []),
-  w("so", "E", [
-    ["so.very", "\u5F88", "so happy", "so + \u5F62\u5BB9\u8A5E\u6216\u526F\u8A5E", 1],
-    ["so.therefore", "\u6240\u4EE5", "It rained, so we stayed.", "\u5B50\u53E5, so + \u7D50\u679C\u5B50\u53E5", 1],
-    ["so.filler", "\u90A3\u9EBC\uFF08\u958B\u8A71\u984C\uFF09", "So, what's next?", "\u53E5\u9996 So,", 1],
-    ["so.purpose", "\u4EE5\u4FBF\uFF08so that\uFF09", "so that we can see", "so (that) + \u4E3B\u8A5E + can\uFF0Fwill", 2],
-    ["so.substitute", "\u9019\u6A23\uFF08\u4EE3\u66FF\u5B50\u53E5\uFF09", "I think so.", "think\uFF0Fhope\uFF0Fguess + so", 2],
-    ["so.also", "\u4E5F\u662F\uFF08So do I\uFF09", "So do I.", "So + \u52A9\u52D5\u8A5E + \u4E3B\u8A5E", 2]
-  ], []),
-  w("that", "E", [
-    ["that.demonstrative", "\u90A3\u500B", "that book", "that + \u540D\u8A5E\uFF1B\u55AE\u7368\u7684 that", 1],
-    ["that.noun", "\uFF08\u540D\u8A5E\u5B50\u53E5\uFF0C\u5E38\u7701\u7565\uFF09", "I know that he's right.", "know\uFF0Fsay\uFF0Fthink + that + \u5B8C\u6574\u5B50\u53E5", 1],
-    ["that.relative", "\u95DC\u4FC2\u4EE3\u540D\u8A5E", "the book that I read", "\u540D\u8A5E + that + \u7F3A\u4E3B\u8A5E\u6216\u53D7\u8A5E\u7684\u5B50\u53E5", 2],
-    ["that.degree", "\u90A3\u9EBC\uFF08\u7A0B\u5EA6\uFF09", "It's not that bad.", "not that + \u5F62\u5BB9\u8A5E", 2],
-    ["that.result", "\u4EE5\u81F4\u65BC\uFF08so\u2026that\uFF09", "so tired that I slept", "so\uFF0Fsuch + \u2026 + that + \u5B50\u53E5", 2]
-  ], []),
-  w("like", "E", [
-    ["like.enjoy", "\u559C\u6B61", "I like it.", "\u4E3B\u8A5E + like + \u540D\u8A5E\u6216 V-ing", 1],
-    ["like.similar", "\u50CF", "like a bird", "be\uFF0Flook + like + \u540D\u8A5E\uFF1Blike a\u2026", 1],
-    ["like.want", "\u60F3\u8981\uFF08would like\uFF09", "I'd like tea.", "would like + \u540D\u8A5E\u6216 to V", 1],
-    ["like.example", "\u4F8B\u5982", "fruits like apples", "\u8907\u6578\u540D\u8A5E + like + \u4F8B\u5B50", 2],
-    ["like.asif", "\u597D\u50CF", "It looks like rain.", "look\uFF0Fseem\uFF0Fsound + like + \u5B50\u53E5", 2],
-    ["like.filler", "\u5C31\u662F\u2026\uFF08\u53E3\u8A9E\u586B\u5145\uFF09", "It was, like, huge.", "\u53E5\u4E2D , like,\uFF08\u53E3\u8A9E\uFF09", 3]
-  ], []),
-  w("once", "E", [
-    ["once.onetime", "\u4E00\u6B21", "once a week", "once + a + \u671F\u9593", 1],
-    ["once.past", "\u66FE\u7D93", "I once lived there.", "\u4E3B\u8A5E + once + \u904E\u53BB\u5F0F", 1],
-    ["once.assoon", "\u4E00\u65E6", "Once you start, ...", "Once + \u5B50\u53E5,\uFF08\u689D\u4EF6\uFF09", 2],
-    ["once.atonce", "\u7ACB\u523B\uFF08at once\uFF09", "Come at once.", "at once", 2]
-  ], []),
-  w("yet", "E", [
-    ["yet.notyet", "\u9084\uFF08\u6C92\uFF09", "not yet", "\u5426\u5B9A\u53E5 + yet\uFF08\u53E5\u5C3E\uFF09", 1],
-    ["yet.question", "\u5DF2\u7D93\u2026\u4E86\u55CE\uFF08\u7591\u554F\uFF09", "Have you eaten yet?", "\u7591\u554F\u53E5 + yet\uFF0C\u914D\u5B8C\u6210\u5F0F", 1],
-    ["yet.but", "\u7136\u800C", "simple yet effective", "\u5F62\u5BB9\u8A5E + yet + \u5F62\u5BB9\u8A5E\uFF1B, yet + \u5B50\u53E5", 2],
-    ["yet.more", "\u53C8\u4E00\u500B\u3001\u66F4", "yet another problem", "yet + another\uFF0Fagain\uFF0F\u6BD4\u8F03\u7D1A", 3]
-  ], [])
-];
-
-// src/core/poly/catalog.ts
-var POLY_CATEGORIES = ["A", "B", "C", "D", "E"];
-var byWord2 = new Map(POLY_WORDS.map((w2) => [w2.word, w2]));
-var bySense = new Map(POLY_WORDS.flatMap((w2) => w2.senses.map((s2) => [s2.id, s2])));
-function polyWord(word) {
-  return byWord2.get(word.trim().toLowerCase());
-}
-function senseById(id2) {
-  return bySense.get(id2);
-}
-function wordsInCategory(category) {
-  return POLY_WORDS.filter((w2) => w2.category === category);
-}
-var isLevel = (n) => n === 1 || n === 2 || n === 3;
-function parsePolyFilter(v5) {
-  const out = { words: [], levels: [], excluded: [] };
-  if (!v5 || typeof v5 !== "object") return out;
-  const o = v5;
-  if (Array.isArray(o.words)) {
-    out.words = [...new Set(o.words.filter((x3) => typeof x3 === "string" && byWord2.has(x3)))];
-  }
-  if (Array.isArray(o.levels)) out.levels = [...new Set(o.levels.filter(isLevel))].sort();
-  if (Array.isArray(o.excluded)) {
-    out.excluded = [...new Set(o.excluded.filter((x3) => typeof x3 === "string" && bySense.has(x3)))];
-  }
-  return out;
-}
-function sensesInFilter(f) {
-  var _a, _b;
-  const tested = [];
-  const reference = [];
-  const excluded = new Set(f.excluded);
-  for (const word of f.words) {
-    for (const s2 of (_b = (_a = polyWord(word)) == null ? void 0 : _a.senses) != null ? _b : []) {
-      const inLevel = f.levels.length === 0 || f.levels.includes(s2.level);
-      (inLevel && !excluded.has(s2.id) ? tested : reference).push(s2);
-    }
-  }
-  return { tested, reference };
-}
-
 // src/ui/blocks/practice/scenarioQuestionView.ts
 function questionTag(q, labels = {}) {
   var _a, _b, _c;
@@ -30658,6 +31130,243 @@ function openGoalModal(host) {
   new NewGoalModal(host.app, host.goalModalDeps(), (id2) => void host.openGoal(id2)).open();
 }
 
+// src/ui/goals/PlacementModal.ts
+var import_obsidian42 = require("obsidian");
+
+// src/core/learner/placement.ts
+var PLACEMENT_TIERS = ["A1", "A2", "B1", "B2"];
+var TIER_SAMPLE = 20;
+var STOP_BELOW = 0.3;
+var tierWords = /* @__PURE__ */ new Map();
+function wordsOf2(tier) {
+  var _a;
+  let list2 = tierWords.get(tier);
+  if (!list2) {
+    list2 = ((_a = CEFRJ_WORDS[tier]) != null ? _a : "").split("|").filter((w2) => w2 !== "" && !/[\s'.]/.test(w2)).map((w2) => w2.toLowerCase());
+    list2 = [...new Set(list2)];
+    tierWords.set(tier, list2);
+  }
+  return list2;
+}
+var tierSize = (tier) => wordsOf2(tier).length;
+function samplePlacementWords(tier, exclude, random) {
+  const pool = wordsOf2(tier).filter((w2) => !exclude.has(w2));
+  const n = Math.min(TIER_SAMPLE, pool.length);
+  for (let i = 0; i < n; i++) {
+    const j = i + Math.min(pool.length - i - 1, Math.floor(random() * (pool.length - i)));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+function continueAfter(counts) {
+  const total2 = counts.known + counts.unsure + counts.unknown;
+  return total2 > 0 && counts.known / total2 >= STOP_BELOW;
+}
+function estimateKnown(result) {
+  const out = {};
+  for (const tier of PLACEMENT_TIERS) {
+    const c4 = result.vocab[tier];
+    if (!c4) continue;
+    const sampled = c4.known + c4.unsure + c4.unknown;
+    if (sampled <= 0) continue;
+    out[tier] = Math.round((c4.known + 0.5 * c4.unsure) / sampled * tierSize(tier));
+  }
+  return out;
+}
+function placementGrammarItems() {
+  return ROUTES.filter((r) => r.stages.length > 0).map((r) => ({
+    stageId: r.stages[0].id,
+    routeTitle: r.title,
+    title: r.stages[0].title,
+    examples: r.stages[0].examples.slice(0, 2)
+  }));
+}
+var ANSWER_ZH = { known: "\u6703", unsure: "\u4E0D\u78BA\u5B9A", unknown: "\u4E0D\u6703" };
+function placementSummary(result) {
+  const est = estimateKnown(result);
+  const lines4 = [];
+  const vocab = PLACEMENT_TIERS.filter((t2) => result.vocab[t2]).map((t2) => {
+    var _a;
+    const c4 = result.vocab[t2];
+    return `${t2} \u8A8D\u5F97 ${c4.known}\uFF0F\u4E0D\u78BA\u5B9A ${c4.unsure}\uFF0F\u4E0D\u8A8D\u5F97 ${c4.unknown}\uFF08\u7D04 ${(_a = est[t2]) != null ? _a : 0} \u5B57\uFF09`;
+  });
+  lines4.push(vocab.length ? `\u55AE\u5B57\u62BD\u6E2C\uFF1A${vocab.join("\uFF1B")}` : "\u55AE\u5B57\u62BD\u6E2C\uFF1A\u672A\u505A");
+  const titles = new Map(placementGrammarItems().map((i) => [i.stageId, i.routeTitle]));
+  const g = result.grammar.map((x3) => {
+    var _a;
+    return `${(_a = titles.get(x3.stageId)) != null ? _a : x3.stageId} ${ANSWER_ZH[x3.answer]}`;
+  });
+  lines4.push(g.length ? `\u6587\u6CD5\u81EA\u8A55\uFF08\u5404\u8DEF\u7DDA\u7B2C 1 \u95DC\uFF09\uFF1A${g.join("\u3001")}` : "\u6587\u6CD5\u81EA\u8A55\uFF1A\u672A\u505A");
+  return lines4.join("\n");
+}
+
+// src/ui/goals/placementModel.ts
+function enter(s2, from) {
+  for (let i = from; i < PLACEMENT_TIERS.length; i++) {
+    const tier = PLACEMENT_TIERS[i];
+    const words = samplePlacementWords(tier, { has: s2.inList }, s2.random);
+    if (words.length > 0) return { ...s2, tier, words, pos: 0 };
+  }
+  return { ...s2, tier: null, words: [], pos: 0 };
+}
+function startPlacement(opts) {
+  return enter(
+    { tier: null, words: [], pos: 0, counts: {}, knownWords: [], grammarPos: 0, grammar: [], random: opts.random, inList: opts.inList },
+    0
+  );
+}
+function currentItem(s2) {
+  if (s2.tier !== null && s2.pos < s2.words.length) {
+    return { kind: "word", tier: s2.tier, word: s2.words[s2.pos], index: s2.pos + 1, of: s2.words.length };
+  }
+  const items = placementGrammarItems();
+  if (s2.grammarPos < items.length) {
+    const g = items[s2.grammarPos];
+    return { kind: "grammar", ...g, index: s2.grammarPos + 1, of: items.length };
+  }
+  return { kind: "done" };
+}
+function answer(s2, a2) {
+  var _a;
+  const item = currentItem(s2);
+  if (item.kind === "done") return s2;
+  if (item.kind === "grammar") {
+    return { ...s2, grammar: [...s2.grammar, { stageId: item.stageId, answer: a2 }], grammarPos: s2.grammarPos + 1 };
+  }
+  const prev = (_a = s2.counts[item.tier]) != null ? _a : { known: 0, unsure: 0, unknown: 0 };
+  const c4 = { ...prev, [a2]: prev[a2] + 1 };
+  const next = {
+    ...s2,
+    counts: { ...s2.counts, [item.tier]: c4 },
+    knownWords: a2 === "known" ? [...s2.knownWords, item.word] : s2.knownWords,
+    pos: s2.pos + 1
+  };
+  if (next.pos < next.words.length) return next;
+  if (!continueAfter(c4)) return { ...next, tier: null, words: [], pos: 0 };
+  return enter(next, PLACEMENT_TIERS.indexOf(item.tier) + 1);
+}
+function finish(s2, now2) {
+  return {
+    at: now2.toISOString(),
+    vocab: { ...s2.counts },
+    knownWords: [...s2.knownWords],
+    grammar: s2.grammar.map((g) => ({ ...g }))
+  };
+}
+function answeredCount(s2) {
+  return Object.values(s2.counts).reduce((n, c4) => n + c4.known + c4.unsure + c4.unknown, 0) + s2.grammar.length;
+}
+
+// src/ui/goals/PlacementModal.ts
+var PlacementModal = class extends import_obsidian42.Modal {
+  constructor(app, deps, onDone) {
+    var _a, _b;
+    super(app);
+    this.deps = deps;
+    this.onDone = onDone;
+    this.result = null;
+    this.notified = false;
+    this.nowFn = (_a = deps.now) != null ? _a : (() => /* @__PURE__ */ new Date());
+    this.state = startPlacement({ random: (_b = deps.random) != null ? _b : Math.random, inList: (w2) => deps.inList(w2.toLowerCase()) });
+  }
+  onOpen() {
+    this.modalEl.addClass("vt-placement-modal");
+    this.titleEl.setText(t("placement.title"));
+    const keys = [["1", "known"], ["2", "unsure"], ["3", "unknown"]];
+    for (const [key7, a2] of keys) {
+      this.scope.register([], key7, () => {
+        if (!this.result) this.pick(a2);
+        return false;
+      });
+    }
+    this.draw();
+  }
+  onClose() {
+    this.conclude();
+    if (this.result && !this.notified) {
+      this.notified = true;
+      this.onDone(this.result);
+    }
+    this.contentEl.empty();
+  }
+  // Save once, with whatever was answered. Nothing answered, nothing saved.
+  conclude() {
+    if (this.result || answeredCount(this.state) === 0) return;
+    const r = finish(this.state, this.nowFn());
+    this.deps.save(r);
+    this.result = r;
+  }
+  pick(a2) {
+    this.state = answer(this.state, a2);
+    if (currentItem(this.state).kind === "done") this.conclude();
+    this.draw();
+  }
+  draw() {
+    const el2 = this.contentEl;
+    el2.empty();
+    el2.addClass("vt", "vt-placement");
+    const item = currentItem(this.state);
+    if (item.kind === "done" || this.result) return this.drawDone(el2);
+    el2.createDiv({ cls: "vt-placement-intro", text: t("placement.intro") });
+    const head = el2.createDiv({ cls: "vt-placement-head" });
+    head.createSpan({ cls: "vt-placement-stage", text: item.kind === "word" ? t("placement.wordStage", { tier: item.tier }) : `${t("placement.grammarStage")}\u30FB${item.routeTitle}` });
+    head.createSpan({ cls: "vt-placement-count", text: `${item.index} / ${item.of}` });
+    const bar2 = el2.createDiv({ cls: "vt-placement-bar" });
+    bar2.createDiv({ cls: "vt-placement-bar-fill" }).style.width = `${Math.round(item.index / item.of * 100)}%`;
+    const card2 = el2.createDiv({ cls: "vt-placement-card" });
+    let opts;
+    if (item.kind === "word") {
+      card2.createDiv({ cls: "vt-placement-q", text: t("placement.wordQ") });
+      card2.createDiv({ cls: "vt-placement-word", text: item.word });
+      card2.createDiv({ cls: "vt-placement-note", text: t("placement.wordNote") });
+      opts = { known: t("placement.opt.word.known"), unsure: t("placement.opt.word.unsure"), unknown: t("placement.opt.word.unknown") };
+    } else {
+      card2.createDiv({ cls: "vt-placement-q", text: t("placement.grammarQ") });
+      card2.createDiv({ cls: "vt-placement-gtitle", text: item.title });
+      for (const ex2 of item.examples) card2.createDiv({ cls: "vt-placement-example", text: ex2 });
+      card2.createDiv({ cls: "vt-placement-note", text: t("placement.grammarNote") });
+      opts = { known: t("placement.opt.grammar.known"), unsure: t("placement.opt.grammar.unsure"), unknown: t("placement.opt.grammar.unknown") };
+    }
+    const row = el2.createDiv({ cls: "vt-placement-opts" });
+    ["known", "unsure", "unknown"].forEach((a2, i) => {
+      const b = row.createEl("button", { cls: `vt-placement-opt is-${a2}`, attr: { type: "button" } });
+      b.createSpan({ cls: "vt-placement-key", text: String(i + 1) });
+      b.createSpan({ text: opts[a2] });
+      b.addEventListener("click", () => this.pick(a2));
+    });
+    const foot = el2.createDiv({ cls: "vt-placement-foot" });
+    learnButton(foot, { label: t("placement.stop"), ghost: true, onClick: () => this.stopEarly() });
+  }
+  stopEarly() {
+    this.conclude();
+    if (this.result) this.draw();
+    else this.close();
+  }
+  drawDone(el2) {
+    var _a;
+    const r = this.result;
+    el2.createDiv({ cls: "vt-placement-done-title", text: t("placement.doneTitle") });
+    el2.createDiv({ cls: "vt-placement-intro", text: t("placement.doneLead") });
+    const est = estimateKnown(r);
+    const list2 = el2.createDiv({ cls: "vt-placement-summary" });
+    const tiers = PLACEMENT_TIERS.filter((x3) => est[x3] !== void 0);
+    if (tiers.length === 0) list2.createDiv({ text: t("placement.noVocab") });
+    for (const tt of tiers) list2.createDiv({ cls: "vt-placement-tier", text: t("placement.tierLine", { tier: tt, n: (_a = est[tt]) != null ? _a : 0, total: tierSize(tt) }) });
+    const foot = el2.createDiv({ cls: "vt-placement-foot" });
+    learnButton(foot, {
+      label: t("placement.next"),
+      cta: true,
+      onClick: () => {
+        if (!this.notified) {
+          this.notified = true;
+          this.onDone(r);
+        }
+        this.close();
+      }
+    });
+  }
+};
+
 // src/ui/blocks/practice/mixTabModel.ts
 var MIX_CATEGORIES = ["vocab", "grammar", "poly"];
 function parseMixFilter(raw) {
@@ -31548,7 +32257,7 @@ var PolyTabView = class {
 };
 
 // src/ui/blocks/polysemyMap.ts
-var import_obsidian42 = require("obsidian");
+var import_obsidian43 = require("obsidian");
 
 // src/ui/blocks/polysemyMapModel.ts
 var HAS_CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -31575,7 +32284,7 @@ var picked = /* @__PURE__ */ new Map();
 function renderPolysemyMap(deps, _source, el2, ctx) {
   ctx.addChild(new PolysemyMapBlock(el2, deps, ctx.sourcePath));
 }
-var PolysemyMapBlock = class extends import_obsidian42.MarkdownRenderChild {
+var PolysemyMapBlock = class extends import_obsidian43.MarkdownRenderChild {
   constructor(containerEl, deps, sourcePath) {
     var _a, _b;
     super(containerEl);
@@ -32261,7 +32970,7 @@ function mountScenarioPlayer(el2, opts, owner) {
 }
 
 // src/ui/blocks/buddy.ts
-var import_obsidian44 = require("obsidian");
+var import_obsidian45 = require("obsidian");
 
 // src/core/learner/buddyGroups.ts
 var pad4 = (n) => String(n).padStart(2, "0");
@@ -32486,8 +33195,8 @@ ${input.conversation}`,
 };
 
 // src/ui/blocks/BuddyNearFullModal.ts
-var import_obsidian43 = require("obsidian");
-var BuddyNearFullModal = class extends import_obsidian43.Modal {
+var import_obsidian44 = require("obsidian");
+var BuddyNearFullModal = class extends import_obsidian44.Modal {
   constructor(app) {
     super(app);
   }
@@ -32802,7 +33511,7 @@ var RECENT_DISCUSSION_DAYS = 14;
 var RECENT_DISCUSSION_MAX = 20;
 var TEXT_MAX = 120;
 var PARAGRAPH_TEXT_MAX = 400;
-var DAY_MS3 = 864e5;
+var DAY_MS4 = 864e5;
 var flat2 = (s2) => s2.replace(/\s+/g, " ").trim();
 function clip(s2, max = TEXT_MAX) {
   const chars = [...flat2(s2)];
@@ -32825,7 +33534,7 @@ function subjectOf(th, subjectEntryId, wordOf) {
 }
 function recentDiscussions(threads, wordOf, now2, opts = {}) {
   var _a, _b, _c, _d;
-  const since = now2.getTime() - ((_a = opts.days) != null ? _a : RECENT_DISCUSSION_DAYS) * DAY_MS3;
+  const since = now2.getTime() - ((_a = opts.days) != null ? _a : RECENT_DISCUSSION_DAYS) * DAY_MS4;
   const rows = [];
   for (const th of threads) {
     if (th.deletedAt || th.anchor.kind === "buddy") continue;
@@ -32854,12 +33563,12 @@ function recentDiscussions(threads, wordOf, now2, opts = {}) {
 // src/core/learner/sharePick.ts
 var SHARE_DAYS = 14;
 var SHARE_AVOID_RECENT = 5;
-var DAY_MS4 = 864e5;
+var DAY_MS5 = 864e5;
 var MIN_PARAGRAPH_CHARS = 20;
 var localDay2 = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function collectShareItems(src) {
   var _a, _b;
-  const since = src.now.getTime() - ((_a = src.days) != null ? _a : SHARE_DAYS) * DAY_MS4;
+  const since = src.now.getTime() - ((_a = src.days) != null ? _a : SHARE_DAYS) * DAY_MS5;
   const sinceDay = localDay2(new Date(since));
   const items = [];
   for (const th of src.threads) {
@@ -33007,7 +33716,7 @@ function buddyThreadTitle(thread) {
 function renderBuddy(plugin, _source, el2, ctx) {
   ctx.addChild(new BuddyBlock(el2, plugin, ctx.sourcePath));
 }
-var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
+var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
   constructor(containerEl, plugin, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -33036,7 +33745,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     this.register(() => this.disposed = true);
     const head = this.root.createDiv({ cls: "vt-buddy-head" });
     const title = head.createSpan({ cls: "vt-buddy-title" });
-    (0, import_obsidian44.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
+    (0, import_obsidian45.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
     title.createSpan({ text: t("buddy.title") });
     const listBtn = this.listBtn = head.createEl("button", { cls: "vt-chip vt-buddy-list-toggle", text: t("buddy.list"), attr: { type: "button" } });
     listBtn.addEventListener("click", () => this.root.toggleClass("is-list-open", !this.root.hasClass("is-list-open")));
@@ -33112,7 +33821,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
     for (const g of groups) {
       const collapsed = isGroupCollapsed(g.key, this.groupOverrides, defaults);
       const heading = el2.createDiv({ cls: "vt-buddy-group-head" });
-      (0, import_obsidian44.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
+      (0, import_obsidian45.setIcon)(heading.createSpan({ cls: "vt-buddy-group-arrow" }), collapsed ? "chevron-right" : "chevron-down");
       heading.createSpan({ cls: "vt-buddy-group-title", text: this.groupLabel(g) });
       heading.createSpan({ cls: "vt-buddy-group-count", text: String(g.ids.length) });
       heading.addEventListener("click", () => {
@@ -33243,7 +33952,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
       cls: "vt vt-buddy-sink clickable-icon",
       attr: { type: "button", "aria-label": t("buddy.sink") }
     });
-    (0, import_obsidian44.setIcon)(btn, "arrow-down");
+    (0, import_obsidian45.setIcon)(btn, "arrow-down");
     btn.hide();
     btn.addEventListener("click", () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" }));
     const update = () => {
@@ -33337,7 +34046,7 @@ var BuddyBlock = class extends import_obsidian44.MarkdownRenderChild {
 };
 
 // src/ui/blocks/trivia.ts
-var import_obsidian45 = require("obsidian");
+var import_obsidian46 = require("obsidian");
 
 // src/core/model/trivia.ts
 var TRIVIA_THREAD_ID = "trivia-session";
@@ -33500,7 +34209,7 @@ var TRIVIA_TASK_BY_KIND = {
 var RECENT_DAYS2 = 14;
 var EXCLUDE_LAST = 30;
 var RECENT_WEIGHT = 0.7;
-var DAY_MS5 = 24 * 60 * 60 * 1e3;
+var DAY_MS6 = 24 * 60 * 60 * 1e3;
 function triviaRounds(thread) {
   var _a;
   if (!thread) return [];
@@ -33545,7 +34254,7 @@ function pickSubject(entries, recent, opts) {
     const lastTold = (e) => recent.indexOf(e.id);
     return [...live].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
   }
-  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS5;
+  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS6;
   const fresh = candidates.filter((e) => entryAddedMs2(e) >= since);
   const older = candidates.filter((e) => entryAddedMs2(e) < since);
   let pool;
@@ -33600,10 +34309,10 @@ function triviaTurnActions(turn, ctx) {
 function nextFeedback(current, clicked) {
   return current === clicked ? void 0 : clicked;
 }
-function triviaTurnHeader(turn, subjectWord, labelOf) {
+function triviaTurnHeader(turn, subjectWord, labelOf2) {
   if (turn.role !== "assistant" || !subjectWord) return void 0;
   const kind = triviaKindOf(turn.taskId);
-  return kind ? `${labelOf(kind)} \xB7 ${subjectWord}` : void 0;
+  return kind ? `${labelOf2(kind)} \xB7 ${subjectWord}` : void 0;
 }
 function splitAround(text2, marker) {
   const i = text2.indexOf(marker);
@@ -33632,7 +34341,7 @@ function favoriteViews(items, wordOf, dateOf) {
 function renderTrivia(plugin, source, el2, ctx) {
   ctx.addChild(new TriviaBlock(el2, plugin, parseTriviaParams(source), ctx.sourcePath));
 }
-var WordPickModal = class extends import_obsidian45.FuzzySuggestModal {
+var WordPickModal = class extends import_obsidian46.FuzzySuggestModal {
   constructor(app, entries, onPick) {
     super(app);
     this.entries = entries;
@@ -33649,7 +34358,7 @@ var WordPickModal = class extends import_obsidian45.FuzzySuggestModal {
     this.onPick(e);
   }
 };
-var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
+var TriviaBlock = class extends import_obsidian46.MarkdownRenderChild {
   constructor(containerEl, plugin, params, sourcePath) {
     super(containerEl);
     this.plugin = plugin;
@@ -33727,7 +34436,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
       const card2 = root2.createDiv({ cls: "vt-trivia-card" });
       const head = card2.createDiv({ cls: "vt-trivia-head" });
       const title = head.createSpan({ cls: "vt-trivia-title" });
-      (0, import_obsidian45.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
+      (0, import_obsidian46.setIcon)(title.createSpan({ cls: "vt-trivia-title-icon" }), "lightbulb");
       title.createSpan({ text: t("learn.trivia.title") });
       this.chipEl = head.createEl("button", { cls: "vt-trivia-subject" });
       this.chipEl.addEventListener("click", () => this.pickWord());
@@ -33750,7 +34459,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
     chip2.createSpan({
       text: pinned ? t("learn.trivia.subject", { word: pinned.word }) : t("learn.trivia.random", { n: this.likedCount })
     });
-    if (!pinned) (0, import_obsidian45.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
+    if (!pinned) (0, import_obsidian46.setIcon)(chip2.createSpan({ cls: "vt-trivia-subject-icon" }), "chevron-down");
     chip2.disabled = !!pinned || this.plugin.ai.status() !== "ready";
     chip2.title = pinned ? "" : t("learn.trivia.pick");
   }
@@ -33790,12 +34499,12 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
   async call(c4) {
     if (c4.type === "followup") return this.plugin.trivia.followup(c4.question, c4.selection);
     const result = await this.plugin.trivia.ask(c4.kind, c4.entryId ? { entryId: c4.entryId } : {});
-    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian45.Notice(t("learn.trivia.noWords"));
+    if (!result && !this.plugin.trivia.isBusy()) new import_obsidian46.Notice(t("learn.trivia.noWords"));
   }
   run(c4) {
     this.call(c4).catch((e) => {
       console.error("Vocab Tracker: trivia request failed", e);
-      new import_obsidian45.Notice(learnErrorText(e));
+      new import_obsidian46.Notice(learnErrorText(e));
     });
   }
   async send(req) {
@@ -33839,11 +34548,11 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
             ...base2,
             onClick: () => {
               const item = this.plugin.trivia.favorite(turn.id);
-              if (!item) return void new import_obsidian45.Notice(t("learn.trivia.noWords"));
+              if (!item) return void new import_obsidian46.Notice(t("learn.trivia.noWords"));
               const entry = this.entryById(item.entryId);
               if (!entry) return;
               const page = this.plugin.exporter.wordPagePath(entry.id, entry.word);
-              new import_obsidian45.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
+              new import_obsidian46.Notice(t("learn.trivia.savedTo", { path: page.split("/").slice(-2).join("/") }));
             }
           };
         case "unfavorite":
@@ -33857,7 +34566,7 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
     if (!el2) return;
     el2.empty();
     if (this.favScope) this.removeChild(this.favScope);
-    const scope = this.favScope = this.addChild(new import_obsidian45.Component());
+    const scope = this.favScope = this.addChild(new import_obsidian46.Component());
     el2.createDiv({ cls: "vt-trivia-favs-title", text: t("learn.trivia.favorites") });
     const pinned = this.pinned();
     const items = this.plugin.trivia.favorites(pinned == null ? void 0 : pinned.id);
@@ -33875,11 +34584,11 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
       const head = card2.createDiv({ cls: "vt-trivia-fav-head" });
       head.createSpan({ cls: "vt-trivia-fav-title", text: v5.heading });
       const remove2 = head.createEl("button", { cls: "vt-trivia-fav-remove clickable-icon" });
-      (0, import_obsidian45.setIcon)(remove2, "bookmark-minus");
+      (0, import_obsidian46.setIcon)(remove2, "bookmark-minus");
       remove2.setAttr("aria-label", t("learn.trivia.unfavorite"));
       remove2.addEventListener("click", () => this.plugin.trivia.unfavorite(v5.id));
       const body = card2.createDiv({ cls: "vt-trivia-fav-body" });
-      void import_obsidian45.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
+      void import_obsidian46.MarkdownRenderer.render(this.plugin.app, v5.body, body, this.sourcePath, scope);
       if (v5.date || v5.mentions.length) this.renderFavoriteMeta(card2.createDiv({ cls: "vt-trivia-fav-meta" }), v5);
     }
   }
@@ -33902,10 +34611,10 @@ var TriviaBlock = class extends import_obsidian45.MarkdownRenderChild {
 };
 
 // src/ui/blocks/wordSections.ts
-var import_obsidian47 = require("obsidian");
+var import_obsidian48 = require("obsidian");
 
 // src/ui/reading/WordPageDecorator.ts
-var import_obsidian46 = require("obsidian");
+var import_obsidian47 = require("obsidian");
 
 // src/ui/reading/wordPageFolds.ts
 var FOLD_SECTIONS = ["info", "dna", "families", "usage", "trivia", "discussion"];
@@ -34017,7 +34726,7 @@ function syncTriviaCard(h, entry, deps, ctx) {
   const head = card2.createDiv({ cls: "vt-wp-trivia-pending-head" });
   head.createSpan({ cls: "vt-wp-trivia-pending-badge", text: t("wordPage.trivia.pending.badge") });
   const save = head.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian46.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
+  (0, import_obsidian47.setIcon)(save.createSpan({ cls: "vt-wp-btn-icon" }), "bookmark");
   save.createSpan({ text: t("learn.trivia.favorite") });
   save.addEventListener("click", (e) => {
     e.preventDefault();
@@ -34028,9 +34737,9 @@ function syncTriviaCard(h, entry, deps, ctx) {
   });
   if (pending.title) card2.createDiv({ cls: "vt-wp-trivia-pending-title", text: pending.title });
   const body = card2.createDiv({ cls: "vt-wp-trivia-pending-body" });
-  const scope = new import_obsidian46.MarkdownRenderChild(body);
+  const scope = new import_obsidian47.MarkdownRenderChild(body);
   ctx.addChild(scope);
-  void import_obsidian46.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
+  void import_obsidian47.MarkdownRenderer.render(deps.app, pending.body, body, ctx.sourcePath, scope);
   card2.createDiv({ cls: "vt-wp-trivia-pending-hint", text: t("wordPage.trivia.pending.hint") });
   h.insertAdjacentElement("afterend", card2);
 }
@@ -34085,7 +34794,7 @@ function foldHeading(h, section4, entry, deps) {
   h.tabIndex = 0;
   const open = isOpenStored(deps.app, entryId, FOLD_OF[section4]);
   const chev = createSpan({ cls: ["vt", "vt-wp-fold-chev"] });
-  (0, import_obsidian46.setIcon)(chev, "chevron-right");
+  (0, import_obsidian47.setIcon)(chev, "chevron-right");
   h.insertBefore(chev, h.firstChild);
   const n = countLabel((_b = (_a = deps.counts) == null ? void 0 : _a.call(deps, entry)) == null ? void 0 : _b[section4]);
   if (n) h.createSpan({ cls: "vt-wp-fold-count", text: n });
@@ -34197,7 +34906,7 @@ function attachButton(h, key7, action, deps) {
   h.addClass("vt-wp-heading");
   const box = h.createSpan({ cls: ["vt", "vt-wp-actions"] });
   const btn = box.createEl("button", { cls: "vt-wp-btn" });
-  (0, import_obsidian46.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
+  (0, import_obsidian47.setIcon)(btn.createSpan({ cls: "vt-wp-btn-icon" }), action.icon);
   btn.createSpan({ text: action.label });
   const setBusy = (busy) => {
     btn.toggleClass("is-busy", busy);
@@ -34259,7 +34968,7 @@ function addBlock(host, source, el2, ctx, kind) {
   const target = wordTarget(parseBlockParams(source), frontmatter3, ctx.sourcePath);
   ctx.addChild(new WordSectionBlock(el2, host, target, kind));
 }
-var WordSectionBlock = class extends import_obsidian47.MarkdownRenderChild {
+var WordSectionBlock = class extends import_obsidian48.MarkdownRenderChild {
   constructor(containerEl, host, target, kind) {
     super(containerEl);
     this.host = host;
@@ -34404,6 +35113,7 @@ function grammarMapDeps(plugin) {
           plugin.learner.events.on("goal:change", fn),
           plugin.goals.events.on("goal:focus", fn),
           plugin.goals.events.on("goal:personalizing", fn),
+          plugin.goals.events.on("goal:planning", fn),
           plugin.store.events.on("data:changed", fn)
         ];
         return () => offs.forEach((off) => off());
@@ -34425,6 +35135,36 @@ function goalPageDeps(plugin) {
       const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
       plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
       void plugin.openPracticeTab("grammar");
+    },
+    practiceStage: (goalId) => {
+      const cur = parseGrammarFilter(plugin.learner.filter("grammar"));
+      plugin.learner.setFilter("grammar", { ...cur, goal: goalId });
+      void plugin.openPracticeTab("grammar");
+    },
+    stages: plugin.goals,
+    stageProviders: () => plugin.stageProviders(),
+    hasPlacement: () => !!plugin.learner.placement(),
+    startPlacement: (onDone) => {
+      const known2 = () => new Set(plugin.store.entries.filter((e) => !e.deletedAt).map((e) => e.word.trim().toLowerCase()));
+      new PlacementModal(
+        plugin.app,
+        { inList: (w2) => known2().has(w2.trim().toLowerCase()), save: (r) => plugin.learner.setPlacement(r) },
+        () => onDone()
+      ).open();
+    },
+    openPoly: (senseIds) => {
+      var _a;
+      const words = [];
+      for (const id2 of senseIds) {
+        const w2 = (_a = senseById(id2)) == null ? void 0 : _a.word;
+        if (w2 && !words.includes(w2)) words.push(w2);
+      }
+      const excluded = words.flatMap((w2) => {
+        var _a2, _b;
+        return ((_b = (_a2 = polyWord(w2)) == null ? void 0 : _a2.senses) != null ? _b : []).map((x3) => x3.id).filter((id2) => !senseIds.includes(id2));
+      });
+      plugin.learner.setFilter("poly", { words, levels: [], excluded });
+      void plugin.openPracticeTab("poly");
     },
     write: (goalId) => void plugin.openGoalWrite(goalId),
     reviewVocab: (goalId) => {
@@ -34457,7 +35197,7 @@ function goalPractice(plugin, goalId) {
   const providers = () => plugin.goalProviders();
   const topicIds = () => {
     const g = plugin.goals.get(goalId);
-    return g ? grammarSkills(g).map((x3) => x3.skill.topicId) : [];
+    return g ? goalTopicIds(g) : [];
   };
   return {
     goalId,
@@ -34466,7 +35206,12 @@ function goalPractice(plugin, goalId) {
     all: topicIds,
     missing: () => {
       const g = plugin.goals.get(goalId);
-      return g ? missingTopicIds(g, providers()) : [];
+      if (!g) return [];
+      const st2 = plugin.topicStatusMap();
+      return goalTopicIds(g).filter((id2) => {
+        var _a;
+        return ((_a = st2.get(id2)) != null ? _a : "new") !== "mastered";
+      });
     },
     status: (id2) => {
       var _a;
@@ -36777,7 +37522,7 @@ var SrsService = class {
 };
 
 // src/ui/reading/locateWord.ts
-var import_obsidian48 = require("obsidian");
+var import_obsidian49 = require("obsidian");
 
 // src/core/text/occurrences.ts
 var WORD_RE6 = /[A-Za-z][A-Za-z'-]*[A-Za-z]|[A-Za-z]/g;
@@ -36867,10 +37612,10 @@ var SKIP2 = [
   `.${FLASH_CLS}`
 ].join(", ");
 function activeMarkdownView(app) {
-  const active2 = app.workspace.getActiveViewOfType(import_obsidian48.MarkdownView);
+  const active2 = app.workspace.getActiveViewOfType(import_obsidian49.MarkdownView);
   if (active2) return active2;
   const leaf = app.workspace.getMostRecentLeaf();
-  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian48.MarkdownView ? leaf.view : null;
+  return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian49.MarkdownView ? leaf.view : null;
 }
 function isSourceMode(view) {
   return view.getMode() === "source";
@@ -37006,7 +37751,7 @@ function createWordLocator(app, opts) {
     const markdown = view.getViewData();
     const occurrences = findOccurrences(markdown, entry.word, opts.inflections());
     if (occurrences.length === 0) {
-      new import_obsidian48.Notice(t("locate.notInNote"));
+      new import_obsidian49.Notice(t("locate.notInNote"));
       return null;
     }
     return { view, path, occurrences };
@@ -37034,14 +37779,14 @@ function createWordLocator(app, opts) {
 }
 
 // src/ui/reading/returnNav.ts
-var import_obsidian49 = require("obsidian");
+var import_obsidian50 = require("obsidian");
 function createReturnNav(app, locator) {
   let pending = null;
   let left = false;
   function restore(p) {
     var _a;
     const view = p.leaf.view;
-    if (view instanceof import_obsidian49.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
+    if (view instanceof import_obsidian50.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === p.path) {
       try {
         view.currentMode.applyScroll(p.scroll);
       } catch (e) {
@@ -37061,7 +37806,7 @@ function createReturnNav(app, locator) {
     if (!leaf || leaf !== current.leaf) return;
     const view = leaf.view;
     pending = null;
-    if (view instanceof import_obsidian49.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
+    if (view instanceof import_obsidian50.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === current.path) {
       restore(current);
     }
   }
@@ -37192,11 +37937,11 @@ var BrowserNetwork = class {
 };
 
 // src/platform/ObsidianRequest.ts
-var import_obsidian50 = require("obsidian");
+var import_obsidian51 = require("obsidian");
 var ObsidianRequest = class {
   async request(req) {
     var _a;
-    const res = await (0, import_obsidian50.requestUrl)({
+    const res = await (0, import_obsidian51.requestUrl)({
       url: req.url,
       method: req.method,
       headers: req.headers,
@@ -38571,6 +39316,118 @@ function parseNote(text2) {
 }
 var GRAMMAR_NOTE_TASKS = [grammarRecentNote];
 
+// src/services/ai/tasks/goalStages.ts
+var FEEDBACK_ZH = { tooMuch: "\u592A\u591A", right: "\u525B\u597D", tooLittle: "\u592A\u5C11" };
+var GOAL_STAGES_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u628A\u4E00\u500B\u82F1\u6587\u76EE\u6A19\u62C6\u6210\u4E00\u500B\u500B\u300C\u5927\u7D04\u4E00\u9031\u300D\u7684\u5C0F\u968E\u6BB5\uFF0C\u4E00\u6B65\u4E00\u6B65\u8D70\u5230\u76EE\u6A19\u3002
+\u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF0C\u9644\u4E0A\u76EE\u6A19\u539F\u672C\u9700\u8981\u7684\u6587\u6CD5\u4E3B\u984C\u548C\u7247\u8A9E\uFF1B\u3014\u8D77\u9EDE\u6AA2\u6E2C\u3015\u662F\u4ED6\u7684\u7A0B\u5EA6\uFF1B\u3014\u6BCF\u5929\u6642\u9593\u3015\u662F\u4ED6\u9858\u610F\u82B1\u7684\u5206\u9418\u6578\uFF1B
+\u3014\u4E0A\u4E00\u8F2A\u3015\u662F\u524D\u4E00\u8F2A\u5404\u968E\u6BB5\uFF0C\u548C\u4ED6\u56DE\u7B54\u7684\u300C\u9019\u9031\u7684\u91CF\u300D\uFF1B\u3014\u5019\u9078\u55AE\u5B57\u3015\u662F\u4ED6\u9084\u6C92\u5B78\u904E\u7684\u5B57\uFF0C\u4F9D CEFR \u7D1A\u5225\u5206\u884C\uFF1B
+\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015\u6BCF\u884C \`id \u2014 \u55AE\u5B57\uFF1A\u610F\u601D\`\uFF1B\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6BCF\u884C\u4E00\u500B\u4E3B\u984C\uFF0Cid \u5728\u6700\u524D\u9762\uFF1B\u3014\u6587\u6CD5\u72C0\u614B\u3015\u5217\u51FA\u5DF2\u638C\u63E1\u3001\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\u4E3B\u984C id\u3002
+
+${WARM_TONE}
+
+1. \u5224\u65B7\u3014\u76EE\u6A19\u3015\u662F\u4E0D\u662F\u4E00\u500B\u82F1\u6587\u5B78\u7FD2\u76EE\u6A19\uFF08\u5BEB\u4F5C\u3001\u53E3\u8AAA\u3001\u8003\u8A66\u3001\u65E5\u5E38\u4F7F\u7528\u90FD\u7B97\uFF09\u3002\u4E0D\u662F\u7684\u8A71\uFF0C\u53EA\u5728 reject \u5BEB\u4E00\u53E5\u8A71\u8AAA\u660E\u539F\u56E0\uFF0C\u5176\u4ED6\u6B04\u4F4D\u7D66\u7A7A\u5B57\u4E32\u6216\u7A7A\u9663\u5217\u3002\u662F\u7684\u8A71 reject \u7D66\u7A7A\u5B57\u4E32\u3002
+2. \u62C6\u6210\u6700\u591A 5 \u500B\u968E\u6BB5\uFF08stages\uFF09\uFF0C\u6BCF\u500B\u968E\u6BB5\u7D04\u4E00\u9031\uFF08days \u586B 3\u201314\uFF0C\u6C92\u7279\u5225\u7406\u7531\u5C31 7\uFF09\uFF0C\u4E00\u500B\u63A5\u8457\u4E00\u500B\uFF0C\u7531\u5BB9\u6613\u5230\u56F0\u96E3\u3002
+   \u5927\u5C0F\u4F9D\u4ED6\u7684\u7A0B\u5EA6\u3001\u3014\u6BCF\u5929\u6642\u9593\u3015\u548C\u3014\u4E0A\u4E00\u8F2A\u3015\u7684\u56DE\u7B54\u8ABF\u6574\uFF1A\u4E0A\u4E00\u8F2A\u300C\u592A\u591A\u300D\u5C31\u6E1B\u91CF\uFF0C\u300C\u592A\u5C11\u300D\u5C31\u52A0\u91CF\uFF0C\u300C\u525B\u597D\u300D\u7DAD\u6301\uFF1B\u7B2C\u4E00\u8F2A\u6C92\u6709\u56DE\u7B54\u6642\u7167\u6BCF\u5929\u6642\u9593\u3002
+   \u6709\u3014\u5BE6\u969B\u6BCF\u5929\u6642\u9593\u3015\u6642\uFF0C\u4EE5\u5B83\u70BA\u6E96\u3002\u505A\u4E0D\u5B8C\u662F\u6B63\u5E38\u7684\uFF0C\u4E0D\u8981\u8A2D\u8A08\u5F97\u5F88\u6EFF\u3002
+3. \u6BCF\u500B\u968E\u6BB5\uFF1A
+   - title\uFF1A\u968E\u6BB5\u540D\u7A31\uFF0C8 \u5B57\u5167\uFF0C\u50CF\u300C\u6211\u7684\u4E00\u5929\u300D\u3002
+   - canDo\uFF1A\u5B78\u5B8C\u80FD\u2026\uFF08\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF0C\u4E0D\u542B\u300C\u5B78\u5B8C\u80FD\u300D\u4E09\u500B\u5B57\uFF09\uFF0C\u8981\u5177\u9AD4\u3001\u505A\u5F97\u5230\uFF0C\u4F8B\u5982\u300C\u8AAA\u65E9\u4E0A\u505A\u4E86\u4EC0\u9EBC\u300D\u3002
+   - words\uFF1A\u65B0\u55AE\u5B57\uFF0C\u53EA\u80FD\u5F9E\u3014\u5019\u9078\u55AE\u5B57\u3015\u6311\uFF0C\u5C0F\u5BEB\u539F\u5F62\uFF0C\u8DDF\u9019\u500B\u968E\u6BB5\u7684\u4E3B\u984C\u6709\u95DC\u3002
+   - senseIds\uFF1A\u5E38\u7528\u591A\u7FA9\u8A5E\u7684\u5B57\u7FA9\uFF0C\u53EA\u80FD\u7528\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015\u7684 id\u3002
+   - topicIds\uFF1A\u6587\u6CD5\u4E3B\u984C\uFF0C\u53EA\u80FD\u7528\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u7684 id\u3002
+   - work\uFF1A\u9019\u500B\u968E\u6BB5\u7684\u4F5C\u54C1\uFF1A\u4E00\u500B\u300C\u5BEB\u5BEB\u770B\u300D\u7684\u984C\u76EE\uFF08\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF09\uFF0C\u662F\u9019\u500B\u968E\u6BB5\u5B78\u5230\u7684\u6771\u897F\u5BEB\u6210 3\u20138 \u53E5\u7684\u4E00\u7BC7\u77ED\u6587\u3002
+   \u6BCF\u500B\u968E\u6BB5\u81F3\u5C11\u8981\u6709\u4E00\u9805\u7DF4\u7FD2\uFF1B\u4E0D\u9700\u8981\u7684\u9805\u76EE\u7D66\u7A7A\u9663\u5217\u3002
+4. \u6BCF\u9031\u4EFD\u91CF\u53C3\u8003\uFF08\u4F9D\u3014\u6BCF\u5929\u6642\u9593\u3015\u8ABF\u6574\uFF0C\u6642\u9593\u5C11\u5C31\u53D6\u5C0F\u7684\uFF09\uFF1A
+   - \u65B0\u55AE\u5B57 40\u201370 \u500B\uFF08\u6BCF\u5929 6\u201310 \u500B\uFF09\u3002
+   - \u5E38\u7528\u591A\u7FA9\u8A5E\uFF1A\u4E00\u9031 5 \u500B\u5B57\u7684 1 \u7D1A\u5B57\u7FA9\u3002
+   - \u6587\u6CD5\uFF1A\u4E00\u9031\u7D04 1 \u95DC\uFF0C2\u20133 \u500B\u4E3B\u984C\uFF1B\u512A\u5148\u5B78\u7FD2\u4E2D\u548C\u5F85\u8907\u7FD2\u7684\uFF0C\u5176\u6B21\u662F\u5DF2\u638C\u63E1\u4E3B\u984C\u7684\u4E0B\u4E00\u6B65\u3002
+   - \u4F5C\u54C1\uFF1A1 \u7BC7\uFF0C3\u20138 \u53E5\u3002
+5. \u76EE\u6A19\u539F\u672C\u7684\u6587\u6CD5\u4E3B\u984C\u548C\u7247\u8A9E\u8981\u5206\u6563\u6392\u9032\u5404\u968E\u6BB5\uFF0C\u4E0D\u8981\u5168\u64E0\u5728\u540C\u4E00\u500B\uFF1B\u7247\u8A9E\u5982\u679C\u662F\u55AE\u5B57\u5C31\u653E\u9032 words\uFF08\u8981\u5728\u5019\u9078\u55AE\u5B57\u88E1\uFF09\uFF0C\u5426\u5247\u5728 work \u7684\u984C\u76EE\u88E1\u5E36\u5230\u3002
+   \u6700\u5F8C\u4E00\u500B\u968E\u6BB5\u7684\u4F5C\u54C1\u5C31\u662F\u9019\u500B\u76EE\u6A19\u672C\u8EAB\uFF08\u4ED6\u539F\u672C\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF09\u3002
+6. note\uFF1A\u7D66\u4ED6\u7684\u8A71\uFF0880\u2013150 \u5B57\uFF09\uFF0C\u8AAA\u660E\u9019\u4E00\u8F2A\u600E\u9EBC\u6392\u3001\u70BA\u4EC0\u9EBC\u9019\u6A23\u6392\uFF1B\u6709\u4E0A\u4E00\u8F2A\u7684\u56DE\u7B54\u5C31\u63D0\u4E00\u4E0B\u4F60\u600E\u9EBC\u8ABF\u6574\u3002\u6C92\u6709\u7684\u8CC7\u6599\u4E0D\u8981\u7DE8\u9020\u3002
+7. \u4E2D\u6587\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\u3002\u4E0D\u8981\u5F15\u7528\u66F8\u7C4D\u3001\u96FB\u5F71\u6216\u6B4C\u8A5E\u3002\u53EA\u8F38\u51FA\u7B26\u5408 schema \u7684 JSON\u3002`;
+var GOAL_STAGES_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["reject", "note", "stages"],
+  properties: {
+    reject: { type: "string", description: "\u4E0D\u662F\u82F1\u6587\u5B78\u7FD2\u76EE\u6A19\u6642\u7684\u4E00\u53E5\u539F\u56E0\uFF1B\u662F\u7684\u8A71\u7D66\u7A7A\u5B57\u4E32" },
+    note: { type: "string" },
+    stages: {
+      type: "array",
+      description: "\u6700\u591A 5 \u500B\u968E\u6BB5\uFF0C\u7531\u5BB9\u6613\u5230\u56F0\u96E3",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["title", "canDo", "days", "words", "senseIds", "topicIds", "work"],
+        properties: {
+          title: { type: "string" },
+          canDo: { type: "string" },
+          days: { type: "number" },
+          words: { type: "array", items: { type: "string" } },
+          senseIds: { type: "array", items: { type: "string" } },
+          topicIds: { type: "array", items: { type: "string" } },
+          work: { type: "string" }
+        }
+      }
+    }
+  }
+};
+function goalStagesUser(input) {
+  const list2 = (ids) => ids.length ? ids.join(", ") : "\uFF08\u7121\uFF09";
+  const parts = [
+    `\u3014\u76EE\u6A19\u3015${input.goal.text.trim()}${input.goal.title ? `\uFF08${input.goal.title}\uFF09` : ""}
+\u76EE\u6A19\u539F\u672C\u7684\u6587\u6CD5\u4E3B\u984C\uFF1A${list2(input.goal.topicIds)}
+\u76EE\u6A19\u539F\u672C\u7684\u7247\u8A9E\uFF1A${list2(input.goal.phrases)}`,
+    `\u3014\u7B2C\u5E7E\u8F2A\u3015${input.round}`,
+    `\u3014\u81EA\u8FF0\u7A0B\u5EA6\u3015${input.level || "\u672A\u6307\u5B9A\uFF08\u7576\u4F5C A2\uFF09"}`,
+    `\u3014\u8D77\u9EDE\u6AA2\u6E2C\u3015
+${input.placement.trim() || "\uFF08\u6C92\u6709\uFF09"}${input.knownEstimate.length ? `
+\u5404\u7D1A\u4F30\u8A08\u8A8D\u5F97\uFF1A${input.knownEstimate.join("\uFF1B")}` : ""}`,
+    `\u3014\u6BCF\u5929\u6642\u9593\u3015${input.dailyMinutes} \u5206\u9418${input.actualMinutes !== null ? `
+\u3014\u5BE6\u969B\u6BCF\u5929\u6642\u9593\u3015\u7D04 ${Math.round(input.actualMinutes)} \u5206\u9418` : ""}`
+  ];
+  if (input.lastRound.length) {
+    parts.push(`\u3014\u4E0A\u4E00\u8F2A\u3015
+${input.lastRound.map((s2) => `${s2.title}\uFF1A${s2.feedback ? FEEDBACK_ZH[s2.feedback] : "\uFF08\u6C92\u56DE\u7B54\uFF09"}`).join("\n")}`);
+  }
+  parts.push(`\u3014\u5019\u9078\u55AE\u5B57\u3015
+${input.candidates.length ? input.candidates.join("\n") : "\uFF08\u6C92\u6709\uFF09"}`);
+  parts.push(`\u3014\u6587\u6CD5\u72C0\u614B\u3015
+\u5DF2\u638C\u63E1\uFF1A${list2(input.status.mastered)}
+\u5B78\u7FD2\u4E2D\uFF1A${list2(input.status.learning)}
+\u5F85\u8907\u7FD2\uFF1A${list2(input.status.due)}`);
+  parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim() || "\uFF08\u9084\u6C92\u6709\u5176\u4ED6\u7D00\u9304\uFF09"}`);
+  return parts.join("\n\n");
+}
+var goalStages = {
+  id: "goal.stages",
+  version: 1,
+  surface: "grammar",
+  tier: "smart",
+  maxTokens: 8192,
+  answerChars: () => 0,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_STAGES_PROMPT,
+      cached: [`\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015
+${input.catalog}`, `\u3014\u591A\u7FA9\u8A5E\u6E05\u55AE\u3015
+${input.poly}`],
+      profile: ctx.profile,
+      history: [],
+      user: goalStagesUser(input),
+      tier: "smart",
+      maxTokens: goalStages.maxTokens,
+      output: { name: "goal_stages", schema: GOAL_STAGES_SCHEMA }
+    });
+  },
+  // The raw JSON; parseStagePlan (core/goals/stagePlan.ts) validates it.
+  parse(r) {
+    return structuredJson(r);
+  }
+};
+
 // src/services/ai/tasks/goalPlan.ts
 var GOAL_PLAN_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u898F\u5283\u300C\u5B8C\u6210\u4E00\u500B\u82F1\u6587\u8868\u9054\u4EFB\u52D9\uFF0C\u4E0B\u4E00\u6B65\u53EF\u4EE5\u52A0\u5F37\u54EA\u4E9B\u5BEB\u6CD5\u300D\u3002
 \u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF1B\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015\u662F\u4ED6\u7684\u5B78\u7FD2\u7D00\u9304\uFF1B\u3014\u6587\u6CD5\u72C0\u614B\u3015\u5217\u51FA\u5DF2\u638C\u63E1\u3001\u5B78\u7FD2\u4E2D\u3001\u5F85\u8907\u7FD2\u7684\u4E3B\u984C id\uFF1B
@@ -38694,7 +39551,7 @@ ${input.catalog}`],
     return structuredJson(r);
   }
 };
-var GOAL_TASKS = [goalPlan];
+var GOAL_TASKS = [goalPlan, goalStages];
 
 // src/services/ai/tasks/writeGrade.ts
 var MAX_WORK_CHARS = 6e3;
@@ -39707,7 +40564,7 @@ function createAiService(store, ports) {
 }
 
 // src/ui/settings/SettingsTab.ts
-var import_obsidian51 = require("obsidian");
+var import_obsidian52 = require("obsidian");
 function scrollableChain(start4) {
   const out = [start4];
   for (let el2 = start4.parentElement; el2; el2 = el2.parentElement) {
@@ -39715,7 +40572,7 @@ function scrollableChain(start4) {
   }
   return out;
 }
-var VocabSettingsTab = class extends import_obsidian51.PluginSettingTab {
+var VocabSettingsTab = class extends import_obsidian52.PluginSettingTab {
   constructor(app, plugin, ctx, sections) {
     super(app, plugin);
     this.ctx = ctx;
@@ -39733,7 +40590,7 @@ var VocabSettingsTab = class extends import_obsidian51.PluginSettingTab {
     containerEl.addClass("vt-settings");
     const ctx = { ...this.ctx, redisplay: () => this.render(true) };
     for (const section4 of this.sections) {
-      new import_obsidian51.Setting(containerEl).setName(t(section4.title)).setHeading();
+      new import_obsidian52.Setting(containerEl).setName(t(section4.title)).setHeading();
       section4.render(containerEl.createDiv({ cls: `vt-settings-section vt-settings-${section4.id}` }), ctx);
     }
     const restore = () => {
@@ -39749,7 +40606,7 @@ function parseNonNegativeInt(value) {
 }
 
 // src/ui/settings/sections/ai.ts
-var import_obsidian52 = require("obsidian");
+var import_obsidian53 = require("obsidian");
 
 // src/ui/settings/traceView.ts
 function prettyBody(body) {
@@ -39801,14 +40658,14 @@ function renderProviderFields(el2, ctx, id2) {
   const update = (mutate) => ctx.store.updateSettings((s2) => mutate(s2.ai.providers[id2]));
   const keyDesc = [t(ctx.keys.usesSecretStorage ? "settings.ai.key.descSecret" : "settings.ai.key.descData")];
   if (def.key === "optional") keyDesc.unshift(t("settings.ai.key.optional"));
-  new import_obsidian52.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text2) => {
+  new import_obsidian53.Setting(el2).setName(t("settings.ai.key.name")).setDesc(keyDesc.join(" ")).addText((text2) => {
     text2.inputEl.type = "password";
     text2.inputEl.autocomplete = "off";
     text2.setPlaceholder(id2 === "anthropic" ? "sk-ant-\u2026" : "sk-\u2026").setValue(ctx.keys.get(id2));
     text2.onChange((v5) => void ctx.keys.set(id2, v5));
   });
   if (def.editableBaseUrl) {
-    const baseUrl = new import_obsidian52.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
+    const baseUrl = new import_obsidian53.Setting(el2).setName(t("settings.ai.baseUrl.name")).setDesc(t("settings.ai.baseUrl.desc"));
     baseUrl.settingEl.addClass("vt-settings-baseurl");
     baseUrl.addText((text2) => {
       text2.inputEl.addClass("vt-settings-wide");
@@ -39824,7 +40681,7 @@ function renderProviderFields(el2, ctx, id2) {
       );
     }
   }
-  const modelSetting = new import_obsidian52.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
+  const modelSetting = new import_obsidian53.Setting(el2).setName(t("settings.ai.model.name")).setDesc(t("settings.ai.model.desc"));
   const options = (_b = def.models) == null ? void 0 : _b.smart;
   if (options) {
     const cur = cfg().smartModel || cfg().fastModel;
@@ -39838,7 +40695,7 @@ function renderProviderFields(el2, ctx, id2) {
       (text2) => text2.setPlaceholder(t("settings.ai.model.placeholder")).setValue(cfg().smartModel || cfg().fastModel).onChange((v5) => void update((c4) => c4.smartModel = v5.trim()))
     );
   }
-  const testSetting = new import_obsidian52.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
+  const testSetting = new import_obsidian53.Setting(el2).setName(t("settings.ai.test.name")).setDesc(t("settings.ai.test.desc"));
   const result = el2.createDiv({ cls: "vt-settings-test-result" });
   const trace = el2.createDiv();
   testSetting.addButton((b) => {
@@ -39880,14 +40737,14 @@ var aiSection = {
   title: "settings.section.ai",
   render(el2, ctx) {
     const ai = () => ctx.store.settings.ai;
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
+    new import_obsidian53.Setting(el2).setName(t("settings.ai.enabled.name")).setDesc(t("settings.ai.enabled.desc")).addToggle(
       (tg) => tg.setValue(ai().enabled).onChange(async (v5) => {
         var _a;
         await ctx.store.updateSettings((s2) => s2.ai.enabled = v5);
         (_a = ctx.onAiEnabledChanged) == null ? void 0 : _a.call(ctx);
       })
     );
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.ai.provider.name")).setDesc(t("settings.ai.provider.desc")).addDropdown((d) => {
       for (const p of PROVIDERS) d.addOption(p.id, t(p.label));
       d.setValue(ai().provider).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => s2.ai.provider = v5);
@@ -39895,7 +40752,7 @@ var aiSection = {
       });
     });
     renderProviderFields(el2, ctx, ai().provider);
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text2) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.ai.budget.name")).setDesc(t("settings.ai.budget.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setPlaceholder("0").setValue(ai().monthlyTokenBudget ? String(ai().monthlyTokenBudget) : "");
       text2.onChange((v5) => {
@@ -39903,7 +40760,7 @@ var aiSection = {
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.monthlyTokenBudget = n);
       });
     });
-    new import_obsidian52.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text2) => {
+    new import_obsidian53.Setting(el2).setName(t("settings.ai.dnaDailyBatches.name")).addText((text2) => {
       var _a;
       text2.inputEl.inputMode = "numeric";
       text2.setPlaceholder("10").setValue(String((_a = ai().dnaDailyBatches) != null ? _a : 10));
@@ -39912,7 +40769,7 @@ var aiSection = {
         if (n !== null) void ctx.store.updateSettings((s2) => s2.ai.dnaDailyBatches = n);
       });
     });
-    const usage = new import_obsidian52.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
+    const usage = new import_obsidian53.Setting(el2).setName(t("settings.ai.usage.name")).setDesc("\u2026");
     ctx.ai.usageSummary().then((u) => {
       const desc = createFragment((f) => {
         f.createDiv({ text: t("settings.ai.usage.value", { month: fmt2(u.monthWeighted), today: fmt2(u.today.input + u.today.output) }) });
@@ -39934,12 +40791,12 @@ var aiSection = {
 };
 
 // src/ui/settings/sections/general.ts
-var import_obsidian53 = require("obsidian");
+var import_obsidian54 = require("obsidian");
 var generalSection = {
   id: "general",
   title: "settings.section.general",
   render(el2, ctx) {
-    new import_obsidian53.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
+    new import_obsidian54.Setting(el2).setName(t("settings.general.locale.name")).setDesc(t("settings.general.locale.desc")).addDropdown(
       (d) => d.addOptions({ auto: t("settings.general.locale.auto"), "zh-TW": "\u7E41\u9AD4\u4E2D\u6587", en: "English" }).setValue(ctx.store.settings.ui.locale).onChange(async (v5) => {
         await ctx.store.updateSettings((s2) => {
           s2.ui.locale = v5;
@@ -39952,7 +40809,7 @@ var generalSection = {
 };
 
 // src/ui/settings/sections/learner.ts
-var import_obsidian54 = require("obsidian");
+var import_obsidian55 = require("obsidian");
 var learnerSection = {
   id: "learner",
   title: "settings.section.learner",
@@ -39964,21 +40821,26 @@ var learnerSection = {
       await ctx.store.updateSettings((s2) => mutate(s2.learner));
       preview2.setText(renderProfile(profile()));
     };
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.level.name")).addDropdown((d) => {
       d.addOption("", t("settings.learner.level.none"));
       for (const lv of CEFR_LEVELS) d.addOption(lv, lv);
       d.setValue(profile().level).onChange((v5) => void update((p) => p.level = v5));
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.goal.name")).addDropdown((d) => {
       for (const g of LEARNER_GOALS) d.addOption(g, t(`settings.learner.goal.${g}`));
       d.setValue(profile().goal).onChange((v5) => void update((p) => p.goal = v5));
+    });
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.dailyMinutes.name")).setDesc(t("settings.learner.dailyMinutes.desc")).addDropdown((d) => {
+      var _a;
+      for (const m2 of [10, 15, 20]) d.addOption(String(m2), t("settings.learner.dailyMinutes.opt", { n: m2 }));
+      d.setValue(String((_a = profile().dailyMinutes) != null ? _a : 15)).onChange((v5) => void update((p) => p.dailyMinutes = Number(v5)));
     });
     const stepName = (i) => t(`settings.learner.english.${ENGLISH_STEPS[i]}`);
     let slider = null;
     const showSlider = () => {
       slider == null ? void 0 : slider.settingEl.toggle(languageModeOf(profile()) === "manual");
     };
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.language.name")).setDesc(t("settings.learner.language.desc")).addDropdown((d) => {
       for (const m2 of LANGUAGE_MODES) d.addOption(m2, t(`settings.learner.language.mode.${m2}`));
       d.setValue(languageModeOf(profile())).onChange(
         (v5) => void update((p) => {
@@ -39987,7 +40849,7 @@ var learnerSection = {
         }).then(showSlider)
       );
     });
-    slider = new import_obsidian54.Setting(el2).setName(t("settings.learner.english.name"));
+    slider = new import_obsidian55.Setting(el2).setName(t("settings.learner.english.name"));
     const sliderDesc = () => {
       slider == null ? void 0 : slider.setDesc(`${t("settings.learner.english.scale")} \u2192 ${stepName(ENGLISH_STEPS.indexOf(englishStepOf(profile())))}`);
     };
@@ -39999,19 +40861,19 @@ var learnerSection = {
     );
     sliderDesc();
     showSlider();
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text2) => {
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.maxChars.name")).setDesc(t("settings.learner.maxChars.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setValue(String(profile().maxAnswerChars)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
         if (n !== null) void update((p) => p.maxAnswerChars = n);
       });
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.extra.name")).setDesc(t("settings.learner.extra.desc")).addTextArea((ta) => {
       ta.inputEl.rows = 3;
       ta.inputEl.addClass("vt-settings-wide");
       ta.setValue(profile().extra).onChange((v5) => void update((p) => p.extra = v5));
     });
-    new import_obsidian54.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
+    new import_obsidian55.Setting(el2).setName(t("settings.grammar.useMyWords.name")).setDesc(t("settings.grammar.useMyWords.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMyWords).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -40019,7 +40881,7 @@ var learnerSection = {
         })
       )
     );
-    new import_obsidian54.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
+    new import_obsidian55.Setting(el2).setName(t("settings.grammar.useMySentences.name")).setDesc(t("settings.grammar.useMySentences.desc")).addToggle(
       (tg) => tg.setValue(resolveGrammarSettings(ctx.store.settings.grammar).useMySentences).onChange(
         (v5) => void ctx.store.updateSettings((s2) => {
           var _a;
@@ -40027,24 +40889,24 @@ var learnerSection = {
         })
       )
     );
-    const previewSetting = new import_obsidian54.Setting(el2).setName(t("settings.learner.preview.name"));
+    const previewSetting = new import_obsidian55.Setting(el2).setName(t("settings.learner.preview.name"));
     previewSetting.settingEl.addClass("vt-settings-preview-row");
     el2.appendChild(preview2);
   }
 };
 
 // src/ui/settings/sections/srs.ts
-var import_obsidian55 = require("obsidian");
+var import_obsidian56 = require("obsidian");
 var srsSection = {
   id: "srs",
   title: "settings.section.srs",
   render(el2, ctx) {
     const current = () => resolveSrsSettings(ctx.store.settings.srs);
     const update = (patch) => ctx.store.updateSettings((s2) => s2.srs = { ...current(), ...patch });
-    new import_obsidian55.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
+    new import_obsidian56.Setting(el2).setName(t("settings.srs.retention.name")).setDesc(t("settings.srs.retention.desc")).addSlider(
       (s2) => s2.setLimits(0.7, 0.99, 0.01).setValue(current().retention).setDynamicTooltip().onChange((v5) => void update({ retention: v5 }))
     );
-    new import_obsidian55.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text2) => {
+    new import_obsidian56.Setting(el2).setName(t("settings.srs.dailyNew.name")).setDesc(t("settings.srs.dailyNew.desc")).addText((text2) => {
       text2.inputEl.inputMode = "numeric";
       text2.setValue(String(current().dailyNew)).onChange((v5) => {
         const n = parseNonNegativeInt(v5);
@@ -40055,7 +40917,7 @@ var srsSection = {
 };
 
 // src/ui/settings/sections/wordlists.ts
-var import_obsidian56 = require("obsidian");
+var import_obsidian57 = require("obsidian");
 var wordlistsSection = {
   id: "wordlists",
   title: "settings.section.wordlists",
@@ -40070,19 +40932,19 @@ var wordlistsSection = {
       return update({ tags: { ...tags, [tag]: { ...tags[tag], ...patch } } }, "display");
     };
     el2.createDiv({ cls: "setting-item-description", text: t("settings.wordlists.desc") });
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text2) => {
+    new import_obsidian57.Setting(el2).setName(t("settings.wordlists.folder.name")).setDesc(t("settings.wordlists.folder.desc")).addText((text2) => {
       text2.setValue(current().folder);
       text2.inputEl.addEventListener("change", () => void update({ folder: text2.getValue() }, "reload"));
     });
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
+    new import_obsidian57.Setting(el2).setName(t("settings.wordlists.highlight.name")).setDesc(t("settings.wordlists.highlight.desc")).addToggle((tg) => tg.setValue(current().highlight).onChange((v5) => void update({ highlight: v5 }, "display")));
+    new import_obsidian57.Setting(el2).setName(t("settings.wordlists.inflections.name")).setDesc(t("settings.wordlists.inflections.desc")).addToggle(
       (tg) => tg.setValue(current().inflections).onChange((v5) => void update({ inflections: v5 }, "scan"))
     );
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
+    new import_obsidian57.Setting(el2).setName(t("settings.wordlists.autoImport.name")).setDesc(t("settings.wordlists.autoImport.desc")).addToggle(
       (tg) => tg.setValue(current().autoImport).onChange((v5) => void update({ autoImport: v5 }, "display"))
     );
     const lists = ctx.wordlists.index.lists;
-    new import_obsidian56.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
+    new import_obsidian57.Setting(el2).setName(t("settings.wordlists.loaded.name")).setDesc(
       lists.length === 0 ? t("settings.wordlists.loaded.none", { folder: current().folder }) : t("settings.wordlists.loaded.some", { n: lists.length })
     ).addButton(
       (b) => b.setButtonText(t("settings.wordlists.reload")).onClick(async () => {
@@ -40092,14 +40954,14 @@ var wordlistsSection = {
     );
     const s2 = current();
     for (const list2 of lists) {
-      const row = new import_obsidian56.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
+      const row = new import_obsidian57.Setting(el2).setName(tagLabel(list2.tag)).setDesc(t("settings.wordlists.list.desc", { n: list2.words.toLocaleString(), paths: list2.paths.join(", ") })).addColorPicker((c4) => c4.setValue(tagColor(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { color: v5 }))).addToggle((tg) => tg.setValue(tagEnabled(s2, list2.tag)).onChange((v5) => void updateTag(list2.tag, { enabled: v5 })));
       row.settingEl.addClass("vt-wordlist-row");
     }
   }
 };
 
 // src/ui/settings/sections/files.ts
-var import_obsidian57 = require("obsidian");
+var import_obsidian58 = require("obsidian");
 
 // src/services/files/settings.ts
 var DEFAULT_FILES_SETTINGS = {
@@ -40154,7 +41016,7 @@ var filesSection = {
     const update = (patch) => ctx.store.updateSettings((s2) => s2.files = { ...current(), ...patch });
     el2.createDiv({ cls: "setting-item-description", text: t("settings.files.desc") });
     for (const field of FIELDS) {
-      new import_obsidian57.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text2) => {
+      new import_obsidian58.Setting(el2).setName(t(field.name)).setDesc(t(field.desc)).addText((text2) => {
         text2.setValue(current()[field.key]);
         text2.inputEl.addEventListener("change", async () => {
           await update({ [field.key]: text2.getValue() });
@@ -40166,12 +41028,12 @@ var filesSection = {
 };
 
 // src/ui/settings/sections/paragraphs.ts
-var import_obsidian58 = require("obsidian");
+var import_obsidian59 = require("obsidian");
 var paragraphsSection = {
   id: "paragraphs",
   title: "settings.section.paragraphs",
   render(el2, ctx) {
-    new import_obsidian58.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
+    new import_obsidian59.Setting(el2).setName(t("settings.paragraphs.hashMode.name")).setDesc(t("settings.paragraphs.hashMode.desc")).addToggle(
       (tg) => tg.setValue(resolveAnchorSettings(ctx.store.settings).mode === "hash").onChange(
         (on) => ctx.store.updateSettings((s2) => patchAnchorSettings(s2, { mode: on ? "hash" : "block", blockIdNoticeSeen: true }))
       )
@@ -40180,7 +41042,7 @@ var paragraphsSection = {
 };
 
 // src/ui/settings/sections/reading.ts
-var import_obsidian59 = require("obsidian");
+var import_obsidian60 = require("obsidian");
 function tapOptions() {
   const out = {};
   for (const a2 of TAP_ACTIONS) out[a2] = t(`settings.reading.tap.${a2}`);
@@ -40207,20 +41069,20 @@ var readingSection = {
   title: "settings.section.reading",
   render(el2, ctx) {
     const prefs = resolveUiPrefs(ctx.store.settings.ui);
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
+    new import_obsidian60.Setting(el2).setName(t("settings.reading.tapAction.name")).setDesc(t("settings.reading.tapAction.desc")).addDropdown(
       (d) => d.addOptions(tapOptions()).setValue(prefs.tapAction).onChange((v5) => setWordTapAction(ctx, v5))
     );
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
+    new import_obsidian60.Setting(el2).setName(t("settings.reading.pronounceSource.name")).setDesc(t("settings.reading.pronounceSource.desc")).addDropdown(
       (d) => d.addOptions(pronounceOptions()).setValue(prefs.pronounceSource).onChange((v5) => setPref(ctx, "pronounceSource", v5))
     );
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
-    new import_obsidian59.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
+    new import_obsidian60.Setting(el2).setName(t("settings.reading.livePreviewHint.name")).setDesc(t("settings.reading.livePreviewHint.desc")).addToggle((tg) => tg.setValue(prefs.livePreviewHint).onChange((on) => setPref(ctx, "livePreviewHint", on)));
+    new import_obsidian60.Setting(el2).setName(t("settings.reading.highlightSaved.name")).setDesc(t("settings.reading.highlightSaved.desc")).addToggle((tg) => tg.setValue(prefs.highlightSaved).onChange((on) => setPref(ctx, "highlightSaved", on)));
+    new import_obsidian60.Setting(el2).setName(t("settings.reading.sidebarOnPhone.name")).setDesc(t("settings.reading.sidebarOnPhone.desc")).addToggle((tg) => tg.setValue(prefs.sidebarOnPhone).onChange((on) => setPref(ctx, "sidebarOnPhone", on)));
   }
 };
 
 // src/ui/settings/sections/diary.ts
-var import_obsidian60 = require("obsidian");
+var import_obsidian61 = require("obsidian");
 var diarySection = {
   id: "diary",
   title: "settings.section.diary",
@@ -40230,8 +41092,8 @@ var diarySection = {
       var _a;
       s2.diary = { ...(_a = s2.diary) != null ? _a : {}, ...resolveDiarySettings(s2.diary), ...patch };
     });
-    new import_obsidian60.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
-    new import_obsidian60.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text2) => {
+    new import_obsidian61.Setting(el2).setName(t("settings.diary.enabled.name")).setDesc(t("settings.diary.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian61.Setting(el2).setName(t("settings.diary.specialEvery.name")).setDesc(t("settings.diary.specialEvery.desc")).addText((text2) => {
       text2.setValue(String(current().specialEvery));
       text2.inputEl.addEventListener("change", async () => {
         const n = parseNonNegativeInt(text2.getValue());
@@ -40243,7 +41105,7 @@ var diarySection = {
 };
 
 // src/ui/settings/sections/report.ts
-var import_obsidian61 = require("obsidian");
+var import_obsidian62 = require("obsidian");
 var reportSection = {
   id: "report",
   title: "settings.section.report",
@@ -40253,13 +41115,13 @@ var reportSection = {
       var _a;
       s2.report = { ...(_a = s2.report) != null ? _a : {}, ...resolveReportSettings(s2.report), ...patch };
     });
-    new import_obsidian61.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
+    new import_obsidian62.Setting(el2).setName(t("settings.report.enabled.name")).setDesc(t("settings.report.enabled.desc")).addToggle((tg) => tg.setValue(current().enabled).onChange((v5) => void update({ enabled: v5 })));
     el2.createEl("p", { cls: "setting-item-description vt-report-source", text: t("settings.report.source") });
   }
 };
 
 // src/ui/settings/sections/backup.ts
-var import_obsidian63 = require("obsidian");
+var import_obsidian64 = require("obsidian");
 
 // src/ui/settings/backupText.ts
 function pad5(n) {
@@ -40332,7 +41194,7 @@ function deviceLines() {
 }
 
 // src/ui/settings/RestoreModal.ts
-var import_obsidian62 = require("obsidian");
+var import_obsidian63 = require("obsidian");
 
 // src/services/learn/learnMerge.ts
 var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1e3;
@@ -40658,6 +41520,31 @@ function skill(raw) {
   }
   return null;
 }
+var FEEDBACKS = ["tooMuch", "right", "tooLittle"];
+var strs = (v5) => Array.isArray(v5) ? v5.filter(str13) : [];
+function practice(raw) {
+  if (!isObj12(raw)) return null;
+  if (raw.kind === "vocab") return { kind: "vocab", words: strs(raw.words) };
+  if (raw.kind === "poly") return { kind: "poly", senseIds: strs(raw.senseIds) };
+  if (raw.kind === "grammar") return { kind: "grammar", topicIds: strs(raw.topicIds) };
+  if (raw.kind === "work" && str13(raw.prompt)) return { kind: "work", prompt: raw.prompt };
+  return null;
+}
+function stage(raw) {
+  if (!isObj12(raw) || !str13(raw.id) || typeof raw.round !== "number" || !Number.isInteger(raw.round) || raw.round < 1) return null;
+  const practices = [];
+  for (const p of Array.isArray(raw.practices) ? raw.practices : []) {
+    const one2 = practice(p);
+    if (one2) practices.push(one2);
+  }
+  const days = typeof raw.days === "number" && Number.isFinite(raw.days) && raw.days >= 1 ? Math.round(raw.days) : 7;
+  const s2 = { id: raw.id, round: raw.round, title: text(raw.title), canDo: text(raw.canDo), days, practices };
+  if (isIso(raw.startedAt)) s2.startedAt = raw.startedAt;
+  if (isIso(raw.doneAt)) s2.doneAt = raw.doneAt;
+  if (FEEDBACKS.includes(raw.feedback)) s2.feedback = raw.feedback;
+  if (typeof raw.extraDays === "number" && Number.isFinite(raw.extraDays) && raw.extraDays > 0) s2.extraDays = Math.round(raw.extraDays);
+  return s2;
+}
 function normalizeGoal(raw) {
   if (!isObj12(raw) || !str13(raw.id) || !isIso(raw.createdAt) || !isIso(raw.updatedAt)) return null;
   if (raw.source !== "preset" && raw.source !== "ai") return null;
@@ -40703,6 +41590,20 @@ function normalizeGoal(raw) {
     }
     g.writings = w2;
   }
+  if (Array.isArray(raw.stages)) {
+    const seen = /* @__PURE__ */ new Set();
+    const list2 = [];
+    for (const x3 of raw.stages) {
+      const one2 = stage(x3);
+      if (!one2 || seen.has(one2.id)) continue;
+      seen.add(one2.id);
+      list2.push(one2);
+    }
+    if (list2.length) g.stages = list2;
+  }
+  if (str13(raw.stagesNote)) g.stagesNote = raw.stagesNote.slice(0, 200);
+  if (isIso(raw.pausedAt)) g.pausedAt = raw.pausedAt;
+  if (typeof raw.share === "number" && Number.isFinite(raw.share) && raw.share >= 1 && raw.share <= 100) g.share = raw.share;
   return g;
 }
 var ms7 = (iso) => Date.parse(iso) || 0;
@@ -40716,11 +41617,11 @@ function mergeGoals(a2, b) {
 }
 
 // src/services/learner/learnerMerge.ts
-var DAY_MS6 = 864e5;
-var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS6;
-var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS6;
-var EVENT_TTL_MS = 365 * DAY_MS6;
-var QUESTION_TTL_MS = 30 * DAY_MS6;
+var DAY_MS7 = 864e5;
+var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS7;
+var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS7;
+var EVENT_TTL_MS = 365 * DAY_MS7;
+var QUESTION_TTL_MS = 30 * DAY_MS7;
 function ms8(iso) {
   const t2 = iso ? Date.parse(iso) : 0;
   return Number.isNaN(t2) ? 0 : t2;
@@ -40965,9 +41866,33 @@ function newerNote(a2, b) {
   if (!a2 || !b) return a2 != null ? a2 : b;
   return ms8(b.at) > ms8(a2.at) ? b : a2;
 }
-function withNote(shard, note, goals) {
+var ANSWERS = ["known", "unsure", "unknown"];
+var pcount = (v5) => typeof v5 === "number" && Number.isInteger(v5) && v5 >= 0 ? v5 : 0;
+function normalizePlacement(raw) {
+  if (!isObj13(raw) || !isIso2(raw.at)) return void 0;
+  const vocab = {};
+  if (isObj13(raw.vocab)) {
+    for (const t2 of PLACEMENT_TIERS) {
+      const c4 = raw.vocab[t2];
+      if (isObj13(c4)) vocab[t2] = { known: pcount(c4.known), unsure: pcount(c4.unsure), unknown: pcount(c4.unknown) };
+    }
+  }
+  const words = Array.isArray(raw.knownWords) ? raw.knownWords.filter(str14).map((w2) => w2.toLowerCase()) : [];
+  const grammar = [];
+  for (const g of Array.isArray(raw.grammar) ? raw.grammar : []) {
+    if (isObj13(g) && str14(g.stageId) && ANSWERS.includes(g.answer)) grammar.push({ stageId: g.stageId, answer: g.answer });
+  }
+  return { at: raw.at, vocab, knownWords: [...new Set(words)], grammar };
+}
+function mergePlacement(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  const [win, lose] = ms8(b.at) > ms8(a2.at) ? [b, a2] : [a2, b];
+  return { ...win, knownWords: [...new Set([...win.knownWords, ...lose.knownWords].map((w2) => w2.toLowerCase()))] };
+}
+function withNote(shard, note, goals, placement) {
   if (note) shard.grammarNote = note;
   if (goals == null ? void 0 : goals.length) shard.goals = goals;
+  if (placement) shard.placement = placement;
   return shard;
 }
 function normList2(raw, one2) {
@@ -40997,7 +41922,7 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []));
+  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement));
 }
 function sortEvents(list2) {
   return list2.sort((a2, b) => ms8(a2.at) - ms8(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
@@ -41026,7 +41951,7 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement));
 }
 function learnerFingerprint(shard) {
   var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
@@ -41044,6 +41969,7 @@ function learnerFingerprint(shard) {
   for (const g of (_j = shard.glosses) != null ? _j : []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of (_k = shard.goals) != null ? _k : []) rows.push(`G|${g.id}|${g.updatedAt}`);
+  if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
 function pruneLearner(shard, now2) {
@@ -41063,7 +41989,7 @@ function pruneLearner(shard, now2) {
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  }, shard.grammarNote, shard.goals);
+  }, shard.grammarNote, shard.goals, shard.placement);
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
@@ -41547,7 +42473,7 @@ var BackupService = class {
 };
 
 // src/ui/settings/RestoreModal.ts
-var RestoreModal = class extends import_obsidian62.Modal {
+var RestoreModal = class extends import_obsidian63.Modal {
   constructor(app, backups, item, onDone) {
     super(app);
     this.backups = backups;
@@ -41585,7 +42511,7 @@ var RestoreModal = class extends import_obsidian62.Modal {
     if (text2.extras) {
       el2.createEl("h4", { text: t("backup.restore.extras.title") });
       el2.createEl("p", { text: text2.extras });
-      const remove2 = new import_obsidian62.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
+      const remove2 = new import_obsidian63.Setting(el2).setName(t("backup.restore.extras.remove")).addToggle(
         (toggle2) => toggle2.setValue(this.removeExtras).onChange((v5) => this.removeExtras = v5)
       );
       if (item.reason === "before-restore") remove2.setDesc(t("backup.restore.extras.undoHint"));
@@ -41594,7 +42520,7 @@ var RestoreModal = class extends import_obsidian62.Modal {
     el2.createEl("h4", { text: t("backup.restore.devices.title") });
     const devices = el2.createEl("ul");
     for (const line2 of deviceLines()) devices.createEl("li", { text: line2 });
-    new import_obsidian62.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian63.Setting(el2).addButton((b) => b.setButtonText(t("backup.restore.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("backup.restore.confirm")).setWarning().onClick(async () => {
         if (this.running) return;
         this.running = true;
@@ -41606,11 +42532,11 @@ var RestoreModal = class extends import_obsidian62.Modal {
   async restore() {
     try {
       const result = await this.backups.restore(this.item.name, { removeExtras: this.removeExtras });
-      new import_obsidian62.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
+      new import_obsidian63.Notice(t("backup.restore.done", { path: result.safetyPath }), 1e4);
       this.onDone(result);
     } catch (e) {
       const key7 = e instanceof BackupError && e.code === "safety-failed" ? "backup.restore.safetyFailed" : "backup.restore.failed";
-      new import_obsidian62.Notice(t(key7, { error: errorMessage(e) }), 1e4);
+      new import_obsidian63.Notice(t(key7, { error: errorMessage(e) }), 1e4);
       console.error("Vocab Tracker: restore failed", e);
     } finally {
       this.close();
@@ -41632,21 +42558,21 @@ var backupSection = {
     }
     const listEl = createDiv();
     const fill2 = () => void renderList(listEl, backups, ctx);
-    new import_obsidian63.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
+    new import_obsidian64.Setting(el2).setName(t("settings.backup.create.name")).setDesc(t("settings.backup.create.desc")).addButton(
       (b) => b.setButtonText(t("settings.backup.create.button")).onClick(async () => {
         b.setDisabled(true);
         try {
           const path = await backups.create();
-          new import_obsidian63.Notice(t("settings.backup.created", { path }), 8e3);
+          new import_obsidian64.Notice(t("settings.backup.created", { path }), 8e3);
           fill2();
         } catch (e) {
-          new import_obsidian63.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
+          new import_obsidian64.Notice(t("settings.backup.failed", { error: errorMessage(e) }), 8e3);
         } finally {
           b.setDisabled(false);
         }
       })
     );
-    new import_obsidian63.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
+    new import_obsidian64.Setting(el2).setName(t("settings.backup.list.name")).addExtraButton((b) => b.setIcon("refresh-cw").setTooltip(t("settings.backup.list.reload")).onClick(fill2));
     el2.appendChild(listEl);
     fill2();
   }
@@ -41668,7 +42594,7 @@ async function renderList(listEl, backups, ctx) {
     return;
   }
   for (const item of items) {
-    const row = new import_obsidian63.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
+    const row = new import_obsidian64.Setting(listEl).setName(backupTitle(item)).setDesc(backupDesc(item));
     if (item.kind === "unreadable") continue;
     row.addButton(
       (b) => b.setButtonText(t("settings.backup.restore.button")).onClick(
@@ -41697,14 +42623,14 @@ var SETTINGS_SECTIONS2 = [
 ];
 
 // src/platform/ObsidianNotes.ts
-var import_obsidian64 = require("obsidian");
+var import_obsidian65 = require("obsidian");
 var ObsidianNotes = class {
   constructor(app) {
     this.app = app;
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian64.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian65.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -41913,7 +42839,7 @@ function askSurfaceOf(taskId, surface) {
   if (raw === "note") return "paragraph";
   return raw === "dna" ? "morpheme" : "other";
 }
-function buildAskEvent(user, answer, anchor, surface) {
+function buildAskEvent(user, answer2, anchor, surface) {
   var _a, _b, _c;
   const taskId = (_a = user.taskId) != null ? _a : "";
   const e = {
@@ -41922,7 +42848,7 @@ function buildAskEvent(user, answer, anchor, surface) {
     surface: askSurfaceOf(taskId, surface),
     taskId,
     custom: taskId.endsWith(".custom") || taskId.endsWith(".followup") || !!((_b = user.question) == null ? void 0 : _b.trim()),
-    ok: (answer == null ? void 0 : answer.status) === "done"
+    ok: (answer2 == null ? void 0 : answer2.status) === "done"
   };
   const entryId = (_c = user.subjectEntryId) != null ? _c : anchor.kind === "word" ? anchor.entryId : void 0;
   if (entryId) e.entryId = entryId;
@@ -41971,20 +42897,20 @@ function quoteLines(turn) {
   const body = card2.body.map((s2) => s2.hit ? `**${s2.text}**` : s2.text).join("").replace(/\s*\n\s*/g, " ");
   return [...card2.heading ? [`> ${card2.heading}`, ">"] : [], `> ${body}`];
 }
-function buildEntries(pairs, next, labelOf) {
+function buildEntries(pairs, next, labelOf2) {
   return pairs.map((p, i) => {
     var _a, _b, _c;
     const turn = p.user;
     const kind = turnKind(turn);
     const following = i + 1 < pairs.length ? pairs[i + 1].user : next;
     const skipped = kind === "share" && !!following && turnKind(following) !== "typed";
-    const answer = stripSuggestions(p.assistant.content).trim();
+    const answer2 = stripSuggestions(p.assistant.content).trim();
     let you;
     if (kind === "share") you = pickedText(turn.shareSubject, skipped);
-    else if (kind === "button") you = `\uFF08\u9EDE\u4E86\u300C${(_b = labelOf((_a = turn.taskId) != null ? _a : "")) != null ? _b : turn.content}\u300D\uFF09`;
+    else if (kind === "button") you = `\uFF08\u9EDE\u4E86\u300C${(_b = labelOf2((_a = turn.taskId) != null ? _a : "")) != null ? _b : turn.content}\u300D\uFF09`;
     else you = ((_c = turn.question) == null ? void 0 : _c.trim()) || turn.content;
     const quote2 = kind === "share" && !skipped ? quoteLines(turn) : [];
-    return { at: turn.at, kind, you, ...turn.shareSubject ? { subject: turn.shareSubject } : {}, skipped, answer, ...quote2.length ? { quote: quote2 } : {} };
+    return { at: turn.at, kind, you, ...turn.shareSubject ? { subject: turn.shareSubject } : {}, skipped, answer: answer2, ...quote2.length ? { quote: quote2 } : {} };
   });
 }
 function digestConversation(entries) {
@@ -42160,8 +43086,8 @@ function digestIsEmpty(d) {
 var LEAD = String.raw`^\s*(?:[>*_]+\s*)?`;
 var SELECTION_NOTICE_RE = new RegExp(`${LEAD}\u4F60\u9078\u53D6\u7684\u6587\u5B57[\u88E1\u91CC\u4E2D\u5167]?(?:\u4F3C\u4E4E|\u597D\u50CF)?\u6C92\u6709[^\\n]*(?:\\n+|$)`);
 var SCOPE_LINE_RE = new RegExp(`${LEAD}\u4F60\u554F\u7684\u662F[:\uFF1A][^\\n]*\\n+`);
-function pinText(answer) {
-  return answer.replace(SELECTION_NOTICE_RE, "").replace(SCOPE_LINE_RE, "").trim();
+function pinText(answer2) {
+  return answer2.replace(SELECTION_NOTICE_RE, "").replace(SCOPE_LINE_RE, "").trim();
 }
 function addPin(grammar, text2) {
   const current = grammar.trim();
@@ -42296,7 +43222,7 @@ var ThreadService = class {
     if (p.subjectEntryId) user.subjectEntryId = p.subjectEntryId;
     if (p.shareSubject) user.shareSubject = p.shareSubject;
     if (p.shareSource) user.shareSource = p.shareSource;
-    const answer = {
+    const answer2 = {
       id: this.newId(),
       role: "assistant",
       content: "",
@@ -42305,10 +43231,10 @@ var ThreadService = class {
       taskVersion: task.version,
       status: "streaming"
     };
-    if (p.subjectEntryId) answer.subjectEntryId = p.subjectEntryId;
-    thread.turns.push(user, answer);
-    this.active.set(thread.id, answer);
-    this.partial.set(answer.id, "");
+    if (p.subjectEntryId) answer2.subjectEntryId = p.subjectEntryId;
+    thread.turns.push(user, answer2);
+    this.active.set(thread.id, answer2);
+    this.partial.set(answer2.id, "");
     this.changed(thread);
     const threadId = thread.id;
     try {
@@ -42316,50 +43242,50 @@ var ThreadService = class {
         threadId,
         onDelta: (d) => {
           var _a2;
-          const text2 = ((_a2 = this.partial.get(answer.id)) != null ? _a2 : "") + d;
-          this.partial.set(answer.id, text2);
-          this.events.emit("thread:turn-delta", { threadId, turnId: answer.id, text: text2 });
+          const text2 = ((_a2 = this.partial.get(answer2.id)) != null ? _a2 : "") + d;
+          this.partial.set(answer2.id, text2);
+          this.events.emit("thread:turn-delta", { threadId, turnId: answer2.id, text: text2 });
         },
-        onRetry: (_attempt, delayMs) => this.events.emit("thread:retry-wait", { threadId, turnId: answer.id, delayMs })
+        onRetry: (_attempt, delayMs) => this.events.emit("thread:retry-wait", { threadId, turnId: answer2.id, delayMs })
       });
       if (this.disposed) return;
-      answer.content = r.text;
-      answer.status = "done";
-      answer.model = r.model;
-      answer.provider = r.provider;
-      answer.usage = { input: r.usage.input, output: r.usage.output, cacheRead: r.usage.cacheRead, cacheWrite: r.usage.cacheWrite };
-      answer.stop = r.stop;
+      answer2.content = r.text;
+      answer2.status = "done";
+      answer2.model = r.model;
+      answer2.provider = r.provider;
+      answer2.usage = { input: r.usage.input, output: r.usage.output, cacheRead: r.usage.cacheRead, cacheWrite: r.usage.cacheWrite };
+      answer2.stop = r.stop;
       if (p.anchor.kind === "buddy") {
         const suggestions = parseSuggestions(r.text);
-        if (suggestions.length) answer.suggestions = suggestions;
+        if (suggestions.length) answer2.suggestions = suggestions;
       }
     } catch (e) {
       if (this.disposed) return;
-      const streamed = (_b = this.partial.get(answer.id)) != null ? _b : "";
-      answer.content = (_c = isAiError(e) ? e.extra.partialText : void 0) != null ? _c : streamed;
+      const streamed = (_b = this.partial.get(answer2.id)) != null ? _b : "";
+      answer2.content = (_c = isAiError(e) ? e.extra.partialText : void 0) != null ? _c : streamed;
       if (isAiError(e) && e.code === "aborted") {
-        answer.status = "aborted";
+        answer2.status = "aborted";
       } else {
-        answer.status = "error";
-        answer.error = isAiError(e) ? e.code : "network";
+        answer2.status = "error";
+        answer2.error = isAiError(e) ? e.code : "network";
         const message = e instanceof Error ? e.message : String(e);
-        if (message && message !== answer.error) answer.errorMessage = message;
+        if (message && message !== answer2.error) answer2.errorMessage = message;
       }
     } finally {
       if (!this.disposed) {
         this.active.delete(threadId);
-        this.partial.delete(answer.id);
+        this.partial.delete(answer2.id);
         this.changed(thread);
-        this.reportAsked(user, answer, thread.anchor);
-        (_e = (_d = this.deps).onDiscussed) == null ? void 0 : _e.call(_d, thread.anchor, answer.status === "done");
+        this.reportAsked(user, answer2, thread.anchor);
+        (_e = (_d = this.deps).onDiscussed) == null ? void 0 : _e.call(_d, thread.anchor, answer2.status === "done");
       }
     }
   }
-  reportAsked(user, answer, anchor) {
+  reportAsked(user, answer2, anchor) {
     var _a;
     if (!this.deps.onAsked) return;
     try {
-      this.deps.onAsked(buildAskEvent(user, answer, anchor, user.taskId ? (_a = this.deps.ai.tasks.get(user.taskId)) == null ? void 0 : _a.surface : void 0));
+      this.deps.onAsked(buildAskEvent(user, answer2, anchor, user.taskId ? (_a = this.deps.ai.tasks.get(user.taskId)) == null ? void 0 : _a.surface : void 0));
     } catch (e) {
       console.error("Vocab Tracker: onAsked failed", e);
     }
@@ -42488,12 +43414,12 @@ var ThreadService = class {
     const start4 = (_a = thread.archivedCount) != null ? _a : 0;
     const now2 = this.clock();
     const day = localDay(now2);
-    const labelOf = (id2) => {
+    const labelOf2 = (id2) => {
       var _a2;
       const label = (_a2 = this.deps.ai.tasks.get(id2)) == null ? void 0 : _a2.label;
       return label ? t(label) : void 0;
     };
-    const entries = buildEntries(batch, (_b = pairs[ARCHIVE_TAKE]) == null ? void 0 : _b.user, labelOf);
+    const entries = buildEntries(batch, (_b = pairs[ARCHIVE_TAKE]) == null ? void 0 : _b.user, labelOf2);
     const digest = await this.digestOf(entries, cfg);
     const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_c = cfg.isSavedWord) != null ? _c : (() => false));
     const section4 = renderBatchSection({ threadId, start: start4, entries, digest, words, now: now2, wordLink: cfg.wordLink });
@@ -43669,6 +44595,15 @@ var LearnerStore = class {
     this.events.emit("goal:change", g);
     this.scheduleWrite();
   }
+  // ── 起點檢測 (規劃書 18) ────────────────────────────────────────
+  placement() {
+    return this.data.placement;
+  }
+  setPlacement(p) {
+    this.data.placement = p;
+    this.events.emit("placement:change", p);
+    this.scheduleWrite();
+  }
   // ── Migration ─────────────────────────────────────────────────
   // Call after ensureLoaded() (and after the GrammarStore has loaded).
   // Returns false — doing nothing — when it already ran, or the store isn't
@@ -44014,8 +44949,99 @@ function parseGoalPlan(raw, deps) {
   };
 }
 
+// src/core/goals/stagePlan.ts
+var KNOWN_ENOUGH = 0.9;
+var MAX_NOTE_CHARS = 200;
+var tierList = /* @__PURE__ */ new Map();
+function tierWords2(tier) {
+  var _a;
+  let list2 = tierList.get(tier);
+  if (!list2) {
+    list2 = [...new Set(((_a = CEFRJ_WORDS[tier]) != null ? _a : "").split("|").filter((w2) => w2 !== "" && !/[\s'.]/.test(w2)).map((w2) => w2.toLowerCase()))];
+    tierList.set(tier, list2);
+  }
+  return list2;
+}
+function spread(items, n) {
+  if (n >= items.length) return [...items];
+  if (n <= 0) return [];
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(items[Math.floor(i * items.length / n)]);
+  return out;
+}
+function candidateWords(placement, wordState, max = 600) {
+  const est = estimateKnown(placement);
+  const start4 = PLACEMENT_TIERS.findIndex((t2) => {
+    const e = est[t2];
+    return e === void 0 || e / Math.max(1, tierSize(t2)) < KNOWN_ENOUGH;
+  });
+  if (start4 < 0) return [];
+  const pools = PLACEMENT_TIERS.slice(start4).map((tier) => ({ tier, pool: tierWords2(tier).filter((w2) => wordState(w2) === "none") }));
+  const out = [];
+  let left = max;
+  pools.forEach(({ tier, pool }, i) => {
+    const words = spread(pool, Math.min(pool.length, Math.ceil(left / (pools.length - i))));
+    left -= words.length;
+    if (words.length) out.push({ tier, words });
+  });
+  return out;
+}
+var candidateLines = (groups) => groups.map((g) => `${g.tier}\uFF1A${g.words.join(", ")}`);
+function polyPromptList() {
+  return POLY_WORDS.flatMap((w2) => w2.senses.filter((s2) => s2.level <= 2).map((s2) => `${s2.id} \u2014 ${s2.word}\uFF1A${s2.zh}`)).join("\n");
+}
+var str17 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var strList3 = (v5) => Array.isArray(v5) ? v5.map(str17).filter((x3) => x3 !== "") : [];
+function parseStagePlan(raw, opts) {
+  var _a, _b;
+  const r = raw && typeof raw === "object" ? raw : {};
+  const reject = str17(r.reject);
+  if (reject) return { stages: [], note: "", reject };
+  const note = str17(r.note).slice(0, MAX_NOTE_CHARS);
+  const topicOk = (_a = opts.topicOk) != null ? _a : ((id2) => !!topicById(id2));
+  const senseOk = (_b = opts.senseOk) != null ? _b : ((id2) => !!senseById(id2));
+  const taken = new Set(opts.taken);
+  const list2 = Array.isArray(r.stages) ? r.stages : [];
+  const stages = [];
+  for (const item of list2) {
+    if (stages.length >= MAX_STAGES_PER_ROUND) break;
+    if (!item || typeof item !== "object") continue;
+    const s2 = item;
+    const words = [];
+    for (const w2 of strList3(s2.words).map((x3) => x3.toLowerCase())) {
+      if (words.length >= opts.weeklyWordCap) break;
+      if (taken.has(w2) || words.includes(w2) || !opts.candidate(w2)) continue;
+      words.push(w2);
+    }
+    const senseIds = [...new Set(strList3(s2.senseIds).filter(senseOk))];
+    const topicIds = [...new Set(strList3(s2.topicIds).filter(topicOk))];
+    const work = str17(s2.work);
+    const practices = [];
+    if (words.length) practices.push({ kind: "vocab", words });
+    if (senseIds.length) practices.push({ kind: "poly", senseIds });
+    if (topicIds.length) practices.push({ kind: "grammar", topicIds });
+    if (work) practices.push({ kind: "work", prompt: work });
+    if (!practices.length) continue;
+    words.forEach((w2) => taken.add(w2));
+    const days = typeof s2.days === "number" && Number.isFinite(s2.days) ? Math.min(14, Math.max(3, Math.round(s2.days))) : 7;
+    const n = opts.startIndex + stages.length;
+    const stage2 = {
+      id: `r${opts.round}s${n}`,
+      round: opts.round,
+      title: str17(s2.title) || `\u7B2C ${stages.length + 1} \u968E\u6BB5`,
+      canDo: str17(s2.canDo),
+      days,
+      practices
+    };
+    if (stages.length === 0 && opts.start !== false) stage2.startedAt = opts.now.toISOString();
+    stages.push(stage2);
+  }
+  return { stages, note, reject: "" };
+}
+
 // src/services/goals/GoalService.ts
 var PLAN_THREAD = "goal:plan";
+var STAGES_THREAD = "goal:stages";
 var GoalService = class {
   constructor(deps) {
     this.deps = deps;
@@ -44023,6 +45049,7 @@ var GoalService = class {
     this.pendingFocus = null;
     this.personalizing = /* @__PURE__ */ new Set();
     this.adding = /* @__PURE__ */ new Set();
+    this.planning = /* @__PURE__ */ new Set();
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
     this.newId = (_b = deps.newId) != null ? _b : (() => `${this.clock().getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
@@ -44161,6 +45188,141 @@ var GoalService = class {
     if (!g) return;
     const writings = [...((_a = g.writings) != null ? _a : []).filter((x3) => x3.notePath !== w2.notePath), w2];
     this.deps.store.upsertGoal({ ...g, writings, updatedAt: this.clock().toISOString() });
+  }
+  // ── Stages (規劃書 18) ────────────────────────────────────────
+  isPlanning(goalId) {
+    return this.planning.has(goalId);
+  }
+  // The first round; a goal that already has stages gets its next round.
+  async planStages(goalId) {
+    var _a;
+    const g = this.get(goalId);
+    if ((_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.length) return this.planNextRound(goalId);
+    return this.planRound(goalId, false);
+  }
+  // Only once every stage of the current round is done; otherwise an error
+  // and nothing is asked.
+  async planNextRound(goalId) {
+    return this.planRound(goalId, true);
+  }
+  async planRound(goalId, next) {
+    const g = this.get(goalId);
+    const sp = this.deps.stagePlanner;
+    if (!g) return { ok: false, reason: "error", message: "\u627E\u4E0D\u5230\u9019\u500B\u76EE\u6A19" };
+    if (!sp || !this.deps.aiReady()) return { ok: false, reason: "ai-off" };
+    const placement = sp.placement();
+    if (!placement) return { ok: false, reason: "no-placement" };
+    if (!canActivate(this.list(), goalId)) return { ok: false, reason: "too-many-active" };
+    if (next && !roundDone(g)) return { ok: false, reason: "error", message: "\u9019\u4E00\u8F2A\u9084\u6C92\u505A\u5B8C" };
+    if (this.planning.has(goalId)) return { ok: false, reason: "error", message: "\u6B63\u5728\u6392\u4E86" };
+    this.planning.add(goalId);
+    this.events.emit("goal:planning", { goalId, busy: true });
+    try {
+      return await this.askStages(g, sp, placement, next);
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't plan the stages", e);
+      return { ok: false, reason: "error", message: e instanceof Error ? e.message : String(e) };
+    } finally {
+      this.planning.delete(goalId);
+      this.events.emit("goal:planning", { goalId, busy: false });
+    }
+  }
+  async askStages(g, sp, placement, next) {
+    var _a, _b;
+    const ctx = await sp.context();
+    const existing = (_a = g.stages) != null ? _a : [];
+    const round = next ? currentRound(g) + 1 : 1;
+    const groups = candidateWords(placement, sp.wordState);
+    const candidates = new Set(groups.flatMap((x3) => x3.words));
+    const taken = new Set(existing.flatMap((s2) => s2.practices.flatMap((p) => p.kind === "vocab" ? p.words : [])));
+    const est = estimateKnown(placement);
+    const last2 = existing.filter((s2) => s2.round === round - 1);
+    const input = {
+      goal: {
+        text: g.text,
+        title: g.title.zh || g.title.en,
+        topicIds: grammarSkills(g).map((x3) => x3.skill.topicId),
+        phrases: vocabSkills(g).map((x3) => x3.skill.text)
+      },
+      round,
+      level: ctx.level,
+      placement: placementSummary(placement),
+      knownEstimate: Object.entries(est).map(([t2, n]) => `${t2} \u7D04 ${n} \u5B57\uFF08\u5171 ${tierSize(t2)}\uFF09`),
+      dailyMinutes: ctx.dailyMinutes,
+      actualMinutes: ctx.actualMinutes,
+      lastRound: last2.map((s2) => ({ title: s2.title, ...s2.feedback ? { feedback: s2.feedback } : {} })),
+      candidates: candidateLines(groups),
+      poly: polyPromptList(),
+      catalog: ctx.catalog,
+      status: ctx.status,
+      background: ctx.background
+    };
+    const weeklyWordCap = newWordsPerDay(ctx.dailyMinutes) * 7;
+    let lastError = "AI \u6C92\u6709\u6392\u51FA\u53EF\u7528\u7684\u968E\u6BB5";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let raw;
+      try {
+        raw = goalStages.parse(await this.deps.ai.run(goalStages, input, { threadId: STAGES_THREAD }));
+      } catch (e) {
+        lastError = e instanceof Error ? e.message : String(e);
+        continue;
+      }
+      const parsed = parseStagePlan(raw, { round, startIndex: existing.length + 1, weeklyWordCap, taken, candidate: (w2) => candidates.has(w2), now: this.clock() });
+      if (parsed.reject) return { ok: false, reason: "rejected", message: parsed.reject };
+      if (!parsed.stages.length) continue;
+      const cur = this.get(g.id);
+      if (!cur) return { ok: false, reason: "error", message: "\u76EE\u6A19\u5DF2\u7D93\u522A\u9664" };
+      this.deps.store.upsertGoal({ ...cur, stages: [...(_b = cur.stages) != null ? _b : [], ...parsed.stages], stagesNote: parsed.note || cur.stagesNote, updatedAt: this.clock().toISOString() });
+      return { ok: true };
+    }
+    return { ok: false, reason: "error", message: lastError };
+  }
+  updateStages(goalId, fn, extra = {}) {
+    const g = this.get(goalId);
+    if (!(g == null ? void 0 : g.stages)) return;
+    const now2 = this.clock().toISOString();
+    const stages = fn(g.stages, now2);
+    if (!stages) return;
+    this.deps.store.upsertGoal({ ...g, ...extra, stages, updatedAt: now2 });
+  }
+  // 這週的量: the stage is done; the next one starts now.
+  completeStage(goalId, stageId, feedback) {
+    this.updateStages(goalId, (stages, now2) => {
+      const i = stages.findIndex((s2) => s2.id === stageId);
+      if (i < 0 || stages[i].doneAt) return null;
+      return stages.map((s2, j) => {
+        if (j === i) return { ...s2, doneAt: now2, feedback };
+        if (j > i && !s2.startedAt && !s2.doneAt && stages.slice(i + 1, j).every((x3) => !!x3.doneAt)) return { ...s2, startedAt: now2 };
+        return s2;
+      });
+    });
+  }
+  // 延長: more days, not a failure.
+  extendStage(goalId, stageId, days) {
+    const add4 = Math.round(days);
+    if (!(add4 > 0)) return;
+    this.updateStages(goalId, (stages) => stages.some((s2) => s2.id === stageId) ? stages.map((s2) => {
+      var _a;
+      return s2.id === stageId ? { ...s2, extraDays: ((_a = s2.extraDays) != null ? _a : 0) + add4 } : s2;
+    }) : null);
+  }
+  pause(goalId) {
+    const g = this.get(goalId);
+    if (!g || g.pausedAt) return;
+    const now2 = this.clock().toISOString();
+    this.deps.store.upsertGoal({ ...g, pausedAt: now2, updatedAt: now2 });
+  }
+  // False when three other goals are already going.
+  resume(goalId) {
+    const g = this.get(goalId);
+    if (!g) return false;
+    if (!canActivate(this.list(), goalId)) return false;
+    if (g.pausedAt) {
+      const { pausedAt: _p, ...rest } = g;
+      void _p;
+      this.deps.store.upsertGoal({ ...rest, updatedAt: this.clock().toISOString() });
+    }
+    return true;
   }
   // ── Edit ──────────────────────────────────────────────────────
   delete(goalId) {
@@ -44384,6 +45546,60 @@ function vocabGoalProvider(entries) {
     }
   };
 }
+function wordStageStateOf(entries, known2) {
+  return (word) => {
+    const k = key4(word);
+    if (known2().has(k)) return "known";
+    const e = entries().find((x3) => !x3.deletedAt && key4(x3.word) === k);
+    if (!e || e.liked !== true) return "none";
+    return !e.srs || e.srs.state === SrsState.New ? "added" : "studied";
+  };
+}
+
+// src/core/poly/goalProvider.ts
+function senseStageState(stats) {
+  if (stats.correct + stats.wrong === 0) return "new";
+  const r = stats.recent;
+  if (stats.correct >= 2 && r.length >= 2 && r[r.length - 1] && r[r.length - 2]) return "mastered";
+  return "learning";
+}
+
+// src/services/goals/StageWordFeeder.ts
+var StageWordFeeder = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.running = false;
+  }
+  async run() {
+    var _a, _b;
+    if (this.running) return { added: 0 };
+    this.running = true;
+    let added2 = 0;
+    try {
+      const now2 = ((_a = this.deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date()))();
+      const active2 = activeStagedGoals(this.deps.goals());
+      const quota = splitQuota(newWordsPerDay(this.deps.dailyMinutes()), active2);
+      for (const goal of active2) {
+        const stage2 = currentStage(goal);
+        if (!(stage2 == null ? void 0 : stage2.startedAt)) continue;
+        const left = ((_b = quota.get(goal.id)) != null ? _b : 0) - addedTodayFor(goal.id, this.deps.entries(), now2);
+        if (left <= 0) continue;
+        for (const word of pickStageWords(stage2, this.deps.wordState, left)) {
+          try {
+            await this.deps.addWord({ word, zh: "", example: "", origin: goalOrigin(goal.id) });
+            added2++;
+          } catch (e) {
+            console.error("[StageWordFeeder] addWord failed", word, e);
+            return { added: added2 };
+          }
+        }
+      }
+      return { added: added2 };
+    } finally {
+      this.running = false;
+    }
+  }
+};
 
 // src/ui/word/noteGlossCache.ts
 var NoteGlossCache = class {
@@ -44429,10 +45645,10 @@ ${this.version}`;
 };
 
 // src/ui/reading/NoteReviewPanel.ts
-var import_obsidian66 = require("obsidian");
+var import_obsidian67 = require("obsidian");
 
 // src/ui/reading/ParagraphBadges.ts
-var import_obsidian65 = require("obsidian");
+var import_obsidian66 = require("obsidian");
 
 // src/services/export/managedBlock.ts
 var NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -44692,7 +45908,7 @@ var ParagraphBadges = class {
       let handles = [];
       let unloaded = false;
       let timer2 = 0;
-      const child = new import_obsidian65.MarkdownRenderChild(el2);
+      const child = new import_obsidian66.MarkdownRenderChild(el2);
       child.register(() => {
         unloaded = true;
         if (timer2) window.clearTimeout(timer2);
@@ -44810,7 +46026,7 @@ ${id2}`);
       badge2.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") open(e);
       });
-      (0, import_obsidian65.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
+      (0, import_obsidian66.setIcon)(badge2.createSpan({ cls: "vt-pbadge-icon" }), "sparkles");
       badge2.createSpan({ cls: "vt-pbadge-count" });
     }
     const countEl = badge2.querySelector(".vt-pbadge-count");
@@ -44954,7 +46170,7 @@ var NoteReviewPanels = class {
     const seen = /* @__PURE__ */ new Set();
     for (const leaf of this.host.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian66.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian67.MarkdownView)) continue;
       seen.add(view);
       const file = view.file;
       const el2 = file ? await this.eligibility(file) : null;
@@ -45019,7 +46235,7 @@ ${discussions}`;
     for (const [view, panel] of this.panels) this.drop(view, panel);
   }
 };
-var ReviewPanel = class extends import_obsidian66.Component {
+var ReviewPanel = class extends import_obsidian67.Component {
   constructor(host, panels, path) {
     super();
     this.host = host;
@@ -45082,7 +46298,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
     const prefs = this.prefs();
     this.root.toggleClass("is-open", prefs.open);
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
-    (0, import_obsidian66.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
+    (0, import_obsidian67.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
     const toggle2 = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
@@ -45119,7 +46335,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
   // The note's meanings in this note (語境意思), when read already.
   glossFor() {
     const file = this.host.app.vault.getAbstractFileByPath(this.path);
-    const map = file instanceof import_obsidian66.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
+    const map = file instanceof import_obsidian67.TFile ? this.host.noteGlosses.get(file.path, file.stat.mtime) : null;
     return (w2) => map ? glossOf(map, w2) : void 0;
   }
   // This round's reviewed words; a finished round starts over at (0).
@@ -45146,7 +46362,7 @@ var ReviewPanel = class extends import_obsidian66.Component {
     this.tabBodies.clear();
   }
   mountTab(tab, holder) {
-    const owner = this.addChild(new import_obsidian66.Component());
+    const owner = this.addChild(new import_obsidian67.Component());
     const el2 = holder.createDiv({ cls: `vt-nr-${tab}` });
     const entry = { el: el2, owner };
     this.tabBodies.set(tab, entry);
@@ -48114,8 +49330,8 @@ var TriviaService = class {
   async retry(turnId) {
     await this.ensureLoaded();
     const th = this.thread();
-    const answer = th == null ? void 0 : th.turns.find((x3) => x3.id === turnId);
-    const entryId = answer ? subjectOf2(th, answer) : void 0;
+    const answer2 = th == null ? void 0 : th.turns.find((x3) => x3.id === turnId);
+    const entryId = answer2 ? subjectOf2(th, answer2) : void 0;
     const q = this.deps.threads.dropFailedRound(th, turnId);
     if (!q) return;
     const kind = Object.keys(TRIVIA_TASK_BY_KIND).find((k) => TRIVIA_TASK_BY_KIND[k].id === q.taskId);
@@ -48644,7 +49860,7 @@ var MorphemeService = class {
 };
 
 // src/ui/chat/SelectionTracker.ts
-var import_obsidian67 = require("obsidian");
+var import_obsidian68 = require("obsidian");
 var MAX_SELECTION_CHARS = 1500;
 var SelectionTracker = class {
   constructor(app) {
@@ -48668,7 +49884,7 @@ var SelectionTracker = class {
     if (!sel || !node) return;
     const el2 = node instanceof HTMLElement ? node : node.parentElement;
     if (!(el2 == null ? void 0 : el2.closest('.workspace-leaf-content[data-type="markdown"]'))) return;
-    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian67.MarkdownView && v5.containerEl.contains(el2));
+    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian68.MarkdownView && v5.containerEl.contains(el2));
     const raw = (view == null ? void 0 : view.getMode()) === "source" ? view.editor.getSelection() : sel.toString();
     const text2 = raw.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTION_CHARS);
     if (!text2) {
@@ -48685,10 +49901,10 @@ var SelectionTracker = class {
 };
 
 // src/platform/ObsidianWordlists.ts
-var import_obsidian68 = require("obsidian");
+var import_obsidian69 = require("obsidian");
 var EXTENSIONS = /* @__PURE__ */ new Set(["md", "txt", "csv", "tsv"]);
 function inFolder(path, folder) {
-  return path.startsWith((0, import_obsidian68.normalizePath)(folder) + "/");
+  return path.startsWith((0, import_obsidian69.normalizePath)(folder) + "/");
 }
 var ObsidianWordlists = class {
   constructor(app) {
@@ -48699,7 +49915,7 @@ var ObsidianWordlists = class {
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian68.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian69.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -48864,7 +50080,7 @@ var WordlistService = class extends TypedEmitter {
 };
 
 // src/ui/reading/examHighlight.ts
-var import_obsidian69 = require("obsidian");
+var import_obsidian70 = require("obsidian");
 var EXAM_WORD_CLS = "vt-exam-word";
 var SKIP3 = [
   "code",
@@ -48908,7 +50124,7 @@ function highlightExamWords(el2, lookup, colorOf) {
       const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
       span.dataset.vtTags = seg.tags.join(" ");
       span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
-      (0, import_obsidian69.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
+      (0, import_obsidian70.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
     }
     node.replaceWith(frag);
   }
@@ -49277,7 +50493,7 @@ async function refreshStaleDictionary(entry, dictionary) {
 }
 
 // src/platform/ObsidianVault.ts
-var import_obsidian70 = require("obsidian");
+var import_obsidian71 = require("obsidian");
 var Unchanged = class {
   constructor(text2) {
     this.text = text2;
@@ -49302,7 +50518,7 @@ var ObsidianVault = class {
   // ── shared ────────────────────────────────────────────────────────────
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian70.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian71.TFile ? this.app.vault.cachedRead(file) : null;
   }
   // ── task G ────────────────────────────────────────────────────────────
   // vault.process(file, fn). Rethrow whatever `fn` throws unchanged:
@@ -49312,7 +50528,7 @@ var ObsidianVault = class {
   // minAppVersion ≥ 1.1.0 in manifest.json.
   async process(path, fn) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian70.TFile)) throw new Error(`File not found: ${path}`);
+    if (!(file instanceof import_obsidian71.TFile)) throw new Error(`File not found: ${path}`);
     try {
       return await this.app.vault.process(file, (text2) => {
         const next = fn(text2);
@@ -49358,19 +50574,19 @@ var ObsidianVault = class {
     component.registerEvent(
       vault.on("delete", (file) => {
         var _a, _b;
-        if (file instanceof import_obsidian70.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
+        if (file instanceof import_obsidian71.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
         else (_b = this.managed) == null ? void 0 : _b.delete(file.path);
       })
     );
     if (workspace.layoutReady) this.markResolved();
   }
   exists(path) {
-    return this.app.vault.getAbstractFileByPath((0, import_obsidian70.normalizePath)(path)) !== null;
+    return this.app.vault.getAbstractFileByPath((0, import_obsidian71.normalizePath)(path)) !== null;
   }
   // Creates missing parent folders; rejects when the file already exists.
   async create(path, content) {
     var _a;
-    const target = (0, import_obsidian70.normalizePath)(path);
+    const target = (0, import_obsidian71.normalizePath)(path);
     if (this.app.vault.getAbstractFileByPath(target)) throw new Error(`File already exists: ${target}`);
     await this.ensureFolder(parentOf(target));
     const file = await this.app.vault.create(target, content);
@@ -49381,8 +50597,8 @@ var ObsidianVault = class {
   // target exists (never overwrites).
   async rename(from, to) {
     var _a;
-    const source = (0, import_obsidian70.normalizePath)(from);
-    const target = (0, import_obsidian70.normalizePath)(to);
+    const source = (0, import_obsidian71.normalizePath)(from);
+    const target = (0, import_obsidian71.normalizePath)(to);
     const file = this.app.vault.getAbstractFileByPath(source);
     if (!file) throw new Error(`File not found: ${source}`);
     if (source === target) return;
@@ -49410,7 +50626,7 @@ var ObsidianVault = class {
     }
     return new Promise((resolve) => {
       let done = false;
-      const finish = () => {
+      const finish2 = () => {
         if (done) return;
         done = true;
         clearTimeout(timer2);
@@ -49418,10 +50634,10 @@ var ObsidianVault = class {
         resolve();
       };
       const timer2 = setTimeout(() => {
-        this.readyWaiters = this.readyWaiters.filter((w2) => w2 !== finish);
-        finish();
+        this.readyWaiters = this.readyWaiters.filter((w2) => w2 !== finish2);
+        finish2();
       }, this.readyTimeoutMs);
-      this.readyWaiters.push(finish);
+      this.readyWaiters.push(finish2);
       const ref = this.watching ? null : this.app.metadataCache.on("resolved", () => this.onResolved());
     });
   }
@@ -49432,17 +50648,17 @@ var ObsidianVault = class {
   }
   markResolved() {
     this.cacheResolved = true;
-    for (const finish of this.readyWaiters.splice(0)) finish();
+    for (const finish2 of this.readyWaiters.splice(0)) finish2();
   }
   onRenamed(file, oldPath) {
     var _a;
     const index2 = this.managed;
     if (!index2) return;
-    if (file instanceof import_obsidian70.TFolder) {
+    if (file instanceof import_obsidian71.TFolder) {
       index2.moveUnder(oldPath, file.path);
     } else if (index2.has(oldPath)) {
       index2.move(oldPath, file.path);
-    } else if (file instanceof import_obsidian70.TFile) {
+    } else if (file instanceof import_obsidian71.TFile) {
       index2.set(file.path, managedRefOf((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter));
     }
   }
@@ -49464,12 +50680,12 @@ var ObsidianVault = class {
     for (let i = 1; i <= parts.length; i++) {
       const path = parts.slice(0, i).join("/");
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian70.TFolder) continue;
+      if (existing instanceof import_obsidian71.TFolder) continue;
       if (existing) throw new Error(`Not a folder: ${path}`);
       try {
         await this.app.vault.createFolder(path);
       } catch (e) {
-        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian70.TFolder)) throw e;
+        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian71.TFolder)) throw e;
       }
     }
   }
@@ -50585,8 +51801,8 @@ var SeedRecord = class {
 };
 
 // src/ui/blocks/wordReview.ts
-var import_obsidian71 = require("obsidian");
-var WordReviewModal = class extends import_obsidian71.Modal {
+var import_obsidian72 = require("obsidian");
+var WordReviewModal = class extends import_obsidian72.Modal {
   constructor(host, entry) {
     super(host.app);
     this.host = host;
@@ -50617,7 +51833,7 @@ function openWordReview(host, entry) {
 }
 
 // src/ui/reading/PluginNoteChrome.ts
-var import_obsidian72 = require("obsidian");
+var import_obsidian73 = require("obsidian");
 var PLUGIN_NOTE_CLASS = "vt-plugin-note";
 var HIDE_TITLE_CLASS = "vt-hide-inline-title";
 var HIDE_FIRST_HEADING_CLASS = "vt-hide-first-heading";
@@ -50652,7 +51868,7 @@ var PluginNoteChrome = class {
     if (this.disposed) return;
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian72.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian73.MarkdownView)) continue;
       const file = view.file;
       const cache2 = file ? this.app.metadataCache.getFileCache(file) : null;
       const el2 = view.containerEl;
@@ -50674,7 +51890,7 @@ var PluginNoteChrome = class {
 };
 
 // src/ui/reading/openInPreview.ts
-var import_obsidian73 = require("obsidian");
+var import_obsidian74 = require("obsidian");
 function isInFolder(path, folder) {
   if (!/\.md$/i.test(path)) return false;
   const trimmed = folder.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -50699,7 +51915,7 @@ function installOpenInPreview(plugin, folder) {
   let lastActive = null;
   const processLeaf = (leaf) => {
     const view = leaf.view;
-    if (!(view instanceof import_obsidian73.MarkdownView) || !view.file) return;
+    if (!(view instanceof import_obsidian74.MarkdownView) || !view.file) return;
     const next = { leafId: idOf(leaf), path: view.file.path };
     const switchNow = shouldSwitchToPreview(lastActive, next, folder());
     lastActive = next;
@@ -50709,7 +51925,7 @@ function installOpenInPreview(plugin, folder) {
       var _a;
       if (attempt > 20) return;
       const currentView = leaf.view;
-      if (!(currentView instanceof import_obsidian73.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
+      if (!(currentView instanceof import_obsidian74.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
       if (currentView.getMode() !== "source") return;
       const viewState = leaf.getViewState();
       void leaf.setViewState({ ...viewState, state: { ...viewState.state, mode: "preview" } }).then(() => {
@@ -50751,10 +51967,10 @@ function planTap(action, tracked) {
 }
 
 // src/ui/mobile/WordSheet.ts
-var import_obsidian75 = require("obsidian");
+var import_obsidian76 = require("obsidian");
 
 // src/ui/mobile/BottomSheet.ts
-var import_obsidian74 = require("obsidian");
+var import_obsidian75 = require("obsidian");
 
 // src/ui/mobile/sheetGeometry.ts
 var TAP_SLOP_PX = 6;
@@ -50895,7 +52111,7 @@ var BottomSheet = class {
     grab.createDiv({ cls: "vt-sheet-grab" });
     const close = grab.createEl("button", { cls: "vt-sheet-close clickable-icon" });
     close.setAttr("aria-label", opts.closeLabel);
-    (0, import_obsidian74.setIcon)(close, "x");
+    (0, import_obsidian75.setIcon)(close, "x");
     close.addEventListener("click", () => this.close());
     grab.addEventListener("pointerdown", this.onPointerDown);
     grab.addEventListener("pointermove", this.onPointerMove);
@@ -51039,7 +52255,7 @@ function isTextInput(target) {
 
 // src/ui/mobile/WordSheet.ts
 var KEYBOARD_PROBE_PATH = "Vocab Tracker \u9375\u76E4\u8A3A\u65B7.md";
-var WordSheet = class extends import_obsidian75.Component {
+var WordSheet = class extends import_obsidian76.Component {
   constructor(plugin, opts = {}) {
     super();
     this.plugin = plugin;
@@ -51302,12 +52518,12 @@ ${block}`);
     this.cancelRebind();
     try {
       if (!await this.plugin.threads.rebindParagraph(threadId, ref)) return;
-      new import_obsidian75.Notice(t("paragraph.rebind.done"));
+      new import_obsidian76.Notice(t("paragraph.rebind.done"));
       this.view = { kind: "paragraph", route: { name: "paragraph", threadId } };
       this.show();
     } catch (e) {
       console.error("Vocab Tracker: rebind failed", e);
-      new import_obsidian75.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian76.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 };
@@ -51577,7 +52793,7 @@ function snapshot(e) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var import_obsidian76 = require("obsidian");
+var import_obsidian77 = require("obsidian");
 
 // src/ui/word/deleteEntryImpact.ts
 function deletionImpactLines(impact) {
@@ -51591,7 +52807,7 @@ function deletionImpactLines(impact) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var DeleteEntryModal = class extends import_obsidian76.Modal {
+var DeleteEntryModal = class extends import_obsidian77.Modal {
   constructor(app, word, impact, onResult) {
     super(app);
     this.word = word;
@@ -51620,11 +52836,11 @@ var DeleteEntryModal = class extends import_obsidian76.Modal {
       el2.createEl("p", { text: t("deleteEntry.noLinks"), cls: "vt-settings-muted" });
     }
     if (this.impact.wordPageExists) {
-      new import_obsidian76.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
+      new import_obsidian77.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
         (toggle2) => toggle2.setValue(this.trashWordPage).onChange((v5) => this.trashWordPage = v5)
       );
     }
-    new import_obsidian76.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian77.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("deleteEntry.confirm")).setWarning().onClick(() => {
         this.confirmed = true;
         this.onResult({ trashWordPage: this.trashWordPage });
@@ -51669,7 +52885,7 @@ function rerenderKeepingScroll(view) {
     requestAnimationFrame(() => preview2.applyScroll(line2));
   });
 }
-var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
+var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
   constructor() {
     super(...arguments);
     this.vocabData = { entries: [] };
@@ -51789,7 +53005,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         create: (p, c4) => this.vault.create(p, c4),
         process: (p, fn) => this.vault.process(p, fn),
         findNote: (id2) => this.vault.findManaged("ai-note", id2),
-        onSaved: (path) => new import_obsidian77.Notice(t("buddy.archived", { path })),
+        onSaved: (path) => new import_obsidian78.Notice(t("buddy.archived", { path })),
         digestReady: () => this.ai.status() === "ready",
         isSavedWord: (w2) => this.isWordSaved(w2),
         // 單字頁 of a word in the list; null when it has none yet.
@@ -51916,18 +53132,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       },
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
-      planContext: async () => {
-        var _a, _b;
-        const st2 = this.topicStatusMap();
-        const ids = (want) => [...st2].filter(([, s2]) => s2 === want).map(([id2]) => id2);
-        return {
-          level: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "",
-          catalog: catalogPromptList(),
-          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
-          background: await this.buddyBackground("goal.plan"),
-          pace: paceLines(answerPace(this.learner.learnEvents()))
-        };
-      },
+      planContext: async () => ({ ...await this.planContext("goal.plan"), pace: paceLines(answerPace(this.learner.learnEvents())) }),
       difficulty: (id2) => {
         var _a;
         return (_a = topicById(id2)) == null ? void 0 : _a.difficulty;
@@ -51937,8 +53142,34 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         var _a;
         return (_a = this.topicStatusMap().get(id2)) != null ? _a : "new";
       },
-      addWord: (w2) => this.addGoalWord(w2)
+      addWord: (w2) => this.addGoalWord(w2),
+      stagePlanner: {
+        placement: () => this.learner.placement(),
+        wordState: this.stageWordState(),
+        context: async () => {
+          var _a, _b;
+          return {
+            ...await this.planContext("goal.stages"),
+            dailyMinutes: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15,
+            actualMinutes: null
+          };
+        }
+      }
     });
+    const feeder = new StageWordFeeder({
+      goals: () => this.learner.goals(),
+      entries: () => this.store.entries,
+      wordState: this.stageWordState(),
+      dailyMinutes: () => {
+        var _a, _b;
+        return (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15;
+      },
+      addWord: (w2) => this.addGoalWord(w2, { quiet: true })
+    });
+    const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
+    this.app.workspace.onLayoutReady(feed);
+    this.registerInterval(window.setInterval(feed, 60 * 60 * 1e3));
+    this.register(this.learner.events.on("goal:change", feed));
     this.goalWrite = new GoalWriteService({
       ai,
       aiReady: () => this.ai.status() === "ready",
@@ -51949,7 +53180,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
         }
       },
       folder: () => this.files.paths().goals,
@@ -52014,7 +53245,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -52040,7 +53271,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         process: (p, fn) => this.vault.process(p, fn),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian77.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -52148,13 +53379,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       openPath: (p) => this.openNote(p)
     });
     this.registerEvent(
-      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian77.TFolder))
+      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian78.TFolder))
     );
-    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian77.TFolder)));
+    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian78.TFolder)));
     this.app.workspace.onLayoutReady(() => {
       this.registerEvent(
         this.app.vault.on("create", (file) => {
-          if (file instanceof import_obsidian77.TFile && file.extension === "md") void this.restoreArticle(file);
+          if (file instanceof import_obsidian78.TFile && file.extension === "md") void this.restoreArticle(file);
         })
       );
       window.setTimeout(() => void this.restoreLostArticles().catch((e) => console.error("Vocab Tracker: restore sweep failed", e)), 5e3);
@@ -52182,7 +53413,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         trivia: this.trivia,
         // The bottom sheet on iPhone.
         openInSidebar: (entry) => this.surfaces.openWordCard(entry.id, "ai"),
-        notify: (m2) => new import_obsidian77.Notice(m2)
+        notify: (m2) => new import_obsidian78.Notice(m2)
       })
     );
     new PluginNoteChrome(this.app).attach(this);
@@ -52220,7 +53451,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         var _a;
         for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
           const view = leaf.view;
-          if (view instanceof import_obsidian77.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
+          if (view instanceof import_obsidian78.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
             rerenderKeepingScroll(view);
           }
         }
@@ -52251,8 +53482,8 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       callback: () => {
         const key7 = previousWeek(this.report.today()).key;
         void this.report.write(key7, { overwrite: true }).then((r) => {
-          if (r === "written") new import_obsidian77.Notice(t("dashboard.report.written", { key: key7 }));
-          else if (r === "empty") new import_obsidian77.Notice(t("dashboard.report.empty"));
+          if (r === "written") new import_obsidian78.Notice(t("dashboard.report.written", { key: key7 }));
+          else if (r === "empty") new import_obsidian78.Notice(t("dashboard.report.empty"));
         });
       }
     });
@@ -52336,7 +53567,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", async (file, oldPath) => {
-        if (!(file instanceof import_obsidian77.TFile)) return;
+        if (!(file instanceof import_obsidian78.TFile)) return;
         const changed = updateSourcePaths(this.vocabData.entries, oldPath, file.path);
         if (changed.length) await this.store.touchMany(changed);
         await this.noteImports.rename(oldPath, file.path);
@@ -52399,6 +53630,35 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
     return buddyContext(this.learnerModel.snapshot(), md, recent);
   }
+  // What goal.plan / goal.stages need to know about the learner.
+  async planContext(taskId) {
+    var _a, _b;
+    const st2 = this.topicStatusMap();
+    const ids = (want) => [...st2].filter(([, s2]) => s2 === want).map(([id2]) => id2);
+    return {
+      level: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.level) != null ? _b : "",
+      catalog: catalogPromptList(),
+      status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+      background: await this.buddyBackground(taskId)
+    };
+  }
+  stageWordState() {
+    return wordStageStateOf(
+      () => this.store.entries,
+      () => {
+        var _a, _b;
+        return new Set((_b = (_a = this.learner.placement()) == null ? void 0 : _a.knownWords) != null ? _b : []);
+      }
+    );
+  }
+  // 規劃書 18: what the stage progress and the goal page read.
+  stageProviders() {
+    return {
+      grammar: this.goalProviders().grammar,
+      wordState: this.stageWordState(),
+      senseState: (id2) => senseStageState(this.learnerModel.senseStats(id2))
+    };
+  }
   // Grammar topic statuses right now (all 85).
   topicStatusMap() {
     return topicStatuses(GRAMMAR_TOPICS, this.grammar.attempts(), (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date());
@@ -52419,7 +53679,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   // created liked, with exam labels, the goal's example sentence and
   // `origin: goal:<id>`, then filled from the dictionary (the goal's
   // Chinese stays when the dictionary has none).
-  async addGoalWord(w2) {
+  async addGoalWord(w2, opts) {
     var _a, _b;
     const k = w2.word.trim().toLowerCase();
     const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
@@ -52429,7 +53689,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      new import_obsidian77.Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian78.Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w2.word.trim(), {
@@ -52441,7 +53701,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    new import_obsidian77.Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian78.Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
   goalModalDeps() {
@@ -52479,11 +53739,11 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     try {
       await this.loadLearner();
       const path = await this.goalWrite.openOrCreate(goalId);
-      if (!path) return void new import_obsidian77.Notice(t("goal.write.noGoal"));
+      if (!path) return void new import_obsidian78.Notice(t("goal.write.noGoal"));
       await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: open writing note failed", e);
-      new import_obsidian77.Notice(t("goal.write.openFailed"));
+      new import_obsidian78.Notice(t("goal.write.openFailed"));
     }
   }
   // Shows a goal on the grammar map's 我的目標 tab.
@@ -52628,7 +53888,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       if (plan.retag.length) await this.store.touchMany(plan.retag.map((r) => r.entry));
       await this.noteImports.mark(file.path, nowIso());
       if (created2.length || plan.retag.length) {
-        new import_obsidian77.Notice(
+        new import_obsidian78.Notice(
           t("exam.import.done", { note: file.basename, added: created2.length, tagged: plan.retag.length })
         );
         this.renderSidebar();
@@ -52678,7 +53938,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     (_a = this.sidebarView()) == null ? void 0 : _a.render();
   }
   registerWordlistEvents() {
-    const reload = (0, import_obsidian77.debounce)(() => void this.wordlists.reload(), 800, true);
+    const reload = (0, import_obsidian78.debounce)(() => void this.wordlists.reload(), 800, true);
     const inLists = (path) => inFolder(path, this.wordlistSettings().folder);
     const onChange = (file, oldPath) => {
       if (inLists(file.path) || oldPath && inLists(oldPath)) reload();
@@ -52686,7 +53946,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     this.registerEvent(this.app.vault.on("create", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("delete", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("rename", (f, oldPath) => onChange(f, oldPath)));
-    const rescanActive = (0, import_obsidian77.debounce)(() => this.refreshExamStrip(), 1500, true);
+    const rescanActive = (0, import_obsidian78.debounce)(() => this.refreshExamStrip(), 1500, true);
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
         var _a;
@@ -52709,7 +53969,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof import_obsidian77.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof import_obsidian78.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
   }
   refreshExamStrip() {
@@ -52750,7 +54010,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   }
   // Live Preview hint's 「切換到閱讀模式」.
   async switchToReadingView() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian77.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian78.MarkdownView);
     if (!view) return;
     await view.setState({ ...view.getState(), mode: "preview" }, { history: false });
   }
@@ -52783,7 +54043,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       await this.openNote(await this.files.ensure(id2), where);
     } catch (e) {
       console.error(`Vocab Tracker: couldn't open the ${id2} entry file`, e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // The 「單字頁」 button: the word's page, created now if it has none.
@@ -52795,7 +54055,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       if (path) await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: couldn't open the word page", e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // "tab": a new tab, or the tab already showing the note.
@@ -52807,12 +54067,12 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
   }
   async openNote(path, where = "current") {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian77.TFile)) return;
+    if (!(file instanceof import_obsidian78.TFile)) return;
     const { workspace } = this.app;
     if (where === "tab") {
       const open = workspace.getLeavesOfType("markdown").find((leaf) => {
         var _a;
-        return leaf.view instanceof import_obsidian77.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
+        return leaf.view instanceof import_obsidian78.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
       });
       if (open) {
         workspace.setActiveLeaf(open, { focus: true });
@@ -52849,13 +54109,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       (p) => !!this.app.vault.getAbstractFileByPath(p)
     );
     const old = rename ? this.app.vault.getAbstractFileByPath(rename[0]) : null;
-    if (rename && old instanceof import_obsidian77.TFile) await this.app.fileManager.renameFile(old, rename[1]);
+    if (rename && old instanceof import_obsidian78.TFile) await this.app.fileManager.renameFile(old, rename[1]);
     if (this.app.vault.getAbstractFileByPath(VOCAB_FILE)) return;
     if (!this.app.vault.getAbstractFileByPath(VOCAB_FOLDER)) {
       await this.app.vault.createFolder(VOCAB_FOLDER);
     }
     const legacy = this.app.vault.getAbstractFileByPath(VOCAB_FILE_LEGACY);
-    if (legacy instanceof import_obsidian77.TFile) {
+    if (legacy instanceof import_obsidian78.TFile) {
       await this.app.fileManager.renameFile(legacy, VOCAB_FILE);
       return;
     }
@@ -52917,13 +54177,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     }
   }
   showWordMenu(evt, word, ctx, exists) {
-    const menu = new import_obsidian77.Menu();
+    const menu = new import_obsidian78.Menu();
     menu.addItem((item) => {
       item.setTitle(t(exists ? "mobile.menu.open" : "mobile.menu.add", { word }));
       item.setIcon(exists ? "book-open" : "plus");
       item.onClick(async () => {
         const added2 = await this.addWordToVocab(word, ctx);
-        if (added2) new import_obsidian77.Notice(t("mobile.menu.added", { word }));
+        if (added2) new import_obsidian78.Notice(t("mobile.menu.added", { word }));
       });
     });
     menu.showAtMouseEvent(evt);
@@ -52943,13 +54203,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
           await this.deleteEntry(entry);
           this.renderSidebar();
         },
-        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian77.Notice(text2)
+        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian78.Notice(text2)
       });
       this.renderSidebar();
       (_a = this.sidebarView()) == null ? void 0 : _a.locateWord(word);
     } catch (e) {
       console.error("Vocab Tracker: couldn't save the word", e);
-      new import_obsidian77.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   getWordContext(x3, y3) {
@@ -53064,7 +54324,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     if (!entry.source || !entry.source.path) return;
     const file = this.app.vault.getAbstractFileByPath(entry.source.path);
     if (!file) {
-      new import_obsidian77.Notice("Source note not found: " + entry.source.path);
+      new import_obsidian78.Notice("Source note not found: " + entry.source.path);
       return;
     }
     const leaf = this.app.workspace.getLeaf(false);
@@ -53089,13 +54349,13 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
       await this.store.touch(entry);
       if (opts.quiet) return;
       this.renderSidebar();
-      if (opts.verbose) new import_obsidian77.Notice(`Vocab Tracker: fetched "${entry.word}"`);
+      if (opts.verbose) new import_obsidian78.Notice(`Vocab Tracker: fetched "${entry.word}"`);
     } catch (e) {
       console.error("Vocab Tracker: dictionary fetch failed", e);
       const kind = dictionaryErrorKind(e);
       if (kind === "network") this.unreachable.add(entry.id);
       if (opts.quiet) return;
-      new import_obsidian77.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
+      new import_obsidian78.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
     }
   }
   // See `unreachable`. At most every NETWORK_RETRY_GAP_MS: iPhone fires
@@ -53170,7 +54430,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
         return r.content;
       });
       if (result.rebound || result.highlighted) {
-        new import_obsidian77.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
+        new import_obsidian78.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
       }
     } catch (e) {
       console.error("Vocab Tracker: couldn't restore the article's anchors", e);
@@ -53186,7 +54446,7 @@ var VocabTrackerPlugin = class extends import_obsidian77.Plugin {
     for (const e of this.store.entries) if (!e.deletedAt && ((_a = e.source) == null ? void 0 : _a.path)) paths.add(e.source.path);
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (file instanceof import_obsidian77.TFile && file.extension === "md") await this.restoreArticle(file, true);
+      if (file instanceof import_obsidian78.TFile && file.extension === "md") await this.restoreArticle(file, true);
     }
   }
   async unhighlightWord(word, path) {

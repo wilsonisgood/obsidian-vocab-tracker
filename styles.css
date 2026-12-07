@@ -5410,6 +5410,227 @@ body.is-phone .modal.vt-goal-modal {
   gap: 8px;
 }
 
+/* src/styles/goalStages.css */
+.vt-goal-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+.vt-goal-stage {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+}
+.vt-goal-stage.is-current {
+  border-color: var(--interactive-accent);
+}
+.vt-goal-stage.is-done {
+  opacity: 0.8;
+}
+.vt-goal-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+  height: auto;
+}
+.vt-goal-stage-mark {
+  color: var(--interactive-accent);
+  width: 1.2em;
+  text-align: center;
+}
+.vt-goal-stage.is-future .vt-goal-stage-mark {
+  color: var(--text-faint);
+}
+.vt-goal-stage-tx {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.vt-goal-stage-day {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vt-goal-stage.is-open > .vt-goal-stage-head .vt-gr-chev {
+  transform: rotate(90deg);
+}
+.vt-goal-stage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 12px 12px 30px;
+}
+.vt-goal-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vt-goal-practice-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vt-goal-practice-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vt-goal-practice-num {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vt-goal-practice-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+.vt-goal-practice-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+}
+.vt-goal-practice.is-done .vt-goal-practice-fill {
+  background: var(--color-green);
+}
+.vt-goal-stage-actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vt-goal-stage-paused {
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+}
+.vt-goal-stages.is-paused {
+  opacity: 0.7;
+}
+.vt-goal-stage-notice {
+  color: var(--text-muted);
+}
+
+/* src/styles/placement.css */
+.vt-placement-modal {
+  max-width: 460px;
+}
+.vt-placement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vt-placement-intro {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+.vt-placement-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.vt-placement-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+.vt-placement-bar-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+  transition: width 0.2s ease;
+}
+.vt-placement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  text-align: center;
+}
+.vt-placement-q {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.vt-placement-word {
+  font-size: 2em;
+  font-weight: 600;
+  word-break: break-word;
+}
+.vt-placement-gtitle {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.vt-placement-example {
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+.vt-placement-note {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.vt-placement-opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.vt-placement-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 6px;
+  cursor: pointer;
+}
+.vt-placement-opt.is-known {
+  border-color: var(--interactive-accent);
+}
+.vt-placement-key {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+.vt-placement-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+.vt-placement-foot .vt-btn {
+  min-height: 44px;
+}
+.vt-placement-done-title {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.vt-placement-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+@media (max-width: 480px) {
+  .vt-placement-opts {
+    gap: 6px;
+  }
+  .vt-placement-word {
+    font-size: 1.7em;
+  }
+}
+
 /* src/styles/goalWrite.css */
 .vt-gw {
   display: flex;
