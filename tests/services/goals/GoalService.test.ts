@@ -7,6 +7,10 @@ import { vocabGoalProvider } from "../../../src/core/vocab/goalProvider";
 import type { VocabEntry } from "../../../src/core/model/entry";
 import { GoalService, type GoalServiceDeps } from "../../../src/services/goals/GoalService";
 import { goalPlan, goalPlanUser } from "../../../src/services/ai/tasks/goalPlan";
+import { goalStages, goalStagesUser, type GoalStagesInput } from "../../../src/services/ai/tasks/goalStages";
+import { stageProgress, currentStage, MAX_ACTIVE_STAGED, type WordStageState } from "../../../src/core/goals/stages";
+import { candidateWords } from "../../../src/core/goals/stagePlan";
+import type { PlacementResult } from "../../../src/core/learner/placement";
 import { grammarQuestions } from "../../../src/services/ai/tasks/grammarQuestions";
 
 const PLAN = {
@@ -162,5 +166,197 @@ describe("grammar.questions without sceneHint", () => {
     const ctx = { profile: defaultLearnerProfile(), history: [] };
     expect(grammarQuestions.build({ ...base, sceneHint: undefined }, ctx)).toEqual(grammarQuestions.build(base, ctx));
     expect(JSON.stringify(grammarQuestions.build({ ...base, sceneHint: "寫感謝信" }, ctx))).toContain("〔情境〕");
+  });
+});
+
+const PLACEMENT: PlacementResult = { at: "x", vocab: { A1: { known: 4, unsure: 0, unknown: 16 } }, knownWords: [], grammar: [] };
+const wordsOf = () => candidateWords(PLACEMENT, () => "none").flatMap((g) => g.words);
+
+function makeStaged(opts: { replies?: unknown[]; ready?: boolean; placement?: PlacementResult | undefined; seedGoals?: number; planner?: boolean; throws?: boolean } = {}) {
+  const [w1, w2, w3, w4] = wordsOf();
+  const good = { reject: "", note: "先從生活開始。", stages: [
+    { title: "我的一天", canDo: "說早上做了什麼", days: 7, words: [w1, w2, "zzzz-not-candidate"], senseIds: ["nope.id"], topicIds: ["past-simple", "nope-id"], work: "寫寫我的一天" },
+    { title: "週末", canDo: "說週末去哪", days: 7, words: [w2, w3, w4], senseIds: [], topicIds: [], work: "寫寫週末" },
+  ] };
+  const replies = [...(opts.replies ?? [good])];
+  const run = vi.fn(async () => {
+    if (opts.throws) throw new Error("boom");
+    return { text: JSON.stringify(replies.length > 1 ? replies.shift() : replies[0]), usage: { input: 0, output: 0 }, model: "m", stop: "end", transport: "plain" };
+  });
+  let goals: GoalRecord[] = [];
+  let seq = 0;
+  let tick = Date.parse("2026-12-07T00:00:00Z");
+  const status: Record<string, SkillStatus> = {};
+  const deps: GoalServiceDeps = {
+    ai: { run, cancel: vi.fn() } as unknown as GoalServiceDeps["ai"],
+    store: { ensureLoaded: async () => {}, goals: () => goals, upsertGoal: (g) => (goals = [...goals.filter((x) => x.id !== g.id), g]) },
+    providers: () => ({ grammar: grammarGoalProvider({ statusOf: (id) => status[id] ?? "new", attempts: () => [] }), vocab: vocabGoalProvider(() => []) }),
+    aiReady: () => opts.ready ?? true,
+    planContext: async () => ({ level: "", catalog: "", status: { mastered: [], learning: [], due: [] }, background: "", pace: [] }),
+    difficulty: () => undefined,
+    order: () => 0,
+    topicStatus: () => "new",
+    addWord: async () => undefined,
+    clock: () => new Date((tick += 1000)),
+    newId: () => `g${++seq}`,
+    ...(opts.planner === false
+      ? {}
+      : {
+          stagePlanner: {
+            placement: () => ("placement" in opts ? opts.placement : PLACEMENT),
+            wordState: (): WordStageState => "none",
+            context: async () => ({ level: "A2", catalog: "past-simple — 過去式", status: { mastered: [], learning: [], due: [] }, background: "", dailyMinutes: 10, actualMinutes: null }),
+          },
+        }),
+  };
+  const service = new GoalService(deps);
+  const add = (id: string, extra: Partial<GoalRecord> = {}) => {
+    const g: GoalRecord = { id, source: "ai", text: `目標 ${id}`, title: { en: "", zh: id }, sample: [], skills: [], createdAt: `2026-12-0${goals.length + 1}`, updatedAt: "x", ...extra };
+    goals = [...goals, g];
+    return g;
+  };
+  for (let i = 0; i < (opts.seedGoals ?? 0); i++) add(`s${i}`, { stages: [{ id: "r1s1", round: 1, title: "t", canDo: "", days: 7, practices: [{ kind: "work", prompt: "x" }], startedAt: "2026-12-01T00:00:00Z" }] });
+  return { service, run, add, all: () => goals, w: [w1, w2, w3, w4] };
+}
+
+describe("GoalService stages", () => {
+  it("fails with ai-off, no-placement, too-many-active", async () => {
+    const t1 = makeStaged({ ready: false });
+    t1.add("a");
+    expect(await t1.service.planStages("a")).toEqual({ ok: false, reason: "ai-off" });
+    const t2 = makeStaged({ planner: false });
+    t2.add("a");
+    expect(await t2.service.planStages("a")).toEqual({ ok: false, reason: "ai-off" });
+    const t3 = makeStaged({ placement: undefined });
+    t3.add("a");
+    expect(await t3.service.planStages("a")).toEqual({ ok: false, reason: "no-placement" });
+    expect(t3.run).not.toHaveBeenCalled();
+    const t4 = makeStaged({ seedGoals: MAX_ACTIVE_STAGED });
+    t4.add("a");
+    expect(await t4.service.planStages("a")).toEqual({ ok: false, reason: "too-many-active" });
+    expect(t4.run).not.toHaveBeenCalled();
+  });
+
+  it("rejects a non-learning goal, and errors when two answers hold nothing usable", async () => {
+    const t1 = makeStaged({ replies: [{ reject: "這不是英文目標", note: "", stages: [] }] });
+    t1.add("a");
+    expect(await t1.service.planStages("a")).toEqual({ ok: false, reason: "rejected", message: "這不是英文目標" });
+    expect(t1.all()[0].stages).toBeUndefined();
+    const t2 = makeStaged({ replies: [{ reject: "", note: "", stages: [{ title: "x", canDo: "", days: 7, words: ["not-a-candidate"], senseIds: [], topicIds: [], work: "" }] }] });
+    t2.add("a");
+    const r = await t2.service.planStages("a");
+    expect(r).toMatchObject({ ok: false, reason: "error" });
+    expect(t2.run).toHaveBeenCalledTimes(2);
+    const t3 = makeStaged({ throws: true });
+    t3.add("a");
+    expect(await t3.service.planStages("a")).toMatchObject({ ok: false, reason: "error", message: "boom" });
+  });
+
+  it("saves cleaned stages; the first one is started", async () => {
+    const t2 = makeStaged();
+    t2.add("a", { skills: [{ kind: "grammar", topicId: "past-simple", why: "", level: "base" }] });
+    const events: boolean[] = [];
+    t2.service.events.on("goal:planning", (e) => events.push(e.busy));
+    expect(await t2.service.planStages("a")).toEqual({ ok: true });
+    const g = t2.all().find((x) => x.id === "a")!;
+    expect(g.stages!.map((s) => s.id)).toEqual(["r1s1", "r1s2"]);
+    expect(g.stages![0].startedAt).toBeTruthy();
+    expect(g.stages![1].startedAt).toBeUndefined();
+    expect(g.stages![0].practices).toEqual([
+      { kind: "vocab", words: [t2.w[0], t2.w[1]] },
+      { kind: "grammar", topicIds: ["past-simple"] },
+      { kind: "work", prompt: "寫寫我的一天" },
+    ]);
+    // the second stage can't reuse w[1]
+    expect(g.stages![1].practices[0]).toEqual({ kind: "vocab", words: [t2.w[2], t2.w[3]] });
+    expect(g.stagesNote).toBe("先從生活開始。");
+    expect(events).toEqual([true, false]);
+  });
+
+  it("asks again after a first answer with no usable stage", async () => {
+    const w = wordsOf()[0];
+    const t = makeStaged({ replies: [{ reject: "", note: "", stages: [] }, { reject: "", note: "ok", stages: [{ title: "a", canDo: "b", days: 7, words: [w], senseIds: [], topicIds: [], work: "" }] }] });
+    t.add("a");
+    expect(await t.service.planStages("a")).toEqual({ ok: true });
+    expect(t.run).toHaveBeenCalledTimes(2);
+  });
+
+  it("completeStage starts the next one; extend, pause and resume work", async () => {
+    const t = makeStaged();
+    t.add("a");
+    await t.service.planStages("a");
+    t.service.extendStage("a", "r1s1", 2);
+    t.service.extendStage("a", "r1s1", 3);
+    expect(t.service.get("a")!.stages![0].extraDays).toBe(5);
+    t.service.completeStage("a", "r1s1", "tooMuch");
+    const g = t.service.get("a")!;
+    expect(g.stages![0]).toMatchObject({ feedback: "tooMuch" });
+    expect(g.stages![0].doneAt).toBeTruthy();
+    expect(g.stages![1].startedAt).toBeTruthy();
+    expect(currentStage(g)!.id).toBe("r1s2");
+    t.service.pause("a");
+    expect(t.service.get("a")!.pausedAt).toBeTruthy();
+    expect(t.service.resume("a")).toBe(true);
+    expect(t.service.get("a")!.pausedAt).toBeUndefined();
+  });
+
+  it("resume is refused while three other goals are going", async () => {
+    const t = makeStaged({ seedGoals: MAX_ACTIVE_STAGED });
+    t.add("p", { pausedAt: "2026-12-01", stages: [{ id: "r1s1", round: 1, title: "t", canDo: "", days: 7, practices: [{ kind: "work", prompt: "x" }] }] });
+    expect(t.service.resume("p")).toBe(false);
+    expect(t.service.get("p")!.pausedAt).toBe("2026-12-01");
+    t.service.pause("s0");
+    expect(t.service.resume("p")).toBe(true);
+  });
+
+  it("planNextRound errors until the round is done, then adds round 2 from s3", async () => {
+    const t = makeStaged();
+    t.add("a");
+    await t.service.planStages("a");
+    expect(await t.service.planNextRound("a")).toMatchObject({ ok: false, reason: "error" });
+    expect(t.run).toHaveBeenCalledTimes(1);
+    t.service.completeStage("a", "r1s1", "right");
+    t.service.completeStage("a", "r1s2", "tooLittle");
+    // planStages on a staged goal is planNextRound; round-1 words are taken
+    expect(await t.service.planStages("a")).toEqual({ ok: true });
+    const g = t.service.get("a")!;
+    expect(g.stages!.map((s) => s.id)).toEqual(["r1s1", "r1s2", "r2s3", "r2s4"].slice(0, g.stages!.length));
+    expect(g.stages![2].round).toBe(2);
+    expect(g.stages![2].startedAt).toBeTruthy();
+    const input = (t.run.mock.calls[1] as unknown as [unknown, GoalStagesInput])[1];
+    expect(input.round).toBe(2);
+    expect(input.lastRound).toEqual([{ title: "我的一天", feedback: "right" }, { title: "週末", feedback: "tooLittle" }]);
+    void stageProgress;
+  });
+});
+
+describe("goal.stages task", () => {
+  it("is smart, caches the catalog and poly list, puts the record in the user turn", () => {
+    const input: GoalStagesInput = {
+      goal: { text: "寫感謝信", title: "感謝信", topicIds: ["past-simple"], phrases: ["stay in touch"] },
+      round: 2,
+      level: "B1",
+      placement: "單字抽測：A1 …",
+      knownEstimate: ["A1 約 200 字"],
+      dailyMinutes: 15,
+      actualMinutes: 12,
+      lastRound: [{ title: "我的一天", feedback: "tooMuch" }],
+      candidates: ["A1：apple, bread"],
+      poly: "get.arrive — get：到達",
+      catalog: "past-simple — 一般過去式",
+      status: { mastered: ["past-simple"], learning: [], due: [] },
+      background: "",
+    };
+    const req = goalStages.build(input, { profile: defaultLearnerProfile(), history: [] });
+    expect(goalStages.tier).toBe("smart");
+    expect(req.output?.name).toBe("goal_stages");
+    expect(req.system.some((b) => b.cache && b.text.startsWith("〔多義詞清單〕"))).toBe(true);
+    expect(req.system.some((b) => b.cache && b.text.startsWith("〔文法主題清單〕"))).toBe(true);
+    const user = String(req.messages.at(-1)!.content);
+    expect(user).toContain("〔目標〕寫感謝信");
+    expect(user).toContain("我的一天：太多");
+    expect(user).toContain("A1：apple, bread");
+    expect(user).toContain("〔實際每天時間〕約 12 分鐘");
+    expect(goalStagesUser({ ...input, lastRound: [], actualMinutes: null })).not.toContain("〔上一輪〕");
   });
 });
