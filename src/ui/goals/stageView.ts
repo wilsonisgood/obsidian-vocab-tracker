@@ -1,3 +1,4 @@
+import { t } from "../../core/i18n";
 import type { GoalRecord, GoalStage, StagePractice } from "../../core/goals/model";
 import { senseById } from "../../core/poly/catalog";
 import { STAGE_DONE_RATIO, currentStage, isStaged, roundDone, stageDay, stageLength, stageProgress, type StageProviders } from "../../core/goals/stages";
@@ -47,24 +48,24 @@ const PREVIEW_WORDS = 4;
 function labelOf(pr: StagePractice, p: StageProviders): string {
   if (pr.kind === "vocab") {
     const head = pr.words.slice(0, PREVIEW_WORDS).join("、");
-    return `單字：${head}${pr.words.length > PREVIEW_WORDS ? "…" : ""}`;
+    return t("goal.stage.label.vocab", { list: `${head}${pr.words.length > PREVIEW_WORDS ? "…" : ""}` });
   }
   if (pr.kind === "poly") {
     const names = pr.senseIds.map((id) => {
       const s = senseById(id);
       return s ? `${s.word}（${s.zh}）` : id;
     });
-    return `多義詞：${names.slice(0, 3).join("、")}${names.length > 3 ? "…" : ""}`;
+    return t("goal.stage.label.poly", { list: `${names.slice(0, 3).join("、")}${names.length > 3 ? "…" : ""}` });
   }
   if (pr.kind === "grammar") {
     const names = pr.topicIds.map((topicId) => p.grammar.label({ kind: "grammar", topicId, why: "", level: "precise" }));
-    return `文法：${names.join("、")}`;
+    return t("goal.stage.label.grammar", { list: names.join("、") });
   }
-  return `作品：${pr.prompt}`;
+  return t("goal.stage.label.work", { text: pr.prompt });
 }
 
 export const dayText = (stage: Pick<GoalStage, "startedAt" | "days" | "extraDays">, now: Date): string =>
-  `第 ${stageDay(stage, now)} 天 / 約 ${stageLength(stage)} 天`;
+  t("goal.stage.day", { day: stageDay(stage, now), n: stageLength(stage) });
 
 // null = not a staged goal (the page shows it the old way).
 export function buildStageView(goal: GoalRecord, p: StageProviders, now: Date): GoalStagesView | null {

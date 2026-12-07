@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { setLocale } from "../../../src/core/i18n";
 import type { GoalRecord, GoalStage } from "../../../src/core/goals/model";
 import type { StageProviders } from "../../../src/core/goals/stages";
 import { buildStageView, dayText } from "../../../src/ui/goals/stageView";
@@ -27,6 +28,7 @@ const now = new Date(2026, 11, 7, 12);
 const started = new Date(2026, 11, 5, 9).toISOString();
 
 describe("stage view", () => {
+  beforeEach(() => setLocale("zh-TW"));
   it("is null without stages", () => {
     expect(buildStageView(goal(), prov(), now)).toBeNull();
     expect(buildStageView(goal([]), prov(), now)).toBeNull();

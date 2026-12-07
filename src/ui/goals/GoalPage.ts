@@ -79,30 +79,6 @@ function ring(parent: HTMLElement, m: number, n: number, label: string): void {
   el.createSpan({ cls: "vt-gr-ring-text", text: `${m}/${n}`, attr: { "aria-hidden": "true" } });
 }
 
-// New strings; i18n keys are wired by the integration step.
-const L = {
-  stagesTitle: "階段",
-  learnAble: (s: string) => `學完能：${s}`,
-  go: "去練",
-  done: "完成",
-  plan: "排成幾個階段（約一週一個）",
-  planning: "Buddy 正在排階段…",
-  planNext: "排下一輪",
-  roundDone: "這一輪都做完了，要排下一輪嗎？",
-  stageDone: "這個階段完成",
-  howMuch: "這週的量：",
-  tooMuch: "太多",
-  right: "剛好",
-  tooLittle: "太少",
-  extend: "延長 2 天",
-  pause: "暫停",
-  paused: "暫停中",
-  resume: "恢復",
-  resumeFail: "已經有三個目標在進行，先暫停一個",
-  current: "目前",
-  noPractice: "這個階段還沒有練習",
-} as const;
-
 const statusKey = (s: string) => `goal.status.${s}` as I18nKey;
 
 export class GoalPage {
@@ -501,8 +477,8 @@ export class GoalPage {
     if (allDone) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.practice.allDone") });
     if (sum.vocab.inList) learnButton(row, { label: t("goal.vocab.review"), icon: "layers", onClick: () => this.deps.reviewVocab(goal.id) });
     // 規劃書 18: a goal without stages can be cut into them.
-    if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.planning });
-    else learnButton(row, { label: L.plan, icon: "list-ordered", ghost: true, onClick: () => this.runPlan(goal.id, true, rerender) });
+    if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+    else learnButton(row, { label: t("goal.stage.plan"), icon: "list-ordered", ghost: true, onClick: () => this.runPlan(goal.id, true, rerender) });
     this.noticeLine(row, goal.id);
   }
 
@@ -544,7 +520,7 @@ export class GoalPage {
 
   private renderStages(page: HTMLElement, goal: GoalRecord, sv: GoalStagesView, rerender: () => void): void {
     const box = page.createDiv({ cls: ["vt-goal-stages", sv.paused ? "is-paused" : ""] });
-    box.createDiv({ cls: "vt-goal-grp", text: L.stagesTitle });
+    box.createDiv({ cls: "vt-goal-grp", text: t("goal.stage.title") });
     for (const st of sv.stages) {
       const key = `${goal.id}/${st.id}`;
       const open = (st.state === "current") !== this.flipped.has(key);
@@ -553,7 +529,7 @@ export class GoalPage {
       h.createSpan({ cls: "vt-goal-stage-mark", text: st.state === "done" ? "✓" : st.state === "current" ? "●" : "○", attr: { "aria-hidden": "true" } });
       const tx = h.createSpan({ cls: "vt-goal-stage-tx" });
       tx.createEl("b", { text: st.title });
-      tx.createSpan({ cls: "vt-gr-small", text: L.learnAble(st.canDo) });
+      tx.createSpan({ cls: "vt-gr-small", text: t("goal.stage.learnAble", { s: st.canDo }) });
       if (st.dayText) h.createSpan({ cls: "vt-goal-stage-day", text: st.dayText });
       h.createSpan({ cls: "vt-gr-chev", text: "▶", attr: { "aria-hidden": "true" } });
       h.addEventListener("click", () => {
@@ -563,7 +539,7 @@ export class GoalPage {
       });
       if (!open) continue;
       const body = el.createDiv({ cls: "vt-goal-stage-body" });
-      if (!st.practices.length) body.createSpan({ cls: "vt-gr-small", text: L.noPractice });
+      if (!st.practices.length) body.createSpan({ cls: "vt-gr-small", text: t("goal.stage.noPractice") });
       for (const pv of st.practices) this.renderPractice(body, goal, pv);
     }
   }
@@ -581,20 +557,20 @@ export class GoalPage {
       else if (pv.kind === "poly") this.deps.openPoly(pv.senseIds ?? []);
       else this.deps.write(goal.id);
     };
-    learnButton(top, { label: L.go, icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+    learnButton(top, { label: t("goal.stage.go"), icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
   }
 
   private renderStageActions(page: HTMLElement, goal: GoalRecord, sv: GoalStagesView, rerender: () => void): void {
     const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions vt-goal-stage-actions" });
     if (sv.paused) {
-      row.createSpan({ cls: "vt-goal-stage-paused", text: L.paused });
+      row.createSpan({ cls: "vt-goal-stage-paused", text: t("goal.stage.paused") });
       learnButton(row, {
-        label: L.resume,
+        label: t("goal.stage.resume"),
         icon: "play",
         cta: true,
         onClick: () => {
           if (this.deps.stages.resume(goal.id)) this.notice.delete(goal.id);
-          else this.notice.set(goal.id, L.resumeFail);
+          else this.notice.set(goal.id, t("goal.stage.resumeFail"));
           rerender();
         },
       });
@@ -603,12 +579,12 @@ export class GoalPage {
     }
     const cur: StageView | undefined = sv.stages.find((s) => s.id === sv.currentId);
     if (sv.roundDone) {
-      row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.roundDone });
-      if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: L.planning });
-      else learnButton(row, { label: L.planNext, icon: "list-ordered", cta: true, onClick: () => this.runPlan(goal.id, false, rerender) });
+      row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.roundDone") });
+      if (this.isBusy(goal.id)) row.createSpan({ cls: "vt-gr-small", attr: { role: "status" }, text: t("goal.stage.planning") });
+      else learnButton(row, { label: t("goal.stage.planNext"), icon: "list-ordered", cta: true, onClick: () => this.runPlan(goal.id, false, rerender) });
     } else if (cur) {
       if (this.askFeedback.has(cur.id)) {
-        row.createSpan({ cls: "vt-gr-small", text: L.howMuch });
+        row.createSpan({ cls: "vt-gr-small", text: t("goal.stage.howMuch") });
         const pick = (fb: StageFeedback, label: string, cta: boolean) =>
           learnButton(row, {
             label,
@@ -620,12 +596,12 @@ export class GoalPage {
               rerender();
             },
           });
-        pick("tooMuch", L.tooMuch, false);
-        pick("right", L.right, true);
-        pick("tooLittle", L.tooLittle, false);
+        pick("tooMuch", t("goal.stage.tooMuch"), false);
+        pick("right", t("goal.stage.right"), true);
+        pick("tooLittle", t("goal.stage.tooLittle"), false);
       } else if (cur.canComplete) {
         learnButton(row, {
-          label: L.stageDone,
+          label: t("goal.stage.stageDone"),
           icon: "check",
           cta: true,
           onClick: () => {
@@ -635,7 +611,7 @@ export class GoalPage {
         });
       }
       learnButton(row, {
-        label: L.extend,
+        label: t("goal.stage.extend"),
         icon: "calendar-plus",
         ghost: true,
         onClick: () => {
@@ -645,7 +621,7 @@ export class GoalPage {
       });
     }
     learnButton(row, {
-      label: L.pause,
+      label: t("goal.stage.pause"),
       icon: "pause",
       ghost: true,
       onClick: () => {

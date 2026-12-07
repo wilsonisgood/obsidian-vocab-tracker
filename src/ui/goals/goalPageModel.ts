@@ -1,3 +1,4 @@
+import { t } from "../../core/i18n";
 import { grammarSkills, vocabSkills, type GoalRecord, type GoalSentence, type GrammarLevel, type SkillStatus } from "../../core/goals/model";
 import type { Estimate, GoalProviders, VocabState } from "../../core/goals/providers";
 
@@ -145,12 +146,12 @@ export function sameRouteTopics(goal: GoalRecord, routeTopicsOf: (topicId: strin
 // ── Stage planning (規劃書 18 P1) ────────────────────────────────
 
 export const STAGE_TEXT = {
-  aiOff: "要先打開 AI，Buddy 才能幫你排階段。",
-  noPlacement: "先做一下起點檢測，Buddy 才知道從哪裡開始。",
-  tooManyActive: "已經有三個目標在進行，先暫停一個。",
-  rejected: "這次沒排成，晚點再試一次。",
-  error: "排階段時出了點問題，晚點再試一次。",
-} as const;
+  get aiOff() { return t("goal.stage.text.aiOff"); },
+  get noPlacement() { return t("goal.stage.text.noPlacement"); },
+  get tooManyActive() { return t("goal.stage.text.tooManyActive"); },
+  get rejected() { return t("goal.stage.text.rejected"); },
+  get error() { return t("goal.stage.text.error"); },
+};
 
 // One line for a failed plan; null when it worked.
 export function planFailText(o: { ok: true } | { ok: false; reason: "ai-off" | "no-placement" | "too-many-active" | "rejected" | "error"; message?: string }): string | null {

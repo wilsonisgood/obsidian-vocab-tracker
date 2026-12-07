@@ -1,4 +1,5 @@
 import { Modal, type App } from "obsidian";
+import { t } from "../../core/i18n";
 import { estimateKnown, tierSize, PLACEMENT_TIERS, type PlacementAnswer, type PlacementResult } from "../../core/learner/placement";
 import { learnButton } from "../blocks/learnUi";
 import { answer, answeredCount, currentItem, finish, startPlacement, type PlacementState } from "./placementModel";
@@ -14,26 +15,6 @@ export interface PlacementDeps {
   now?: () => Date;
 }
 
-// TODO(i18n): move into zh-TW/en on integration.
-const L = {
-  title: "先看看你現在的程度",
-  intro: "大約 3 分鐘，不是考試。不用猜，不確定就按「不確定」；想停隨時可以結束。",
-  wordQ: "這個字你認得嗎？",
-  wordNote: "「認得」的字會記起來，不會放進單字卡。",
-  grammarQ: "這個句型你的感覺是？",
-  grammarNote: "只是給我排階段時參考，不算學會。",
-  wordOpts: { known: "認得", unsure: "不確定", unknown: "不認得" },
-  grammarOpts: { known: "會用", unsure: "看得懂", unknown: "沒看過" },
-  progress: (i: number, n: number) => `${i} / ${n}`,
-  wordStage: (tier: string) => `單字 ${tier}`,
-  grammarStage: "句型",
-  stop: "先到這裡，結束",
-  doneTitle: "好了，辛苦了",
-  doneLead: "依你答的部分，大概的狀況是：",
-  tierLine: (tier: string, n: number, total: number) => `${tier}：約認得 ${n} 個字（共 ${total} 個）`,
-  noVocab: "這次沒有做單字。",
-  next: "好，接著排階段",
-} as const;
 
 export class PlacementModal extends Modal {
   private state: PlacementState;
@@ -53,7 +34,7 @@ export class PlacementModal extends Modal {
 
   onOpen(): void {
     this.modalEl.addClass("vt-placement-modal");
-    this.titleEl.setText(L.title);
+    this.titleEl.setText(t("placement.title"));
     const keys: [string, PlacementAnswer][] = [["1", "known"], ["2", "unsure"], ["3", "unknown"]];
     for (const [key, a] of keys) {
       this.scope.register([], key, () => {
@@ -95,26 +76,26 @@ export class PlacementModal extends Modal {
     const item = currentItem(this.state);
     if (item.kind === "done" || this.result) return this.drawDone(el);
 
-    el.createDiv({ cls: "vt-placement-intro", text: L.intro });
+    el.createDiv({ cls: "vt-placement-intro", text: t("placement.intro") });
     const head = el.createDiv({ cls: "vt-placement-head" });
-    head.createSpan({ cls: "vt-placement-stage", text: item.kind === "word" ? L.wordStage(item.tier) : `${L.grammarStage}・${item.routeTitle}` });
-    head.createSpan({ cls: "vt-placement-count", text: L.progress(item.index, item.of) });
+    head.createSpan({ cls: "vt-placement-stage", text: item.kind === "word" ? t("placement.wordStage", { tier: item.tier }) : `${t("placement.grammarStage")}・${item.routeTitle}` });
+    head.createSpan({ cls: "vt-placement-count", text: `${item.index} / ${item.of}` });
     const bar = el.createDiv({ cls: "vt-placement-bar" });
     bar.createDiv({ cls: "vt-placement-bar-fill" }).style.width = `${Math.round((item.index / item.of) * 100)}%`;
 
     const card = el.createDiv({ cls: "vt-placement-card" });
     let opts: Record<PlacementAnswer, string>;
     if (item.kind === "word") {
-      card.createDiv({ cls: "vt-placement-q", text: L.wordQ });
+      card.createDiv({ cls: "vt-placement-q", text: t("placement.wordQ") });
       card.createDiv({ cls: "vt-placement-word", text: item.word });
-      card.createDiv({ cls: "vt-placement-note", text: L.wordNote });
-      opts = L.wordOpts;
+      card.createDiv({ cls: "vt-placement-note", text: t("placement.wordNote") });
+      opts = { known: t("placement.opt.word.known"), unsure: t("placement.opt.word.unsure"), unknown: t("placement.opt.word.unknown") };
     } else {
-      card.createDiv({ cls: "vt-placement-q", text: L.grammarQ });
+      card.createDiv({ cls: "vt-placement-q", text: t("placement.grammarQ") });
       card.createDiv({ cls: "vt-placement-gtitle", text: item.title });
       for (const ex of item.examples) card.createDiv({ cls: "vt-placement-example", text: ex });
-      card.createDiv({ cls: "vt-placement-note", text: L.grammarNote });
-      opts = L.grammarOpts;
+      card.createDiv({ cls: "vt-placement-note", text: t("placement.grammarNote") });
+      opts = { known: t("placement.opt.grammar.known"), unsure: t("placement.opt.grammar.unsure"), unknown: t("placement.opt.grammar.unknown") };
     }
     const row = el.createDiv({ cls: "vt-placement-opts" });
     (["known", "unsure", "unknown"] as const).forEach((a, i) => {
@@ -125,7 +106,7 @@ export class PlacementModal extends Modal {
     });
 
     const foot = el.createDiv({ cls: "vt-placement-foot" });
-    learnButton(foot, { label: L.stop, ghost: true, onClick: () => this.stopEarly() });
+    learnButton(foot, { label: t("placement.stop"), ghost: true, onClick: () => this.stopEarly() });
   }
 
   private stopEarly(): void {
@@ -136,16 +117,16 @@ export class PlacementModal extends Modal {
 
   private drawDone(el: HTMLElement): void {
     const r = this.result!;
-    el.createDiv({ cls: "vt-placement-done-title", text: L.doneTitle });
-    el.createDiv({ cls: "vt-placement-intro", text: L.doneLead });
+    el.createDiv({ cls: "vt-placement-done-title", text: t("placement.doneTitle") });
+    el.createDiv({ cls: "vt-placement-intro", text: t("placement.doneLead") });
     const est = estimateKnown(r);
     const list = el.createDiv({ cls: "vt-placement-summary" });
-    const tiers = PLACEMENT_TIERS.filter((t) => est[t] !== undefined);
-    if (tiers.length === 0) list.createDiv({ text: L.noVocab });
-    for (const t of tiers) list.createDiv({ cls: "vt-placement-tier", text: L.tierLine(t, est[t] ?? 0, tierSize(t)) });
+    const tiers = PLACEMENT_TIERS.filter((x) => est[x] !== undefined);
+    if (tiers.length === 0) list.createDiv({ text: t("placement.noVocab") });
+    for (const tt of tiers) list.createDiv({ cls: "vt-placement-tier", text: t("placement.tierLine", { tier: tt, n: est[tt] ?? 0, total: tierSize(tt) }) });
     const foot = el.createDiv({ cls: "vt-placement-foot" });
     learnButton(foot, {
-      label: L.next,
+      label: t("placement.next"),
       cta: true,
       onClick: () => {
         if (!this.notified) {
