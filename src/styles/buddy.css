@@ -173,3 +173,45 @@
   color: inherit;
   border-radius: 2px;
 }
+
+/* 規劃書 18 P2 B: avatar, footer, surprise vote (stage bar / chips / goto live in buddyShared.css) */
+.vt-buddy-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  line-height: 1;
+}
+.vt-buddy-stage.is-hidden {
+  display: none;
+}
+.vt-buddy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0 8px;
+}
+.vt-buddy-vote {
+  display: flex;
+  gap: 6px;
+}
+.vt-buddy-vote-btn {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+.vt-buddy-vote-btn.is-picked {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
