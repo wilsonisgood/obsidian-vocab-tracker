@@ -3,10 +3,11 @@ import { t } from "../../core/i18n";
 import { Platform, TFile, type WorkspaceLeaf } from "obsidian";
 import { topicById } from "../../core/grammar/catalog";
 import { actualDailyMinutes, minutesReminder, todayThings, type TodayProviders } from "../../core/goals/today";
-import { activeStagedGoals, currentStage, goalTopicIds, stageDay, stageLength } from "../../core/goals/stages";
+import { activeStagedGoals, currentStage, goalTopicIds, isStaged, stageDay, stageLength, stageProgress } from "../../core/goals/stages";
 import { goalOrigin } from "../../core/goals/model";
 import { localDayOf } from "../../core/learner/reading";
 import { looksTired, pickSurprise, surpriseHintText, type SurpriseMode } from "../../core/buddy/surprise";
+import { goalsContextText } from "../../core/buddy/goalsContext";
 import type { NavTarget } from "../../core/buddy/navTargets";
 import { refKey } from "../../core/buddy/cards";
 import { batchHarvestText, batchLine } from "../../core/learner/buddyArchive";
@@ -65,16 +66,28 @@ export class BuddyWiring {
     const p = this.plugin;
     const out: NavTarget[] = ENTRY_FILES.map((d) => ({ id: `page:${d.id}`, label: d.name, hint: L.hint[d.id] }));
     for (const tr of TRACKS) out.push({ id: `practice:${tr}`, label: t(`buddy.nav.practice.${tr}` as const), hint: "" });
-    const goals = activeStagedGoals(p.learner?.goals() ?? []);
-    for (const g of goals) {
+    for (const g of (p.learner?.goals() ?? []).filter((x) => !x.doneAt && !x.deletedAt)) {
       const title = g.title.zh || g.text;
       out.push({ id: `goal:${g.id}`, label: title, hint: L.goal });
-      for (const id of goalTopicIds(g)) {
+      for (const id of isStaged(g) ? goalTopicIds(g) : []) {
         const t = topicById(id);
         if (t && !out.some((x) => x.id === `topic:${id}`)) out.push({ id: `topic:${id}`, label: t.title, hint: L.topic });
       }
     }
     return out;
+  }
+
+  // 18b U2: the 【目前的目標】 block of Buddy's background.
+  goalsContext(): string {
+    const p = this.plugin;
+    const providers = p.stageProviders();
+    return goalsContextText({
+      goals: p.learner?.goals() ?? [],
+      now: new Date(),
+      progress: (g, stage) => stageProgress(g, stage, providers),
+      topicTitle: (id) => topicById(id)?.title,
+      today: this.stageBar().today,
+    });
   }
 
   go(id: string): void {

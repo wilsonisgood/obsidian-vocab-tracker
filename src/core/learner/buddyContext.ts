@@ -71,12 +71,14 @@ function memoryLines(m: BuddyMemory | undefined): string[] {
 // "" when there is nothing to say yet.
 // `recent`: recentDiscussions() lines — what the learner asked the AI lately.
 // `memory`: 規劃書 18 P3 長期記憶 notes (any order; shown oldest to newest).
-export function buddyContext(snapshot: BuddySnapshot, latestReport?: string, recent: readonly string[] = [], memory: BuddyMemory | undefined = undefined): string {
+// `goals`: goalsContextText() — the 【目前的目標】 block; omitted by callers that do not need it.
+export function buddyContext(snapshot: BuddySnapshot, latestReport?: string, recent: readonly string[] = [], memory: BuddyMemory | undefined = undefined, goals?: string): string {
   const blocks: string[] = [];
   const remembered = memoryLines(memory);
   if (remembered.length) blocks.push(`〔記得的事〕\n${remembered.join("\n")}`);
   const lines = snapshotLines(snapshot);
   if (lines.length) blocks.push(`【學習紀錄摘要】\n${lines.join("\n")}`);
+  if (goals?.trim()) blocks.push(goals.trim());
   if (recent.length) blocks.push(`【最近跟 AI 討論過的內容（新到舊；問題、選取文字與段落原文，不含 AI 的回答）】\n${recent.join("\n")}`);
   if (latestReport?.trim()) {
     for (const name of BUDDY_REPORT_SECTIONS) {
