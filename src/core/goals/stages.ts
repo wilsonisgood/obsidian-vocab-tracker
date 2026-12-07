@@ -1,6 +1,6 @@
 import type { VocabEntry } from "../model/entry";
 import { goalOrigin, grammarSkills } from "./model";
-import type { GoalRecord, GoalStage, StagePractice } from "./model";
+import type { GoalRecord, GoalStage, StageFeedback, StagePractice } from "./model";
 import type { GrammarSkillProvider } from "./providers";
 
 // 規劃書 18: goal → stage → practice. Everything here is computed from
@@ -157,4 +157,21 @@ export function goalTopicIds(g: GoalRecord): string[] {
     return ids;
   }
   return grammarSkills(g).map((x) => x.skill.topicId);
+}
+
+// ── Shared by GoalService (T2) and the goal page (T3), 規劃書 18 P1 ──
+
+export type StagePlanOutcome =
+  | { ok: true }
+  | { ok: false; reason: "ai-off" | "no-placement" | "too-many-active" | "rejected" | "error"; message?: string };
+
+// What the goal page needs from GoalService for staged goals.
+export interface StagePort {
+  planStages(goalId: string): Promise<StagePlanOutcome>;
+  planNextRound(goalId: string): Promise<StagePlanOutcome>;
+  isPlanning(goalId: string): boolean;
+  completeStage(goalId: string, stageId: string, feedback: StageFeedback): void;
+  extendStage(goalId: string, stageId: string, days: number): void;
+  pause(goalId: string): void;
+  resume(goalId: string): boolean;
 }
