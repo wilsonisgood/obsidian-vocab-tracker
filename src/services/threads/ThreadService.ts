@@ -24,7 +24,7 @@ import {
   type WordLink,
 } from "../../core/learner/buddyArchive";
 import { digestIsEmpty, parseDigest, type Digest, type DigestMemory } from "../../core/learner/buddyDigest";
-import { answeredPairs, ARCHIVE_TAKE, ARCHIVE_TRIGGER, localDay } from "../../core/learner/buddyGroups";
+import { answeredPairs, ARCHIVE_TAKE, ARCHIVE_TRIGGER, localDay, MANUAL_TIDY_MIN, TIDY_KEEP } from "../../core/learner/buddyGroups";
 import { parseSuggestions } from "../../core/learner/buddySuggestions";
 import { parseEmoji, parseGoTo } from "../../core/learner/buddyMarkers";
 import { navPromptList, type NavTarget } from "../../core/buddy/navTargets";
@@ -203,6 +203,8 @@ export class ThreadService {
   // Sections whose anchor is being created (path + line), so a double
   // click can't write two block ids into the same paragraph.
   private creating = new Set<string>();
+  // Threads being tidied right now (auto and manual share it).
+  private tidying = new Set<string>();
   private disposed = false;
   private clock: () => Date;
   private newId: () => string;
@@ -539,7 +541,35 @@ export class ThreadService {
     if (!cfg || !thread || thread.anchor.kind !== "buddy") return;
     const pairs = answeredPairs(thread);
     if (pairs.length < ARCHIVE_TRIGGER) return;
-    const batch = pairs.slice(0, ARCHIVE_TAKE);
+    await this.archiveBatch(thread, pairs, ARCHIVE_TAKE);
+  }
+
+  // 現在整理 (18b U4): tidy everything but the newest TIDY_KEEP answered
+  // groups. Returns how many groups were tidied (0 = nothing to do); a note
+  // that can't be written throws and tombstones nothing.
+  async tidyBuddyNow(threadId: string): Promise<number> {
+    const thread = this.get(threadId);
+    if (!this.deps.buddyArchive || !thread || thread.anchor.kind !== "buddy" || this.isBusy(threadId)) return 0;
+    const pairs = answeredPairs(thread);
+    if (pairs.length < MANUAL_TIDY_MIN) return 0;
+    return this.archiveBatch(thread, pairs, pairs.length - TIDY_KEEP);
+  }
+
+  // Writes the oldest `take` groups to the day note, then tombstones them.
+  private async archiveBatch(thread: Thread, pairs: ReturnType<typeof answeredPairs>, take: number): Promise<number> {
+    const cfg = this.deps.buddyArchive;
+    if (!cfg || this.tidying.has(thread.id)) return 0;
+    this.tidying.add(thread.id);
+    try {
+      return await this.archiveBatchLocked(thread, pairs, take, cfg);
+    } finally {
+      this.tidying.delete(thread.id);
+    }
+  }
+
+  private async archiveBatchLocked(thread: Thread, pairs: ReturnType<typeof answeredPairs>, take: number, cfg: NonNullable<ThreadServiceDeps["buddyArchive"]>): Promise<number> {
+    const threadId = thread.id;
+    const batch = pairs.slice(0, take);
     const start = thread.archivedCount ?? 0;
     const now = this.clock();
     const day = localDay(now);
@@ -547,7 +577,7 @@ export class ThreadService {
       const label = this.deps.ai.tasks.get(id)?.label;
       return label ? t(label) : undefined;
     };
-    const entries = buildEntries(batch, pairs[ARCHIVE_TAKE]?.user, labelOf);
+    const entries = buildEntries(batch, pairs[take]?.user, labelOf);
     const digest = await this.digestOf(entries, cfg);
     const refs = this.knowledgeRefs(batch, digest);
     if (digest?.memory?.length && this.deps.saveMemory) {
@@ -585,8 +615,9 @@ export class ThreadService {
         turn.updatedAt = stamp;
       }
     }
-    thread.archivedCount = start + ARCHIVE_TAKE;
+    thread.archivedCount = start + take;
     this.changed(thread);
+    return take;
   }
 
   // The knowledge points the eight groups touched: the questions asked about

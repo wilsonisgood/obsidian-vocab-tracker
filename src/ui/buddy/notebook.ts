@@ -1,3 +1,4 @@
+import { Notice } from "obsidian";
 import { t } from "../../core/i18n";
 import type { CardView } from "../../core/buddy/cards";
 import type { GoalRecord } from "../../core/goals/model";
@@ -37,6 +38,8 @@ export interface NotebookDeps {
   merge(from: string, into: string): void;
   label(key: string): string;
   now?: () => Date;
+  // 現在整理 (18b U4): hand-tidy the open conversation. Omitted = no button.
+  tidy?: { can(): boolean; run(): Promise<number> };
 }
 
 export function mountNotebook(el: HTMLElement, deps: NotebookDeps): { refresh(): void } {
@@ -57,14 +60,41 @@ export function mountNotebook(el: HTMLElement, deps: NotebookDeps): { refresh():
       });
     }
     const all = deps.cards();
+    if (all.length || view !== "topic") renderTidy(el);
     const shown = visibleCards(all, showHidden);
     if (view === "topic") renderTopics(el.createDiv({ cls: "vt-nb-pane" }), all, shown);
     else if (view === "goal") renderGoals(el.createDiv({ cls: "vt-nb-pane" }), visibleCards(all, false));
     else renderDays(el.createDiv({ cls: "vt-nb-pane" }));
   }
 
+  function renderTidy(parent: HTMLElement): void {
+    const tidy = deps.tidy;
+    if (!tidy) return;
+    const row = parent.createDiv({ cls: "vt-nb-tidy" });
+    const can = tidy.can();
+    const btn = row.createEl("button", { cls: "vt-nb-tidy-btn", text: t("buddy.notebook.tidyNow"), attr: { type: "button" } });
+    btn.disabled = !can;
+    if (!can) row.createSpan({ cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.tidyNeedMore") });
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.setText(t("buddy.notebook.tidying"));
+      void tidy
+        .run()
+        .then((n) => new Notice(n > 0 ? t("buddy.notebook.tidyDone", { n }) : t("buddy.notebook.tidyNeedMore")))
+        .catch((e) => {
+          console.error("Vocab Tracker: manual tidy failed", e);
+          new Notice(t("buddy.notebook.tidyFailed"));
+        })
+        .finally(() => render());
+    });
+  }
+
   function renderTopics(pane: HTMLElement, all: CardView[], shown: CardView[]): void {
-    if (!shown.length && !all.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.empty") });
+    if (!shown.length && !all.length) {
+      pane.createEl("b", { cls: "vt-nb-empty-title", text: t("buddy.notebook.emptyTitle") });
+      pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.emptyBody") });
+      renderTidy(pane);
+    }
     for (const v of shown) renderCard(pane, v, all);
     const hiddenN = all.filter((v) => v.hidden).length;
     if (hiddenN) {
