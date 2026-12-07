@@ -40,7 +40,7 @@ function wordsOf(tier: PlacementTier): string[] {
 
 export const tierSize = (tier: PlacementTier): number => wordsOf(tier).length;
 
-export function samplePlacementWords(tier: PlacementTier, exclude: ReadonlySet<string>, random: () => number): string[] {
+export function samplePlacementWords(tier: PlacementTier, exclude: { has(word: string): boolean }, random: () => number): string[] {
   const pool = wordsOf(tier).filter((w) => !exclude.has(w));
   // Partial Fisher–Yates.
   const n = Math.min(TIER_SAMPLE, pool.length);

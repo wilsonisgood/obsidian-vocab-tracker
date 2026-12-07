@@ -37,7 +37,7 @@ function enter(s: PlacementState, from: number): PlacementState {
   for (let i = from; i < PLACEMENT_TIERS.length; i++) {
     const tier = PLACEMENT_TIERS[i];
     // samplePlacementWords only calls `.has`.
-    const words = samplePlacementWords(tier, { has: s.inList } as ReadonlySet<string>, s.random);
+    const words = samplePlacementWords(tier, { has: s.inList }, s.random);
     if (words.length > 0) return { ...s, tier, words, pos: 0 };
   }
   return { ...s, tier: null, words: [], pos: 0 };
