@@ -70,6 +70,6 @@ describe("grammar.explain", () => {
 
   it("is in the default registry, with grammar.questions", () => {
     expect(defaultTaskRegistry().get("grammar.explain")).toBe(grammarExplain);
-    expect(defaultTaskRegistry().forSurface("grammar").map((t) => t.id)).toEqual(["grammar.explain", "grammar.questions", "grammar.grade", "grammar.visual", "grammar.recentNote", "goal.plan", "write.grade", "practice.scenario", "practice.paraphrase"]);
+    expect(defaultTaskRegistry().forSurface("grammar").map((t) => t.id)).toEqual(["grammar.explain", "grammar.questions", "grammar.grade", "grammar.visual", "grammar.recentNote", "goal.plan", "goal.stages", "write.grade", "practice.scenario", "practice.paraphrase"]);
   });
 });

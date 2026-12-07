@@ -423,6 +423,8 @@ describe("task registry", () => {
       "grammar.recentNote",
       // 規劃書 17 M2: GoalService calls this.
       "goal.plan",
+      // 規劃書 18 P1: GoalService calls this.
+      "goal.stages",
       // 規劃書 17 M3: GoalWriteService calls this.
       "write.grade",
       // 第十七波: the practice tabs call this directly.

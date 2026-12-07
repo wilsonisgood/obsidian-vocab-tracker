@@ -2,6 +2,7 @@ import type { AiResult, JsonSchema } from "../providers/types";
 import { composeRequest } from "./compose";
 import { structuredJson } from "./family";
 import { WARM_TONE } from "./tone";
+import { goalStages } from "./goalStages";
 import type { AiTask, TaskContext } from "./types";
 
 // goal.plan (規劃書 17 §4.1): turns an English writing / speaking task into
@@ -144,4 +145,4 @@ export const goalPlan: AiTask<GoalPlanInput, unknown> = {
   },
 };
 
-export const GOAL_TASKS = [goalPlan];
+export const GOAL_TASKS = [goalPlan, goalStages];
