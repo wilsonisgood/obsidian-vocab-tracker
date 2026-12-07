@@ -54,7 +54,10 @@ import { goalLane, vocabSkills } from "./src/core/goals/model";
 import { setVocabGoalSource } from "./src/ui/blocks/practice/vocabFilterModel";
 import type { GoalProviders } from "./src/core/goals/providers";
 import { grammarGoalProvider } from "./src/core/grammar/goalProvider";
-import { vocabGoalProvider } from "./src/core/vocab/goalProvider";
+import { vocabGoalProvider, wordStageStateOf } from "./src/core/vocab/goalProvider";
+import { senseStageState } from "./src/core/poly/goalProvider";
+import type { StageProviders } from "./src/core/goals/stages";
+import { StageWordFeeder } from "./src/services/goals/StageWordFeeder";
 import { answerPace, paceLines } from "./src/core/learner/answerPace";
 import { dueTopics, topicStatuses } from "./src/core/grammar/progress";
 import { catalogPromptList, GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
@@ -515,22 +518,33 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       },
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
-      planContext: async () => {
-        const st = this.topicStatusMap();
-        const ids = (want: string) => [...st].filter(([, s]) => s === want).map(([id]) => id);
-        return {
-          level: this.store.settings.learner?.level ?? "",
-          catalog: catalogPromptList(),
-          status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
-          background: await this.buddyBackground("goal.plan"),
-          pace: paceLines(answerPace(this.learner.learnEvents())),
-        };
-      },
+      planContext: async () => ({ ...(await this.planContext("goal.plan")), pace: paceLines(answerPace(this.learner.learnEvents())) }),
       difficulty: (id) => topicById(id)?.difficulty,
       order: (id) => GRAMMAR_TOPICS.findIndex((t) => t.id === id),
       topicStatus: (id) => this.topicStatusMap().get(id) ?? "new",
       addWord: (w) => this.addGoalWord(w),
+      stagePlanner: {
+        placement: () => this.learner.placement(),
+        wordState: this.stageWordState(),
+        context: async () => ({
+          ...(await this.planContext("goal.stages")),
+          dailyMinutes: this.store.settings.learner?.dailyMinutes ?? 15,
+          actualMinutes: null,
+        }),
+      },
     });
+    // 規劃書 18 P1: each day a small batch of the current stage's words goes into the vocab list.
+    const feeder = new StageWordFeeder({
+      goals: () => this.learner.goals(),
+      entries: () => this.store.entries,
+      wordState: this.stageWordState(),
+      dailyMinutes: () => this.store.settings.learner?.dailyMinutes ?? 15,
+      addWord: (w) => this.addGoalWord(w, { quiet: true }),
+    });
+    const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
+    this.app.workspace.onLayoutReady(feed);
+    this.registerInterval(window.setInterval(feed, 60 * 60 * 1000));
+    this.register(this.learner.events.on("goal:change", feed));
     this.goalWrite = new GoalWriteService({
       ai,
       aiReady: () => this.ai.status() === "ready",
@@ -1062,6 +1076,34 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     return buddyContext(this.learnerModel.snapshot(), md, recent);
   }
 
+  // What goal.plan / goal.stages need to know about the learner.
+  private async planContext(taskId: string) {
+    const st = this.topicStatusMap();
+    const ids = (want: string) => [...st].filter(([, s]) => s === want).map(([id]) => id);
+    return {
+      level: this.store.settings.learner?.level ?? "",
+      catalog: catalogPromptList(),
+      status: { mastered: ids("mastered"), learning: ids("learning"), due: ids("due") },
+      background: await this.buddyBackground(taskId),
+    };
+  }
+
+  private stageWordState() {
+    return wordStageStateOf(
+      () => this.store.entries,
+      () => new Set(this.learner.placement()?.knownWords ?? [])
+    );
+  }
+
+  // 規劃書 18: what the stage progress and the goal page read.
+  stageProviders(): StageProviders {
+    return {
+      grammar: this.goalProviders().grammar,
+      wordState: this.stageWordState(),
+      senseState: (id) => senseStageState(this.learnerModel.senseStats(id)),
+    };
+  }
+
   // Grammar topic statuses right now (all 85).
   topicStatusMap() {
     return topicStatuses(GRAMMAR_TOPICS, this.grammar.attempts(), (id) => this.grammar.progress(id), new Date());
@@ -1081,7 +1123,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   // created liked, with exam labels, the goal's example sentence and
   // `origin: goal:<id>`, then filled from the dictionary (the goal's
   // Chinese stays when the dictionary has none).
-  private async addGoalWord(w: AddGoalWord): Promise<VocabEntry | undefined> {
+  private async addGoalWord(w: AddGoalWord, opts?: { quiet?: boolean }): Promise<VocabEntry | undefined> {
     const k = w.word.trim().toLowerCase();
     const existing = this.store.entries.find((e) => !e.deletedAt && e.word.trim().toLowerCase() === k);
     if (existing) {
@@ -1090,7 +1132,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      new Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!opts?.quiet) new Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w.word.trim(), {
@@ -1102,7 +1144,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    new Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!opts?.quiet) new Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
 
