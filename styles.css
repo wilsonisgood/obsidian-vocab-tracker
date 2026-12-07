@@ -7092,6 +7092,321 @@ body.is-mobile .vt-pr-poly-sense input[type=checkbox] {
   padding: 8px 10px;
 }
 
+/* src/styles/notebook.css */
+.vt-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.vt-nb-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--vt-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--vt-card);
+}
+.vt-nb-tab {
+  font: inherit;
+  font-size: var(--font-ui-small);
+  border: 0;
+  background: transparent;
+  color: var(--vt-muted);
+  padding: 5px 14px;
+  cursor: pointer;
+  box-shadow: none;
+  height: auto;
+}
+.vt-nb-tab[aria-pressed=true] {
+  background: var(--vt-accent);
+  color: var(--text-on-accent);
+}
+.vt-nb-tabs.is-small .vt-nb-tab {
+  padding: 3px 10px;
+  font-size: var(--font-ui-smaller);
+}
+.vt-nb-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vt-nb-empty {
+  color: var(--vt-muted);
+  margin: 8px 0;
+}
+.vt-nb-faint {
+  color: var(--text-faint);
+}
+.vt-nb-small {
+  font-size: var(--font-ui-smaller);
+  margin: 0;
+}
+.vt-nb-link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+  padding: 2px 0;
+  height: auto;
+}
+.vt-nb-card {
+  border: 1px solid var(--vt-border);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+  padding: 8px 12px;
+}
+.vt-nb-card.is-open {
+  border-color: var(--vt-accent);
+}
+.vt-nb-card.is-hidden {
+  opacity: 0.6;
+}
+.vt-nb-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--vt-tap);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  text-align: left;
+  color: var(--text-normal);
+  cursor: pointer;
+  height: auto;
+}
+.vt-nb-head b {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vt-nb-count {
+  color: var(--vt-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+.vt-nb-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 4px 28px;
+}
+.vt-nb-pill {
+  font-size: var(--font-ui-smaller);
+  border-radius: 999px;
+  padding: 1px 9px;
+  background: var(--vt-soft);
+  color: var(--text-accent);
+}
+.vt-nb-pill.is-shared {
+  background: var(--color-green);
+  color: var(--text-on-accent);
+}
+.vt-nb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+.vt-nb-sec p {
+  margin: 2px 0 0;
+}
+.vt-nb-lab {
+  display: block;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  color: var(--vt-muted);
+}
+.vt-nb-list {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vt-nb-from {
+  margin-left: 8px;
+  font-size: var(--font-ui-smaller);
+  color: var(--vt-muted);
+  white-space: nowrap;
+}
+.vt-nb-actions,
+.vt-nb-editrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.vt-nb-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-s);
+  background: var(--vt-surface);
+}
+.vt-nb-input {
+  flex: 1;
+  min-width: 120px;
+}
+.vt-nb-goal,
+.vt-nb-day {
+  border: 1px solid var(--vt-border);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vt-nb-stage,
+.vt-nb-dayrow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-ui-small);
+}
+.vt-nb-stage.is-current > span:first-child {
+  font-weight: 600;
+}
+.vt-nb-stage-cards {
+  color: var(--vt-muted);
+  font-size: var(--font-ui-smaller);
+}
+.vt-nb-dayrow a {
+  font-size: var(--font-ui-smaller);
+}
+
+/* src/styles/care.css */
+.vt-buddy-care {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--vt-border);
+  border-radius: var(--vt-radius);
+  background: var(--vt-soft);
+}
+.vt-buddy-care.is-welcome {
+  background: var(--vt-card);
+}
+.vt-buddy-care-text {
+  flex: 1;
+  min-width: 160px;
+}
+.vt-buddy-care-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vt-buddy-holiday-link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--vt-muted);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+  padding: 2px 0;
+  height: auto;
+}
+.vt-adjust {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vt-adjust-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.vt-adjust-input {
+  flex: 1;
+  min-width: 0;
+}
+.vt-adjust-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vt-adjust-note {
+  color: var(--vt-muted);
+  font-size: var(--font-ui-small);
+}
+.vt-adjust-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--vt-border);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+}
+.vt-adjust-reply {
+  margin: 0;
+}
+.vt-adjust-change {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 2px solid var(--vt-accent);
+}
+.vt-adjust-stage {
+  font-weight: 600;
+}
+.vt-adjust-line {
+  font-size: var(--font-ui-small);
+  color: var(--vt-muted);
+  overflow-wrap: anywhere;
+}
+.vt-adjust-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vt-buddy-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0 0 8px;
+  border: 1px solid var(--vt-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--vt-card);
+}
+.vt-buddy-tab {
+  font: inherit;
+  font-size: var(--font-ui-small);
+  border: 0;
+  background: transparent;
+  color: var(--vt-muted);
+  padding: 5px 16px;
+  cursor: pointer;
+  box-shadow: none;
+  height: auto;
+}
+.vt-buddy-tab[aria-pressed=true] {
+  background: var(--vt-accent);
+  color: var(--text-on-accent);
+}
+.vt-buddy-notebook {
+  display: none;
+}
+.vt-buddy.is-notebook .vt-buddy-notebook {
+  display: block;
+}
+.vt-buddy.is-notebook .vt-buddy-body {
+  display: none;
+}
+
 /* src/styles/noteReview.css */
 .vt-note-review {
   margin: 4px 0 16px;

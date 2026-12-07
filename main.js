@@ -2299,7 +2299,63 @@ var en = {
   "ai.task.buddy.q.extend": "Take this question further",
   "ai.task.buddy.q.why": "Why is this wrong?",
   "ai.task.buddy.q.more": "Another one, new situation",
-  "ai.task.buddy.q.common": "Is this usage common?"
+  "ai.task.buddy.q.common": "Is this usage common?",
+  "buddy.notebook.byTopic": "By topic",
+  "buddy.notebook.byGoal": "By goal",
+  "buddy.notebook.byDay": "By day",
+  "buddy.notebook.understanding": "What you understand now",
+  "buddy.notebook.notYet": "Not tidied up yet",
+  "buddy.notebook.harvest": "{n} takeaways",
+  "buddy.notebook.harvests": "Takeaways",
+  "buddy.notebook.practice": "Practice",
+  "buddy.notebook.practiceRecent": "{ok} of your last {n} correct",
+  "buddy.notebook.shared": "Shared",
+  "buddy.notebook.goPractice": "Practice",
+  "buddy.notebook.mergeRename": "Merge / rename",
+  "buddy.notebook.hide": "Hide",
+  "buddy.notebook.unhide": "Unhide",
+  "buddy.notebook.showHidden": "Show {n} hidden",
+  "buddy.notebook.hideHidden": "Collapse hidden",
+  "buddy.notebook.empty": "No knowledge cards yet. After you chat with Buddy and tidy up, the points you covered will collect here.",
+  "buddy.notebook.noGoalCards": "No knowledge points from this goal's stages have come up yet.",
+  "buddy.notebook.openNote": "Open daily note \u203A",
+  "buddy.notebook.today": "Today",
+  "buddy.notebook.nameLabel": "Name",
+  "buddy.notebook.mergeInto": "Merge into\u2026",
+  "buddy.notebook.mergePick": "Pick a card",
+  "buddy.notebook.ok": "OK",
+  "buddy.notebook.cancel": "Cancel",
+  "buddy.notebook.sameCard": "A card that shows up under two goals is the same card, not a copy.",
+  "buddy.notebook.dayNote": "These are your daily notes, kept as they are.",
+  "buddy.notebook.current": " (this week)",
+  "buddy.notebook.tabChat": "Chat",
+  "buddy.notebook.tabNotebook": "Notebook",
+  "buddy.care.reduce": "Halve new words this week?",
+  "buddy.care.reduceYes": "OK",
+  "buddy.care.reduceNo": "Keep as is",
+  "buddy.care.holidayLabel": "Want a break? Review only, no new words:",
+  "buddy.care.holidayDays": "{n}-day break",
+  "buddy.care.welcome": "Welcome back \u2014 just review {n} cards today",
+  "buddy.care.welcomeYes": "OK",
+  "buddy.care.holidayLink": "Want a break?",
+  "goal.recap.writing": "Buddy is writing this week's recap\u2026",
+  "goal.adjust.chat.placeholder": "Tell Buddy what to adjust, e.g. Stage 2 is too heavy",
+  "goal.adjust.chat.send": "Send",
+  "goal.adjust.chat.thinking": "Buddy is thinking\u2026",
+  "goal.adjust.chat.failed": "Couldn't work that out \u2014 try saying it again?",
+  "goal.adjust.chat.offline": "Turn on AI in settings to talk this over with Buddy.",
+  "goal.adjust.chat.yes": "OK",
+  "goal.adjust.chat.no": "Not now",
+  "goal.adjust.chat.noChange": "Nothing to change this time.",
+  "goal.adjust.chat.applied": "Done \u2014 it's updated.",
+  "goal.adjust.chat.nothing": "Those stages have already started, so I'll leave them alone.",
+  "goal.adjust.chat.stage": "Stage",
+  "goal.adjust.chat.title": "Title",
+  "goal.adjust.chat.canDo": "You'll be able to",
+  "goal.adjust.chat.days": "{n} days",
+  "goal.adjust.chat.addWords": "Add words",
+  "goal.adjust.chat.removeWords": "Remove",
+  "goal.adjust.chat.topics": "Grammar"
 };
 
 // src/core/i18n/zh-TW.ts
@@ -3533,7 +3589,63 @@ var zhTW = {
   "ai.task.buddy.q.extend": "\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38",
   "ai.task.buddy.q.why": "\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F",
   "ai.task.buddy.q.more": "\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C",
-  "ai.task.buddy.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE"
+  "ai.task.buddy.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE",
+  "buddy.notebook.byTopic": "\u4F9D\u77E5\u8B58\u9EDE",
+  "buddy.notebook.byGoal": "\u4F9D\u76EE\u6A19",
+  "buddy.notebook.byDay": "\u4F9D\u65E5\u671F",
+  "buddy.notebook.understanding": "\u4F60\u73FE\u5728\u7684\u7406\u89E3",
+  "buddy.notebook.notYet": "\u9084\u6C92\u6574\u7406",
+  "buddy.notebook.harvest": "{n} \u689D\u6536\u7A6B",
+  "buddy.notebook.harvests": "\u6536\u7A6B",
+  "buddy.notebook.practice": "\u7DF4\u7FD2\u72C0\u6CC1",
+  "buddy.notebook.practiceRecent": "\u6700\u8FD1 {n} \u984C\u7B54\u5C0D {ok} \u984C",
+  "buddy.notebook.shared": "\u5171\u901A",
+  "buddy.notebook.goPractice": "\u53BB\u7DF4",
+  "buddy.notebook.mergeRename": "\u5408\u4F75\uFF0F\u6539\u540D",
+  "buddy.notebook.hide": "\u96B1\u85CF",
+  "buddy.notebook.unhide": "\u53D6\u6D88\u96B1\u85CF",
+  "buddy.notebook.showHidden": "\u986F\u793A\u5DF2\u96B1\u85CF\u7684 {n} \u5F35",
+  "buddy.notebook.hideHidden": "\u6536\u8D77\u5DF2\u96B1\u85CF\u7684",
+  "buddy.notebook.empty": "\u9084\u6C92\u6709\u77E5\u8B58\u9EDE\u5361\u3002\u548C Buddy \u804A\u904E\u3001\u6574\u7406\u5B8C\u4E4B\u5F8C\uFF0C\u804A\u5230\u7684\u77E5\u8B58\u9EDE\u6703\u6536\u5728\u9019\u88E1\u3002",
+  "buddy.notebook.noGoalCards": "\u76EE\u6A19\u7684\u968E\u6BB5\u88E1\u9084\u6C92\u6709\u804A\u904E\u7684\u77E5\u8B58\u9EDE\u3002",
+  "buddy.notebook.openNote": "\u6253\u958B\u6BCF\u65E5\u7B46\u8A18 \u203A",
+  "buddy.notebook.today": "\u4ECA\u5929",
+  "buddy.notebook.nameLabel": "\u540D\u7A31",
+  "buddy.notebook.mergeInto": "\u5408\u4F75\u5230\u2026",
+  "buddy.notebook.mergePick": "\u9078\u4E00\u5F35\u5361",
+  "buddy.notebook.ok": "\u597D",
+  "buddy.notebook.cancel": "\u53D6\u6D88",
+  "buddy.notebook.sameCard": "\u540C\u4E00\u5F35\u5361\u51FA\u73FE\u5728\u5169\u500B\u76EE\u6A19\u4E0B\uFF0C\u662F\u540C\u4E00\u5F35\uFF0C\u4E0D\u662F\u8907\u88FD\u3002",
+  "buddy.notebook.dayNote": "\u9019\u5C31\u662F\u6BCF\u65E5\u7B46\u8A18\uFF0C\u539F\u6A23\u4FDD\u7559\u3002",
+  "buddy.notebook.current": "\uFF08\u9019\u9031\uFF09",
+  "buddy.notebook.tabChat": "\u5C0D\u8A71",
+  "buddy.notebook.tabNotebook": "\u6574\u7406",
+  "buddy.care.reduce": "\u9019\u9031\u65B0\u5B57\u5148\u6E1B\u534A\uFF1F",
+  "buddy.care.reduceYes": "\u597D",
+  "buddy.care.reduceNo": "\u7DAD\u6301\u539F\u672C",
+  "buddy.care.holidayLabel": "\u60F3\u653E\u500B\u5047\u55CE\uFF1F\u53EA\u8907\u7FD2\u3001\u4E0D\u52A0\u65B0\u5B57\uFF1A",
+  "buddy.care.holidayDays": "\u653E\u5047 {n} \u5929",
+  "buddy.care.welcome": "\u6B61\u8FCE\u56DE\u4F86\uFF0C\u4ECA\u5929\u5148\u8907\u7FD2 {n} \u5F35\u5C31\u597D",
+  "buddy.care.welcomeYes": "\u597D",
+  "buddy.care.holidayLink": "\u60F3\u653E\u500B\u5047\uFF1F",
+  "goal.recap.writing": "Buddy \u6B63\u5728\u5BEB\u9019\u9031\u7684\u5C0F\u7D50\u2026",
+  "goal.adjust.chat.placeholder": "\u8DDF Buddy \u8AAA\u8AAA\u60F3\u600E\u9EBC\u8ABF\uFF0C\u4F8B\u5982\uFF1AStage 2 \u592A\u91CD\u4E86",
+  "goal.adjust.chat.send": "\u9001\u51FA",
+  "goal.adjust.chat.thinking": "Buddy \u6B63\u5728\u60F3\u2026",
+  "goal.adjust.chat.failed": "\u9019\u6B21\u6C92\u60F3\u51FA\u4F86\uFF0C\u518D\u8AAA\u4E00\u6B21\u770B\u770B\uFF1F",
+  "goal.adjust.chat.offline": "\u8981\u5148\u5728\u8A2D\u5B9A\u88E1\u958B\u555F AI\uFF0C\u624D\u80FD\u8DDF Buddy \u8A0E\u8AD6\u3002",
+  "goal.adjust.chat.yes": "\u597D",
+  "goal.adjust.chat.no": "\u5148\u4E0D\u8981",
+  "goal.adjust.chat.noChange": "\u9019\u6B21\u6C92\u6709\u8981\u6539\u7684\u5730\u65B9\u3002",
+  "goal.adjust.chat.applied": "\u5DF2\u7D93\u5E6B\u4F60\u6539\u597D\u4E86\u3002",
+  "goal.adjust.chat.nothing": "\u90A3\u4E9B\u968E\u6BB5\u5DF2\u7D93\u958B\u59CB\u4E86\uFF0C\u5148\u4E0D\u52D5\u5B83\u5011\u3002",
+  "goal.adjust.chat.stage": "\u968E\u6BB5",
+  "goal.adjust.chat.title": "\u540D\u7A31",
+  "goal.adjust.chat.canDo": "\u5B78\u5B8C\u80FD",
+  "goal.adjust.chat.days": "{n} \u5929",
+  "goal.adjust.chat.addWords": "\u52A0\u5B57",
+  "goal.adjust.chat.removeWords": "\u62FF\u6389",
+  "goal.adjust.chat.topics": "\u6587\u6CD5"
 };
 
 // src/core/i18n/index.ts
@@ -3779,14 +3891,14 @@ var Pronouncer = class {
       this.cache.set(url, hit);
       return hit;
     }
-    const clip5 = this.deps.createClip(url);
-    const c4 = { clip: clip5, ready: clip5.ready, timedOut: false, offs: [] };
+    const clip6 = this.deps.createClip(url);
+    const c4 = { clip: clip6, ready: clip6.ready, timedOut: false, offs: [] };
     c4.offs.push(
-      clip5.on("ready", () => {
+      clip6.on("ready", () => {
         c4.ready = true;
         c4.timedOut = false;
       }),
-      clip5.on("error", () => this.markFailed(url))
+      clip6.on("error", () => this.markFailed(url))
     );
     this.cache.set(url, c4);
     const max = (_a = this.deps.cacheSize) != null ? _a : DEFAULT_CACHE_SIZE;
@@ -3853,9 +3965,9 @@ var Pronouncer = class {
   playRecording(a2, url, word) {
     var _a;
     const c4 = this.entry(url);
-    const clip5 = c4.clip;
-    a2.clip = clip5;
-    if (clip5.ready) c4.ready = true;
+    const clip6 = c4.clip;
+    a2.clip = clip6;
+    if (clip6.ready) c4.ready = true;
     if (!c4.ready) this.setState(a2, "loading");
     let fellBack = false;
     const fallBack = () => {
@@ -3865,12 +3977,12 @@ var Pronouncer = class {
       a2.offs = [];
       if (a2.timer) clearTimeout(a2.timer);
       a2.timer = null;
-      clip5.pause();
+      clip6.pause();
       a2.clip = null;
       this.speakSynth(a2, word);
     };
     a2.offs.push(
-      clip5.on("playing", () => {
+      clip6.on("playing", () => {
         if (!this.live(a2) || fellBack) return;
         if (a2.timer) clearTimeout(a2.timer);
         a2.timer = null;
@@ -3878,13 +3990,13 @@ var Pronouncer = class {
         this.setState(a2, "playing");
         this.settle(a2, "recording");
       }),
-      clip5.on("ended", () => {
+      clip6.on("ended", () => {
         if (!this.live(a2) || fellBack) return;
         this.current = null;
         this.finish(a2, "recording");
       }),
       // markFailed (registered with the clip) has already run.
-      clip5.on("error", fallBack)
+      clip6.on("error", fallBack)
     );
     if (this.source === "auto" && !c4.ready) {
       const ms10 = (_a = this.deps.timeoutMs) != null ? _a : DEFAULT_TIMEOUT_MS;
@@ -3896,12 +4008,12 @@ var Pronouncer = class {
       }, ms10);
     }
     try {
-      clip5.rewind();
+      clip6.rewind();
     } catch (e) {
     }
     let started;
     try {
-      started = clip5.play();
+      started = clip6.play();
     } catch (e) {
       started = Promise.reject(e);
     }
@@ -9754,12 +9866,12 @@ var GrammarSection = class extends import_obsidian17.Component {
       if (!routeToPractice(this.deps, row.topicId)) open();
     });
   }
-  drawRow(row, active2, select) {
+  drawRow(row, active3, select) {
     const el2 = this.el.createDiv({ cls: "vt-glist-row" });
     el2.setAttr("role", "button");
     el2.setAttr("tabindex", "0");
     el2.setAttr("data-entry-id", row.entryId);
-    el2.toggleClass("is-active", active2);
+    el2.toggleClass("is-active", active3);
     const open = () => select ? select(row.entryId) : this.actions.openWord(row.entryId);
     el2.addEventListener("click", open);
     el2.addEventListener("keydown", (e) => {
@@ -10175,8 +10287,8 @@ function posChipsIn(entries) {
   for (const e of entries) for (const pos of Object.keys(usagesOf(e))) present.add(pos);
   return POS_KEYS.filter((k) => present.has(k));
 }
-function filterByActivePos(entries, active2) {
-  return entries.filter((e) => Object.keys(usagesOf(e)).some((pos) => active2.has(pos)));
+function filterByActivePos(entries, active3) {
+  return entries.filter((e) => Object.keys(usagesOf(e)).some((pos) => active3.has(pos)));
 }
 function noteName(path) {
   var _a;
@@ -10386,8 +10498,8 @@ var VerbsBlock = class extends import_obsidian20.MarkdownRenderChild {
     const afterQuery = filterVerbs(learned, this.query);
     const chips2 = posChipsIn(afterQuery);
     this.renderPosChips(chips2);
-    const active2 = new Set(chips2.filter((p) => !this.dimmedPos.has(p)));
-    const shown = filterByActivePos(afterQuery, active2);
+    const active3 = new Set(chips2.filter((p) => !this.dimmedPos.has(p)));
+    const shown = filterByActivePos(afterQuery, active3);
     const prev = this.pickedId;
     this.pickedId = pickVerb(shown, this.pickedId);
     if (this.pickedId !== prev && mountedPages.has(this)) window.setTimeout(notifyPages, 0);
@@ -11465,8 +11577,8 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   // open pane as is when its route didn't change.
   render() {
     var _a, _b;
-    const active2 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
-    const route2 = routeForActiveNote(this.router.current, active2, this.threadPath);
+    const active3 = (_b = (_a = this.app.workspace.getActiveFile()) == null ? void 0 : _a.path) != null ? _b : null;
+    const route2 = routeForActiveNote(this.router.current, active3, this.threadPath);
     this.router.go(route2);
     if (this.pane && sameRoute(this.pane.route, this.router.current)) return;
     this.draw();
@@ -12832,7 +12944,7 @@ function DragEvent(type, {
   subject,
   target,
   identifier,
-  active: active2,
+  active: active3,
   x: x3,
   y: y3,
   dx,
@@ -12845,7 +12957,7 @@ function DragEvent(type, {
     subject: { value: subject, enumerable: true, configurable: true },
     target: { value: target, enumerable: true, configurable: true },
     identifier: { value: identifier, enumerable: true, configurable: true },
-    active: { value: active2, enumerable: true, configurable: true },
+    active: { value: active3, enumerable: true, configurable: true },
     x: { value: x3, enumerable: true, configurable: true },
     y: { value: y3, enumerable: true, configurable: true },
     dx: { value: dx, enumerable: true, configurable: true },
@@ -12872,7 +12984,7 @@ function defaultTouchable() {
   return navigator.maxTouchPoints || "ontouchstart" in this;
 }
 function drag_default() {
-  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners2 = dispatch_default("start", "drag", "end"), active2 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
+  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners2 = dispatch_default("start", "drag", "end"), active3 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
   function drag(selection2) {
     selection2.on("mousedown.drag", mousedowned).filter(touchable).on("touchstart.drag", touchstarted).on("touchmove.drag", touchmoved, nonpassive).on("touchend.drag touchcancel.drag", touchended).style("touch-action", "none").style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
@@ -12940,7 +13052,7 @@ function drag_default() {
       sourceEvent: event,
       target: drag,
       identifier,
-      active: active2,
+      active: active3,
       x: p[0],
       y: p[1],
       dx: 0,
@@ -12953,13 +13065,13 @@ function drag_default() {
       var p0 = p, n;
       switch (type) {
         case "start":
-          gestures[identifier] = gesture, n = active2++;
+          gestures[identifier] = gesture, n = active3++;
           break;
         case "end":
-          delete gestures[identifier], --active2;
+          delete gestures[identifier], --active3;
         // falls through
         case "drag":
-          p = pointer_default(touch2 || event2, container2), n = active2;
+          p = pointer_default(touch2 || event2, container2), n = active3;
           break;
       }
       dispatch2.call(
@@ -13950,7 +14062,7 @@ function create(node, id2, self) {
 
 // ../../../node_modules/d3-transition/src/interrupt.js
 function interrupt_default(node, name) {
-  var schedules = node.__transition, schedule, active2, empty2 = true, i;
+  var schedules = node.__transition, schedule, active3, empty2 = true, i;
   if (!schedules) return;
   name = name == null ? null : name + "";
   for (i in schedules) {
@@ -13958,10 +14070,10 @@ function interrupt_default(node, name) {
       empty2 = false;
       continue;
     }
-    active2 = schedule.state > STARTING && schedule.state < ENDING;
+    active3 = schedule.state > STARTING && schedule.state < ENDING;
     schedule.state = ENDED;
     schedule.timer.stop();
-    schedule.on.call(active2 ? "interrupt" : "cancel", node, node.__data__, schedule.index, schedule.group);
+    schedule.on.call(active3 ? "interrupt" : "cancel", node, node.__data__, schedule.index, schedule.group);
     delete schedules[i];
   }
   if (empty2) delete node.__transition;
@@ -16078,9 +16190,9 @@ function segmented(parent, opts) {
   if (opts.ariaLabel) el2.setAttr("aria-label", opts.ariaLabel);
   for (const opt of opts.options) {
     const btn = el2.createEl("button", { cls: "vt-seg-btn", text: opt.label, attr: { type: "button" } });
-    const active2 = opt.value === opts.value;
-    btn.setAttr("aria-pressed", String(active2));
-    btn.toggleClass("is-active", active2);
+    const active3 = opt.value === opts.value;
+    btn.setAttr("aria-pressed", String(active3));
+    btn.toggleClass("is-active", active3);
     btn.addEventListener("click", () => {
       if (opt.value !== opts.value) opts.onChange(opt.value);
     });
@@ -16637,16 +16749,16 @@ var FamiliesBlock = class extends import_obsidian23.MarkdownRenderChild {
   }
   // #11：emoji 在左，右邊英文（上）／中文（下）兩行 — 兩個 span 包進一個直
   // 排的容器，CSS（vt-gx-topic-text）負責疊成兩行。
-  renderTopicButton(container, topic, active2) {
+  renderTopicButton(container, topic, active3) {
     const btn = container.createEl("button", { cls: "vt-gx-topic", attr: { type: "button" } });
-    btn.setAttr("aria-pressed", String(active2));
-    btn.toggleClass("is-active", active2);
+    btn.setAttr("aria-pressed", String(active3));
+    btn.toggleClass("is-active", active3);
     btn.createSpan({ cls: "vt-gx-topic-em", text: topic.emoji });
     const text2 = btn.createDiv({ cls: "vt-gx-topic-text" });
     text2.createSpan({ cls: "vt-gx-topic-name", text: topic.topic });
     text2.createSpan({ cls: "vt-gx-topic-zh", text: topic.label });
     btn.addEventListener("click", () => {
-      if (active2) return;
+      if (active3) return;
       this.selectedId = topic.id;
       this.galaxySelected = null;
       this.focusEntryId = void 0;
@@ -17110,6 +17222,8 @@ function cefrOf(word, extra) {
 }
 
 // src/core/model/learner.ts
+var BUDDY_MEMORY_KINDS = ["motivation", "likes", "surprise", "stress"];
+var MAX_MEMORY_PER_KIND = 5;
 var TRACKS = ["grammar", "poly", "vocab", "mix", "para"];
 var FOCUS_KINDS = ["grammar-objective", "sense", "word", "paragraph"];
 var LEARN_RESULTS = ["correct", "wrong", "skipped", "hinted", "retired"];
@@ -17189,9 +17303,9 @@ function headingContext(text2, line2, fallbackTitle = "") {
   return out;
 }
 function mergeVisit(a2, b) {
-  const newer = Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b : a2;
+  const newer2 = Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b : a2;
   return {
-    ...newer,
+    ...newer2,
     at: Date.parse(b.at) < Date.parse(a2.at) ? b.at : a2.at,
     updatedAt: Date.parse(b.updatedAt) > Date.parse(a2.updatedAt) ? b.updatedAt : a2.updatedAt,
     kinds: sortKinds([...a2.kinds, ...b.kinds])
@@ -18494,9 +18608,9 @@ var DnaBlock = class extends import_obsidian31.MarkdownRenderChild {
     this.register(dragScroll(wrap));
     for (const chip2 of morphemeChips(stats)) {
       const btn = wrap.createEl("button", { cls: "vt-dna-chip", attr: { type: "button" } });
-      const active2 = chip2.id === cur.morpheme.id;
-      btn.toggleClass("is-active", active2);
-      btn.setAttr("aria-pressed", String(active2));
+      const active3 = chip2.id === cur.morpheme.id;
+      btn.toggleClass("is-active", active3);
+      btn.setAttr("aria-pressed", String(active3));
       btn.createSpan({ cls: "vt-dna-chip-form", text: chip2.form });
       btn.createSpan({ cls: "vt-dna-chip-meaning", text: `${chip2.meaningZh} \xB7 ${t("dna.chipLearned", { n: chip2.learnedCount })}` });
       btn.addEventListener("click", () => {
@@ -19091,8 +19205,8 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
     this.register(
       this.host.store.events.on("data:changed", () => {
         var _a2;
-        const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-        if (active2 && this.containerEl.contains(active2)) return;
+        const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+        if (active3 && this.containerEl.contains(active3)) return;
         this.render();
       })
     );
@@ -19102,8 +19216,8 @@ var WordHeaderBlock = class extends import_obsidian32.MarkdownRenderChild {
           var _a2;
           const entry2 = findTarget(this.host.store.entries, this.target);
           if (!entry2 || meta.id !== entry2.id) return;
-          const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-          if (active2 && this.containerEl.contains(active2)) return;
+          const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+          if (active3 && this.containerEl.contains(active3)) return;
           this.render();
         })
       );
@@ -22504,6 +22618,88 @@ function mountMistakeRedo(host, o) {
 // src/ui/goals/GoalPage.ts
 var import_obsidian35 = require("obsidian");
 
+// src/ui/goals/adjustChat.ts
+function changeLines(c4) {
+  var _a, _b, _c;
+  const out = [];
+  if (c4.title) out.push(`${t("goal.adjust.chat.title")}\uFF1A${c4.title}`);
+  if (c4.canDo) out.push(`${t("goal.adjust.chat.canDo")}\uFF1A${c4.canDo}`);
+  if (c4.days !== void 0) out.push(t("goal.adjust.chat.days", { n: c4.days }));
+  if ((_a = c4.addWords) == null ? void 0 : _a.length) out.push(`${t("goal.adjust.chat.addWords")}\uFF1A${c4.addWords.join(", ")}`);
+  if ((_b = c4.removeWords) == null ? void 0 : _b.length) out.push(`${t("goal.adjust.chat.removeWords")}\uFF1A${c4.removeWords.join(", ")}`);
+  if ((_c = c4.topicIds) == null ? void 0 : _c.length) out.push(`${t("goal.adjust.chat.topics")}\uFF1A${c4.topicIds.join(", ")}`);
+  return out;
+}
+function mountAdjustChat(el2, deps) {
+  el2.addClass("vt-adjust");
+  let busy = false;
+  const render5 = () => {
+    el2.empty();
+    if (!deps.ready()) {
+      el2.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.offline") });
+      return;
+    }
+    const form = el2.createDiv({ cls: "vt-adjust-form" });
+    const input = form.createEl("input", { cls: "vt-adjust-input", attr: { type: "text", placeholder: t("goal.adjust.chat.placeholder") } });
+    const out = el2.createDiv({ cls: "vt-adjust-out" });
+    const send = learnButton(form, { label: t("goal.adjust.chat.send"), onClick: () => void submit() });
+    const submit = async () => {
+      const say = input.value.trim();
+      if (!say || busy) return;
+      busy = true;
+      send.disabled = true;
+      out.empty();
+      out.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.thinking") });
+      let p = null;
+      try {
+        p = await deps.propose(deps.goalId(), say);
+      } catch (e) {
+        console.error("Vocab Tracker: goal.adjust failed", e);
+      }
+      busy = false;
+      send.disabled = false;
+      out.empty();
+      if (!p) {
+        out.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.failed") });
+        return;
+      }
+      input.value = "";
+      showProposal(out, p);
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) void submit();
+    });
+  };
+  const showProposal = (out, p) => {
+    var _a, _b;
+    const card2 = out.createDiv({ cls: "vt-adjust-card" });
+    if (p.reply) card2.createDiv({ cls: "vt-adjust-reply", text: p.reply });
+    if (!p.changes.length) {
+      card2.createDiv({ cls: "vt-adjust-note", text: t("goal.adjust.chat.noChange") });
+      return;
+    }
+    for (const c4 of p.changes) {
+      const box = card2.createDiv({ cls: "vt-adjust-change" });
+      box.createDiv({ cls: "vt-adjust-stage", text: (_b = (_a = deps.stageName) == null ? void 0 : _a.call(deps, c4.stageId)) != null ? _b : `${t("goal.adjust.chat.stage")} ${c4.stageId}` });
+      for (const line2 of changeLines(c4)) box.createDiv({ cls: "vt-adjust-line", text: line2 });
+    }
+    const row = card2.createDiv({ cls: "vt-adjust-actions" });
+    learnButton(row, {
+      label: t("goal.adjust.chat.yes"),
+      cta: true,
+      onClick: () => {
+        const r = deps.apply(deps.goalId(), p.changes);
+        out.empty();
+        out.createDiv({ cls: "vt-adjust-note", text: r.ok ? t("goal.adjust.chat.applied") : t("goal.adjust.chat.nothing") });
+        if (r.ok) deps.onApplied();
+      }
+    });
+    learnButton(row, { label: t("goal.adjust.chat.no"), ghost: true, onClick: () => out.empty() });
+  };
+  render5();
+  return { refresh: render5 };
+}
+
 // src/core/goals/progress.ts
 var ROUND_SIZE = 6;
 function roundsOf(q) {
@@ -23384,8 +23580,8 @@ var isStaged = (g) => {
 var isActiveStaged = (g) => isStaged(g) && !g.pausedAt && !g.doneAt && !g.deletedAt;
 var activeStagedGoals = (goals) => goals.filter(isActiveStaged);
 function canActivate(goals, goalId) {
-  const active2 = activeStagedGoals(goals);
-  return active2.some((g) => g.id === goalId) || active2.length < MAX_ACTIVE_STAGED;
+  const active3 = activeStagedGoals(goals);
+  return active3.some((g) => g.id === goalId) || active3.length < MAX_ACTIVE_STAGED;
 }
 var currentStage = (g) => {
   var _a;
@@ -23524,7 +23720,7 @@ function labelOf(pr, p) {
   return t("goal.stage.label.work", { text: pr.prompt });
 }
 var dayText = (stage2, now2) => t("goal.stage.day", { day: stageDay(stage2, now2), n: stageLength(stage2) });
-function buildStageView(goal, p, now2) {
+function buildStageView(goal, p, now2, isRecapping = () => false) {
   var _a;
   if (!isStaged(goal)) return null;
   const cur = currentStage(goal);
@@ -23546,8 +23742,10 @@ function buildStageView(goal, p, now2) {
       length: stageLength(s2),
       practices,
       ratio: prog.ratio,
-      canComplete: state === "current" && prog.ratio >= STAGE_DONE_RATIO
+      canComplete: state === "current" && prog.ratio >= STAGE_DONE_RATIO,
+      recapping: state === "done" && !s2.recap && isRecapping(s2.id)
     };
+    if (state === "done" && s2.recap) view.recap = s2.recap;
     if (state === "current") view.dayText = dayText(s2, now2);
     return view;
   });
@@ -23723,11 +23921,12 @@ var GoalPage = class {
       rerender();
     };
     this.renderTitle(page, goal, sum, rerender);
-    const sv = buildStageView(goal, this.deps.stageProviders(), /* @__PURE__ */ new Date());
+    const sv = buildStageView(goal, this.deps.stageProviders(), /* @__PURE__ */ new Date(), (id3) => this.deps.goals.isRecapping(goal.id, id3));
     if (sv) {
       this.renderStages(page, goal, sv, rerender);
       this.renderSample(page, goal, mem, saveMem);
       this.renderStageActions(page, goal, sv, rerender);
+      this.renderAdjust(page, goal, rerender);
       return;
     }
     this.renderSample(page, goal, mem, saveMem);
@@ -24050,6 +24249,7 @@ var GoalPage = class {
     else go();
   }
   renderStages(page, goal, sv, rerender) {
+    var _a;
     const box = page.createDiv({ cls: ["vt-goal-stages", sv.paused ? "is-paused" : ""] });
     box.createDiv({ cls: "vt-goal-grp", text: t("goal.stage.title") });
     for (const st2 of sv.stages) {
@@ -24072,6 +24272,13 @@ var GoalPage = class {
       const body = el2.createDiv({ cls: "vt-goal-stage-body" });
       if (!st2.practices.length) body.createSpan({ cls: "vt-gr-small", text: t("goal.stage.noPractice") });
       for (const pv of st2.practices) this.renderPractice(body, goal, pv);
+      if (st2.recap || st2.recapping) {
+        const rc = body.createDiv({ cls: "vt-gr-buddy vt-goal-stage-recap" });
+        rc.createSpan({ cls: "vt-gr-buddy-av", text: "\u2726", attr: { "aria-hidden": "true" } });
+        const rt = rc.createDiv({ cls: "vt-gr-buddy-tx" });
+        rt.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+        rt.createEl("p", { text: (_a = st2.recap) != null ? _a : t("goal.recap.writing"), attr: st2.recap ? {} : { role: "status" } });
+      }
     }
   }
   renderPractice(body, goal, pv) {
@@ -24089,6 +24296,20 @@ var GoalPage = class {
       else this.deps.write(goal.id);
     };
     learnButton(top, { label: t("goal.stage.go"), icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+  }
+  renderAdjust(page, goal, rerender) {
+    const a2 = this.deps.adjustChat;
+    if (!a2) return;
+    mountAdjustChat(page.createDiv(), {
+      ...a2,
+      goalId: () => goal.id,
+      stageName: (id2) => {
+        var _a, _b;
+        const i = (_b = (_a = goal.stages) == null ? void 0 : _a.findIndex((s2) => s2.id === id2)) != null ? _b : -1;
+        return i < 0 ? id2 : `${i + 1} \xB7 ${goal.stages[i].title}`;
+      },
+      onApplied: rerender
+    });
   }
   renderStageActions(page, goal, sv, rerender) {
     const row = page.createDiv({ cls: "vt-gr-btn-row vt-goal-actions vt-goal-stage-actions" });
@@ -33438,15 +33659,16 @@ var BUDDY_TASKS = [
 ];
 var BUDDY_DIGEST_PROMPT = `\u4F60\u5728\u5E6B\u5B78\u751F\u6574\u7406\u4E00\u6BB5\u82F1\u6587\u5B78\u7FD2\u5C0D\u8A71\u7684\u6536\u7A6B\u3002\u5C0D\u8A71\u88E1\u300C\uFF08\u2026\uFF09\u300D\u62EC\u865F\u7684\u5167\u5BB9\u662F\u4ECB\u9762\u6309\u9215\u7684\u8AAA\u660E\uFF0C\u4E0D\u662F\u5B78\u751F\u8AAA\u7684\u8A71\u3002
 \u53EA\u8F38\u51FA JSON\uFF08\u4E0D\u8981\u7A0B\u5F0F\u78BC\u5340\u584A\u3001\u4E0D\u8981\u5176\u4ED6\u6587\u5B57\uFF09\uFF0C\u683C\u5F0F\uFF1A
-{"topics":["\u2026"],"corrections":[{"yours":"\u2026","better":"\u2026","why":"\u2026"}],"understandings":[{"subject":"\u2026","yours":"\u2026","ok":true,"feedback":"\u2026"}],"words":["\u2026"]}
+{"topics":["\u2026"],"corrections":[{"yours":"\u2026","better":"\u2026","why":"\u2026"}],"understandings":[{"subject":"\u2026","yours":"\u2026","ok":true,"feedback":"\u2026"}],"words":["\u2026"],"memory":[{"kind":"motivation","text":"\u2026"}]}
 \u898F\u5247\uFF1A
 1. topics\uFF1A2 \u5230 3 \u500B\u9019\u6BB5\u5C0D\u8A71\u804A\u5230\u7684\u4E3B\u984C\uFF08\u82F1\u6587\u55AE\u5B57\u3001\u5C08\u6709\u540D\u8A5E\u6216\u7C21\u77ED\u4E2D\u6587\uFF09\uFF0C\u7D66\u6A19\u984C\u7528\u3002
 2. corrections\uFF1A\u5B78\u751F\u81EA\u5DF1\u5BEB\u7684\u82F1\u6587\u6709\u54EA\u4E9B\u53E5\u5B50\u53EF\u4EE5\u66F4\u81EA\u7136\uFF1Byours \u5F15\u7528\u539F\u53E5\uFF0Cbetter \u662F\u66F4\u81EA\u7136\u7684\u5BEB\u6CD5\uFF0Cwhy \u7528\u5E7E\u500B\u95DC\u9375\u8A5E\u8AAA\u660E\u539F\u56E0\uFF08\u5982\u300C\u904E\u53BB\u5F0F\u3001\u4ECB\u7CFB\u8A5E\u300D\uFF09\u3002\u5B78\u751F\u6C92\u5BEB\u82F1\u6587\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002
 3. understandings\uFF1ABuddy\uFF08\u5B78\u7FD2\u5925\u4F34\uFF09\u8ACB\u5B78\u751F\u8AAA\u51FA\u7406\u89E3\u7684\u5B57\u6216\u6BB5\u843D\uFF1Bsubject \u662F\u90A3\u500B\u5B57\uFF0Cyours \u662F\u5B78\u751F\u7684\u7406\u89E3\uFF0Cok \u8868\u793A\u5927\u81F4\u6B63\u78BA\uFF0Cfeedback \u4E00\u53E5\u88DC\u5145\u3002\u6C92\u6709\u5C31\u7D66\u7A7A\u9663\u5217\u3002
 4. words\uFF1A\u5C0D\u8A71\u4E2D\u804A\u5230\u7684\u82F1\u6587\u55AE\u5B57\uFF08\u539F\u5F62\u3001\u5C0F\u5BEB\uFF09\uFF0C\u6700\u591A 12 \u500B\u3002
-5. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
+5. memory\uFF1A\u5B78\u751F\u5728\u5C0D\u8A71\u88E1\u300C\u81EA\u5DF1\u8AAA\u51FA\u300D\u7684\u5B78\u7FD2\u52D5\u6A5F\uFF08motivation\uFF0C\u4F8B\u5982\u70BA\u4E86\u65C5\u884C\u3001\u8003\u8A66\uFF09\u3001\u559C\u6B61\u7684\u8A71\u984C\uFF08likes\uFF09\u3001\u5C0D\u5C0F\u9A5A\u559C\uFF08\u7B11\u8A71\u3001\u540D\u8A00\u3001\u8A69\u8A5E\u3001\u6B4C\u66F2\uFF09\u7684\u559C\u597D\uFF08surprise\uFF09\u3001\u5C0D\u5B78\u7FD2\u58D3\u529B\u7684\u611F\u53D7\uFF08stress\uFF09\u3002kind \u53EA\u80FD\u662F\u9019\u56DB\u500B\u82F1\u6587\u5B57\u4E4B\u4E00\uFF1Btext \u662F\u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\u8A71\uFF0C30 \u5B57\u4EE5\u5167\uFF0C\u7528\u7B2C\u4E09\u4EBA\u7A31\u4E8B\u5BE6\uFF0C\u4E0D\u52A0\u8A55\u8A9E\u3002\u5C0D\u8A71\u88E1\u6C92\u6709\u660E\u78BA\u8AAA\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u731C\u3001\u4E0D\u8981\u7DE8\u9020\u3002
+6. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
 var BUDDY_DIGEST_KNOWLEDGE = `
-6. \u53E6\u5916\u591A\u4E00\u6B04 "knowledge":["\u2026"]\uFF08\u52A0\u5728 JSON \u6700\u5F8C\uFF09\uFF1A\u9019\u6BB5\u5C0D\u8A71\u78B0\u5230\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015\u88E1\u7684\u54EA\u4E9B\u77E5\u8B58\u9EDE\uFF0C\u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684 id\uFF0C\u6700\u591A 8 \u500B\uFF1B\u6C92\u78B0\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u81EA\u5DF1\u7DE8 id\u3002`;
+7. \u53E6\u5916\u591A\u4E00\u6B04 "knowledge":["\u2026"]\uFF08\u52A0\u5728 JSON \u6700\u5F8C\uFF09\uFF1A\u9019\u6BB5\u5C0D\u8A71\u78B0\u5230\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015\u88E1\u7684\u54EA\u4E9B\u77E5\u8B58\u9EDE\uFF0C\u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684 id\uFF0C\u6700\u591A 8 \u500B\uFF1B\u6C92\u78B0\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u81EA\u5DF1\u7DE8 id\u3002`;
 var buddyDigest = {
   id: "buddy.digest",
   version: 1,
@@ -33464,6 +33686,46 @@ ${input.conversation}` + (((_b = input.refs) == null ? void 0 : _b.trim()) ? `
 
 \u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015
 ${input.refs.trim()}` : ""),
+      tier: "fast",
+      maxTokens: 1500
+    });
+  },
+  parse(r) {
+    return r.text;
+  }
+};
+var GOAL_ADJUST_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u5B78\u751F\u5728\u770B\u81EA\u5DF1\u76EE\u6A19\u7684\u968E\u6BB5\u8A08\u756B\uFF0C\u60F3\u8DDF\u4F60\u8A0E\u8AD6\u600E\u9EBC\u8ABF\u6574\u3002
+\u3014\u76EE\u6A19\u3015\u5217\u51FA\u76EE\u6A19\u548C\u5404\u968E\u6BB5\uFF08id\u3001\u6A19\u984C\u3001\u5B78\u5B8C\u80FD\u2026\u3001\u5929\u6578\u3001\u7DF4\u7FD2\u3001\u662F\u5426\u5DF2\u958B\u59CB\uFF09\uFF1B\u3014\u5B78\u751F\u8AAA\u3015\u662F\u4ED6\u7684\u8A71\uFF1B\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015\u6BCF\u884C\u4E00\u500B\u4E3B\u984C\uFF0Cid \u5728\u6700\u524D\u9762\u3002
+
+${WARM_TONE}
+
+\u53EA\u8F38\u51FA JSON\uFF08\u4E0D\u8981\u7A0B\u5F0F\u78BC\u5340\u584A\u3001\u4E0D\u8981\u5176\u4ED6\u6587\u5B57\uFF09\uFF0C\u683C\u5F0F\uFF1A
+{"reply":"\u2026","changes":[{"stageId":"\u2026","title":"\u2026","canDo":"\u2026","days":7,"addWords":["\u2026"],"removeWords":["\u2026"],"topicIds":["\u2026"]}]}
+\u898F\u5247\uFF1A
+1. reply\uFF1A\u7528\u4E00\u5169\u53E5\u8A71\u56DE\u4ED6\uFF0C\u8AAA\u660E\u4F60\u6253\u7B97\u600E\u9EBC\u8ABF\u6574\u3001\u70BA\u4EC0\u9EBC\uFF1B\u4ED6\u53EA\u662F\u9592\u804A\u6216\u6C92\u6709\u8981\u6539\u7684\u5C31\u53EA\u56DE\u8A71\uFF0Cchanges \u7D66\u7A7A\u9663\u5217\u3002
+2. changes \u53EA\u80FD\u6539\u300C\u9084\u6C92\u958B\u59CB\u300D\u7684\u968E\u6BB5\uFF08\u6A19\u8A18\u70BA\u300C\u672A\u958B\u59CB\u300D\u7684\uFF09\uFF1B\u5DF2\u958B\u59CB\u6216\u5DF2\u5B8C\u6210\u7684\u968E\u6BB5\u4E0D\u80FD\u52D5\uFF0C\u4ED6\u8981\u6C42\u6642\u5728 reply \u6EAB\u548C\u8AAA\u660E\u70BA\u4EC0\u9EBC\u5148\u4E0D\u52D5\u3002
+3. \u6BCF\u500B change \u7684 stageId \u7167\u6284\u3014\u76EE\u6A19\u3015\u88E1\u7684 id\uFF1B\u5176\u4ED6\u6B04\u4F4D\u53EA\u653E\u8981\u6539\u7684\uFF08\u6C92\u8981\u6539\u5C31\u6574\u500B\u7701\u7565\uFF09\uFF1A
+   title \u968E\u6BB5\u540D\u7A31 8 \u5B57\u5167\uFF1BcanDo \u7E41\u9AD4\u4E2D\u6587\u4E00\u53E5\uFF1Bdays 3\u201314\uFF1BaddWords\uFF0FremoveWords \u5C0F\u5BEB\u82F1\u6587\u55AE\u5B57\uFF1BtopicIds \u662F\u9019\u500B\u968E\u6BB5\u300C\u6539\u6210\u300D\u7684\u6587\u6CD5\u4E3B\u984C\uFF0C\u53EA\u80FD\u7528\u6E05\u55AE\u88E1\u7684 id\u3002
+4. \u4ED6\u8AAA\u300C\u592A\u91CD\u300D\u5C31\u6E1B\u91CF\uFF08\u5C11\u5E7E\u500B\u5B57\u3001\u5C11\u4E00\u500B\u4E3B\u984C\u3001\u591A\u5E7E\u5929\uFF09\uFF1B\u8AAA\u60F3\u5148\u5B78\u67D0\u500B\u60C5\u5883\u5C31\u628A\u90A3\u500B\u60C5\u5883\u7684\u5167\u5BB9\u63DB\u9032\u672A\u958B\u59CB\u7684\u968E\u6BB5\u3002\u4E0D\u8981\u6574\u500B\u8A08\u756B\u91CD\u4F86\u3002
+5. \u4E2D\u6587\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\u3002`;
+var goalAdjust = {
+  id: "goal.adjust",
+  version: 1,
+  surface: "buddy",
+  tier: "fast",
+  maxTokens: 1500,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_ADJUST_PROMPT,
+      cached: input.catalog.trim() ? [`\u3014\u6587\u6CD5\u4E3B\u984C\u6E05\u55AE\u3015
+${input.catalog.trim()}`] : [],
+      profile: ctx.profile,
+      history: [],
+      user: `\u3014\u76EE\u6A19\u3015
+${input.goal.trim()}
+
+\u3014\u5B78\u751F\u8AAA\u3015
+${input.say.trim()}`,
       tier: "fast",
       maxTokens: 1500
     });
@@ -33640,8 +33902,8 @@ function numbers(data) {
   const vl = [];
   if (v5.newSaved > 0) vl.push(`- \u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
   if (v5.reviews > 0) {
-    const rate = v5.recallRate === null ? "" : `\uFF0C\u8A18\u4F4F\u7387 ${pct5(v5.recallRate)}${deltaRate(v5.recallRate, v5.prevRecallRate)}`;
-    vl.push(`- \u8907\u7FD2 ${v5.reviews} \u6B21${rate}${v5.avgSeconds !== null ? `\uFF0C\u5E73\u5747\u505C\u7559 ${v5.avgSeconds} \u79D2` : ""}`);
+    const rate2 = v5.recallRate === null ? "" : `\uFF0C\u8A18\u4F4F\u7387 ${pct5(v5.recallRate)}${deltaRate(v5.recallRate, v5.prevRecallRate)}`;
+    vl.push(`- \u8907\u7FD2 ${v5.reviews} \u6B21${rate2}${v5.avgSeconds !== null ? `\uFF0C\u5E73\u5747\u505C\u7559 ${v5.avgSeconds} \u79D2` : ""}`);
   }
   out.push(...section2("\u55AE\u5B57\u8907\u7FD2", vl));
   const pl = data.practice.tracks.map(
@@ -34053,6 +34315,105 @@ function goToRow(turn, deps) {
   return row;
 }
 
+// src/core/buddy/care.ts
+var DAY_MS6 = 864e5;
+var ACCURACY_DROP = 0.15;
+var SLOWER_FACTOR = 1.4;
+var DUE_HEAVY = 80;
+var ASK_GAP_DAYS = 7;
+var MIN_WINDOW_ANSWERS = 8;
+function rate(events, from, to) {
+  let right = 0;
+  let n = 0;
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (!(t2 >= from && t2 < to)) continue;
+    if (e.result === "correct") {
+      right++;
+      n++;
+    } else if (e.result === "wrong" || e.result === "hinted") n++;
+  }
+  return n >= MIN_WINDOW_ANSWERS ? { rate: right / n, n } : null;
+}
+function careSignals(events, dueCount, now2) {
+  const t2 = now2.getTime();
+  const recent = rate(events, t2 - 7 * DAY_MS6, t2 + 1);
+  const before = rate(events, t2 - 21 * DAY_MS6, t2 - 7 * DAY_MS6);
+  const accuracyDrop = !!recent && !!before && before.rate - recent.rate >= ACCURACY_DROP - 1e-9;
+  const sorted = [...events].sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at));
+  const slower = answerPace(sorted).some((p) => p.prevAvgMs !== void 0 && p.n >= PACE_WINDOW && p.avgMs >= p.prevAvgMs * SLOWER_FACTOR);
+  return { accuracyDrop, slower, dueHeavy: dueCount >= DUE_HEAVY };
+}
+function active2(until, now2) {
+  return !!until && Date.parse(until) > now2.getTime();
+}
+function shouldAskCare(signals, care, now2) {
+  if (!(signals.accuracyDrop || signals.slower || signals.dueHeavy)) return false;
+  if (active2(care == null ? void 0 : care.reduceUntil, now2) || active2(care == null ? void 0 : care.holidayUntil, now2)) return false;
+  if ((care == null ? void 0 : care.lastAskedAt) && now2.getTime() - Date.parse(care.lastAskedAt) < ASK_GAP_DAYS * DAY_MS6) return false;
+  return true;
+}
+function effectiveDailyWords(base2, care, now2) {
+  var _a;
+  if (active2(care == null ? void 0 : care.holidayUntil, now2)) return 0;
+  if (active2(care == null ? void 0 : care.reduceUntil, now2)) return Math.round(base2 * ((_a = care == null ? void 0 : care.reduceFactor) != null ? _a : 0.5));
+  return base2;
+}
+
+// src/ui/buddy/careCardModel.ts
+var WELCOME_GAP_DAYS = 4;
+var WELCOME_REVIEW_COUNT = 10;
+var HOLIDAY_CHOICES = [1, 3, 7];
+var REDUCE_DAYS = 7;
+function lastAnswerAt(events) {
+  let best;
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (!Number.isNaN(t2) && (best === void 0 || t2 > best)) best = t2;
+  }
+  return best;
+}
+function careCardView(i) {
+  var _a;
+  const now2 = i.now.getTime();
+  if (((_a = i.care) == null ? void 0 : _a.holidayUntil) && Date.parse(i.care.holidayUntil) > now2) return null;
+  const last2 = lastAnswerAt(i.events);
+  if (!i.welcomed && last2 !== void 0 && now2 - last2 >= WELCOME_GAP_DAYS * DAY_MS6) {
+    const n = i.dueCount > 0 ? Math.min(WELCOME_REVIEW_COUNT, i.dueCount) : WELCOME_REVIEW_COUNT;
+    return { kind: "welcome", text: t("buddy.care.welcome", { n }) };
+  }
+  if (shouldAskCare(i.signals, i.care, i.now)) return { kind: "reduce", text: t("buddy.care.reduce") };
+  return null;
+}
+function agreeReduce(care, now2, factor = 0.5) {
+  return { ...care, reduceUntil: new Date(now2.getTime() + REDUCE_DAYS * DAY_MS6).toISOString(), reduceFactor: factor, lastAskedAt: now2.toISOString(), updatedAt: now2.toISOString() };
+}
+function startHoliday(care, now2, days) {
+  return { ...care, holidayUntil: new Date(now2.getTime() + days * DAY_MS6).toISOString(), updatedAt: now2.toISOString() };
+}
+function declineCare(care, now2) {
+  return { ...care, lastAskedAt: now2.toISOString(), updatedAt: now2.toISOString() };
+}
+
+// src/ui/buddy/careCard.ts
+function renderCareCard(el2, view, deps) {
+  el2.empty();
+  el2.addClass("vt-buddy-care");
+  el2.addClass(`is-${view.kind}`);
+  el2.createDiv({ cls: "vt-buddy-care-text", text: view.kind === "holiday" ? t("buddy.care.holidayLabel") : view.text });
+  const row = el2.createDiv({ cls: "vt-buddy-care-actions" });
+  if (view.kind === "holiday") {
+    for (const d of HOLIDAY_CHOICES) learnButton(row, { label: t("buddy.care.holidayDays", { n: d }), onClick: () => {
+      var _a;
+      return (_a = deps.holiday) == null ? void 0 : _a.call(deps, d);
+    } });
+    learnButton(row, { label: t("buddy.care.reduceNo"), ghost: true, onClick: () => deps.no() });
+    return;
+  }
+  learnButton(row, { label: view.kind === "welcome" ? t("buddy.care.welcomeYes") : t("buddy.care.reduceYes"), cta: true, onClick: () => deps.yes() });
+  if (view.kind === "reduce") learnButton(row, { label: t("buddy.care.reduceNo"), ghost: true, onClick: () => deps.no() });
+}
+
 // src/ui/buddy/stageBar.ts
 function todayLabel(it) {
   if (it.kind === "review") return it.n > 0 ? t("buddy.today.review", { n: it.n }) : t("buddy.today.reviewDone");
@@ -34060,8 +34421,10 @@ function todayLabel(it) {
   return t("buddy.today.grammar", { n: it.n });
 }
 function renderStageBar(el2, view, deps) {
+  var _a;
   el2.empty();
   el2.addClass("vt-buddy-stagebar");
+  if (view.careDeps) renderCare(el2, (_a = view.care) != null ? _a : null, view.careDeps);
   const goals = el2.createDiv({ cls: "vt-buddy-stagebar-goals" });
   if (!view.goals.length) goals.createSpan({ cls: "vt-buddy-stagebar-empty", text: t("buddy.stage.noGoal") });
   for (const g of view.goals) {
@@ -34090,6 +34453,28 @@ function renderStageBar(el2, view, deps) {
     learnButton(r, { label: t("buddy.stage.settings"), ghost: true, onClick: () => deps.openSettings() });
   }
 }
+function renderCare(el2, card2, deps) {
+  const host = el2.createDiv();
+  const once2 = (f) => f ? () => {
+    f();
+    host.remove();
+  } : void 0;
+  const wrapped = { yes: once2(deps.yes), no: once2(deps.no), holiday: deps.holiday ? (d) => {
+    var _a;
+    (_a = deps.holiday) == null ? void 0 : _a.call(deps, d);
+    host.remove();
+  } : void 0 };
+  if (card2) return renderCareCard(host, card2, wrapped);
+  if (!deps.holiday) return;
+  const link2 = host.createEl("button", { cls: "vt-buddy-holiday-link", text: t("buddy.care.holidayLink"), attr: { type: "button" } });
+  link2.addEventListener("click", () => {
+    host.empty();
+    renderCareCard(host, { kind: "holiday", text: "" }, { ...wrapped, no: () => {
+      host.empty();
+      renderCare(host, null, deps);
+    } });
+  });
+}
 
 // src/ui/buddy/pageHooks.ts
 var hooks = null;
@@ -34107,6 +34492,382 @@ function latestEmoji(thread) {
     if (turn.role === "assistant" && !turn.deletedAt && turn.emoji) return turn.emoji;
   }
   return void 0;
+}
+
+// src/core/learner/topicLog.ts
+var MAX_TOPIC_LOG = 500;
+function topicLogKey(e) {
+  return `${e.threadId}|${e.start}`;
+}
+function mergeTopicLog(a2, b) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const e of [...a2, ...b]) {
+    const old = seen.get(topicLogKey(e));
+    if (!old || Date.parse(e.at) > Date.parse(old.at)) seen.set(topicLogKey(e), e);
+  }
+  return [...seen.values()].sort((x3, y3) => Date.parse(x3.at) - Date.parse(y3.at)).slice(-MAX_TOPIC_LOG);
+}
+
+// src/core/buddy/cards.ts
+var FREE_TOPIC_MIN = 3;
+var REWRITE_AFTER = 3;
+function refKey(ref) {
+  return `${ref.kind}:${ref.id}`;
+}
+function freeSlug(text2) {
+  return text2.trim().toLowerCase().replace(/\s+/g, "-");
+}
+function entryKeys(e, freeCount) {
+  var _a;
+  const keys = new Set(e.refs.map(refKey));
+  for (const t2 of e.topics) {
+    const slug = freeSlug(t2);
+    if (slug && ((_a = freeCount.get(slug)) != null ? _a : 0) >= FREE_TOPIC_MIN) keys.add(`free:${slug}`);
+  }
+  return [...keys];
+}
+function resolveMerge(key7, merged) {
+  const seen = /* @__PURE__ */ new Set();
+  let k = key7;
+  while (merged.has(k) && !seen.has(k)) {
+    seen.add(k);
+    k = merged.get(k);
+  }
+  return k;
+}
+function stagesUsing(key7, goals, label) {
+  var _a;
+  const out = [];
+  const colon = key7.indexOf(":");
+  const kind = key7.slice(0, colon);
+  const id2 = key7.slice(colon + 1);
+  if (kind === "free" || colon < 0) return out;
+  const word = kind === "word" ? label(key7).trim().toLowerCase() : "";
+  for (const g of goals) {
+    if (g.deletedAt) continue;
+    for (const s2 of (_a = g.stages) != null ? _a : []) {
+      const hit = s2.practices.some((p) => {
+        if (kind === "grammar-objective" && p.kind === "grammar") return p.topicIds.includes(id2.split("/")[0]);
+        if (kind === "sense" && p.kind === "poly") return p.senseIds.includes(id2);
+        if (kind === "word" && p.kind === "vocab") return !!word && p.words.some((w2) => w2.toLowerCase() === word);
+        return false;
+      });
+      if (hit) out.push({ goalId: g.id, stageId: s2.id });
+    }
+  }
+  return out;
+}
+function buildCards(log, cards, goals, label) {
+  var _a, _b, _c, _d;
+  const freeCount = /* @__PURE__ */ new Map();
+  const freeText = /* @__PURE__ */ new Map();
+  for (const e of log) {
+    for (const slug of new Set(e.topics.map(freeSlug).filter(Boolean))) {
+      freeCount.set(slug, ((_a = freeCount.get(slug)) != null ? _a : 0) + 1);
+      if (!freeText.has(slug)) freeText.set(slug, e.topics.find((t2) => freeSlug(t2) === slug).trim());
+    }
+  }
+  const stored = new Map(cards.map((c4) => [c4.key, c4]));
+  const merged = /* @__PURE__ */ new Map();
+  for (const c4 of cards) if (c4.mergedInto && c4.mergedInto !== c4.key) merged.set(c4.key, c4.mergedInto);
+  const members = /* @__PURE__ */ new Map();
+  const entries = /* @__PURE__ */ new Map();
+  for (const e of [...log].sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at))) {
+    for (const k of entryKeys(e, freeCount)) {
+      const final = resolveMerge(k, merged);
+      if (!members.has(final)) members.set(final, /* @__PURE__ */ new Set());
+      members.get(final).add(k);
+      if (!entries.has(final)) entries.set(final, /* @__PURE__ */ new Map());
+      entries.get(final).set(topicLogKey(e), { at: e.at, threadId: e.threadId, start: e.start, ...e.notePath ? { notePath: e.notePath } : {} });
+    }
+  }
+  const out = [];
+  for (const [key7, list2] of entries) {
+    const card2 = stored.get(key7);
+    const keys = members.get(key7);
+    const where = /* @__PURE__ */ new Map();
+    for (const k of keys) for (const w2 of stagesUsing(k, goals, label)) where.set(`${w2.goalId}|${w2.stageId}`, w2);
+    const slug = key7.startsWith("free:") ? key7.slice(5) : "";
+    const fallback = key7.startsWith("free:") ? (_b = freeText.get(slug)) != null ? _b : slug : label(key7);
+    const view = {
+      key: key7,
+      title: ((_c = card2 == null ? void 0 : card2.title) == null ? void 0 : _c.trim()) || fallback,
+      entries: [...list2.values()],
+      where: [...where.values()],
+      needsRewrite: list2.size - ((_d = card2 == null ? void 0 : card2.basedOn) != null ? _d : 0) >= REWRITE_AFTER,
+      hidden: (card2 == null ? void 0 : card2.hidden) === true
+    };
+    if (card2 == null ? void 0 : card2.understanding) view.understanding = card2.understanding;
+    out.push(view);
+  }
+  return out.sort((a2, b) => b.entries.length - a2.entries.length || (a2.title < b.title ? -1 : a2.title > b.title ? 1 : 0));
+}
+function cardsOfStage(views, goalId, stageId) {
+  return views.filter((v5) => v5.where.some((w2) => w2.goalId === goalId && w2.stageId === stageId));
+}
+function cardsByDay(log) {
+  const days = /* @__PURE__ */ new Map();
+  for (const e of [...log].sort((a2, b) => Date.parse(b.at) - Date.parse(a2.at))) {
+    const day = localDayOf(new Date(e.at));
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(e);
+  }
+  return [...days].map(([day, entries]) => ({ day, entries })).sort((a2, b) => a2.day < b.day ? 1 : a2.day > b.day ? -1 : 0);
+}
+
+// src/ui/buddy/notebookModel.ts
+function cardIcon(key7) {
+  if (key7.startsWith("grammar-objective:") || key7.startsWith("grammar:")) return "\u{1F9ED}";
+  if (key7.startsWith("sense:")) return "\u{1F333}";
+  if (key7.startsWith("word:")) return "\u{1F0CF}";
+  return "\u{1F4AD}";
+}
+function goalName(g) {
+  return g.title.zh || g.title.en || g.text;
+}
+function shortDay2(iso) {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function visibleCards(views, showHidden) {
+  return views.filter((v5) => showHidden || !v5.hidden);
+}
+function wherePills(view, goals, sharedLabel) {
+  var _a;
+  const pills = [];
+  const goalIds = /* @__PURE__ */ new Set();
+  for (const w2 of view.where) {
+    const g = goals.find((x3) => x3.id === w2.goalId);
+    const s2 = (_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.find((x3) => x3.id === w2.stageId);
+    if (!g || !s2) continue;
+    goalIds.add(g.id);
+    pills.push({ text: `${goalName(g)} \xB7 ${s2.title}` });
+  }
+  if (goalIds.size >= 2) pills.push({ text: sharedLabel, shared: true });
+  return pills;
+}
+function harvestRows(view, log) {
+  const byKey = new Map(log.map((e) => [topicLogKey(e), e]));
+  return [...view.entries].reverse().map((e) => {
+    var _a, _b;
+    return {
+      day: shortDay2(e.at),
+      topics: (_b = (_a = byKey.get(topicLogKey(e))) == null ? void 0 : _a.topics.join("\u3001")) != null ? _b : "",
+      entry: { threadId: e.threadId, start: e.start, ...e.notePath ? { notePath: e.notePath } : {} }
+    };
+  });
+}
+function groupByGoal(views, goals) {
+  var _a;
+  const out = [];
+  for (const g of goals) {
+    if (g.deletedAt) continue;
+    const stages = [];
+    for (const s2 of (_a = g.stages) != null ? _a : []) {
+      const cards = views.filter((v5) => v5.where.some((w2) => w2.goalId === g.id && w2.stageId === s2.id));
+      if (cards.length) stages.push({ stageId: s2.id, title: s2.title, current: !!s2.startedAt && !s2.doneAt, cards });
+    }
+    if (stages.length) out.push({ goalId: g.id, title: goalName(g), stages: stages.reverse() });
+  }
+  return out;
+}
+function dayRows(log, names, today, todayLabel2) {
+  return cardsByDay(log).map(({ day, entries }) => {
+    const [, m2, d] = day.split("-");
+    const base2 = `${Number(m2)}/${Number(d)}`;
+    return {
+      day,
+      label: day === today ? `${base2}\uFF08${todayLabel2}\uFF09` : base2,
+      entries: entries.map((entry) => {
+        const parts = [...entry.refs.map((r) => names(`${r.kind}:${r.id}`)), ...entry.topics];
+        return { entry, text: [...new Set(parts.filter(Boolean))].join("\u3001") };
+      })
+    };
+  });
+}
+
+// src/ui/buddy/notebook.ts
+function mountNotebook(el2, deps) {
+  let view = "topic";
+  let showHidden = false;
+  const open = /* @__PURE__ */ new Set();
+  const editing = /* @__PURE__ */ new Map();
+  function render5() {
+    el2.empty();
+    el2.addClass("vt-notebook");
+    const tabs = el2.createDiv({ cls: "vt-nb-tabs" });
+    for (const [v5, label] of [["topic", t("buddy.notebook.byTopic")], ["goal", t("buddy.notebook.byGoal")], ["day", t("buddy.notebook.byDay")]]) {
+      const b = tabs.createEl("button", { cls: "vt-nb-tab", text: label, attr: { type: "button", "aria-pressed": String(view === v5) } });
+      b.addEventListener("click", () => {
+        view = v5;
+        render5();
+      });
+    }
+    const all = deps.cards();
+    const shown = visibleCards(all, showHidden);
+    if (view === "topic") renderTopics(el2.createDiv({ cls: "vt-nb-pane" }), all, shown);
+    else if (view === "goal") renderGoals(el2.createDiv({ cls: "vt-nb-pane" }), visibleCards(all, false));
+    else renderDays(el2.createDiv({ cls: "vt-nb-pane" }));
+  }
+  function renderTopics(pane, all, shown) {
+    if (!shown.length && !all.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.empty") });
+    for (const v5 of shown) renderCard(pane, v5, all);
+    const hiddenN = all.filter((v5) => v5.hidden).length;
+    if (hiddenN) {
+      const b = pane.createEl("button", { cls: "vt-nb-link", text: showHidden ? t("buddy.notebook.hideHidden") : t("buddy.notebook.showHidden", { n: hiddenN }), attr: { type: "button" } });
+      b.addEventListener("click", () => {
+        showHidden = !showHidden;
+        render5();
+      });
+    }
+  }
+  function renderCard(parent, v5, all) {
+    var _a;
+    const isOpen2 = open.has(v5.key);
+    const card2 = parent.createDiv({ cls: `vt-nb-card${isOpen2 ? " is-open" : ""}${v5.hidden ? " is-hidden" : ""}` });
+    const head = card2.createEl("button", { cls: "vt-nb-head", attr: { type: "button", "aria-expanded": String(isOpen2) } });
+    head.createSpan({ cls: "vt-nb-icon", text: cardIcon(v5.key) });
+    head.createEl("b", { text: v5.title });
+    head.createSpan({ cls: "vt-nb-count", text: t("buddy.notebook.harvest", { n: v5.entries.length }) });
+    head.addEventListener("click", () => {
+      if (open.has(v5.key)) open.delete(v5.key);
+      else open.add(v5.key);
+      render5();
+    });
+    const pills = wherePills(v5, deps.goals(), t("buddy.notebook.shared"));
+    if (pills.length) {
+      const where = card2.createDiv({ cls: "vt-nb-where" });
+      for (const p of pills) where.createSpan({ cls: `vt-nb-pill${p.shared ? " is-shared" : ""}`, text: p.text });
+    }
+    if (!isOpen2) return;
+    const body = card2.createDiv({ cls: "vt-nb-body" });
+    const u = body.createDiv({ cls: "vt-nb-sec" });
+    u.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.understanding") });
+    u.createEl("p", { cls: v5.understanding ? "" : "vt-nb-faint", text: (_a = v5.understanding) != null ? _a : t("buddy.notebook.notYet") });
+    const h = body.createDiv({ cls: "vt-nb-sec" });
+    h.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.harvests") });
+    const ul = h.createEl("ul", { cls: "vt-nb-list" });
+    for (const row2 of harvestRows(v5, deps.log())) {
+      const li = ul.createEl("li");
+      li.createSpan({ text: row2.topics || "\u2014" });
+      const from = li.createEl("a", { cls: "vt-nb-from", text: `${row2.day} \u203A`, attr: { href: "#" } });
+      from.addEventListener("click", (e) => {
+        e.preventDefault();
+        deps.openNote(row2.entry);
+      });
+    }
+    const status = deps.practiceStatus(v5.key);
+    if (status) {
+      const p = body.createDiv({ cls: "vt-nb-sec" });
+      p.createSpan({ cls: "vt-nb-lab", text: t("buddy.notebook.practice") });
+      p.createEl("p", { cls: "vt-nb-small", text: status });
+    }
+    const mode = editing.get(v5.key);
+    if (mode) renderEditor(body, v5, all, mode);
+    const row = body.createDiv({ cls: "vt-nb-actions" });
+    learnButton(row, { label: t("buddy.notebook.goPractice"), cta: true, onClick: () => deps.practice(v5.key) });
+    learnButton(row, {
+      label: t("buddy.notebook.mergeRename"),
+      onClick: () => {
+        editing.set(v5.key, "rename");
+        render5();
+      }
+    });
+    learnButton(row, { label: v5.hidden ? t("buddy.notebook.unhide") : t("buddy.notebook.hide"), ghost: true, onClick: () => {
+      deps.hide(v5.key, !v5.hidden);
+      render5();
+    } });
+  }
+  function renderEditor(parent, v5, all, mode) {
+    const box = parent.createDiv({ cls: "vt-nb-editor" });
+    const switcher = box.createDiv({ cls: "vt-nb-tabs is-small" });
+    for (const [m2, label] of [["rename", t("buddy.notebook.nameLabel")], ["merge", t("buddy.notebook.mergeInto")]]) {
+      const b = switcher.createEl("button", { cls: "vt-nb-tab", text: label, attr: { type: "button", "aria-pressed": String(mode === m2) } });
+      b.addEventListener("click", () => {
+        editing.set(v5.key, m2);
+        render5();
+      });
+    }
+    const row = box.createDiv({ cls: "vt-nb-editrow" });
+    if (mode === "rename") {
+      const input = row.createEl("input", { cls: "vt-nb-input", attr: { type: "text", value: v5.title, "aria-label": t("buddy.notebook.nameLabel") } });
+      input.value = v5.title;
+      learnButton(row, {
+        label: t("buddy.notebook.ok"),
+        cta: true,
+        onClick: () => {
+          deps.rename(v5.key, input.value);
+          editing.delete(v5.key);
+          render5();
+        }
+      });
+    } else {
+      const select = row.createEl("select", { cls: "dropdown vt-nb-input", attr: { "aria-label": t("buddy.notebook.mergeInto") } });
+      select.createEl("option", { text: t("buddy.notebook.mergePick"), attr: { value: "" } });
+      for (const o of all) if (o.key !== v5.key && !o.hidden) select.createEl("option", { text: o.title, attr: { value: o.key } });
+      learnButton(row, {
+        label: t("buddy.notebook.ok"),
+        cta: true,
+        onClick: () => {
+          if (!select.value) return;
+          deps.merge(v5.key, select.value);
+          editing.delete(v5.key);
+          open.delete(v5.key);
+          render5();
+        }
+      });
+    }
+    learnButton(row, { label: t("buddy.notebook.cancel"), ghost: true, onClick: () => {
+      editing.delete(v5.key);
+      render5();
+    } });
+  }
+  function renderGoals(pane, shown) {
+    const groups = groupByGoal(shown, deps.goals());
+    if (!groups.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.noGoalCards") });
+    for (const g of groups) {
+      const box = pane.createDiv({ cls: "vt-nb-goal" });
+      box.createEl("b", { text: g.title });
+      for (const s2 of g.stages) {
+        const row = box.createDiv({ cls: `vt-nb-stage${s2.current ? " is-current" : ""}` });
+        row.createSpan({ text: s2.title + (s2.current ? t("buddy.notebook.current") : "") });
+        const names = row.createSpan({ cls: "vt-nb-stage-cards" });
+        s2.cards.forEach((c4, i) => {
+          if (i) names.appendText(" \xB7 ");
+          const a2 = names.createEl("a", { text: c4.title, attr: { href: "#" } });
+          a2.addEventListener("click", (e) => {
+            e.preventDefault();
+            view = "topic";
+            open.add(c4.key);
+            render5();
+          });
+        });
+      }
+    }
+    if (groups.length) pane.createEl("p", { cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.sameCard") });
+  }
+  function renderDays(pane) {
+    var _a;
+    const today = localDayOf(((_a = deps.now) != null ? _a : (() => /* @__PURE__ */ new Date()))());
+    const days = dayRows(deps.log(), deps.label, today, t("buddy.notebook.today"));
+    if (!days.length) pane.createEl("p", { cls: "vt-nb-empty", text: t("buddy.notebook.empty") });
+    for (const d of days) {
+      const box = pane.createDiv({ cls: "vt-nb-day" });
+      box.createEl("b", { text: d.label });
+      for (const e of d.entries) {
+        const row = box.createDiv({ cls: "vt-nb-dayrow" });
+        row.createSpan({ text: e.text || "\u2014" });
+        const a2 = row.createEl("a", { text: t("buddy.notebook.openNote"), attr: { href: "#" } });
+        a2.addEventListener("click", (ev2) => {
+          ev2.preventDefault();
+          deps.openNote({ threadId: e.entry.threadId, start: e.entry.start, ...e.entry.notePath ? { notePath: e.entry.notePath } : {} });
+        });
+      }
+    }
+    if (days.length) pane.createEl("p", { cls: "vt-nb-faint vt-nb-small", text: t("buddy.notebook.dayNote") });
+  }
+  render5();
+  return { refresh: render5 };
 }
 
 // src/ui/blocks/buddy.ts
@@ -34133,6 +34894,7 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     // 快速按鈕輪替：第幾輪、滑鼠是否停在按鈕列。
     this.round = 0;
     this.hovering = false;
+    this.notebook = null;
     this.archivedSeen = 0;
     this.picked = [];
     this.pickedFrom = "";
@@ -34146,6 +34908,7 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     this.awaitingTurn = false;
   }
   onload() {
+    var _a;
     this.containerEl.empty();
     this.root = this.containerEl.createDiv({ cls: ["vt", "vt-learn", "vt-buddy"] });
     guardReadingClicks(this, this.root);
@@ -34161,9 +34924,12 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     newBtn.addEventListener("click", () => this.startNew());
     this.stageEl = this.root.createDiv({ cls: "vt-buddy-stage" });
     this.renderStage();
+    const tabs = ((_a = buddyPageHooks()) == null ? void 0 : _a.notebook) ? this.root.createDiv({ cls: "vt-buddy-tabs", attr: { role: "group" } }) : null;
     const body = this.root.createDiv({ cls: "vt-buddy-body" });
     this.chatHost = body.createDiv({ cls: "vt-buddy-chat" });
     this.listEl = body.createDiv({ cls: "vt-buddy-list" });
+    this.notebookEl = this.root.createDiv({ cls: "vt-buddy-notebook" });
+    if (tabs) this.setupTabs(tabs);
     this.registerDomEvent(this.chatHost, "mouseover", (e) => {
       this.hovering = e.target instanceof Element && !!e.target.closest(".vt-chat-quick");
     });
@@ -34171,13 +34937,13 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     this.registerInterval(window.setInterval(() => this.rotateQuick(), ROTATION_MS));
     this.setupSink(0);
     this.register(this.plugin.threads.events.on("thread:upsert", (th) => {
-      var _a, _b;
+      var _a2, _b;
       if (th.anchor.kind !== "buddy") return;
       this.renderList();
       this.renderStage();
       if (th.id === this.threadId) {
         this.renderAvatar();
-        (_a = this.chat) == null ? void 0 : _a.refreshQuick();
+        (_a2 = this.chat) == null ? void 0 : _a2.refreshQuick();
         if (tidiedUp(this.archivedSeen, th.archivedCount)) this.scrollToEnd();
         this.archivedSeen = (_b = th.archivedCount) != null ? _b : 0;
       }
@@ -34188,13 +34954,40 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     }));
     this.onFollowEvents();
     void this.plugin.threads.ensureLoaded().then(() => {
-      var _a, _b;
+      var _a2, _b;
       if (this.disposed) return;
-      this.threadId = (_b = (_a = this.listed()[0]) == null ? void 0 : _a.id) != null ? _b : this.plugin.threads.newBuddyThreadId();
+      this.threadId = (_b = (_a2 = this.listed()[0]) == null ? void 0 : _a2.id) != null ? _b : this.plugin.threads.newBuddyThreadId();
       this.renderList();
       this.renderAvatar();
       this.mountChat();
     });
+  }
+  setupTabs(tabs) {
+    const mk = (label, notebook) => {
+      const b = tabs.createEl("button", { cls: "vt-buddy-tab", text: label, attr: { type: "button", "aria-pressed": String(notebook === this.root.hasClass("is-notebook")) } });
+      b.addEventListener("click", () => {
+        var _a, _b;
+        this.root.toggleClass("is-notebook", notebook);
+        tabs.querySelectorAll("button").forEach((x3, i) => x3.setAttr("aria-pressed", String(i === 1 === notebook)));
+        if (!notebook) return;
+        const deps = (_b = (_a = buddyPageHooks()) == null ? void 0 : _a.notebook) == null ? void 0 : _b.call(_a);
+        if (!deps) return;
+        if (!this.notebook) this.notebook = mountNotebook(this.notebookEl, deps);
+        else this.notebook.refresh();
+      });
+    };
+    mk(t("buddy.notebook.tabChat"), false);
+    mk(t("buddy.notebook.tabNotebook"), true);
+    const learner = this.plugin.learner;
+    if (!learner) return;
+    const refresh = () => {
+      var _a;
+      return (_a = this.notebook) == null ? void 0 : _a.refresh();
+    };
+    this.register(learner.events.on("topicCard:change", refresh));
+    this.register(learner.events.on("topicLog:change", refresh));
+    this.register(learner.events.on("learner:reloaded", refresh));
+    this.register(learner.events.on("care:change", () => this.renderStage()));
   }
   // 「B」 until the buddy has answered with an emoji; then the newest one.
   renderAvatar() {
@@ -34299,8 +35092,8 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
   }
   rotateQuick() {
     if (this.disposed || !this.chat) return;
-    const active2 = document.activeElement;
-    const focused = active2 instanceof HTMLTextAreaElement && this.chatHost.contains(active2);
+    const active3 = document.activeElement;
+    const focused = active3 instanceof HTMLTextAreaElement && this.chatHost.contains(active3);
     if (rotationPaused({ hovering: this.hovering, composerFocused: focused })) return;
     this.round++;
     const pool = latestSuggestions(this.plugin.threads.get(this.threadId));
@@ -34650,7 +35443,7 @@ var TRIVIA_TASK_BY_KIND = {
 var RECENT_DAYS2 = 14;
 var EXCLUDE_LAST = 30;
 var RECENT_WEIGHT = 0.7;
-var DAY_MS6 = 24 * 60 * 60 * 1e3;
+var DAY_MS7 = 24 * 60 * 60 * 1e3;
 function triviaRounds(thread) {
   var _a;
   if (!thread) return [];
@@ -34695,7 +35488,7 @@ function pickSubject(entries, recent, opts) {
     const lastTold = (e) => recent.indexOf(e.id);
     return [...live2].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
   }
-  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS6;
+  const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS7;
   const fresh = candidates.filter((e) => entryAddedMs2(e) >= since);
   const older = candidates.filter((e) => entryAddedMs2(e) < since);
   let pool;
@@ -35424,8 +36217,8 @@ var WordSectionBlock = class extends import_obsidian48.MarkdownRenderChild {
     this.registerDomEvent(this.containerEl, "click", (e) => e.stopPropagation());
     const redraw = () => {
       var _a2;
-      const active2 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
-      if (active2 && this.containerEl.contains(active2)) return;
+      const active3 = (_a2 = this.containerEl.ownerDocument) == null ? void 0 : _a2.activeElement;
+      if (active3 && this.containerEl.contains(active3)) return;
       this.render();
     };
     this.register(this.host.store.events.on("data:changed", redraw));
@@ -35555,6 +36348,7 @@ function grammarMapDeps(plugin) {
           plugin.goals.events.on("goal:focus", fn),
           plugin.goals.events.on("goal:personalizing", fn),
           plugin.goals.events.on("goal:planning", fn),
+          plugin.goals.events.on("goal:recapping", fn),
           plugin.store.events.on("data:changed", fn)
         ];
         return () => offs.forEach((off) => off());
@@ -35583,6 +36377,11 @@ function goalPageDeps(plugin) {
       void plugin.openPracticeTab("grammar");
     },
     stages: plugin.goals,
+    adjustChat: {
+      ready: () => plugin.goalAdjust.ready(),
+      propose: (id2, say) => plugin.goalAdjust.propose(id2, say),
+      apply: (id2, c4) => plugin.goalAdjust.apply(id2, c4)
+    },
     stageProviders: () => plugin.stageProviders(),
     hasPlacement: () => !!plugin.learner.placement(),
     startPlacement: (onDone) => {
@@ -36420,24 +37219,24 @@ var CLAMP_PARAMETERS = (w17_w18_ceiling, enable_short_term = default_enable_shor
   [0.1, 0.8]
 ];
 var clipParameters = (parameters, numRelearningSteps, enableShortTerm = default_enable_short_term) => {
-  const clip5 = CLAMP_PARAMETERS(W17_W18_Ceiling, enableShortTerm).slice(
+  const clip6 = CLAMP_PARAMETERS(W17_W18_Ceiling, enableShortTerm).slice(
     0,
     parameters.length
   );
   if (Math.max(0, numRelearningSteps) > 1) {
-    const w11 = clamp2(parameters[11] || 0, clip5[11][0], clip5[11][1]);
-    const w13 = clamp2(parameters[13] || 0, clip5[13][0], clip5[13][1]);
-    const w14 = clamp2(parameters[14] || 0, clip5[14][0], clip5[14][1]);
+    const w11 = clamp2(parameters[11] || 0, clip6[11][0], clip6[11][1]);
+    const w13 = clamp2(parameters[13] || 0, clip6[13][0], clip6[13][1]);
+    const w14 = clamp2(parameters[14] || 0, clip6[14][0], clip6[14][1]);
     const value = -(Math.log(w11) + Math.log(Math.pow(2, w13) - 1) + w14 * 0.3) / numRelearningSteps;
     const w17_w18_ceiling = clamp2(
       roundTo(Math.sqrt(Math.max(value, 0)), 8),
       0.01,
       W17_W18_Ceiling
     );
-    if (clip5[17]) clip5[17] = [clip5[17][0], w17_w18_ceiling];
-    if (clip5[18]) clip5[18] = [clip5[18][0], w17_w18_ceiling];
+    if (clip6[17]) clip6[17] = [clip6[17][0], w17_w18_ceiling];
+    if (clip6[18]) clip6[18] = [clip6[18][0], w17_w18_ceiling];
   }
-  return clip5.map(
+  return clip6.map(
     ([min, max], index2) => clamp2(parameters[index2] || 0, min, max)
   );
 };
@@ -38053,8 +38852,8 @@ var SKIP2 = [
   `.${FLASH_CLS}`
 ].join(", ");
 function activeMarkdownView(app) {
-  const active2 = app.workspace.getActiveViewOfType(import_obsidian49.MarkdownView);
-  if (active2) return active2;
+  const active3 = app.workspace.getActiveViewOfType(import_obsidian49.MarkdownView);
+  if (active3) return active3;
   const leaf = app.workspace.getMostRecentLeaf();
   return (leaf == null ? void 0 : leaf.view) instanceof import_obsidian49.MarkdownView ? leaf.view : null;
 }
@@ -39757,6 +40556,56 @@ function parseNote(text2) {
 }
 var GRAMMAR_NOTE_TASKS = [grammarRecentNote];
 
+// src/services/ai/tasks/buddyCard.ts
+var CARD_UNDERSTANDING_MAX = 120;
+var BUDDY_CARD_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\u3002\u3014\u77E5\u8B58\u9EDE\u3015\u662F\u4ED6\u6700\u8FD1\u5728\u5B78\u7684\u4E00\u500B\u91CD\u9EDE\uFF0C\u3014\u6536\u7A6B\u3015\u662F\u4ED6\u6BCF\u6B21\u548C\u4F60\u804A\u904E\u3001\u7DF4\u904E\u4E4B\u5F8C\u6574\u7406\u4E0B\u4F86\u7684\u7D00\u9304\u3002
+
+${WARM_TONE}
+
+\u5BEB\u4E00\u6BB5\u300C\u4F60\u73FE\u5728\u5C0D\u9019\u500B\u77E5\u8B58\u9EDE\u7684\u7406\u89E3\u300D\u7D66\u4ED6\u770B\uFF0C\u5169\u4E09\u53E5\u3001\u4E0D\u8D85\u904E ${CARD_UNDERSTANDING_MAX} \u5B57\uFF1A
+1. \u5148\u8AAA\u4ED6\u5DF2\u7D93\u6293\u5230\u4EC0\u9EBC\uFF08\u5F15\u7528\u6536\u7A6B\u88E1\u771F\u7684\u51FA\u73FE\u7684\u4F8B\u5B50\uFF09\u3002
+2. \u518D\u8AAA\u9084\u5E38\u641E\u6DF7\u6216\u5361\u4F4F\u7684\u5730\u65B9\uFF1B\u5982\u679C\u6536\u7A6B\u88E1\u770B\u4E0D\u51FA\u5361\u9EDE\uFF0C\u5C31\u4E0D\u8981\u7DE8\u3002
+3. \u6709\u3014\u4E0A\u6B21\u7684\u7406\u89E3\u3015\u6642\uFF0C\u5728\u5B83\u7684\u57FA\u790E\u4E0A\u66F4\u65B0\uFF0C\u4E0D\u8981\u91CD\u8907\u540C\u6A23\u7684\u8A71\u3002
+\u7528\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C\u82F1\u6587\u4F8B\u53E5\u4FDD\u7559\u82F1\u6587\u3002\u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u843D\u5F8C\u3001\u5FC5\u9808\u300D\u9019\u985E\u6709\u58D3\u529B\u7684\u5B57\u3002\u53EA\u8F38\u51FA\u9019\u6BB5\u8A71\u672C\u8EAB\uFF0C\u4E0D\u8981\u6A19\u984C\u3001\u524D\u8A00\u6216\u5F15\u865F\u3002`;
+function buddyCardUser(input) {
+  var _a;
+  const parts = [`\u3014\u77E5\u8B58\u9EDE\u3015
+${input.title}`, `\u3014\u6536\u7A6B\u3015
+${input.harvests.join("\n\n")}`];
+  if ((_a = input.previous) == null ? void 0 : _a.trim()) parts.push(`\u3014\u4E0A\u6B21\u7684\u7406\u89E3\u3015
+${input.previous.trim()}`);
+  return parts.join("\n\n");
+}
+function parseUnderstanding(text2) {
+  let s2 = text2.trim();
+  const fence = /^```[a-z]*\n([\s\S]*?)\n```$/i.exec(s2);
+  if (fence) s2 = fence[1].trim();
+  s2 = s2.replace(/^[「"“](.*)[」"”]$/s, "$1").trim();
+  if (s2.length > CARD_UNDERSTANDING_MAX) s2 = s2.slice(0, CARD_UNDERSTANDING_MAX - 1).trimEnd() + "\u2026";
+  return s2;
+}
+var buddyCard = {
+  id: "buddy.card",
+  version: 1,
+  surface: "buddy",
+  tier: "fast",
+  maxTokens: 600,
+  build(input, ctx) {
+    return composeRequest({
+      base: BUDDY_CARD_PROMPT,
+      profile: ctx.profile,
+      history: [],
+      user: buddyCardUser(input),
+      tier: "fast",
+      maxTokens: 600
+    });
+  },
+  parse(r) {
+    return parseUnderstanding(r.text);
+  }
+};
+var BUDDY_CARD_TASKS = [buddyCard];
+
 // src/services/ai/tasks/goalStages.ts
 var FEEDBACK_ZH = { tooMuch: "\u592A\u591A", right: "\u525B\u597D", tooLittle: "\u592A\u5C11" };
 var GOAL_STAGES_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u5E6B\u4ED6\u628A\u4E00\u500B\u82F1\u6587\u76EE\u6A19\u62C6\u6210\u4E00\u500B\u500B\u300C\u5927\u7D04\u4E00\u9031\u300D\u7684\u5C0F\u968E\u6BB5\uFF0C\u4E00\u6B65\u4E00\u6B65\u8D70\u5230\u76EE\u6A19\u3002
@@ -39866,6 +40715,75 @@ ${input.poly}`],
   // The raw JSON; parseStagePlan (core/goals/stagePlan.ts) validates it.
   parse(r) {
     return structuredJson(r);
+  }
+};
+
+// src/services/ai/tasks/goalRecap.ts
+var RECAP_MAX = 200;
+var FEEDBACK_ZH2 = { tooMuch: "\u592A\u591A", right: "\u525B\u597D", tooLittle: "\u592A\u5C11" };
+var GOAL_RECAP_PROMPT = `\u4F60\u662F\u5B78\u751F\u7684\u82F1\u6587\u5B78\u7FD2\u5925\u4F34 Buddy\uFF0C\u4ED6\u525B\u5B8C\u6210\u76EE\u6A19\u88E1\u7684\u4E00\u500B\u5C0F\u968E\u6BB5\uFF0C\u4F60\u8981\u5E6B\u4ED6\u5BEB\u4E00\u6BB5\u9019\u500B\u968E\u6BB5\u7684\u5C0F\u7D50\u3002
+\u3014\u76EE\u6A19\u3015\u662F\u4ED6\u60F3\u5BEB\u6216\u60F3\u8AAA\u7684\u6771\u897F\uFF1B\u3014\u9019\u500B\u968E\u6BB5\u3015\u662F\u525B\u7D50\u675F\u7684\u968E\u6BB5\uFF1B\u3014\u7DF4\u7FD2\u7D00\u9304\u3015\u662F\u4ED6\u9019\u9031\u5BE6\u969B\u505A\u7684\u7DF4\u7FD2\uFF1B
+\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015\u662F\u9019\u9031\u6574\u7406\u904E\u7684\u77E5\u8B58\u9EDE\uFF1B\u3014\u9019\u9031\u7684\u91CF\u3015\u662F\u4ED6\u89BA\u5F97\u9019\u9031\u4EFD\u91CF\u7684\u56DE\u7B54\uFF1B\u3014\u4E0B\u4E00\u968E\u6BB5\u3015\u662F\u63A5\u8457\u8981\u505A\u7684\u3002
+
+${WARM_TONE}
+
+1. recap\uFF1A\u9019\u9031\u7684\u5C0F\u7D50\uFF0C\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\u7528\u8A9E\uFF09\uFF0C200 \u5B57\u5167\uFF0C\u7528\u300C\u4F60\u300D\u7A31\u547C\u4ED6\u3002\u5167\u5BB9\uFF1A\u9019\u9031\u505A\u4E86\u4EC0\u9EBC\u3001\u54EA\u500B\u77E5\u8B58\u9EDE\u6709\u9032\u6B65\uFF08\u5F15\u7528\u3014\u7DF4\u7FD2\u7D00\u9304\u3015\u6216\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015\u88E1\u771F\u7684\u6709\u7684\u6771\u897F\uFF09\u3001\u6709\u4E0B\u4E00\u968E\u6BB5\u7684\u8A71\u6700\u5F8C\u7528\u4E00\u53E5\u8A71\u5E36\u5230\u5B83\u3002
+   \u6C92\u6709\u8CC7\u6599\u7684\u90E8\u5206\u5C31\u4E0D\u8981\u63D0\uFF0C\u4E0D\u8981\u7DE8\u9020\uFF1B\u7DF4\u7FD2\u505A\u5F97\u5C11\u4E5F\u4E0D\u8981\u8CAC\u5099\uFF0C\u53EA\u8AAA\u770B\u5F97\u5230\u7684\u90E8\u5206\uFF0C\u4E26\u7D66\u4E00\u500B\u505A\u5F97\u5230\u7684\u5C0F\u65B9\u5411\u3002
+2. \u3014\u6574\u8F2A\u56DE\u9867\u3015\u53EA\u5728\u8F38\u5165\u6709\u300C\u6574\u8F2A\u56DE\u9867\u300D\u6642\u624D\u5BEB\uFF1AroundRecap \u662F\u6574\u8F2A\uFF08\u5404\u968E\u6BB5\uFF09\u7684\u56DE\u9867\u52A0\u9F13\u52F5\uFF0C200 \u5B57\u5167\uFF0C\u8AAA\u9019\u4E00\u8F2A\u8D70\u904E\u54EA\u4E9B\u5730\u65B9\u3001\u54EA\u88E1\u6700\u6709\u9032\u6B65\uFF0C\u6700\u5F8C\u63D0\u9192\u53EF\u4EE5\u6392\u4E0B\u4E00\u8F2A\u3002\u6C92\u6709\u300C\u6574\u8F2A\u56DE\u9867\u300D\u6642 roundRecap \u7D66\u7A7A\u5B57\u4E32\u3002
+3. \u4E0D\u8981\u7528\u300C\u9054\u6A19\u3001\u8003\u6838\u3001\u843D\u5F8C\u3001\u4E0D\u53CA\u683C\u300D\u9019\u985E\u5B57\u773C\u3002\u4E0D\u8981\u5F15\u7528\u66F8\u7C4D\u3001\u96FB\u5F71\u6216\u6B4C\u8A5E\u3002\u53EA\u8F38\u51FA\u7B26\u5408 schema \u7684 JSON\u3002`;
+var GOAL_RECAP_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["recap", "roundRecap"],
+  properties: {
+    recap: { type: "string", description: "\u9019\u500B\u968E\u6BB5\u7684\u5C0F\u7D50\uFF0C200 \u5B57\u5167" },
+    roundRecap: { type: "string", description: "\u6574\u8F2A\u56DE\u9867\u8207\u9F13\u52F5\uFF0C200 \u5B57\u5167\uFF1B\u6C92\u6709\u6574\u8F2A\u56DE\u9867\u6642\u7D66\u7A7A\u5B57\u4E32" }
+  }
+};
+function goalRecapUser(input) {
+  var _a;
+  const fb = input.stage.feedback ? FEEDBACK_ZH2[input.stage.feedback] : input.feedback;
+  const parts = [
+    `\u3014\u76EE\u6A19\u3015${input.goal.text.trim()}${input.goal.title ? `\uFF08${input.goal.title}\uFF09` : ""}`,
+    `\u3014\u9019\u500B\u968E\u6BB5\u3015${input.stage.title}\uFF1A\u5B78\u5B8C\u80FD${input.stage.canDo}`,
+    `\u3014\u7DF4\u7FD2\u7D00\u9304\u3015
+${input.practices.trim() || "\uFF08\u6C92\u6709\u7D00\u9304\uFF09"}`,
+    `\u3014\u78B0\u904E\u7684\u77E5\u8B58\u9EDE\u3015
+${input.cards.trim() || "\uFF08\u6C92\u6709\uFF09"}`
+  ];
+  if (fb) parts.push(`\u3014\u9019\u9031\u7684\u91CF\u3015${fb}`);
+  parts.push(`\u3014\u4E0B\u4E00\u968E\u6BB5\u3015${input.next ? `${input.next.title}\uFF1A${input.next.canDo}` : "\uFF08\u6C92\u6709\uFF09"}`);
+  if (input.round) {
+    parts.push(`\u3014\u6574\u8F2A\u56DE\u9867\u3015\u9019\u662F\u7B2C ${input.round.n} \u8F2A\u7684\u6700\u5F8C\u4E00\u500B\u968E\u6BB5\uFF0C\u8ACB\u540C\u6642\u5BEB roundRecap\u3002\u5404\u968E\u6BB5\uFF1A
+${input.round.stages.map((s2) => `${s2.title}${s2.recap ? `\uFF1A${s2.recap}` : ""}`).join("\n")}`);
+  }
+  if ((_a = input.background) == null ? void 0 : _a.trim()) parts.push(`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
+${input.background.trim()}`);
+  return parts.join("\n\n");
+}
+var goalRecap = {
+  id: "goal.recap",
+  version: 1,
+  surface: "grammar",
+  tier: "fast",
+  maxTokens: 1024,
+  answerChars: () => 0,
+  build(input, ctx) {
+    return composeRequest({
+      base: GOAL_RECAP_PROMPT,
+      cached: [],
+      profile: ctx.profile,
+      history: [],
+      user: goalRecapUser(input),
+      tier: "fast",
+      maxTokens: goalRecap.maxTokens,
+      output: { name: "goal_recap", schema: GOAL_RECAP_SCHEMA }
+    });
+  },
+  parse(r) {
+    const o = structuredJson(r);
+    const s2 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+    return { recap: s2(o == null ? void 0 : o.recap), roundRecap: s2(o == null ? void 0 : o.roundRecap) };
   }
 };
 
@@ -39992,7 +40910,7 @@ ${input.catalog}`],
     return structuredJson(r);
   }
 };
-var GOAL_TASKS = [goalPlan, goalStages];
+var GOAL_TASKS = [goalPlan, goalStages, goalRecap];
 
 // src/services/ai/tasks/writeGrade.ts
 var MAX_WORK_CHARS = 6e3;
@@ -40525,12 +41443,14 @@ function defaultTaskRegistry() {
     ...TRIVIA_TASKS,
     ...BUDDY_TASKS,
     buddyDigest,
+    goalAdjust,
     ...DNA_TASKS,
     ...GRAMMAR_TASKS2,
     ...GRAMMAR_TASKS,
     ...GRAMMAR_TASKS3,
     ...GRAMMAR_TASKS4,
     ...GRAMMAR_NOTE_TASKS,
+    ...BUDDY_CARD_TASKS,
     ...GOAL_TASKS,
     ...WRITE_TASKS,
     ...PRACTICE_TASKS,
@@ -41989,6 +42909,7 @@ function stage(raw) {
   if (isIso(raw.doneAt)) s2.doneAt = raw.doneAt;
   if (FEEDBACKS.includes(raw.feedback)) s2.feedback = raw.feedback;
   if (typeof raw.extraDays === "number" && Number.isFinite(raw.extraDays) && raw.extraDays > 0) s2.extraDays = Math.round(raw.extraDays);
+  if (str13(raw.recap)) s2.recap = raw.recap.slice(0, 200);
   return s2;
 }
 function normalizeGoal(raw) {
@@ -42062,26 +42983,12 @@ function mergeGoals(a2, b) {
   return [...map.values()].sort((x3, y3) => x3.createdAt < y3.createdAt ? -1 : x3.createdAt > y3.createdAt ? 1 : x3.id < y3.id ? -1 : 1);
 }
 
-// src/core/learner/topicLog.ts
-var MAX_TOPIC_LOG = 500;
-function topicLogKey(e) {
-  return `${e.threadId}|${e.start}`;
-}
-function mergeTopicLog(a2, b) {
-  const seen = /* @__PURE__ */ new Map();
-  for (const e of [...a2, ...b]) {
-    const old = seen.get(topicLogKey(e));
-    if (!old || Date.parse(e.at) > Date.parse(old.at)) seen.set(topicLogKey(e), e);
-  }
-  return [...seen.values()].sort((x3, y3) => Date.parse(x3.at) - Date.parse(y3.at)).slice(-MAX_TOPIC_LOG);
-}
-
 // src/services/learner/learnerMerge.ts
-var DAY_MS7 = 864e5;
-var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS7;
-var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS7;
-var EVENT_TTL_MS = 365 * DAY_MS7;
-var QUESTION_TTL_MS = 30 * DAY_MS7;
+var DAY_MS8 = 864e5;
+var POOL_TOMBSTONE_TTL_MS = 30 * DAY_MS8;
+var MISTAKE_RESOLVED_TTL_MS = 90 * DAY_MS8;
+var EVENT_TTL_MS = 365 * DAY_MS8;
+var QUESTION_TTL_MS = 30 * DAY_MS8;
 function ms8(iso) {
   const t2 = iso ? Date.parse(iso) : 0;
   return Number.isNaN(t2) ? 0 : t2;
@@ -42388,7 +43295,80 @@ function normalizeTopicLog(raw) {
   }
   return mergeTopicLog(out, []);
 }
-function withNote(shard, note, goals, placement, prefs, topicLog) {
+var MAX_TOPIC_CARDS = 300;
+var MEMORY_TEXT_MAX = 120;
+var MEMORY_KIND_SET = new Set(BUDDY_MEMORY_KINDS);
+function newer(a2, b) {
+  if (!a2 || !b) return a2 != null ? a2 : b;
+  return ms8(b.updatedAt) > ms8(a2.updatedAt) ? b : a2;
+}
+function normalizeTopicCards(raw) {
+  const out = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj13(r) || !str14(r.key) || !isIso2(r.updatedAt)) continue;
+    const c4 = { key: r.key, updatedAt: r.updatedAt };
+    if (str14(r.title)) c4.title = r.title.slice(0, 60);
+    if (r.hidden === true) c4.hidden = true;
+    if (str14(r.mergedInto) && r.mergedInto !== r.key) c4.mergedInto = r.mergedInto;
+    if (str14(r.understanding)) c4.understanding = r.understanding.slice(0, 120);
+    if (typeof r.basedOn === "number" && Number.isFinite(r.basedOn) && r.basedOn >= 0) c4.basedOn = Math.round(r.basedOn);
+    if (isIso2(r.at)) c4.at = r.at;
+    out.push(c4);
+  }
+  return mergeTopicCards(out, []);
+}
+function mergeTopicCards(a2, b) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const c4 of [...a2, ...b]) {
+    const old = seen.get(c4.key);
+    if (!old || ms8(c4.updatedAt) > ms8(old.updatedAt)) seen.set(c4.key, c4);
+  }
+  return [...seen.values()].sort((x3, y3) => ms8(x3.updatedAt) - ms8(y3.updatedAt)).slice(-MAX_TOPIC_CARDS);
+}
+function normalizeBuddyMemory(raw) {
+  if (!isObj13(raw) || !isIso2(raw.updatedAt)) return void 0;
+  const notes = [];
+  for (const n of Array.isArray(raw.notes) ? raw.notes : []) {
+    if (isObj13(n) && MEMORY_KIND_SET.has(n.kind) && str14(n.text) && isIso2(n.at)) {
+      notes.push({ kind: n.kind, text: n.text.slice(0, MEMORY_TEXT_MAX), at: n.at });
+    }
+  }
+  return capMemory({ notes, updatedAt: raw.updatedAt });
+}
+function capMemory(m2) {
+  var _a;
+  const sorted = [...m2.notes].sort((x3, y3) => ms8(x3.at) - ms8(y3.at));
+  const count2 = /* @__PURE__ */ new Map();
+  const keep = [];
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const n = sorted[i];
+    const c4 = (_a = count2.get(n.kind)) != null ? _a : 0;
+    if (c4 >= MAX_MEMORY_PER_KIND) continue;
+    count2.set(n.kind, c4 + 1);
+    keep.unshift(n);
+  }
+  return { notes: keep, updatedAt: m2.updatedAt };
+}
+function mergeBuddyMemory(a2, b) {
+  return newer(a2, b);
+}
+function normalizeCare(raw) {
+  if (!isObj13(raw) || !isIso2(raw.updatedAt)) return void 0;
+  const c4 = { updatedAt: raw.updatedAt };
+  if (isIso2(raw.reduceUntil)) c4.reduceUntil = raw.reduceUntil;
+  if (typeof raw.reduceFactor === "number" && Number.isFinite(raw.reduceFactor) && raw.reduceFactor > 0 && raw.reduceFactor <= 1) c4.reduceFactor = raw.reduceFactor;
+  if (isIso2(raw.holidayUntil)) c4.holidayUntil = raw.holidayUntil;
+  if (isIso2(raw.lastAskedAt)) c4.lastAskedAt = raw.lastAskedAt;
+  return c4;
+}
+function mergeCare(a2, b) {
+  return newer(a2, b);
+}
+function withNote(shard, note, goals, placement, prefs, topicLog, extras = {}) {
+  var _a;
+  if ((_a = extras.topicCards) == null ? void 0 : _a.length) shard.topicCards = extras.topicCards;
+  if (extras.buddyMemory) shard.buddyMemory = extras.buddyMemory;
+  if (extras.care) shard.care = extras.care;
   if (topicLog == null ? void 0 : topicLog.length) shard.topicLog = topicLog;
   if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
@@ -42423,13 +43403,17 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement), normalizeBuddyPrefs(s2.buddyPrefs), normalizeTopicLog(s2.topicLog));
+  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement), normalizeBuddyPrefs(s2.buddyPrefs), normalizeTopicLog(s2.topicLog), {
+    topicCards: normalizeTopicCards(s2.topicCards),
+    buddyMemory: normalizeBuddyMemory(s2.buddyMemory),
+    care: normalizeCare(s2.care)
+  });
 }
 function sortEvents(list2) {
   return list2.sort((a2, b) => ms8(a2.at) - ms8(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
 }
 function mergeLearner(local, remote) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
   const a2 = local.meta.grammarMigratedAt;
   const b = remote.meta.grammarMigratedAt;
   const migrated = a2 && b ? ms8(a2) <= ms8(b) ? a2 : b : a2 != null ? a2 : b;
@@ -42452,10 +43436,14 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog((_o = local.topicLog) != null ? _o : [], (_p = remote.topicLog) != null ? _p : []));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog((_o = local.topicLog) != null ? _o : [], (_p = remote.topicLog) != null ? _p : []), {
+    topicCards: mergeTopicCards((_q = local.topicCards) != null ? _q : [], (_r = remote.topicCards) != null ? _r : []),
+    buddyMemory: mergeBuddyMemory(local.buddyMemory, remote.buddyMemory),
+    care: mergeCare(local.care, remote.care)
+  });
 }
 function learnerFingerprint(shard) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
   const rows = [`m|${(_a = shard.meta.grammarMigratedAt) != null ? _a : ""}|${(_b = shard.meta.asksMigratedAt) != null ? _b : ""}`];
   for (const e of shard.events) rows.push(`e|${e.id}`);
   for (const p of shard.pool) rows.push(`p|${p.id}|${p.updatedAt}|${(_c = p.removedAt) != null ? _c : ""}`);
@@ -42472,6 +43460,9 @@ function learnerFingerprint(shard) {
   for (const g of (_k = shard.goals) != null ? _k : []) rows.push(`G|${g.id}|${g.updatedAt}`);
   if (shard.buddyPrefs) rows.push(`B|${(_l = shard.buddyPrefs.surpriseAt) != null ? _l : ""}|${shard.buddyPrefs.votes.map((v5) => v5.at).join(",")}`);
   for (const t2 of (_m = shard.topicLog) != null ? _m : []) rows.push(`T|${t2.threadId}|${t2.start}|${t2.at}`);
+  for (const c4 of (_n = shard.topicCards) != null ? _n : []) rows.push(`K|${c4.key}|${c4.updatedAt}`);
+  if (shard.buddyMemory) rows.push(`M|${shard.buddyMemory.updatedAt}`);
+  if (shard.care) rows.push(`C|${shard.care.updatedAt}`);
   if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
@@ -42492,7 +43483,11 @@ function pruneLearner(shard, now2) {
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog, {
+    topicCards: shard.topicCards,
+    buddyMemory: shard.buddyMemory,
+    care: shard.care
+  });
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
@@ -43180,8 +44175,8 @@ function mergeThreads(local, remote) {
       order.push(t2.id);
       continue;
     }
-    const newer = pickThreadFields(mine, t2);
-    const merged = { ...newer, turns: mergeTurns(mine.turns, t2.turns) };
+    const newer2 = pickThreadFields(mine, t2);
+    const merged = { ...newer2, turns: mergeTurns(mine.turns, t2.turns) };
     const archivedCount = Math.max((_a = mine.archivedCount) != null ? _a : 0, (_b = t2.archivedCount) != null ? _b : 0);
     if (archivedCount) merged.archivedCount = archivedCount;
     byId.set(t2.id, merged);
@@ -43449,6 +44444,23 @@ function archivePath(folder, day) {
 function batchMarker(threadId, start4) {
   return `<!-- buddy-batch:${threadId}:${start4} -->`;
 }
+function batchHarvestText(note, threadId, start4) {
+  const marker = batchMarker(threadId, start4);
+  const at = note.indexOf(marker);
+  if (at < 0) return void 0;
+  let rest = note.slice(at + marker.length);
+  const next = rest.search(/\n## /);
+  if (next >= 0) rest = rest.slice(0, next);
+  const h = rest.indexOf("### \u9019\u6B21\u7684\u6536\u7A6B");
+  if (h < 0) return void 0;
+  const body = rest.slice(h + "### \u9019\u6B21\u7684\u6536\u7A6B".length);
+  const end = body.search(/\n>/);
+  return (end >= 0 ? body.slice(0, end) : body).trim() || void 0;
+}
+function batchLine(note, threadId, start4) {
+  const at = note.indexOf(batchMarker(threadId, start4));
+  return at < 0 ? -1 : Math.max(0, note.slice(0, at).split("\n").length - 2);
+}
 function link(word, wordLink) {
   const path = wordLink == null ? void 0 : wordLink(word);
   return path ? `[[${path.replace(/\.md$/i, "")}|${word}]]` : `**${word}**`;
@@ -43542,6 +44554,7 @@ ${section4}`.replace(/\n+$/, "\n");
 }
 
 // src/core/learner/buddyDigest.ts
+var MEMORY_TEXT_MAX2 = 30;
 var str15 = (v5) => typeof v5 === "string" ? v5.trim() : "";
 var isObj14 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
 var list = (v5) => Array.isArray(v5) ? v5 : [];
@@ -43554,6 +44567,17 @@ var strings2 = (v5, max) => {
   }
   return out;
 };
+function parseMemory(v5) {
+  const out = [];
+  for (const m2 of list(v5)) {
+    if (!isObj14(m2)) continue;
+    const kind = m2.kind;
+    const text2 = [...str15(m2.text)].slice(0, MEMORY_TEXT_MAX2).join("");
+    if (!BUDDY_MEMORY_KINDS.includes(kind) || !text2) continue;
+    if (!out.some((x3) => x3.kind === kind && x3.text === text2)) out.push({ kind, text: text2 });
+  }
+  return out;
+}
 function parseDigest(text2) {
   const start4 = text2.indexOf("{");
   const end = text2.lastIndexOf("}");
@@ -43580,10 +44604,42 @@ function parseDigest(text2) {
     if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str15(u.feedback) });
   }
   const knowledge = strings2(raw.knowledge, 12);
-  return { topics: strings2(raw.topics, 3), corrections, understandings, words: strings2(raw.words, 20), ...knowledge.length ? { knowledge } : {} };
+  const memory = parseMemory(raw.memory);
+  return {
+    topics: strings2(raw.topics, 3),
+    corrections,
+    understandings,
+    words: strings2(raw.words, 20),
+    ...knowledge.length ? { knowledge } : {},
+    ...memory.length ? { memory } : {}
+  };
 }
 function digestIsEmpty(d) {
-  return !d.topics.length && !d.corrections.length && !d.understandings.length && !d.words.length;
+  var _a;
+  return !d.topics.length && !d.corrections.length && !d.understandings.length && !d.words.length && !((_a = d.memory) == null ? void 0 : _a.length);
+}
+function appendMemory(prev, incoming, now2) {
+  var _a, _b;
+  const at = now2.toISOString();
+  const notes = [...(_a = prev == null ? void 0 : prev.notes) != null ? _a : []];
+  for (const m2 of incoming) {
+    const i = notes.findIndex((n) => n.kind === m2.kind && n.text === m2.text);
+    if (i >= 0) notes.splice(i, 1);
+    notes.push({ kind: m2.kind, text: m2.text, at });
+  }
+  const count2 = /* @__PURE__ */ new Map();
+  const keep = [];
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const c4 = (_b = count2.get(notes[i].kind)) != null ? _b : 0;
+    if (c4 >= MAX_MEMORY_PER_KIND) continue;
+    count2.set(notes[i].kind, c4 + 1);
+    keep.unshift(notes[i]);
+  }
+  return { notes: keep, updatedAt: at };
+}
+var SURPRISE_ZH = { joke: "\u7B11\u8A71", quote: "\u5F15\u7D93\u64DA\u5178", poem: "\u8A69\u8A5E", song: "\u6B4C\u66F2" };
+function surpriseVoteMemory(kind, verdict) {
+  return { kind: "surprise", text: verdict === "like" ? `\u559C\u6B61${SURPRISE_ZH[kind]}` : `${SURPRISE_ZH[kind]}\u5C11\u4E00\u9EDE\u5C31\u597D` };
 }
 
 // src/core/buddy/questionBlock.ts
@@ -43972,7 +45028,7 @@ ${(_h = req.selection) != null ? _h : ""}`.trim())) != null ? _k : null;
   // written to a note and tombstoned (the newest two stay to chat on).
   // Nothing is deleted when the note can't be written.
   async archiveBuddy(threadId) {
-    var _a, _b, _c, _d, _e, _f, _g;
+    var _a, _b, _c, _d, _e, _f, _g, _h;
     const cfg = this.deps.buddyArchive;
     const thread = this.get(threadId);
     if (!cfg || !thread || thread.anchor.kind !== "buddy") return;
@@ -43990,9 +45046,16 @@ ${(_h = req.selection) != null ? _h : ""}`.trim())) != null ? _k : null;
     const entries = buildEntries(batch, (_b = pairs[ARCHIVE_TAKE]) == null ? void 0 : _b.user, labelOf2);
     const digest = await this.digestOf(entries, cfg);
     const refs = this.knowledgeRefs(batch, digest);
-    const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_c = cfg.isSavedWord) != null ? _c : (() => false));
+    if (((_c = digest == null ? void 0 : digest.memory) == null ? void 0 : _c.length) && this.deps.saveMemory) {
+      try {
+        this.deps.saveMemory(digest.memory);
+      } catch (e) {
+        console.error("Vocab Tracker: save buddy memory failed", e);
+      }
+    }
+    const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_d = cfg.isSavedWord) != null ? _d : (() => false));
     const section4 = renderBatchSection({ threadId, start: start4, entries, digest, words, now: now2, wordLink: cfg.wordLink });
-    const existing = (_e = (_d = cfg.findNote) == null ? void 0 : _d.call(cfg, `buddy-day-${day}`)) != null ? _e : null;
+    const existing = (_f = (_e = cfg.findNote) == null ? void 0 : _e.call(cfg, `buddy-day-${day}`)) != null ? _f : null;
     const path = existing != null ? existing : archivePath(cfg.folder(), day);
     if (cfg.exists(path)) {
       let written = false;
@@ -44001,10 +45064,10 @@ ${(_h = req.selection) != null ? _h : ""}`.trim())) != null ? _k : null;
         written = next !== null;
         return next != null ? next : text2;
       });
-      if (written) (_f = cfg.onSaved) == null ? void 0 : _f.call(cfg, path);
+      if (written) (_g = cfg.onSaved) == null ? void 0 : _g.call(cfg, path);
     } else {
       await cfg.create(path, renderDayNote(day, words, section4, now2));
-      (_g = cfg.onSaved) == null ? void 0 : _g.call(cfg, path);
+      (_h = cfg.onSaved) == null ? void 0 : _h.call(cfg, path);
     }
     if (this.deps.saveTopicLog && (refs.refs.length || refs.topics.length)) {
       this.deps.saveTopicLog({ at: this.nowIso(), threadId, start: start4, notePath: path, ...refs });
@@ -44280,8 +45343,8 @@ ${ref.lineStart}`;
     if (!thread) return;
     const pair = findTurnPair(liveTurns(thread), turnId);
     if (!pair) return;
-    const active2 = this.active.get(threadId);
-    if (active2 && ((_a = pair.assistant) == null ? void 0 : _a.id) === active2.id) return;
+    const active3 = this.active.get(threadId);
+    if (active3 && ((_a = pair.assistant) == null ? void 0 : _a.id) === active3.id) return;
     const now2 = this.nowIso();
     pair.user.deletedAt = now2;
     pair.user.updatedAt = now2;
@@ -45221,6 +46284,34 @@ var LearnerStore = class {
     var _a;
     this.data.topicLog = mergeTopicLog((_a = this.data.topicLog) != null ? _a : [], [e]);
     this.scheduleWrite();
+    this.events.emit("topicLog:change", e);
+  }
+  // ── 知識點卡、長期記憶、照顧心態 (規劃書 18 P3) ────────────────
+  topicCards() {
+    var _a;
+    return (_a = this.data.topicCards) != null ? _a : [];
+  }
+  upsertTopicCard(c4) {
+    var _a;
+    this.data.topicCards = mergeTopicCards((_a = this.data.topicCards) != null ? _a : [], [c4]);
+    this.events.emit("topicCard:change", c4);
+    this.scheduleWrite();
+  }
+  buddyMemory() {
+    return this.data.buddyMemory;
+  }
+  setBuddyMemory(m2) {
+    this.data.buddyMemory = m2;
+    this.events.emit("buddyMemory:change", m2);
+    this.scheduleWrite();
+  }
+  care() {
+    return this.data.care;
+  }
+  setCare(c4) {
+    this.data.care = c4;
+    this.events.emit("care:change", c4);
+    this.scheduleWrite();
   }
   // ── Migration ─────────────────────────────────────────────────
   // Call after ensureLoaded() (and after the GrammarStore has loaded).
@@ -45660,6 +46751,8 @@ function parseStagePlan(raw, opts) {
 // src/services/goals/GoalService.ts
 var PLAN_THREAD = "goal:plan";
 var STAGES_THREAD = "goal:stages";
+var RECAP_THREAD = "goal:recap";
+var clip4 = (s2, n) => Array.from(s2.trim()).slice(0, n).join("");
 var GoalService = class {
   constructor(deps) {
     this.deps = deps;
@@ -45668,6 +46761,7 @@ var GoalService = class {
     this.personalizing = /* @__PURE__ */ new Set();
     this.adding = /* @__PURE__ */ new Set();
     this.planning = /* @__PURE__ */ new Set();
+    this.recapping = /* @__PURE__ */ new Set();
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
     this.newId = (_b = deps.newId) != null ? _b : (() => `${this.clock().getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
@@ -45905,15 +46999,66 @@ var GoalService = class {
   }
   // 這週的量: the stage is done; the next one starts now.
   completeStage(goalId, stageId, feedback) {
+    let completed = false;
     this.updateStages(goalId, (stages, now2) => {
       const i = stages.findIndex((s2) => s2.id === stageId);
       if (i < 0 || stages[i].doneAt) return null;
+      completed = true;
       return stages.map((s2, j) => {
         if (j === i) return { ...s2, doneAt: now2, feedback };
         if (j > i && !s2.startedAt && !s2.doneAt && stages.slice(i + 1, j).every((x3) => !!x3.doneAt)) return { ...s2, startedAt: now2 };
         return s2;
       });
     });
+    if (completed && this.deps.recapContext && this.deps.aiReady()) void this.writeRecap(goalId, stageId);
+  }
+  isRecapping(goalId, stageId) {
+    return this.recapping.has(`${goalId}/${stageId}`);
+  }
+  // 階段小結 (規劃書 18 P3 §3-G): goal.recap for a finished stage, saved on
+  // GoalStage.recap. When it was the last stage of its round, the same answer
+  // also carries the round review, which replaces stagesNote. Never throws.
+  async writeRecap(goalId, stageId) {
+    var _a;
+    const key7 = `${goalId}/${stageId}`;
+    const g = this.get(goalId);
+    const stages = g == null ? void 0 : g.stages;
+    const i = (_a = stages == null ? void 0 : stages.findIndex((s2) => s2.id === stageId)) != null ? _a : -1;
+    if (!g || !stages || i < 0 || !stages[i].doneAt || !this.deps.recapContext || this.recapping.has(key7)) return;
+    const stage2 = stages[i];
+    const lastOfRound = stages.every((s2) => s2.round <= stage2.round) && stages.filter((s2) => s2.round === stage2.round).every((s2) => !!s2.doneAt);
+    this.recapping.add(key7);
+    this.events.emit("goal:recapping", { goalId, stageId, busy: true });
+    try {
+      const ctx = await this.deps.recapContext(goalId, stageId);
+      const next = stages[i + 1];
+      const input = {
+        goal: { text: g.text, title: g.title.zh || g.title.en },
+        stage: { title: stage2.title, canDo: stage2.canDo, ...stage2.feedback ? { feedback: stage2.feedback } : {} },
+        practices: ctx.practices,
+        cards: ctx.cards,
+        ...ctx.feedback ? { feedback: ctx.feedback } : {},
+        ...ctx.background ? { background: ctx.background } : {},
+        ...next && !next.doneAt ? { next: { title: next.title, canDo: next.canDo } } : {},
+        ...lastOfRound ? { round: { n: stage2.round, stages: stages.filter((s2) => s2.round === stage2.round).map((s2) => ({ title: s2.title, ...s2.recap ? { recap: s2.recap } : {} })) } } : {}
+      };
+      const out = goalRecap.parse(await this.deps.ai.run(goalRecap, input, { threadId: RECAP_THREAD }));
+      const recap = clip4(out.recap, RECAP_MAX);
+      const roundRecap = lastOfRound ? clip4(out.roundRecap, RECAP_MAX) : "";
+      const cur = this.get(goalId);
+      if (!(cur == null ? void 0 : cur.stages) || !recap && !roundRecap) return;
+      this.deps.store.upsertGoal({
+        ...cur,
+        ...roundRecap ? { stagesNote: roundRecap } : {},
+        stages: cur.stages.map((s2) => s2.id === stageId && recap ? { ...s2, recap } : s2),
+        updatedAt: this.clock().toISOString()
+      });
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't write the stage recap", e);
+    } finally {
+      this.recapping.delete(key7);
+      this.events.emit("goal:recapping", { goalId, stageId, busy: false });
+    }
   }
   // 延長: more days, not a failure.
   extendStage(goalId, stageId, days) {
@@ -46133,8 +47278,8 @@ function grammarGoalProvider(deps) {
         if (isMastered([s2])) continue;
         lo2 += Math.max(MASTERY_MIN_ANSWERED - s2.answered, MASTERY_MIN_RECENT_CORRECT - s2.recentCorrect, 0);
       }
-      const rate = Math.min(RATE_MAX, Math.max(RATE_MIN, (_b = (_a = correctRate(mine)) != null ? _a : overall()) != null ? _b : RATE_DEFAULT));
-      return { lo: lo2, hi: Math.ceil(lo2 / rate) };
+      const rate2 = Math.min(RATE_MAX, Math.max(RATE_MIN, (_b = (_a = correctRate(mine)) != null ? _a : overall()) != null ? _b : RATE_DEFAULT));
+      return { lo: lo2, hi: Math.ceil(lo2 / rate2) };
     }
   };
 }
@@ -46189,18 +47334,18 @@ var StageWordFeeder = class {
     this.running = false;
   }
   async run() {
-    var _a, _b;
+    var _a, _b, _c, _d;
     if (this.running) return { added: 0 };
     this.running = true;
     let added2 = 0;
     try {
       const now2 = ((_a = this.deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date()))();
-      const active2 = activeStagedGoals(this.deps.goals());
-      const quota = splitQuota(newWordsPerDay(this.deps.dailyMinutes()), active2);
-      for (const goal of active2) {
+      const active3 = activeStagedGoals(this.deps.goals());
+      const quota = splitQuota(effectiveDailyWords(newWordsPerDay(this.deps.dailyMinutes()), (_c = (_b = this.deps).care) == null ? void 0 : _c.call(_b), now2), active3);
+      for (const goal of active3) {
         const stage2 = currentStage(goal);
         if (!(stage2 == null ? void 0 : stage2.startedAt)) continue;
-        const left = ((_b = quota.get(goal.id)) != null ? _b : 0) - addedTodayFor(goal.id, this.deps.entries(), now2);
+        const left = ((_d = quota.get(goal.id)) != null ? _d : 0) - addedTodayFor(goal.id, this.deps.entries(), now2);
         if (left <= 0) continue;
         for (const word of pickStageWords(stage2, this.deps.wordState, left)) {
           try {
@@ -49185,7 +50330,7 @@ var BUDDY_REPORT_SECTIONS = [
   PART_OLD_ADVICE,
   PART_ANALYSIS
 ];
-function clip4(text2, max) {
+function clip5(text2, max) {
   const chars = [...text2];
   return chars.length > max ? `${chars.slice(0, max).join("")}\u2026` : text2;
 }
@@ -49213,8 +50358,21 @@ function snapshotLines(s2) {
   }
   return out;
 }
-function buddyContext(snapshot2, latestReport, recent = []) {
+var MEMORY_LABEL = { motivation: "\u5B78\u7FD2\u52D5\u6A5F", likes: "\u559C\u6B61\u7684\u8A71\u984C", surprise: "\u5C0D\u5C0F\u9A5A\u559C\u7684\u559C\u597D", stress: "\u58D3\u529B\u8207\u611F\u53D7" };
+function memoryLines(m2) {
+  if (!m2) return [];
+  const out = [];
+  for (const kind of BUDDY_MEMORY_KINDS) {
+    const texts = m2.notes.filter((n) => n.kind === kind).sort((a2, b) => Date.parse(a2.at) - Date.parse(b.at)).map((n) => n.text);
+    if (texts.length) out.push(`- ${MEMORY_LABEL[kind]}\uFF1A${texts.join("\uFF1B")}`);
+  }
+  return out;
+}
+function buddyContext(snapshot2, latestReport, recent = [], memory = void 0) {
   const blocks = [];
+  const remembered = memoryLines(memory);
+  if (remembered.length) blocks.push(`\u3014\u8A18\u5F97\u7684\u4E8B\u3015
+${remembered.join("\n")}`);
   const lines4 = snapshotLines(snapshot2);
   if (lines4.length) blocks.push(`\u3010\u5B78\u7FD2\u7D00\u9304\u6458\u8981\u3011
 ${lines4.join("\n")}`);
@@ -49224,11 +50382,260 @@ ${recent.join("\n")}`);
     for (const name of BUDDY_REPORT_SECTIONS) {
       const body = reportSection2(latestReport, name);
       if (body) blocks.push(`\u3010\u6700\u65B0\u5B78\u7FD2\u5831\u544A\uFF1A${name}\u3011
-${clip4(body, BUDDY_REPORT_SECTION_MAX)}`);
+${clip5(body, BUDDY_REPORT_SECTION_MAX)}`);
     }
   }
   return blocks.join("\n\n");
 }
+
+// src/services/buddy/CardService.ts
+var REWRITE_BATCH = 3;
+var SECTION_MAX = 400;
+var shortDay3 = (iso) => {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+};
+var CardService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.busy = /* @__PURE__ */ new Set();
+    var _a;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+  }
+  views() {
+    const { learner } = this.deps;
+    return buildCards(learner.topicLog(), learner.topicCards(), this.deps.goals(), this.deps.label);
+  }
+  isRewriting(key7) {
+    return this.busy.has(key7);
+  }
+  // Writes 「你現在的理解」 for one card. Throws when the AI call fails (the
+  // old understanding stays); resolves quietly when the card is gone or busy.
+  async rewrite(key7) {
+    if (this.busy.has(key7)) return;
+    const view = this.views().find((v5) => v5.key === key7);
+    if (!view || !view.entries.length) return;
+    this.busy.add(key7);
+    try {
+      const log = new Map(this.deps.learner.topicLog().map((e) => [topicLogKey(e), e]));
+      const harvests = [];
+      for (const entry of view.entries) harvests.push(await this.harvestText(entry, log.get(topicLogKey(entry))));
+      const input = { title: view.title, harvests, ...view.understanding ? { previous: view.understanding } : {} };
+      const r = await this.deps.ai.run(buddyCard, input, { threadId: `buddy:card:${key7}` });
+      const understanding = parseUnderstanding(r.text);
+      if (!understanding) throw new Error("empty understanding");
+      this.patch(key7, { understanding, basedOn: view.entries.length, at: this.clock().toISOString() });
+    } finally {
+      this.busy.delete(key7);
+    }
+  }
+  // Background pass: the cards whose new harvests reached the threshold, at
+  // most `limit` of them per call. A failing card doesn't stop the others.
+  async rewriteDue(limit = REWRITE_BATCH) {
+    if (!this.deps.aiReady()) return [];
+    const due = this.views().filter((v5) => v5.needsRewrite && !v5.hidden && !this.busy.has(v5.key)).slice(0, limit);
+    const done = [];
+    for (const v5 of due) {
+      try {
+        await this.rewrite(v5.key);
+        done.push(v5.key);
+      } catch (e) {
+        console.error("Vocab Tracker: couldn't rewrite a knowledge card", v5.key, e);
+      }
+    }
+    return done;
+  }
+  rename(key7, title) {
+    const t2 = title.trim();
+    const card2 = this.stored(key7);
+    if (t2) this.patch(key7, { title: t2 });
+    else if (card2 == null ? void 0 : card2.title) this.patch(key7, { title: void 0 });
+  }
+  hide(key7, hidden) {
+    this.patch(key7, { hidden: hidden || void 0 });
+  }
+  // Folds `from` into `into`; false when that would make a loop or does nothing.
+  merge(from, into) {
+    const target = this.resolve(into);
+    if (from === target || this.resolve(from) === target) return false;
+    this.patch(from, { mergedInto: target });
+    return true;
+  }
+  resolve(key7) {
+    const m2 = new Map(this.deps.learner.topicCards().filter((c4) => c4.mergedInto).map((c4) => [c4.key, c4.mergedInto]));
+    const seen = /* @__PURE__ */ new Set();
+    let k = key7;
+    while (m2.has(k) && !seen.has(k)) {
+      seen.add(k);
+      k = m2.get(k);
+    }
+    return k;
+  }
+  stored(key7) {
+    return this.deps.learner.topicCards().find((c4) => c4.key === key7);
+  }
+  // Whole-card upsert: the merge rule is "newer updatedAt wins", so keep the
+  // other fields and always move updatedAt forward.
+  patch(key7, change) {
+    const old = this.stored(key7);
+    const now2 = this.clock().getTime();
+    const updatedAt = new Date(Math.max(now2, old ? Date.parse(old.updatedAt) + 1 : 0)).toISOString();
+    const next = { ...old != null ? old : { key: key7 }, ...change, key: key7, updatedAt };
+    for (const k of Object.keys(next)) if (next[k] === void 0) delete next[k];
+    this.deps.learner.upsertTopicCard(next);
+  }
+  async harvestText(entry, log) {
+    const lines4 = [`${shortDay3(entry.at)} \u8A71\u984C\uFF1A${(log == null ? void 0 : log.topics.join("\u3001")) || "\uFF08\u6C92\u6709\u6A19\u984C\uFF09"}`];
+    if (entry.notePath && this.deps.readNoteSection) {
+      const text2 = await this.deps.readNoteSection(entry.notePath, entry.threadId, entry.start).catch(() => void 0);
+      if (text2 == null ? void 0 : text2.trim()) lines4.push(text2.trim().slice(0, SECTION_MAX));
+    }
+    return lines4.join("\n");
+  }
+};
+
+// src/services/goals/GoalAdjust.ts
+var THREAD = "goal:adjust";
+var str18 = (v5) => typeof v5 === "string" ? v5.trim() : "";
+var strs2 = (v5) => Array.isArray(v5) ? v5.map(str18).filter(Boolean) : [];
+var isObj15 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
+function parseAdjust(text2) {
+  const a2 = text2.indexOf("{");
+  const b = text2.lastIndexOf("}");
+  if (a2 < 0 || b <= a2) return null;
+  let raw;
+  try {
+    raw = JSON.parse(text2.slice(a2, b + 1));
+  } catch (e) {
+    return null;
+  }
+  if (!isObj15(raw)) return null;
+  const changes = [];
+  for (const c4 of Array.isArray(raw.changes) ? raw.changes : []) {
+    if (!isObj15(c4) || !str18(c4.stageId)) continue;
+    const ch = { stageId: str18(c4.stageId) };
+    if (str18(c4.title)) ch.title = str18(c4.title);
+    if (str18(c4.canDo)) ch.canDo = str18(c4.canDo);
+    if (typeof c4.days === "number" && Number.isFinite(c4.days)) ch.days = c4.days;
+    if (strs2(c4.addWords).length) ch.addWords = strs2(c4.addWords);
+    if (strs2(c4.removeWords).length) ch.removeWords = strs2(c4.removeWords);
+    if (Array.isArray(c4.topicIds)) ch.topicIds = strs2(c4.topicIds);
+    changes.push(ch);
+  }
+  return { reply: str18(raw.reply), changes };
+}
+function practiceText(p) {
+  if (p.kind === "vocab") return `\u55AE\u5B57\uFF1A${p.words.join(", ") || "\uFF08\u7121\uFF09"}`;
+  if (p.kind === "poly") return `\u591A\u7FA9\u5B57\uFF1A${p.senseIds.join(", ")}`;
+  if (p.kind === "grammar") return `\u6587\u6CD5\uFF1A${p.topicIds.join(", ")}`;
+  return `\u4F5C\u54C1\uFF1A${p.prompt}`;
+}
+function adjustGoalText(g) {
+  var _a;
+  const lines4 = [`${g.title.zh || g.title.en || g.text}`];
+  for (const s2 of (_a = g.stages) != null ? _a : []) {
+    const state = s2.doneAt ? "\u5DF2\u5B8C\u6210" : s2.startedAt ? "\u5DF2\u958B\u59CB" : "\u672A\u958B\u59CB";
+    lines4.push(`- ${s2.id}\uFF08${state}\uFF09${s2.title}\uFF5C\u5B78\u5B8C\u80FD${s2.canDo}\uFF5C${s2.days} \u5929\uFF5C${s2.practices.map(practiceText).join("\uFF1B")}`);
+  }
+  return lines4.join("\n");
+}
+var unstarted = (s2) => !s2.startedAt && !s2.doneAt;
+var GoalAdjust = class {
+  constructor(deps) {
+    this.deps = deps;
+  }
+  ready() {
+    return this.deps.aiReady();
+  }
+  // Asks Buddy; nothing is changed yet. Changes naming a started, finished
+  // or unknown stage are dropped here, so the card never offers them.
+  async propose(goalId, say, signal) {
+    var _a;
+    const g = this.deps.store.goals().find((x3) => x3.id === goalId && !x3.deletedAt);
+    if (!((_a = g == null ? void 0 : g.stages) == null ? void 0 : _a.length) || !say.trim() || !this.deps.aiReady()) return null;
+    const r = await this.deps.ai.run(goalAdjust, { goal: adjustGoalText(g), say, catalog: this.deps.catalog() }, { threadId: THREAD, signal });
+    const p = parseAdjust(goalAdjust.parse(r));
+    if (!p) return null;
+    const ok = new Set(g.stages.filter(unstarted).map((s2) => s2.id));
+    return { reply: p.reply, changes: p.changes.filter((c4) => ok.has(c4.stageId)) };
+  }
+  // Applies the accepted changes; returns the stage ids that really changed.
+  apply(goalId, changes) {
+    var _a;
+    const g = this.deps.store.goals().find((x3) => x3.id === goalId && !x3.deletedAt);
+    if (!(g == null ? void 0 : g.stages)) return { ok: false, reason: "no-goal" };
+    const changed = [];
+    const stages = g.stages.map((s2) => {
+      const c4 = changes.find((x3) => x3.stageId === s2.id);
+      if (!c4 || !unstarted(s2)) return s2;
+      const next = this.applyOne(s2, c4);
+      if (next !== s2) changed.push(s2.id);
+      return next;
+    });
+    if (!changed.length) return { ok: false, reason: "nothing" };
+    this.deps.store.upsertGoal({ ...g, stages, updatedAt: ((_a = this.deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date()))().toISOString() });
+    return { ok: true, changed };
+  }
+  applyOne(s2, c4) {
+    var _a, _b;
+    const next = { ...s2, practices: s2.practices.map((p) => ({ ...p })) };
+    let dirty = false;
+    if (c4.title && c4.title !== s2.title) {
+      next.title = c4.title;
+      dirty = true;
+    }
+    if (c4.canDo && c4.canDo !== s2.canDo) {
+      next.canDo = c4.canDo;
+      dirty = true;
+    }
+    if (c4.days !== void 0) {
+      const days = Math.min(14, Math.max(3, Math.round(c4.days)));
+      if (days !== s2.days) {
+        next.days = days;
+        dirty = true;
+      }
+    }
+    const vocab = next.practices.find((p) => p.kind === "vocab");
+    if (((_a = c4.removeWords) == null ? void 0 : _a.length) && vocab) {
+      const drop = new Set(c4.removeWords.map((w2) => w2.toLowerCase()));
+      const kept = vocab.words.filter((w2) => !drop.has(w2));
+      if (kept.length !== vocab.words.length) {
+        vocab.words = kept;
+        dirty = true;
+      }
+    }
+    if ((_b = c4.addWords) == null ? void 0 : _b.length) {
+      const add4 = c4.addWords.map((w2) => w2.toLowerCase()).filter((w2) => /^[a-z][a-z' -]*$/.test(w2));
+      if (add4.length) {
+        const target = vocab != null ? vocab : (next.practices.push({ kind: "vocab", words: [] }), next.practices[next.practices.length - 1]);
+        for (const w2 of add4) {
+          if (!target.words.includes(w2)) {
+            target.words.push(w2);
+            dirty = true;
+          }
+        }
+      }
+    }
+    if (c4.topicIds) {
+      const ids = [...new Set(c4.topicIds.filter((id2) => this.deps.hasTopic(id2)))];
+      const cur = next.practices.find((p) => p.kind === "grammar");
+      if (ids.length) {
+        if (cur) {
+          if (cur.topicIds.join() !== ids.join()) {
+            cur.topicIds = ids;
+            dirty = true;
+          }
+        } else {
+          next.practices.push({ kind: "grammar", topicIds: ids });
+          dirty = true;
+        }
+      }
+    }
+    next.practices = next.practices.filter((p) => !(p.kind === "vocab" && !p.words.length) || s2.practices.length === 1);
+    if (!next.practices.length) return s2;
+    return dirty ? next : s2;
+  }
+};
 
 // src/services/learn/EmojiService.ts
 var EMOJI_BATCH_SIZE = 30;
@@ -50528,14 +51935,14 @@ var MIN_DAYS = 3;
 function todayThings(goals, p) {
   const due = p.dueCards();
   const items = [{ kind: "review", n: due, done: due <= 0, go: "page:flashcards" }];
-  const active2 = activeStagedGoals(goals);
-  if (!active2.length) return items;
+  const active3 = activeStagedGoals(goals);
+  if (!active3.length) return items;
   const words = [];
-  for (const g of active2) for (const w2 of p.addedToday(g.id)) if (!words.includes(w2)) words.push(w2);
+  for (const g of active3) for (const w2 of p.addedToday(g.id)) if (!words.includes(w2)) words.push(w2);
   if (words.length) {
     items.push({ kind: "newWords", n: words.length, done: words.every((w2) => p.wordState(w2) === "studied"), go: "page:flashcards" });
   }
-  for (const g of active2) {
+  for (const g of active3) {
     const ids = goalTopicIds(g);
     if (!ids.length || !currentStage(g)) continue;
     items.push({ kind: "grammar", n: TODAY_GRAMMAR_TARGET, done: p.grammarAnsweredToday(ids) >= TODAY_GRAMMAR_TARGET, go: `goal:${g.id}` });
@@ -50567,7 +51974,7 @@ function minutesReminder(setting, actual) {
 
 // src/core/buddy/surprise.ts
 var KINDS4 = ["joke", "quote", "poem", "song"];
-var DAY_MS8 = 864e5;
+var DAY_MS9 = 864e5;
 var TIRED_RE = /累|疲|沒力|沒精神|想放棄|撐不住|好煩|\b(?:tired|exhausted|sleepy|drained|burn(?:ed|t)?[ -]?out)\b|\bgive up\b/i;
 function looksTired(text2) {
   return TIRED_RE.test(text2);
@@ -50588,7 +51995,7 @@ function pickSurprise(i) {
   const last2 = i.lastAt ? Date.parse(i.lastAt) : NaN;
   if (!Number.isNaN(last2)) {
     if (localDay(new Date(last2)) === localDay(i.now)) return null;
-    if (i.mode === "sometimes" && i.now.getTime() - last2 < 2 * DAY_MS8 && !i.signals.firstToday && !i.signals.tired) return null;
+    if (i.mode === "sometimes" && i.now.getTime() - last2 < 2 * DAY_MS9 && !i.signals.firstToday && !i.signals.tired) return null;
   }
   if (i.mode === "sometimes" && i.random() >= 0.5) return null;
   const pool = i.signals.tired ? KINDS4.filter((k) => k !== "joke") : KINDS4;
@@ -50608,14 +52015,50 @@ var KIND_GUIDE = {
   poem: "\u8A69\u8A5E\uFF1A\u82F1\u6587\u8A69\u53E5\u914D\u4E2D\u6587\u7FFB\u8B6F\uFF1B\u4E2D\u6587\u53E4\u5178\u8A69\u8A5E\u5247\u914D\u82F1\u6587\u7FFB\u8B6F\u3002",
   song: "\u6B4C\u66F2\uFF1A\u53EA\u7D66\u66F2\u540D\u3001\u6B4C\u624B\u548C\u63A8\u85A6\u539F\u56E0\uFF0C\u6B4C\u8A5E\u6700\u591A\u5F15\u4E00\u53E5\u77ED\u53E5\uFF1B\u4E0D\u8981\u7DE8\u9020\u4E0D\u5B58\u5728\u7684\u6B4C\u3002"
 };
-function surpriseHintText(kind, tired) {
+function surpriseHintText(kind, tired, song) {
   const lines4 = [
     `\u3014\u9019\u8F2A\u53EF\u4EE5\u52A0\u4E00\u9EDE\uFF1A${KIND_LABEL2[kind]}\u3015`,
-    KIND_GUIDE[kind],
+    kind === "song" && song ? `\u5F9E\u9019\u9996\u6311\uFF1A${song.title} \u2014 ${song.artist}\uFF08${song.why}\uFF09\u3002\u53EA\u7528\u9019\u4E00\u9996\uFF0C\u7D66\u66F2\u540D\u3001\u6B4C\u624B\u548C\u63A8\u85A6\u539F\u56E0\uFF0C\u4E0D\u8981\u653E\u6B4C\u8A5E\u3002` : KIND_GUIDE[kind],
     "\u653E\u5728\u6B63\u6587\u6700\u5F8C\u4E00\u5C0F\u6BB5\uFF0C\u7C21\u77ED\u81EA\u7136\uFF1B\u540D\u8A00\u8A69\u53E5\u8981\u9644\u51FA\u8655\uFF0C\u4E0D\u78BA\u5B9A\u51FA\u8655\u5C31\u4E0D\u5BEB\u51FA\u8655\u3002"
   ];
   if (tired) lines4.push("\u4ED6\u8AAA\u6709\u9EDE\u7D2F\uFF0C\u6311\u6EAB\u6696\u3001\u5B89\u6170\u7684\u5167\u5BB9\uFF0C\u4E0D\u8981\u958B\u73A9\u7B11\u3002");
   return lines4.join("\n");
+}
+
+// src/core/buddy/songs.ts
+var SONGS = [
+  { title: "Yesterday Once More", artist: "Carpenters", level: "A2", why: "\u54AC\u5B57\u6E05\u695A\u3001\u901F\u5EA6\u6162\uFF0C\u5F88\u9069\u5408\u807D\u807D\u770B\u904E\u53BB\u5F0F\u600E\u9EBC\u5531\u51FA\u4F86\u3002" },
+  { title: "Top of the World", artist: "Carpenters", level: "A2", why: "\u7BC0\u594F\u8F15\u5FEB\u3001\u53E5\u5B50\u77ED\uFF0C\u9069\u5408\u8DDF\u8457\u54FC\uFF0C\u7DF4\u7FD2\u9023\u97F3\u548C\u8A9E\u8ABF\u3002" },
+  { title: "Take Me Home, Country Roads", artist: "John Denver", level: "A2", why: "\u5730\u540D\u548C\u65E5\u5E38\u7528\u5B57\u5F88\u591A\uFF0C\u807D\u8D77\u4F86\u89AA\u5207\uFF0C\u9069\u5408\u7DF4\u7FD2\u8DDF\u5531\u3002" },
+  { title: "Let It Be", artist: "The Beatles", level: "A2", why: "\u7528\u5B57\u7C21\u55AE\u3001\u53E5\u5B50\u91CD\u8907\uFF0C\u5BB9\u6613\u6293\u5230\u7948\u4F7F\u53E5\u7684\u8A9E\u6C23\u3002" },
+  { title: "Yellow Submarine", artist: "The Beatles", level: "A2", why: "\u65CB\u5F8B\u597D\u8A18\u3001\u53E5\u578B\u7C21\u55AE\uFF0C\u9069\u5408\u7576\u4F5C\u8F15\u9B06\u7684\u807D\u529B\u6696\u8EAB\u3002" },
+  { title: "What a Wonderful World", artist: "Louis Armstrong", level: "A2", why: "\u901F\u5EA6\u5F88\u6162\uFF0C\u9069\u5408\u7559\u610F\u5F62\u5BB9\u8A5E\u548C\u540D\u8A5E\u600E\u9EBC\u642D\u914D\u3002" },
+  { title: "Count On Me", artist: "Bruno Mars", level: "A2", why: "\u5E38\u898B\u7684\u65E5\u5E38\u7247\u8A9E\u4E0D\u5C11\uFF0C\u9069\u5408\u807D\u807D\u770B\u670B\u53CB\u4E4B\u9593\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Lemon Tree", artist: "Fool's Garden", level: "A2", why: "\u7BC0\u594F\u7A69\u3001\u54AC\u5B57\u6E05\u695A\uFF0C\u9069\u5408\u7DF4\u7FD2\u807D\u51FA\u4E00\u500B\u4E00\u500B\u53E5\u5B50\u7684\u505C\u9813\u3002" },
+  { title: "Hey Jude", artist: "The Beatles", level: "B1", why: "\u9F13\u52F5\u4EBA\u7684\u8A9E\u6C23\u5F88\u5178\u578B\uFF0C\u53EF\u4EE5\u7559\u610F\u7948\u4F7F\u53E5\u600E\u9EBC\u7528\u3002" },
+  { title: "Here Comes the Sun", artist: "The Beatles", level: "B1", why: "\u53E5\u5B50\u77ED\u4F46\u6709\u9EDE\u8B8A\u5316\uFF0C\u9069\u5408\u7559\u610F\u73FE\u5728\u9032\u884C\u8207\u6642\u9593\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Imagine", artist: "John Lennon", level: "B1", why: "\u6574\u9996\u570D\u7E5E\u300C\u60F3\u50CF\u300D\u7684\u5047\u8A2D\u8A9E\u6C23\uFF0C\u9069\u5408\u7559\u610F\u689D\u4EF6\u53E5\u7684\u611F\u89BA\u3002" },
+  { title: "Perfect", artist: "Ed Sheeran", level: "B1", why: "\u6558\u4E8B\u611F\u5F37\uFF0C\u9069\u5408\u807D\u807D\u770B\u904E\u53BB\u8207\u73FE\u5728\u7684\u6642\u614B\u600E\u9EBC\u5207\u63DB\u3002" },
+  { title: "Photograph", artist: "Ed Sheeran", level: "B1", why: "\u60C5\u611F\u7D30\u81A9\u3001\u54AC\u5B57\u6E05\u695A\uFF0C\u9069\u5408\u7559\u610F\u5F31\u8B80\u548C\u9023\u97F3\u3002" },
+  { title: "Someone Like You", artist: "Adele", level: "B1", why: "\u60C5\u7DD2\u8D77\u4F0F\u5927\uFF0C\u9069\u5408\u807D\u807D\u5B8C\u6210\u5F0F\u548C\u4E00\u822C\u904E\u53BB\u5F0F\u7684\u642D\u914D\u3002" },
+  { title: "Fix You", artist: "Coldplay", level: "B1", why: "\u7BC0\u594F\u6F38\u9032\uFF0C\u9069\u5408\u7559\u610F\u52A9\u52D5\u8A5E\u548C\u6BD4\u8F03\u9577\u4E00\u9EDE\u7684\u53E5\u5B50\u3002" },
+  { title: "You Raise Me Up", artist: "Josh Groban", level: "B1", why: "\u9577\u97F3\u591A\u3001\u767C\u97F3\u6E05\u695A\uFF0C\u9069\u5408\u7DF4\u7FD2\u6BCD\u97F3\u7684\u62C9\u9577\u8207\u6C23\u606F\u3002" },
+  { title: "Heal the World", artist: "Michael Jackson", level: "B1", why: "\u7948\u4F7F\u53E5\u548C\u547C\u7C72\u7684\u53E3\u543B\u5F88\u591A\uFF0C\u9069\u5408\u7559\u610F let's \u548C make \u7684\u7528\u6CD5\u3002" },
+  { title: "Viva la Vida", artist: "Coldplay", level: "B2", why: "\u6558\u4E8B\u6BD4\u8F03\u6709\u756B\u9762\uFF0C\u9069\u5408\u7559\u610F\u904E\u53BB\u5F0F\u548C\u6BD4\u55BB\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Tears in Heaven", artist: "Eric Clapton", level: "B2", why: "\u554F\u53E5\u548C\u5047\u8A2D\u7684\u8A9E\u6C23\u51FA\u73FE\u5F97\u81EA\u7136\uFF0C\u9069\u5408\u6162\u6162\u807D\u3002" },
+  { title: "Bohemian Rhapsody", artist: "Queen", level: "B2", why: "\u6BB5\u843D\u8B8A\u5316\u5F88\u5927\uFF0C\u9069\u5408\u6311\u6230\u807D\u529B\uFF0C\u7559\u610F\u4E0D\u540C\u6BB5\u7684\u8A9E\u901F\u8207\u53E3\u6C23\u3002" },
+  { title: "The Sound of Silence", artist: "Simon & Garfunkel", level: "B2", why: "\u8A69\u610F\u7684\u7528\u5B57\u591A\uFF0C\u9069\u5408\u7559\u610F\u62BD\u8C61\u540D\u8A5E\u548C\u4FEE\u98FE\u7684\u8AAA\u6CD5\u3002" },
+  { title: "Vincent", artist: "Don McLean", level: "B2", why: "\u6558\u8FF0\u8207\u547C\u544A\u4EA4\u932F\uFF0C\u9069\u5408\u7559\u610F\u7B2C\u4E8C\u4EBA\u7A31\u7684\u8A9E\u6C23\u548C\u9577\u53E5\u3002" }
+];
+var ORDER = ["A2", "B1", "B2"];
+function pickSong(level, random = Math.random) {
+  let i = ORDER.indexOf(level);
+  if (i < 0) i = 0;
+  for (; i >= 0; i--) {
+    const pool = SONGS.filter((s2) => s2.level === ORDER[i]);
+    if (pool.length) return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+  }
+  return SONGS[0];
 }
 
 // src/ui/buddy/orbModel.ts
@@ -50729,6 +52172,8 @@ var BuddyWiring = class {
   constructor(plugin) {
     this.plugin = plugin;
     this.orbThread = null;
+    // 照顧心態: the welcome-back card is answered once per session.
+    this.welcomed = false;
   }
   // ── 導航 ──────────────────────────────────────────────────────
   navTargets() {
@@ -50776,22 +52221,45 @@ var BuddyWiring = class {
     };
   }
   stageBar() {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e, _f, _g;
     const p = this.plugin;
     const now2 = /* @__PURE__ */ new Date();
     const goals = (_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [];
-    const active2 = activeStagedGoals(goals);
+    const active3 = activeStagedGoals(goals);
+    const dueCount = p.srs.queue().filter((e) => !isNewCard(e)).length;
+    const care = (_c = p.learner) == null ? void 0 : _c.care();
+    const events = (_e = (_d = p.learner) == null ? void 0 : _d.learnEvents()) != null ? _e : [];
     const view = {
-      goals: active2.map((g) => {
+      goals: active3.map((g) => {
         var _a2, _b2;
         const s2 = currentStage(g);
         const n = s2 ? ((_b2 = (_a2 = g.stages) == null ? void 0 : _a2.indexOf(s2)) != null ? _b2 : 0) + 1 : 0;
         return { title: g.title.zh || g.text, stage: s2 ? t("buddy.nav.stage", { n, title: s2.title }) : void 0, day: s2 ? t("buddy.nav.day", { d: stageDay(s2, now2), n: stageLength(s2) }) : void 0 };
       }),
       today: todayThings(goals, this.todayProviders(now2)),
-      reminder: active2.length ? minutesReminder((_d = (_c = p.store.settings.learner) == null ? void 0 : _c.dailyMinutes) != null ? _d : 15, this.actualMinutes(now2)) : null
+      reminder: active3.length ? minutesReminder((_g = (_f = p.store.settings.learner) == null ? void 0 : _f.dailyMinutes) != null ? _g : 15, this.actualMinutes(now2)) : null
     };
+    if (p.learner) {
+      const card2 = careCardView({ signals: careSignals(events, dueCount, now2), care, events, dueCount, now: now2, welcomed: this.welcomed });
+      view.care = card2;
+      view.careDeps = this.careDeps(card2 == null ? void 0 : card2.kind);
+    }
     return view;
+  }
+  // What the care card's buttons write. Each reads the care state afresh.
+  careDeps(kind) {
+    const l4 = this.plugin.learner;
+    return {
+      yes: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l4.setCare(agreeReduce(l4.care(), /* @__PURE__ */ new Date()));
+      },
+      no: () => {
+        if (kind === "welcome") this.welcomed = true;
+        else l4.setCare(declineCare(l4.care(), /* @__PURE__ */ new Date()));
+      },
+      holiday: (days) => l4.setCare(startHoliday(l4.care(), /* @__PURE__ */ new Date(), days))
+    };
   }
   actualMinutes(now2 = /* @__PURE__ */ new Date()) {
     return this.plugin.learner ? actualDailyMinutes(this.plugin.learner.learnEvents(), now2) : null;
@@ -50809,14 +52277,15 @@ var BuddyWiring = class {
     return !this.plugin.threads.buddyThreads().some((th) => th.turns.some((t2) => t2.role === "user" && !t2.deletedAt && localDayOf(new Date(t2.at)) === today));
   }
   surpriseHint(text2) {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e, _f;
     const p = this.plugin;
     const now2 = /* @__PURE__ */ new Date();
     const tired = looksTired(text2);
     const prefs = (_a = p.learner) == null ? void 0 : _a.buddyPrefs();
     const mode = (_c = (_b = p.store.settings.learner) == null ? void 0 : _b.surprise) != null ? _c : "sometimes";
     const kind = pickSurprise({ mode, lastAt: prefs == null ? void 0 : prefs.surpriseAt, votes: (_d = prefs == null ? void 0 : prefs.votes) != null ? _d : [], signals: { firstToday: this.firstToday(now2), tired }, now: now2, random: Math.random });
-    return kind ? { kind, hint: surpriseHintText(kind, tired) } : null;
+    const song = kind === "song" ? pickSong((_f = (_e = p.store.settings.learner) == null ? void 0 : _e.level) != null ? _f : "", Math.random) : void 0;
+    return kind ? { kind, hint: surpriseHintText(kind, tired, song) } : null;
   }
   onSurpriseShown(_kind) {
     const l4 = this.plugin.learner;
@@ -50828,6 +52297,7 @@ var BuddyWiring = class {
     const l4 = this.plugin.learner;
     const prefs = l4.buddyPrefs();
     l4.setBuddyPrefs({ ...prefs, votes: [...(_a = prefs == null ? void 0 : prefs.votes) != null ? _a : [], { kind, verdict, at: (/* @__PURE__ */ new Date()).toISOString() }] });
+    l4.setBuddyMemory(appendMemory(l4.buddyMemory(), [surpriseVoteMemory(kind, verdict)], /* @__PURE__ */ new Date()));
   }
   // ── 整理時的知識點 ─────────────────────────────────────────────
   // Current stage of each active goal: its grammar objectives, senses, words.
@@ -50868,6 +52338,80 @@ var BuddyWiring = class {
     var _a, _b;
     return (_b = (_a = this.refList().find((r) => r.id === id2)) == null ? void 0 : _a.ref) != null ? _b : null;
   }
+  // ── 知識點卡 (規劃書 18 P3 §6.2 ③) ─────────────────────────────
+  // Readable name of a knowledge point key; the key itself when unknown.
+  knowledgeLabel(key7) {
+    var _a, _b, _c;
+    const at = key7.indexOf(":");
+    const kind = key7.slice(0, at);
+    const id2 = key7.slice(at + 1);
+    if (kind === "grammar" || kind === "grammar-objective") {
+      const [tid, oid] = id2.split("/");
+      const topic = topicById(tid);
+      if (!topic) return key7;
+      const o = oid ? (_a = topic.objectives) == null ? void 0 : _a.find((x3) => x3.id === oid) : void 0;
+      return o ? `${topic.title}\uFF1A${o.text}` : topic.title;
+    }
+    if (kind === "sense") {
+      const s2 = senseById(id2);
+      return s2 ? `${s2.word}\uFF1A${s2.zh}` : key7;
+    }
+    if (kind === "word") return (_c = (_b = this.plugin.store.entries.find((e) => e.id === id2 && !e.deletedAt)) == null ? void 0 : _b.word) != null ? _c : key7;
+    return key7;
+  }
+  // 「最近 8 題答對 6 題」 for one card; undefined when it has no answers.
+  practiceStatus(key7) {
+    const l4 = this.plugin.learner;
+    if (!l4) return void 0;
+    const recent = l4.learnEvents().filter((e) => refKey(e.focus) === key7).slice(-8);
+    if (!recent.length) return void 0;
+    return t("buddy.notebook.practiceRecent", { n: recent.length, ok: recent.filter((e) => e.result === "correct").length });
+  }
+  practiceKey(key7) {
+    var _a;
+    const p = this.plugin;
+    const at = key7.indexOf(":");
+    const kind = key7.slice(0, at);
+    const id2 = key7.slice(at + 1);
+    if (kind === "sense") {
+      const word = (_a = senseById(id2)) == null ? void 0 : _a.word;
+      if (word) p.learner.setFilter("poly", { words: [word], levels: [], excluded: [] });
+      void p.openPracticeTab("poly");
+    } else if (kind === "word") void p.openPracticeTab("vocab");
+    else void p.openPracticeTab("grammar");
+  }
+  // The daily note's 「這次的收穫」 of one tidied batch.
+  async readNoteSection(path, threadId, start4) {
+    const md = await this.plugin.readNote(path);
+    return md ? batchHarvestText(md, threadId, start4) : void 0;
+  }
+  async openNoteAt(path, threadId, start4) {
+    const p = this.plugin;
+    const file = p.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof import_obsidian69.TFile)) return;
+    const md = await p.readNote(path);
+    const line2 = md ? batchLine(md, threadId, start4) : -1;
+    const leaf = p.app.workspace.getLeaf(false);
+    await leaf.openFile(file, line2 >= 0 ? { eState: { line: line2 } } : void 0);
+  }
+  notebookDeps() {
+    const p = this.plugin;
+    const cs = p.cardService;
+    return {
+      cards: () => cs.views(),
+      goals: () => p.learner.goals(),
+      log: () => p.learner.topicLog(),
+      practiceStatus: (key7) => this.practiceStatus(key7),
+      openNote: (e) => {
+        if (e.notePath) void this.openNoteAt(e.notePath, e.threadId, e.start);
+      },
+      practice: (key7) => this.practiceKey(key7),
+      rename: (key7, title) => cs.rename(key7, title),
+      hide: (key7, hidden) => cs.hide(key7, hidden),
+      merge: (from, into) => cs.merge(from, into),
+      label: (key7) => this.knowledgeLabel(key7)
+    };
+  }
   // ── Buddy 頁 ──────────────────────────────────────────────────
   pageHooks() {
     return {
@@ -50875,6 +52419,7 @@ var BuddyWiring = class {
       navTargets: () => this.navTargets(),
       go: (id2) => this.go(id2),
       openSettings: () => this.openSettings(),
+      notebook: () => this.notebookDeps(),
       voteSurprise: (threadId, turnId, verdict) => this.plugin.threads.setSurpriseVerdict(threadId, turnId, verdict)
     };
   }
@@ -51079,11 +52624,11 @@ var BuddyOrb = class extends import_obsidian71.Component {
   pickLeaf() {
     var _a;
     const ws = this.deps.app.workspace;
-    const active2 = (_a = ws.activeLeaf) != null ? _a : null;
-    if (active2 && this.deps.scope(active2).show) return active2;
+    const active3 = (_a = ws.activeLeaf) != null ? _a : null;
+    if (active3 && this.deps.scope(active3).show) return active3;
     const main = ws.getMostRecentLeaf(ws.rootSplit);
-    if (active2 && main && active2.getRoot() !== ws.rootSplit) return main;
-    return active2 != null ? active2 : main;
+    if (active3 && main && active3.getRoot() !== ws.rootSplit) return main;
+    return active3 != null ? active3 : main;
   }
   refresh() {
     const leaf = this.pickLeaf();
@@ -52029,7 +53574,7 @@ function parseFrontmatter(text2) {
   }
   return out;
 }
-var refKey = (kind, id2) => `${kind}
+var refKey2 = (kind, id2) => `${kind}
 ${id2}`;
 var ManagedIndex = class {
   constructor() {
@@ -52042,7 +53587,7 @@ var ManagedIndex = class {
   set(path, ref) {
     this.delete(path);
     if (!ref) return;
-    const key7 = refKey(ref.kind, ref.id);
+    const key7 = refKey2(ref.kind, ref.id);
     this.byPath.set(path, key7);
     let paths = this.byRef.get(key7);
     if (!paths) this.byRef.set(key7, paths = /* @__PURE__ */ new Set());
@@ -52075,7 +53620,7 @@ var ManagedIndex = class {
   }
   // With several (a sync conflict copy), the same one every time.
   find(kind, id2) {
-    const paths = this.byRef.get(refKey(kind, id2));
+    const paths = this.byRef.get(refKey2(kind, id2));
     if (!(paths == null ? void 0 : paths.size)) return null;
     return [...paths].sort((a2, b) => a2.length - b.length || (a2 < b ? -1 : a2 > b ? 1 : 0))[0];
   }
@@ -53502,8 +55047,8 @@ var BottomSheet = class {
   }
   revealFocused() {
     var _a, _b;
-    const active2 = (_a = this.panel.ownerDocument) == null ? void 0 : _a.activeElement;
-    if (active2 && this.panel.contains(active2)) (_b = active2.scrollIntoView) == null ? void 0 : _b.call(active2, { block: "nearest" });
+    const active3 = (_a = this.panel.ownerDocument) == null ? void 0 : _a.activeElement;
+    if (active3 && this.panel.contains(active3)) (_b = active3.scrollIntoView) == null ? void 0 : _b.call(active3, { block: "nearest" });
   }
   // ── TEMP (1009-2 round B): keyboard probe, see onKeyboardProbe ───────
   scheduleProbe() {
@@ -53522,8 +55067,8 @@ var BottomSheet = class {
     const css = (el2, name) => el2 && view ? view.getComputedStyle(el2).getPropertyValue(name).trim() || "(unset)" : "(n/a)";
     const vv = this.win.visualViewport;
     const panelRect = (_b = (_a = this.panel).getBoundingClientRect) == null ? void 0 : _b.call(_a);
-    const active2 = doc == null ? void 0 : doc.activeElement;
-    const activeRect = active2 && this.panel.contains(active2) ? (_c = active2.getBoundingClientRect) == null ? void 0 : _c.call(active2) : void 0;
+    const active3 = doc == null ? void 0 : doc.activeElement;
+    const activeRect = active3 && this.panel.contains(active3) ? (_c = active3.getBoundingClientRect) == null ? void 0 : _c.call(active3) : void 0;
     return {
       innerHeight: this.win.innerHeight,
       "visualViewport.height": vv ? Math.round(vv.height) : "(none)",
@@ -53796,8 +55341,8 @@ ${block}`);
       const view = this.view;
       if (!this.isOpen || (view == null ? void 0 : view.kind) !== "word") return;
       if (view.entryId && this.wordUi.tabs.get(view.entryId) === "ai") return;
-      const active2 = (_b = (_a2 = this.sheet) == null ? void 0 : _a2.panel.ownerDocument) == null ? void 0 : _b.activeElement;
-      if (active2 && ((_c = this.sheet) == null ? void 0 : _c.panel.contains(active2))) return;
+      const active3 = (_b = (_a2 = this.sheet) == null ? void 0 : _a2.panel.ownerDocument) == null ? void 0 : _b.activeElement;
+      if (active3 && ((_c = this.sheet) == null ? void 0 : _c.panel.contains(active3))) return;
       this.draw();
     }, 0);
   }
@@ -54340,6 +55885,11 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
       onDiscussed: (anchor, ok) => {
         var _a;
         return void ((_a = this.glosses) == null ? void 0 : _a.afterDiscussion(anchor, ok));
+      },
+      // 長期記憶 (規劃書 18 P3 §5.3).
+      saveMemory: (n) => {
+        var _a;
+        return (_a = this.learner) == null ? void 0 : _a.setBuddyMemory(appendMemory(this.learner.buddyMemory(), n, /* @__PURE__ */ new Date()));
       }
     });
     this.learn = new LearnStore({ storage: this.storage });
@@ -54440,6 +55990,18 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
       },
       dueTitles: () => dueTopics(GRAMMAR_TOPICS, (id2) => this.grammar.progress(id2), /* @__PURE__ */ new Date()).map((t2) => t2.title)
     });
+    this.cardService = new CardService({
+      ai,
+      learner: this.learner,
+      goals: () => this.learner.goals(),
+      label: (key7) => this.buddyWiring.knowledgeLabel(key7),
+      aiReady: () => this.ai.status() === "ready",
+      readNoteSection: (path, threadId, start4) => this.buddyWiring.readNoteSection(path, threadId, start4)
+    });
+    const rewriteCards = () => {
+      if (this.cardService.views().some((c4) => c4.needsRewrite)) void this.cardService.rewriteDue().catch((e) => console.error("Vocab Tracker: rewriting knowledge cards failed", e));
+    };
+    this.register(this.learner.events.on("topicLog:change", rewriteCards));
     this.goals = new GoalService({
       ai,
       store: {
@@ -54450,6 +56012,15 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
       providers: () => this.goalProviders(),
       aiReady: () => this.ai.status() === "ready",
       planContext: async () => ({ ...await this.planContext("goal.plan"), pace: paceLines(answerPace(this.learner.learnEvents())) }),
+      // 階段小結: what the learner practised and which knowledge points came up.
+      recapContext: async (goalId, stageId) => {
+        var _a, _b;
+        const g = this.learner.goals().find((x3) => x3.id === goalId);
+        const sv = g ? buildStageView(g, this.stageProviders(), /* @__PURE__ */ new Date()) : null;
+        const practices = ((_b = (_a = sv == null ? void 0 : sv.stages.find((s2) => s2.id === stageId)) == null ? void 0 : _a.practices) != null ? _b : []).map((p) => `${p.label}\uFF08${p.done}/${p.total}\uFF09`).join("\n");
+        const cards = cardsOfStage(this.cardService.views(), goalId, stageId).map((c4) => c4.title + (c4.understanding ? `\uFF1A${c4.understanding}` : "")).join("\n");
+        return { practices, cards, background: await this.buddyBackground("goal.recap") };
+      },
       difficulty: (id2) => {
         var _a;
         return (_a = topicById(id2)) == null ? void 0 : _a.difficulty;
@@ -54473,6 +56044,13 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
         }
       }
     });
+    this.goalAdjust = new GoalAdjust({
+      ai,
+      store: { ensureLoaded: () => this.loadLearner(), goals: () => this.learner.goals(), upsertGoal: (g) => this.learner.upsertGoal(g) },
+      aiReady: () => this.ai.status() === "ready",
+      catalog: () => catalogPromptList(),
+      hasTopic: (id2) => !!topicById(id2)
+    });
     const feeder = new StageWordFeeder({
       goals: () => this.learner.goals(),
       entries: () => this.store.entries,
@@ -54481,7 +56059,8 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
         var _a, _b;
         return (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15;
       },
-      addWord: (w2) => this.addGoalWord(w2, { quiet: true })
+      addWord: (w2) => this.addGoalWord(w2, { quiet: true }),
+      care: () => this.learner.care()
     });
     const feed = () => void this.loadLearner().then(() => feeder.run()).catch((e) => console.error("Vocab Tracker: stage word feeder failed", e));
     this.app.workspace.onLayoutReady(feed);
@@ -54940,7 +56519,7 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
   // recent discussions only go with 「聊聊最近讀的」 and the learner's own
   // questions / suggested topics.
   async buddyBackground(taskId) {
-    var _a, _b;
+    var _a, _b, _c;
     const latest = await ((_a = this.report) == null ? void 0 : _a.latest());
     const md = latest ? (_b = await this.readNote(latest.path)) != null ? _b : "" : "";
     const wordOf = (id2) => {
@@ -54948,7 +56527,7 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
       return (_a2 = this.store.entries.find((e) => e.id === id2)) == null ? void 0 : _a2.word;
     };
     const recent = taskId === "buddy.share" || taskId === "buddy.custom" ? recentDiscussions(this.threads.allThreads(), wordOf, /* @__PURE__ */ new Date()) : [];
-    return buddyContext(this.learnerModel.snapshot(), md, recent);
+    return buddyContext(this.learnerModel.snapshot(), md, recent, (_c = this.learner) == null ? void 0 : _c.buddyMemory());
   }
   // What goal.plan / goal.stages need to know about the learner.
   async planContext(taskId) {
@@ -55277,8 +56856,8 @@ var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
     this.wordlists.on("index-changed", () => {
       this.rerenderReadingViews();
       this.refreshExamStrip();
-      const active2 = this.app.workspace.getActiveFile();
-      if (active2) void this.scanNote(active2);
+      const active3 = this.app.workspace.getActiveFile();
+      if (active3) void this.scanNote(active3);
     });
     this.wordlists.on("scanned", ({ path }) => {
       var _a;
