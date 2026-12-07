@@ -125,7 +125,7 @@ class GrammarTabView {
   }
 
   private get api(): GrammarPracticeApi {
-    return this.goal?.api ?? this.api;
+    return this.goal?.api ?? this.deps.api;
   }
 
   // What the pool is filled for: the goal's missing topics in goal mode.
