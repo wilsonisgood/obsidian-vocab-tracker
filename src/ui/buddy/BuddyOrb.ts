@@ -1,5 +1,6 @@
 import { Component, type App, type WorkspaceLeaf } from "obsidian";
 import { t } from "../../core/i18n";
+import type { OrbPage } from "../../core/buddy/orbPage";
 import type { NavTarget } from "../../core/buddy/navTargets";
 import type { TurnContext } from "../../core/model/thread";
 import type { AiService } from "../../services/ai/AiService";
@@ -20,7 +21,7 @@ const BADGE_REFRESH_MS = 60_000;
 export interface OrbDeps {
   app: App;
   enabled(): boolean;
-  scope(leaf: WorkspaceLeaf | null): { show: boolean; page?: string };
+  scope(leaf: WorkspaceLeaf | null): { show: boolean; page?: OrbPage };
   threads: ThreadService;
   ai: AiService;
   selection: SelectionTracker;
@@ -42,7 +43,7 @@ export class BuddyOrb extends Component {
   private dotEl!: HTMLElement;
   private pos: OrbPos;
   private leaf: WorkspaceLeaf | null = null;
-  private page: string | undefined;
+  private page: OrbPage | undefined;
   private shown = false;
   private pop: OrbPopover | null = null;
   private chatState = createChatUiState();
@@ -101,7 +102,10 @@ export class BuddyOrb extends Component {
     const leaf = this.pickLeaf();
     const s = this.deps.enabled() ? this.deps.scope(leaf) : { show: false };
     this.leaf = leaf;
+    const prevKey = this.page?.key;
     this.page = "page" in s ? s.page : undefined;
+    // A different page is a fresh conversation view: close the open popover.
+    if (this.pop && prevKey !== this.page?.key) this.closePop();
     this.shown = s.show;
     if (!this.shown) {
       this.closePop();

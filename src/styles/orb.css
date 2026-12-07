@@ -60,7 +60,12 @@
   padding: 9px 12px;
   border-bottom: 1px solid var(--background-modifier-border);
 }
-.vt-orb-pop-head b { flex: 1; font-size: var(--font-ui-small); }
+.vt-orb-pop-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.vt-orb-pop-title b { font-size: var(--font-ui-small); }
+.vt-orb-pop-title small { font-size: var(--font-ui-smaller); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt-orb-hidden { padding: 4px 12px; font-size: var(--font-ui-smaller); color: var(--text-muted); border-bottom: 1px solid var(--background-modifier-border); }
+.vt-orb-hello { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vt-orb-hello-text { color: var(--text-muted); font-size: var(--font-ui-small); }
 .vt-orb-av {
   width: 24px;
   height: 24px;
