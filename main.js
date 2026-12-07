@@ -22312,7 +22312,7 @@ var GrammarTabView = class {
   }
   get api() {
     var _a, _b;
-    return (_b = (_a = this.goal) == null ? void 0 : _a.api) != null ? _b : this.api;
+    return (_b = (_a = this.goal) == null ? void 0 : _a.api) != null ? _b : this.deps.api;
   }
   // What the pool is filled for: the goal's missing topics in goal mode.
   effectiveFilter() {
