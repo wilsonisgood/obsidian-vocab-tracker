@@ -93,4 +93,12 @@ describe("stage view", () => {
   it("reports paused", () => {
     expect(buildStageView(goal([stage("r1s1")], { pausedAt: started }), prov(), now)!.paused).toBe(true);
   });
+
+  it("carries the recap of a done stage, and recapping only while it is being written", () => {
+    const g = goal([stage("r1s1", { doneAt: started, recap: "這週很穩" }), stage("r1s2", { doneAt: started }), stage("r1s3", { startedAt: started })]);
+    const v = buildStageView(g, prov(), now, (id) => id === "r1s2" || id === "r1s3")!;
+    expect(v.stages.map((s) => s.recap)).toEqual(["這週很穩", undefined, undefined]);
+    expect(v.stages.map((s) => s.recapping)).toEqual([false, true, false]);
+    expect(buildStageView(g, prov(), now)!.stages.every((s) => !s.recapping)).toBe(true);
+  });
 });

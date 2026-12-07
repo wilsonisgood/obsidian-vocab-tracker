@@ -9,6 +9,7 @@ import { estimateKnown, placementSummary, tierSize, type PlacementResult } from 
 import type { VocabEntry } from "../../core/model/entry";
 import { goalPlan, type GoalPlanInput } from "../ai/tasks/goalPlan";
 import { goalStages, type GoalStagesInput } from "../ai/tasks/goalStages";
+import { goalRecap, RECAP_MAX, type GoalRecapInput } from "../ai/tasks/goalRecap";
 import type { LearnAi } from "../learn/ports";
 
 // 我的目標 (規劃書 17 M2, §8): reads and writes learner.json `goals`, asks
@@ -56,6 +57,10 @@ export interface GoalServiceDeps {
       actualMinutes: number | null;
     }>;
   };
+  // 規劃書 18 P3 §3-G: what goal.recap needs once a stage is done: the
+  // practice record of the stage, the knowledge points met (cardsOfStage,
+  // as text), and an optional note. Absent = no recaps.
+  recapContext?(goalId: string, stageId: string): Promise<{ practices: string; cards: string; feedback?: string; background?: string }>;
   clock?: () => Date;
   newId?: () => string;
 }
@@ -67,10 +72,15 @@ export interface GoalServiceEvents {
   "goal:personalizing": { goalId: string; busy: boolean };
   // goal.stages is being asked (busy) or is back.
   "goal:planning": { goalId: string; busy: boolean };
+  // Buddy is writing (busy) or has written a stage's recap.
+  "goal:recapping": { goalId: string; stageId: string; busy: boolean };
 }
 
 const PLAN_THREAD = "goal:plan";
 const STAGES_THREAD = "goal:stages";
+const RECAP_THREAD = "goal:recap";
+
+const clip = (s: string, n: number): string => Array.from(s.trim()).slice(0, n).join("");
 
 export class GoalService implements StagePort {
   readonly events = new TypedEmitter<GoalServiceEvents>();
@@ -80,6 +90,7 @@ export class GoalService implements StagePort {
   private personalizing = new Set<string>();
   private adding = new Set<string>();
   private planning = new Set<string>();
+  private recapping = new Set<string>();
 
   constructor(private deps: GoalServiceDeps) {
     this.clock = deps.clock ?? (() => new Date());
@@ -340,15 +351,70 @@ export class GoalService implements StagePort {
 
   // 這週的量: the stage is done; the next one starts now.
   completeStage(goalId: string, stageId: string, feedback: StageFeedback): void {
+    let completed = false;
     this.updateStages(goalId, (stages, now) => {
       const i = stages.findIndex((s) => s.id === stageId);
       if (i < 0 || stages[i].doneAt) return null;
+      completed = true;
       return stages.map((s, j) => {
         if (j === i) return { ...s, doneAt: now, feedback };
         if (j > i && !s.startedAt && !s.doneAt && stages.slice(i + 1, j).every((x) => !!x.doneAt)) return { ...s, startedAt: now };
         return s;
       });
     });
+    // The recap is written in the background; a failure never undoes the completion.
+    if (completed && this.deps.recapContext && this.deps.aiReady()) void this.writeRecap(goalId, stageId);
+  }
+
+  isRecapping(goalId: string, stageId: string): boolean {
+    return this.recapping.has(`${goalId}/${stageId}`);
+  }
+
+  // 階段小結 (規劃書 18 P3 §3-G): goal.recap for a finished stage, saved on
+  // GoalStage.recap. When it was the last stage of its round, the same answer
+  // also carries the round review, which replaces stagesNote. Never throws.
+  async writeRecap(goalId: string, stageId: string): Promise<void> {
+    const key = `${goalId}/${stageId}`;
+    const g = this.get(goalId);
+    const stages = g?.stages;
+    const i = stages?.findIndex((s) => s.id === stageId) ?? -1;
+    if (!g || !stages || i < 0 || !stages[i].doneAt || !this.deps.recapContext || this.recapping.has(key)) return;
+    const stage = stages[i];
+    const lastOfRound = stages.every((s) => s.round <= stage.round) && stages.filter((s) => s.round === stage.round).every((s) => !!s.doneAt);
+    this.recapping.add(key);
+    this.events.emit("goal:recapping", { goalId, stageId, busy: true });
+    try {
+      const ctx = await this.deps.recapContext(goalId, stageId);
+      const next = stages[i + 1];
+      const input: GoalRecapInput = {
+        goal: { text: g.text, title: g.title.zh || g.title.en },
+        stage: { title: stage.title, canDo: stage.canDo, ...(stage.feedback ? { feedback: stage.feedback } : {}) },
+        practices: ctx.practices,
+        cards: ctx.cards,
+        ...(ctx.feedback ? { feedback: ctx.feedback } : {}),
+        ...(ctx.background ? { background: ctx.background } : {}),
+        ...(next && !next.doneAt ? { next: { title: next.title, canDo: next.canDo } } : {}),
+        ...(lastOfRound
+          ? { round: { n: stage.round, stages: stages.filter((s) => s.round === stage.round).map((s) => ({ title: s.title, ...(s.recap ? { recap: s.recap } : {}) })) } }
+          : {}),
+      };
+      const out = goalRecap.parse!(await this.deps.ai.run(goalRecap, input, { threadId: RECAP_THREAD }));
+      const recap = clip(out.recap, RECAP_MAX);
+      const roundRecap = lastOfRound ? clip(out.roundRecap, RECAP_MAX) : "";
+      const cur = this.get(goalId);
+      if (!cur?.stages || (!recap && !roundRecap)) return;
+      this.deps.store.upsertGoal({
+        ...cur,
+        ...(roundRecap ? { stagesNote: roundRecap } : {}),
+        stages: cur.stages.map((s) => (s.id === stageId && recap ? { ...s, recap } : s)),
+        updatedAt: this.clock().toISOString(),
+      });
+    } catch (e) {
+      console.error("Vocab Tracker: couldn't write the stage recap", e);
+    } finally {
+      this.recapping.delete(key);
+      this.events.emit("goal:recapping", { goalId, stageId, busy: false });
+    }
   }
 
   // 延長: more days, not a failure.

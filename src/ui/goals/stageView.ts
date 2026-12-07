@@ -32,6 +32,9 @@ export interface StageView {
   ratio: number;
   // Current stage and practice reached STAGE_DONE_RATIO → 「這個階段完成」.
   canComplete: boolean;
+  // 規劃書 18 P3: Buddy's recap of a done stage; recapping = it is being written.
+  recap?: string;
+  recapping: boolean;
 }
 
 export interface GoalStagesView {
@@ -68,7 +71,7 @@ export const dayText = (stage: Pick<GoalStage, "startedAt" | "days" | "extraDays
   t("goal.stage.day", { day: stageDay(stage, now), n: stageLength(stage) });
 
 // null = not a staged goal (the page shows it the old way).
-export function buildStageView(goal: GoalRecord, p: StageProviders, now: Date): GoalStagesView | null {
+export function buildStageView(goal: GoalRecord, p: StageProviders, now: Date, isRecapping: (stageId: string) => boolean = () => false): GoalStagesView | null {
   if (!isStaged(goal)) return null;
   const cur = currentStage(goal);
   const stages = goal.stages!.map((s): StageView => {
@@ -90,7 +93,9 @@ export function buildStageView(goal: GoalRecord, p: StageProviders, now: Date): 
       practices,
       ratio: prog.ratio,
       canComplete: state === "current" && prog.ratio >= STAGE_DONE_RATIO,
+      recapping: state === "done" && !s.recap && isRecapping(s.id),
     };
+    if (state === "done" && s.recap) view.recap = s.recap;
     if (state === "current") view.dayText = dayText(s, now);
     return view;
   });

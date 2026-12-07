@@ -29,7 +29,7 @@ import {
 
 export type GoalServicePort = Pick<
   GoalService,
-  "list" | "get" | "addVocab" | "addAllVocab" | "isAdding" | "delete" | "replan" | "isPersonalizing" | "aiReady"
+  "list" | "get" | "addVocab" | "addAllVocab" | "isAdding" | "delete" | "replan" | "isPersonalizing" | "aiReady" | "isRecapping"
 >;
 
 export interface GoalPageDeps {
@@ -58,6 +58,9 @@ export interface GoalPageDeps {
   practiceStage(goalId: string): void;
   memory: { load(key: string): string | null; save(key: string, value: string): void };
 }
+
+// i18n is added at integration (goal.recap.*).
+const L = { recapping: "Buddy 正在寫這週的小結…" };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -119,7 +122,7 @@ export class GoalPage {
     };
 
     this.renderTitle(page, goal, sum, rerender);
-    const sv = buildStageView(goal, this.deps.stageProviders(), new Date());
+    const sv = buildStageView(goal, this.deps.stageProviders(), new Date(), (id) => this.deps.goals.isRecapping(goal.id, id));
     if (sv) {
       // Staged goals: the grammar and vocabulary live inside the stages.
       this.renderStages(page, goal, sv, rerender);
@@ -541,6 +544,13 @@ export class GoalPage {
       const body = el.createDiv({ cls: "vt-goal-stage-body" });
       if (!st.practices.length) body.createSpan({ cls: "vt-gr-small", text: t("goal.stage.noPractice") });
       for (const pv of st.practices) this.renderPractice(body, goal, pv);
+      if (st.recap || st.recapping) {
+        const rc = body.createDiv({ cls: "vt-gr-buddy vt-goal-stage-recap" });
+        rc.createSpan({ cls: "vt-gr-buddy-av", text: "✦", attr: { "aria-hidden": "true" } });
+        const rt = rc.createDiv({ cls: "vt-gr-buddy-tx" });
+        rt.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
+        rt.createEl("p", { text: st.recap ?? L.recapping, attr: st.recap ? {} : { role: "status" } });
+      }
     }
   }
 

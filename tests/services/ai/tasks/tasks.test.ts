@@ -425,6 +425,8 @@ describe("task registry", () => {
       "goal.plan",
       // 規劃書 18 P1: GoalService calls this.
       "goal.stages",
+      // 規劃書 18 P3: GoalService calls this after a stage is done.
+      "goal.recap",
       // 規劃書 17 M3: GoalWriteService calls this.
       "write.grade",
       // 第十七波: the practice tabs call this directly.
