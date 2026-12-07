@@ -9,6 +9,7 @@ import { localDayOf } from "../../core/learner/reading";
 import { looksTired, pickSurprise, surpriseHintText, type SurpriseMode } from "../../core/buddy/surprise";
 import { goalsContextText } from "../../core/buddy/goalsContext";
 import type { NavTarget } from "../../core/buddy/navTargets";
+import { orbPageOf, type OrbPage } from "../../core/buddy/orbPage";
 import { refKey } from "../../core/buddy/cards";
 import { batchHarvestText, batchLine } from "../../core/learner/buddyArchive";
 import type { NotebookDeps } from "./notebook";
@@ -347,13 +348,7 @@ export class BuddyWiring {
 
   // ── 懸浮球 ────────────────────────────────────────────────────
 
-  private pageOf(path: string | undefined): string | undefined {
-    if (!path) return undefined;
-    const base = path.split("/").pop()?.replace(/\.md$/, "");
-    return ENTRY_FILES.find((d) => d.name === base || this.plugin.files.entryFilePath(d.id) === path)?.id;
-  }
-
-  scope(leaf: WorkspaceLeaf | null): { show: boolean; page?: string } {
+  scope(leaf: WorkspaceLeaf | null): { show: boolean; page?: OrbPage } {
     const p = this.plugin;
     const view = leaf?.view;
     const viewType = view?.getViewType();
@@ -366,7 +361,19 @@ export class BuddyWiring {
       viewTypes: [GALAXY_VIEW_TYPE, VOCAB_VIEW_TYPE],
     });
     if (!show) return { show: false };
-    const page = viewType === GALAXY_VIEW_TYPE ? "galaxy" : viewType === VOCAB_VIEW_TYPE ? "sidebar" : this.pageOf(path);
+    const paths = p.files.paths();
+    const page = orbPageOf({
+      path,
+      viewType,
+      folder: paths.folder,
+      wordsFolder: paths.words,
+      grammarMapPath: p.files.entryFilePath("grammar"),
+      entries: ENTRY_FILES.map((d) => ({ id: d.id, name: d.name, path: p.files.entryFilePath(d.id), hint: L.hint[d.id] })),
+      views: [
+        { type: GALAXY_VIEW_TYPE, label: t("buddy.place.galaxy") },
+        { type: VOCAB_VIEW_TYPE, label: t("buddy.place.sidebar") },
+      ],
+    });
     return { show, ...(page ? { page } : {}) };
   }
 

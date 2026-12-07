@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { badgeCount, clampDrag, orbFace, orbScope, parseOrbPos, placeOrb, popoverPlacement, serializeOrbPos, snapPosition } from "../../../src/ui/buddy/orbModel";
-import type { Thread } from "../../../src/core/model/thread";
+import { badgeCount, clampDrag, orbFace, orbScope, orbStarters, orbVisibleTurns, parseOrbPos, placeOrb, popoverPlacement, serializeOrbPos, snapPosition } from "../../../src/ui/buddy/orbModel";
+import type { Thread, Turn } from "../../../src/core/model/thread";
 
 const base = { folder: "vocab-list", buddyPath: "vocab-list/Buddy.md", viewTypes: ["vt-galaxy", "vt-side"] };
 
@@ -83,5 +83,42 @@ describe("popoverPlacement", () => {
   it("mobile: a bottom sheet 78% high", () => {
     const p = popoverPlacement({ left: 12, top: 100, size: 52, side: "left" }, 400, 800, true);
     expect(p).toEqual({ left: 0, top: 176, width: 400, height: 624, sheet: true });
+  });
+});
+
+describe("orbVisibleTurns", () => {
+  const day = (iso: string) => iso.slice(0, 10);
+  const u = (id: string, at: string, ctx?: Turn["ctx"], extra: Partial<Turn> = {}): Turn => ({ id, role: "user", at, content: id, ctx, ...extra }) as Turn;
+  const a = (id: string, at: string): Turn => ({ id, role: "assistant", at, content: id }) as Turn;
+  const orb = (page: string) => ({ via: "orb" as const, page });
+
+  it("keeps this page's orb questions of today with their answers, hides the rest", () => {
+    const turns = [
+      u("old", "2026-12-07T09:00:00Z", orb("p")),
+      a("old-a", "2026-12-07T09:00:01Z"),
+      u("other", "2026-12-08T09:00:00Z", orb("q")),
+      a("other-a", "2026-12-08T09:00:01Z"),
+      u("page", "2026-12-08T10:00:00Z", { via: "page" } as Turn["ctx"]),
+      a("page-a", "2026-12-08T10:00:01Z"),
+      u("mine", "2026-12-08T11:00:00Z", orb("p")),
+      a("mine-a", "2026-12-08T11:00:01Z"),
+      u("mine2", "2026-12-08T12:00:00Z", orb("p")),
+    ];
+    const r = orbVisibleTurns(turns, "p", "2026-12-08", day);
+    expect(r.turns.map((x) => x.id)).toEqual(["mine", "mine-a", "mine2"]);
+    expect(r.hidden).toBe(3);
+  });
+  it("ignores deleted turns", () => {
+    const turns = [u("x", "2026-12-08T09:00:00Z", orb("q"), { deletedAt: "2026-12-08T09:05:00Z" })];
+    expect(orbVisibleTurns(turns, "p", "2026-12-08", day)).toEqual({ turns: [], hidden: 0 });
+  });
+});
+
+describe("orbStarters", () => {
+  it("per kind", () => {
+    expect(orbStarters("grammar-map")).toEqual(["buddy.orb.start.goalProgress", "buddy.orb.start.weekFocus", "buddy.orb.start.stageHeavy"]);
+    expect(orbStarters("grammar-topic")).toHaveLength(3);
+    expect(orbStarters("word")).toEqual(["buddy.orb.start.wordRemember", "buddy.orb.start.wordSentence"]);
+    for (const k of ["entry", "view", "note"] as const) expect(orbStarters(k)).toEqual(["buddy.orb.start.todayFirst", "buddy.orb.start.stuck"]);
   });
 });

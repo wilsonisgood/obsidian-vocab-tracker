@@ -1,5 +1,7 @@
 import type { TodayItem } from "../../core/goals/today";
-import { liveTurns, type Thread } from "../../core/model/thread";
+import type { OrbPageKind } from "../../core/buddy/orbPage";
+import type { I18nKey } from "../../core/i18n";
+import { liveTurns, type Thread, type Turn } from "../../core/model/thread";
 
 // 規劃書 18 P2 §4.2: the floating Buddy orb — where it shows, where it sits,
 // what it shows on its face. Pure, so it can be tested without a DOM.
@@ -129,4 +131,48 @@ export function popoverPlacement(orb: { left: number; top: number; size: number;
   if (top < 8) top = orb.top + orb.size + POP_GAP;
   top = Math.min(Math.max(8, top), Math.max(8, h - height - 8));
   return { left, top, width, height, sheet: false };
+}
+
+// 18b U1: the orb shows only what was asked from the orb, on this page,
+// today (each question with its answer). The rest stays in the same
+// Buddy thread; `hidden` counts the other live questions.
+export function orbVisibleTurns(
+  turns: readonly Turn[],
+  pageKey: string,
+  today: string,
+  dayOf: (iso: string) => string
+): { turns: Turn[]; hidden: number } {
+  const live = turns.filter((t) => !t.deletedAt);
+  const out: Turn[] = [];
+  let hidden = 0;
+  for (let i = 0; i < live.length; i++) {
+    const turn = live[i];
+    if (turn.role !== "user") continue;
+    const mine = turn.ctx?.via === "orb" && turn.ctx.page === pageKey && dayOf(turn.at) === today;
+    if (!mine) {
+      hidden++;
+      continue;
+    }
+    out.push(turn);
+    const next = live[i + 1];
+    if (next?.role === "assistant") {
+      out.push(next);
+      i++;
+    }
+  }
+  return { turns: out, hidden };
+}
+
+// 18b U3: the opening buttons for a page nobody has talked on yet today.
+export function orbStarters(kind: OrbPageKind): I18nKey[] {
+  switch (kind) {
+    case "grammar-map":
+      return ["buddy.orb.start.goalProgress", "buddy.orb.start.weekFocus", "buddy.orb.start.stageHeavy"];
+    case "grammar-topic":
+      return ["buddy.orb.start.topicRemember", "buddy.orb.start.topicQuiz", "buddy.orb.start.topicGoal"];
+    case "word":
+      return ["buddy.orb.start.wordRemember", "buddy.orb.start.wordSentence"];
+    default:
+      return ["buddy.orb.start.todayFirst", "buddy.orb.start.stuck"];
+  }
 }
