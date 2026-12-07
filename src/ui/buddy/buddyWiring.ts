@@ -47,7 +47,6 @@ const L = {
   } satisfies Record<EntryFileId, string>,
   goal: "我的目標",
   topic: "文法主題",
-  practice: (n: number, ok: number) => `最近 ${n} 題答對 ${ok} 題`,
 };
 
 const TRACKS: readonly Track[] = ["grammar", "poly", "vocab", "mix", "para"];
@@ -265,7 +264,7 @@ export class BuddyWiring {
     if (!l) return undefined;
     const recent = l.learnEvents().filter((e) => refKey(e.focus) === key).slice(-8);
     if (!recent.length) return undefined;
-    return L.practice(recent.length, recent.filter((e) => e.result === "correct").length);
+    return t("buddy.notebook.practiceRecent", { n: recent.length, ok: recent.filter((e) => e.result === "correct").length });
   }
 
   practiceKey(key: string): void {

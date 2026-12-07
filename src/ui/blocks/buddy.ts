@@ -29,9 +29,6 @@ import { guardReadingClicks } from "./learnUi";
 const TITLE_CHARS = 30;
 const WARN_KEY = "buddy-nearfull-day";
 
-// 規劃書 18 P2: strings pending i18n.
-const L = { tabChat: "對話", tabNotebook: "整理" };
-
 // 「第一個問題前 30 字」 — a quick-action question shows its button label.
 export function buddyThreadTitle(thread: Thread): string {
   const first = liveTurns(thread).find((turn) => turn.role === "user");
@@ -157,8 +154,8 @@ class BuddyBlock extends MarkdownRenderChild {
         else this.notebook.refresh();
       });
     };
-    mk(L.tabChat, false);
-    mk(L.tabNotebook, true);
+    mk(t("buddy.notebook.tabChat"), false);
+    mk(t("buddy.notebook.tabNotebook"), true);
     const learner = this.plugin.learner;
     if (!learner) return;
     const refresh = () => this.notebook?.refresh();

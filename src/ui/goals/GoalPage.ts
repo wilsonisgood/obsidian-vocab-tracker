@@ -63,7 +63,6 @@ export interface GoalPageDeps {
 }
 
 // i18n is added at integration (goal.recap.*).
-const L = { recapping: "Buddy 正在寫這週的小結…" };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -553,7 +552,7 @@ export class GoalPage {
         rc.createSpan({ cls: "vt-gr-buddy-av", text: "✦", attr: { "aria-hidden": "true" } });
         const rt = rc.createDiv({ cls: "vt-gr-buddy-tx" });
         rt.createDiv({ cls: "vt-gr-buddy-name", text: t("grammar.map.buddy.name") });
-        rt.createEl("p", { text: st.recap ?? L.recapping, attr: st.recap ? {} : { role: "status" } });
+        rt.createEl("p", { text: st.recap ?? t("goal.recap.writing"), attr: st.recap ? {} : { role: "status" } });
       }
     }
   }

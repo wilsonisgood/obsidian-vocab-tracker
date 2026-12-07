@@ -4,7 +4,6 @@ import { learnButton } from "../blocks/learnUi";
 import { renderCareCard, type CareCardDeps, type CareCardView } from "./careCard";
 
 // 規劃書 18 P3 整合 A: strings pending i18n.
-const L = { holidayLink: "想放個假？" };
 
 // 規劃書 18 P2: the one-line goal + stage strip with 今天 3 件事 chips under
 // it, shown on the Buddy page and in the orb popover.
@@ -70,7 +69,7 @@ function renderCare(el: HTMLElement, card: CareCardView | null, deps: CareCardDe
   const wrapped: CareCardDeps = { yes: once(deps.yes)!, no: once(deps.no)!, holiday: deps.holiday ? (d) => { deps.holiday?.(d); host.remove(); } : undefined };
   if (card) return renderCareCard(host, card, wrapped);
   if (!deps.holiday) return;
-  const link = host.createEl("button", { cls: "vt-buddy-holiday-link", text: L.holidayLink, attr: { type: "button" } });
+  const link = host.createEl("button", { cls: "vt-buddy-holiday-link", text: t("buddy.care.holidayLink"), attr: { type: "button" } });
   link.addEventListener("click", () => {
     host.empty();
     renderCareCard(host, { kind: "holiday", text: "" }, { ...wrapped, no: () => { host.empty(); renderCare(host, null, deps); } });

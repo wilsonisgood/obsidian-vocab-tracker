@@ -1,20 +1,11 @@
+import { t } from "../../core/i18n";
 import { DAY_MS, shouldAskCare, type CareSignals } from "../../core/buddy/care";
 import type { CareState, LearnEvent } from "../../core/model/learner";
 
 // 規劃書 18 P3 §5.2 照顧心態 (pure part of careCard.ts): which card, and the
 // CareState each answer writes. A small card above the stage bar. It asks (never
 // decides): "這週新字先減半？", a holiday the learner picks, and a quiet
-// welcome back that never says how far behind they are. i18n: integration.
-
-export const CARE_L = {
-  reduce: "這週新字先減半？",
-  reduceYes: "好",
-  reduceNo: "維持原本",
-  holidayLabel: "想放個假嗎？只複習、不加新字：",
-  holidayDays: (n: number) => `放假 ${n} 天`,
-  welcome: (n: number) => `歡迎回來，今天先複習 ${n} 張就好`,
-  welcomeYes: "好",
-};
+// welcome back that never says how far behind they are.
 
 export const WELCOME_GAP_DAYS = 4;
 export const WELCOME_REVIEW_COUNT = 10;
@@ -52,9 +43,9 @@ export function careCardView(i: { signals: CareSignals; care: CareState | undefi
   const last = lastAnswerAt(i.events);
   if (!i.welcomed && last !== undefined && now - last >= WELCOME_GAP_DAYS * DAY_MS) {
     const n = i.dueCount > 0 ? Math.min(WELCOME_REVIEW_COUNT, i.dueCount) : WELCOME_REVIEW_COUNT;
-    return { kind: "welcome", text: CARE_L.welcome(n) };
+    return { kind: "welcome", text: t("buddy.care.welcome", { n }) };
   }
-  if (shouldAskCare(i.signals, i.care, i.now)) return { kind: "reduce", text: CARE_L.reduce };
+  if (shouldAskCare(i.signals, i.care, i.now)) return { kind: "reduce", text: t("buddy.care.reduce") };
   return null;
 }
 

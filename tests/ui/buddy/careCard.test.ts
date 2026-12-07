@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { setLocale } from "../../../src/core/i18n";
 import { agreeReduce, careCardView, declineCare, lastAnswerAt, startHoliday } from "../../../src/ui/buddy/careCardModel";
 import { effectiveDailyWords } from "../../../src/core/buddy/care";
 import type { LearnEvent } from "../../../src/core/model/learner";
@@ -9,6 +10,8 @@ const ev = (at: string) => ({ id: at, at, track: "vocab", focus: { kind: "word",
 const recent = [ev("2026-12-07T10:00:00Z")];
 
 describe("careCardView (規劃書 18 P3 照顧心態)", () => {
+  beforeEach(() => setLocale("zh-TW"));
+  afterEach(() => setLocale("en"));
   it("asks to reduce when a signal fires", () => {
     expect(careCardView({ signals: { ...none, dueHeavy: true }, care: undefined, events: recent, dueCount: 90, now: NOW })?.kind).toBe("reduce");
     expect(careCardView({ signals: none, care: undefined, events: recent, dueCount: 3, now: NOW })).toBeNull();
