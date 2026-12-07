@@ -435,6 +435,8 @@ describe("task registry", () => {
       "buddy.digest",
       // 規劃書 18 P3: GoalAdjust calls this directly.
       "goal.adjust",
+      // 規劃書 18 P3: CardService calls this directly.
+      "buddy.card",
       // 換句話說: ScenarioService calls this directly.
       "practice.paraphrase",
       // 1030 #3: GlossService calls this after a discussion.

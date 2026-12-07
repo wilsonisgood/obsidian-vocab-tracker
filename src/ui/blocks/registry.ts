@@ -94,6 +94,7 @@ function grammarMapDeps(plugin: VocabTrackerPlugin): GrammarMapDeps {
           plugin.goals.events.on("goal:focus", fn),
           plugin.goals.events.on("goal:personalizing", fn),
           plugin.goals.events.on("goal:planning", fn),
+          plugin.goals.events.on("goal:recapping", fn),
           plugin.store.events.on("data:changed", fn),
         ];
         return () => offs.forEach((off) => off());
@@ -121,6 +122,11 @@ export function goalPageDeps(plugin: VocabTrackerPlugin): GoalPageDeps {
       void plugin.openPracticeTab("grammar");
     },
     stages: plugin.goals,
+    adjustChat: {
+      ready: () => plugin.goalAdjust.ready(),
+      propose: (id, say) => plugin.goalAdjust.propose(id, say),
+      apply: (id, c) => plugin.goalAdjust.apply(id, c),
+    },
     stageProviders: () => plugin.stageProviders(),
     hasPlacement: () => !!plugin.learner.placement(),
     startPlacement: (onDone) => {

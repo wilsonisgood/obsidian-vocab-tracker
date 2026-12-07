@@ -12,6 +12,7 @@ import { isScrollableOverflow, SCROLLER_SELECTOR, shouldFollow, showSinkButton, 
 import { buddyTurnPreface, goToRow } from "../buddy/turnDecor";
 import { renderStageBar } from "../buddy/stageBar";
 import { buddyPageHooks, latestEmoji } from "../buddy/pageHooks";
+import { mountNotebook } from "../buddy/notebook";
 import type { Turn } from "../../core/model/thread";
 import { ChatPanel, createChatUiState, type ChatPanelOptions, type ChatSend } from "../chat/ChatPanel";
 import { openPluginSettings } from "../kit/openSettings";
@@ -29,6 +30,7 @@ const TITLE_CHARS = 30;
 const WARN_KEY = "buddy-nearfull-day";
 
 // 規劃書 18 P2: strings pending i18n.
+const L = { tabChat: "對話", tabNotebook: "整理" };
 
 // 「第一個問題前 30 字」 — a quick-action question shows its button label.
 export function buddyThreadTitle(thread: Thread): string {
@@ -61,6 +63,9 @@ class BuddyBlock extends MarkdownRenderChild {
   private listBtn!: HTMLButtonElement;
   private avatarEl!: HTMLElement;
   private stageEl!: HTMLElement;
+  // 規劃書 18 P3: the 整理 tab (knowledge cards), mounted the first time it opens.
+  private notebookEl!: HTMLElement;
+  private notebook: { refresh(): void } | null = null;
   private archivedSeen = 0;
   private picked: string[] = [];
   private pickedFrom = "";
@@ -97,9 +102,12 @@ class BuddyBlock extends MarkdownRenderChild {
     this.stageEl = this.root.createDiv({ cls: "vt-buddy-stage" });
     this.renderStage();
 
+    const tabs = buddyPageHooks()?.notebook ? this.root.createDiv({ cls: "vt-buddy-tabs", attr: { role: "group" } }) : null;
     const body = this.root.createDiv({ cls: "vt-buddy-body" });
     this.chatHost = body.createDiv({ cls: "vt-buddy-chat" });
     this.listEl = body.createDiv({ cls: "vt-buddy-list" });
+    this.notebookEl = this.root.createDiv({ cls: "vt-buddy-notebook" });
+    if (tabs) this.setupTabs(tabs);
 
     this.registerDomEvent(this.chatHost, "mouseover", (e) => {
       this.hovering = e.target instanceof Element && !!e.target.closest(".vt-chat-quick");
@@ -134,6 +142,30 @@ class BuddyBlock extends MarkdownRenderChild {
       this.renderAvatar();
       this.mountChat();
     });
+  }
+
+  private setupTabs(tabs: HTMLElement): void {
+    const mk = (label: string, notebook: boolean) => {
+      const b = tabs.createEl("button", { cls: "vt-buddy-tab", text: label, attr: { type: "button", "aria-pressed": String(notebook === this.root.hasClass("is-notebook")) } });
+      b.addEventListener("click", () => {
+        this.root.toggleClass("is-notebook", notebook);
+        tabs.querySelectorAll("button").forEach((x, i) => x.setAttr("aria-pressed", String((i === 1) === notebook)));
+        if (!notebook) return;
+        const deps = buddyPageHooks()?.notebook?.();
+        if (!deps) return;
+        if (!this.notebook) this.notebook = mountNotebook(this.notebookEl, deps);
+        else this.notebook.refresh();
+      });
+    };
+    mk(L.tabChat, false);
+    mk(L.tabNotebook, true);
+    const learner = this.plugin.learner;
+    if (!learner) return;
+    const refresh = () => this.notebook?.refresh();
+    this.register(learner.events.on("topicCard:change", refresh));
+    this.register(learner.events.on("topicLog:change", refresh));
+    this.register(learner.events.on("learner:reloaded", refresh));
+    this.register(learner.events.on("care:change", () => this.renderStage()));
   }
 
   // 「B」 until the buddy has answered with an emoji; then the newest one.

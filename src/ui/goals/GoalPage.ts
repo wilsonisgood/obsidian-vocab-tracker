@@ -1,4 +1,5 @@
 import { Menu } from "obsidian";
+import { mountAdjustChat, type AdjustChatDeps } from "./adjustChat";
 import { t, type I18nKey } from "../../core/i18n";
 import type { GoalRecord } from "../../core/goals/model";
 import { goalSummary, rangeText, skillColor, ROUND_SIZE, type GoalSummary } from "../../core/goals/progress";
@@ -57,6 +58,8 @@ export interface GoalPageDeps {
   openPoly(senseIds: string[]): void;
   practiceStage(goalId: string): void;
   memory: { load(key: string): string | null; save(key: string, value: string): void };
+  // 規劃書 18 P3: 跟 Buddy 改目標 under the stages; none = the box is not shown.
+  adjustChat?: Pick<AdjustChatDeps, "ready" | "propose" | "apply">;
 }
 
 // i18n is added at integration (goal.recap.*).
@@ -128,6 +131,7 @@ export class GoalPage {
       this.renderStages(page, goal, sv, rerender);
       this.renderSample(page, goal, mem, saveMem);
       this.renderStageActions(page, goal, sv, rerender);
+      this.renderAdjust(page, goal, rerender);
       return;
     }
     this.renderSample(page, goal, mem, saveMem);
@@ -568,6 +572,20 @@ export class GoalPage {
       else this.deps.write(goal.id);
     };
     learnButton(top, { label: t("goal.stage.go"), icon: pv.kind === "work" ? "pencil" : "play", ghost: true, onClick: go });
+  }
+
+  private renderAdjust(page: HTMLElement, goal: GoalRecord, rerender: () => void): void {
+    const a = this.deps.adjustChat;
+    if (!a) return;
+    mountAdjustChat(page.createDiv(), {
+      ...a,
+      goalId: () => goal.id,
+      stageName: (id) => {
+        const i = goal.stages?.findIndex((s) => s.id === id) ?? -1;
+        return i < 0 ? id : `${i + 1} · ${goal.stages![i].title}`;
+      },
+      onApplied: rerender,
+    });
   }
 
   private renderStageActions(page: HTMLElement, goal: GoalRecord, sv: GoalStagesView, rerender: () => void): void {
