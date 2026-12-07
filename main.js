@@ -35,7 +35,7 @@ __export(main_exports, {
   default: () => VocabTrackerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian78 = require("obsidian");
+var import_obsidian81 = require("obsidian");
 
 // src/core/text/wordRe.ts
 function escapeRe(s2) {
@@ -1325,6 +1325,11 @@ var en = {
   "settings.learner.dailyMinutes.name": "Daily practice time",
   "settings.learner.dailyMinutes.desc": "Sets how many new words a goal stage adds each day.",
   "settings.learner.dailyMinutes.opt": "{n} min",
+  "settings.learner.surprise.name": "Buddy's little surprises",
+  "settings.learner.surprise.desc": "Now and then adds a joke, quote, poem or song after an answer.",
+  "settings.learner.surprise.off": "Off",
+  "settings.learner.surprise.sometimes": "Sometimes",
+  "settings.learner.surprise.often": "Often",
   "settings.learner.goal.general": "General reading",
   "settings.learner.goal.toefl": "TOEFL",
   "settings.learner.goal.toeic": "TOEIC",
@@ -2255,7 +2260,46 @@ var en = {
   "buddy.nearFull.body": "One more and the first 8 questions will be tidied into the discussions folder, leaving only the latest two in this chat.",
   "buddy.nearFull.ok": "Got it",
   "buddy.archived": "Tidied into the discussions folder: {path}",
-  "command.buddy.open": "Chat with Buddy"
+  "command.buddy.open": "Chat with Buddy",
+  "buddy.stage.today": "Today",
+  "buddy.stage.noGoal": "No goal in progress yet",
+  "buddy.stage.more": "You've been practicing more than your daily target lately. Want to raise it?",
+  "buddy.stage.less": "You've been practicing a bit less than your daily target lately. Want to lower it?",
+  "buddy.stage.settings": "Open settings",
+  "buddy.stage.done": "done",
+  "buddy.today.review": "Review {n} cards",
+  "buddy.today.reviewDone": "Today's reviews are done",
+  "buddy.today.newWords": "{n} new words today",
+  "buddy.today.grammar": "{n} grammar questions",
+  "buddy.turn.yours": "Your answer",
+  "buddy.turn.right": "Nice, correct",
+  "buddy.turn.wrong": "Not quite",
+  "buddy.turn.answer": "Answer",
+  "buddy.turn.notYet": "Not answered yet",
+  "buddy.turn.flashcard": "Flashcard",
+  "buddy.orb.title": "Buddy",
+  "buddy.orb.expand": "\u2922 Expand",
+  "buddy.orb.close": "Close",
+  "buddy.orb.about": "\u{1F4CC} About this question",
+  "buddy.orb.placeholder": "Ask Buddy about this one\u2026",
+  "buddy.orb.q.extend": "Take this question further",
+  "buddy.orb.q.why": "Why is this wrong?",
+  "buddy.orb.q.more": "Another one, new situation",
+  "buddy.orb.q.common": "Is this usage common?",
+  "buddy.surprise.like": "\u{1F642} Love it",
+  "buddy.surprise.less": "Less of this",
+  "buddy.avatar": "B",
+  "buddy.nav.practice.grammar": "Grammar practice",
+  "buddy.nav.practice.poly": "Polysemy practice",
+  "buddy.nav.practice.vocab": "Vocab practice",
+  "buddy.nav.practice.mix": "Mixed practice",
+  "buddy.nav.practice.para": "Paragraph practice",
+  "buddy.nav.stage": "Stage {n}: {title}",
+  "buddy.nav.day": "Day {d} of {n}",
+  "ai.task.buddy.q.extend": "Take this question further",
+  "ai.task.buddy.q.why": "Why is this wrong?",
+  "ai.task.buddy.q.more": "Another one, new situation",
+  "ai.task.buddy.q.common": "Is this usage common?"
 };
 
 // src/core/i18n/zh-TW.ts
@@ -2516,6 +2560,11 @@ var zhTW = {
   "settings.learner.dailyMinutes.name": "\u6BCF\u5929\u60F3\u7DF4\u591A\u4E45",
   "settings.learner.dailyMinutes.desc": "\u7528\u4F86\u6C7A\u5B9A\u76EE\u6A19\u968E\u6BB5\u6BCF\u5929\u52A0\u5165\u5E7E\u500B\u65B0\u5B57\u3002",
   "settings.learner.dailyMinutes.opt": "{n} \u5206\u9418",
+  "settings.learner.surprise.name": "Buddy \u7684\u5C0F\u9A5A\u559C",
+  "settings.learner.surprise.desc": "\u5076\u723E\u5728\u56DE\u7B54\u5F8C\u9762\u52A0\u4E00\u5247\u7B11\u8A71\u3001\u540D\u8A00\u3001\u8A69\u8A5E\u6216\u6B4C\u66F2\u3002",
+  "settings.learner.surprise.off": "\u95DC",
+  "settings.learner.surprise.sometimes": "\u5076\u723E",
+  "settings.learner.surprise.often": "\u5E38\u5E38",
   "settings.learner.goal.general": "\u4E00\u822C\u95B1\u8B80",
   "settings.learner.goal.toefl": "\u6258\u798F",
   "settings.learner.goal.toeic": "\u591A\u76CA",
@@ -3445,7 +3494,46 @@ var zhTW = {
   "buddy.nearFull.body": "\u518D\u4E00\u5247\u5C31\u6703\u628A\u524D 8 \u5247\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF0C\u5C0D\u8A71\u88E1\u53EA\u7559\u6700\u65B0\u5169\u5247\u3002",
   "buddy.nearFull.ok": "\u77E5\u9053\u4E86",
   "buddy.archived": "\u5167\u5BB9\u5DF2\u6574\u7406\u9032\u8A0E\u8AD6\u4E32\uFF1A{path}",
-  "command.buddy.open": "\u548C Buddy \u804A\u804A"
+  "command.buddy.open": "\u548C Buddy \u804A\u804A",
+  "buddy.stage.today": "\u4ECA\u5929",
+  "buddy.stage.noGoal": "\u9084\u6C92\u6709\u9032\u884C\u4E2D\u7684\u76EE\u6A19",
+  "buddy.stage.more": "\u4F60\u6700\u8FD1\u6BCF\u5929\u7DF4\u5F97\u6BD4\u8A2D\u5B9A\u7684\u591A\uFF0C\u8981\u4E0D\u8981\u8ABF\u9AD8\u6BCF\u65E5\u5206\u9418\uFF1F",
+  "buddy.stage.less": "\u4F60\u6700\u8FD1\u6BCF\u5929\u7DF4\u5F97\u6BD4\u8A2D\u5B9A\u7684\u5C11\uFF0C\u8981\u4E0D\u8981\u8ABF\u4F4E\u6BCF\u65E5\u5206\u9418\uFF1F",
+  "buddy.stage.settings": "\u53BB\u8A2D\u5B9A",
+  "buddy.stage.done": "\u5DF2\u5B8C\u6210",
+  "buddy.today.review": "\u8907\u7FD2 {n} \u5F35",
+  "buddy.today.reviewDone": "\u4ECA\u5929\u7684\u8907\u7FD2\u6E05\u5B8C\u4E86",
+  "buddy.today.newWords": "\u4ECA\u5929\u7684 {n} \u500B\u65B0\u5B57",
+  "buddy.today.grammar": "\u6587\u6CD5 {n} \u984C",
+  "buddy.turn.yours": "\u4F60\u7684\u7B54\u6848",
+  "buddy.turn.right": "\u7B54\u5C0D",
+  "buddy.turn.wrong": "\u7B54\u932F",
+  "buddy.turn.answer": "\u6B63\u89E3",
+  "buddy.turn.notYet": "\u9084\u6C92\u4F5C\u7B54",
+  "buddy.turn.flashcard": "\u55AE\u5B57\u5361",
+  "buddy.orb.title": "Buddy",
+  "buddy.orb.expand": "\u2922 \u5C55\u958B",
+  "buddy.orb.close": "\u95DC\u9589",
+  "buddy.orb.about": "\u{1F4CC} \u95DC\u65BC\u9019\u4E00\u984C",
+  "buddy.orb.placeholder": "\u554F Buddy \u9019\u4E00\u984C\u2026",
+  "buddy.orb.q.extend": "\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38",
+  "buddy.orb.q.why": "\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F",
+  "buddy.orb.q.more": "\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C",
+  "buddy.orb.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE",
+  "buddy.surprise.like": "\u{1F642} \u559C\u6B61",
+  "buddy.surprise.less": "\u5C11\u4E00\u9EDE",
+  "buddy.avatar": "B",
+  "buddy.nav.practice.grammar": "\u6587\u6CD5\u7DF4\u7FD2",
+  "buddy.nav.practice.poly": "\u591A\u7FA9\u5B57\u7DF4\u7FD2",
+  "buddy.nav.practice.vocab": "\u55AE\u5B57\u7DF4\u7FD2",
+  "buddy.nav.practice.mix": "\u7D9C\u5408\u7DF4\u7FD2",
+  "buddy.nav.practice.para": "\u6BB5\u843D\u7DF4\u7FD2",
+  "buddy.nav.stage": "\u968E\u6BB5 {n}\uFF1A{title}",
+  "buddy.nav.day": "\u7B2C {d}\uFF0F{n} \u5929",
+  "ai.task.buddy.q.extend": "\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38",
+  "ai.task.buddy.q.why": "\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F",
+  "ai.task.buddy.q.more": "\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C",
+  "ai.task.buddy.q.common": "\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE"
 };
 
 // src/core/i18n/index.ts
@@ -4888,50 +4976,56 @@ function flushUndoables() {
   sharedQueue.flush();
 }
 
-// src/core/learner/buddySuggestions.ts
-var SUGGESTION_MAX_CHARS = 14;
-var MAX_SUGGESTIONS = 3;
-var LINE_RE = /(?:^|\n)[ \t]*〔接著聊〕[^\n]*(?:\n[\s\S]*)?$/;
-function parseSuggestions(text2) {
-  const m2 = /〔接著聊〕([^\n]*)/.exec(text2);
-  if (!m2) return [];
+// src/core/learner/buddyMarkers.ts
+var GOTO_MARK = "\u3014\u5E36\u4F60\u53BB\u3015";
+var EMOJI_MARK = "\u3014\u8868\u60C5\u3015";
+var MARKS = ["\u3014\u63A5\u8457\u804A\u3015", GOTO_MARK, EMOJI_MARK];
+var MAX_GOTO = 3;
+var MAX_EMOJI_UNITS = 8;
+function markLine(text2, mark) {
+  const m2 = new RegExp(`(?:^|\\n)[ \\t]*${mark}([^\\n]*)`).exec(text2);
+  return m2 ? m2[1] : void 0;
+}
+function parseGoTo(text2) {
+  const line2 = markLine(text2, GOTO_MARK);
+  if (line2 === void 0) return [];
   const out = [];
-  for (const raw of m2[1].split(/[｜|]/)) {
-    const s2 = raw.trim().replace(/^[\s\-•\d.、]+/, "").trim();
-    if (!s2 || [...s2].length > SUGGESTION_MAX_CHARS * 2 || out.includes(s2)) continue;
+  for (const raw of line2.split(/[｜|]/)) {
+    const s2 = raw.trim();
+    if (!s2 || out.includes(s2)) continue;
     out.push(s2);
-    if (out.length === MAX_SUGGESTIONS) break;
+    if (out.length === MAX_GOTO) break;
   }
   return out;
 }
-function stripSuggestions(text2) {
+var EMOJI_RE = /^\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?(?:‍\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})?)*$/u;
+function parseEmoji(text2) {
+  const line2 = markLine(text2, EMOJI_MARK);
+  const s2 = line2 == null ? void 0 : line2.trim();
+  if (!s2 || s2.length > MAX_EMOJI_UNITS || !EMOJI_RE.test(s2)) return void 0;
+  return s2;
+}
+function isMarkerLine(line2) {
+  const t2 = line2.trim();
+  return MARKS.some((m2) => t2.startsWith(m2));
+}
+function isPartialMark(line2) {
+  const t2 = line2.trim();
+  return t2.length > 0 && MARKS.some((m2) => m2.startsWith(t2) && t2 !== m2);
+}
+function stripMarkers(text2) {
   if (!text2.includes("\u3014")) return text2;
-  let out = text2.replace(LINE_RE, "");
-  const tail = /(?:^|\n)[ \t]*(〔(?:接(?:著(?:聊)?)?)?)$/.exec(out);
-  if (tail) out = out.slice(0, out.length - tail[0].length);
-  return out === text2 ? text2 : out.replace(/\s+$/, "");
-}
-function latestSuggestions(thread) {
-  var _a;
-  const turns = liveTurns(thread);
-  for (let i = turns.length - 1; i >= 0; i--) {
-    const t2 = turns[i];
-    if (t2.role !== "assistant") continue;
-    return t2.status === "done" ? (_a = t2.suggestions) != null ? _a : [] : [];
+  const lines4 = text2.split("\n");
+  let removed = false;
+  while (lines4.length) {
+    const last2 = lines4[lines4.length - 1];
+    if (isMarkerLine(last2) || isPartialMark(last2)) {
+      lines4.pop();
+      removed = true;
+    } else if (!last2.trim()) lines4.pop();
+    else break;
   }
-  return [];
-}
-function pickTwo(pool, previous, random) {
-  if (pool.length <= 2) return [...pool];
-  const same = (a2) => a2.length === previous.length && a2.every((x3) => previous.includes(x3));
-  for (let tries = 0; tries < 8; tries++) {
-    const rest = [...pool];
-    const pick = [];
-    for (let k = 0; k < 2; k++) pick.push(rest.splice(Math.min(rest.length - 1, Math.floor(random() * rest.length)), 1)[0]);
-    if (!same(pick)) return pick;
-  }
-  const i = pool.indexOf(previous[0]);
-  return [pool[(i + 1) % pool.length], pool[(i + 2) % pool.length]];
+  return removed ? lines4.join("\n").replace(/\s+$/, "") : text2;
 }
 
 // src/core/grammar/catalog.ts
@@ -6195,7 +6289,7 @@ function chipsLabel() {
   return t("grammar.chip.label");
 }
 function displayContent(content) {
-  return stripSuggestions(stripGrammarTrailer(content));
+  return stripMarkers(stripGrammarTrailer(content));
 }
 function grammarChips(turn) {
   var _a, _b;
@@ -6346,7 +6440,7 @@ var ChatPanel = class extends import_obsidian9.Component {
     this.renderTurns();
   }
   renderTurns() {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     const thread = this.thread;
     this.renderMeta(thread);
     if (this.turnsScope) this.removeChild(this.turnsScope);
@@ -6376,6 +6470,8 @@ var ChatPanel = class extends import_obsidian9.Component {
       if (preface) pair.appendChild(preface);
       if (answer2) {
         pair.appendChild(this.answerBubble(answer2));
+        const footer = (_d = (_c = this.opts).turnFooter) == null ? void 0 : _d.call(_c, answer2);
+        if (footer) pair.appendChild(footer);
         i++;
       }
     }
@@ -6384,7 +6480,7 @@ var ChatPanel = class extends import_obsidian9.Component {
     this.updateBusy();
     if (this.scrollOnNextRender) {
       this.scrollOnNextRender = false;
-      ((_c = this.input) != null ? _c : this.turnsEl).scrollIntoView({ block: "nearest" });
+      ((_e = this.input) != null ? _e : this.turnsEl).scrollIntoView({ block: "nearest" });
     }
   }
   // Delete belongs to the whole pair rather than the answer's action bar
@@ -6519,12 +6615,12 @@ var ChatPanel = class extends import_obsidian9.Component {
       return;
     }
     body.removeClass("vt-chat-waiting");
-    const seq = ++this.paintSeq;
+    const seq2 = ++this.paintSeq;
     if (this.streamScope) this.removeChild(this.streamScope);
     const scope = this.streamScope = this.addChild(new import_obsidian9.Component());
     const tmp = createDiv();
     void import_obsidian9.MarkdownRenderer.render(this.opts.app, text2, tmp, this.opts.sourcePath, scope).then(() => {
-      if (seq !== this.paintSeq || this.streamBody !== body) return;
+      if (seq2 !== this.paintSeq || this.streamBody !== body) return;
       body.replaceChildren(...Array.from(tmp.childNodes));
     });
   }
@@ -8316,7 +8412,7 @@ var ParagraphThreadList = class extends import_obsidian14.Component {
   // Re-reads the note (paragraph positions, edits) and redraws the list.
   // Called by the sidebar when the note is modified.
   async refresh() {
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const threads = this.deps.threads.paragraphThreads(this.path);
     let content = null;
     if (threads.length) {
@@ -8326,7 +8422,7 @@ var ParagraphThreadList = class extends import_obsidian14.Component {
         content = null;
       }
     }
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     this.mine.clear();
     for (const th of threads) this.mine.add(th.id);
     this.draw(paragraphRows(threads, content, (id2) => this.deps.taskLabel(id2)));
@@ -8401,7 +8497,7 @@ var AllNotesThreadList = class extends import_obsidian14.Component {
     void threads.ensureLoaded().then(() => this.refresh());
   }
   async refresh() {
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const byPath = /* @__PURE__ */ new Map();
     for (const th of this.deps.threads.paragraphThreads()) {
       if (th.anchor.kind !== "paragraph" || !this.deps.exists(th.anchor.path)) continue;
@@ -8411,7 +8507,7 @@ var AllNotesThreadList = class extends import_obsidian14.Component {
     }
     const paths = [...byPath.keys()].sort((a2, b) => noteTitle(a2).localeCompare(noteTitle(b)));
     const contents = await Promise.all(paths.map((p) => this.deps.notes.read(p).catch(() => null)));
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     const groups = paths.map((path, i) => ({
       path,
       rows: paragraphRows(byPath.get(path), contents[i], (id2) => this.deps.taskLabel(id2))
@@ -8768,7 +8864,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   // 「開啟 討論串/<文章>.ai.md」 under the chat (design D5): only when the
   // article's note exists.
   async refreshAiNote() {
-    const seq = ++this.aiNoteSeq;
+    const seq2 = ++this.aiNoteSeq;
     const article = this.path;
     let note = null;
     if (article) {
@@ -8778,7 +8874,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
         console.error("Vocab Tracker: couldn't find the article's .ai.md", e);
       }
     }
-    if (!this.alive || seq !== this.aiNoteSeq) return;
+    if (!this.alive || seq2 !== this.aiNoteSeq) return;
     const el2 = this.aiNoteEl;
     el2.empty();
     if (!note) return;
@@ -8883,11 +8979,11 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
   // ── Header, quote and notes from where the anchor resolves now ─────────
   async refreshStatus() {
     void this.refreshAiNote();
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const route2 = this.route;
     if (route2.name === "paragraph-draft") {
       const content = await this.readNote(route2.section.path);
-      if (!this.alive || seq !== this.seq || content === null) return;
+      if (!this.alive || seq2 !== this.seq || content === null) return;
       const n = paragraphNumberAt(splitParagraphSpans(content), route2.section.lineStart);
       this.titleEl.setText(t("paragraph.pane.title", { n }));
       return;
@@ -8898,7 +8994,7 @@ var ParagraphThreadPane = class extends import_obsidian15.Component {
     } catch (e) {
       console.error("Vocab Tracker: couldn't resolve a paragraph anchor", e);
     }
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     const anchor = this.anchor();
     if (!anchor) return;
     this.notesEl.empty();
@@ -9396,7 +9492,8 @@ function toPlayerQuestion(q) {
     explanation: q.explanation,
     ...q.distractors && Object.keys(q.distractors).length > 0 ? { optionNotes: q.distractors } : {},
     ...q.sentenceZh ? { sentenceZh: q.sentenceZh } : {},
-    tag: topic ? `${t("practice.grammar.tag")} \xB7 ${topic.title}` : t("practice.grammar.tag")
+    tag: topic ? `${t("practice.grammar.tag")} \xB7 ${topic.title}` : t("practice.grammar.tag"),
+    focus: { kind: "grammar-objective", id: q.objectiveId ? `${q.topicId}/${q.objectiveId}` : q.topicId }
   };
   if (q.type === "choice") {
     if (((_b = q.stem.match(/_{3,}/g)) != null ? _b : []).length !== 1) return null;
@@ -11139,7 +11236,7 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
   }
   async loadNoteScope(file) {
     var _a, _b, _c, _d, _e;
-    const seq = ++this.noteScopeSeq;
+    const seq2 = ++this.noteScopeSeq;
     const hits = (_b = (_a = this.plugin.wordlists.cachedScan(file.path, file.stat.mtime)) == null ? void 0 : _a.hits) != null ? _b : [];
     let text2;
     try {
@@ -11147,7 +11244,7 @@ var VocabSidebarView = class extends import_obsidian22.ItemView {
     } catch (e) {
       text2 = null;
     }
-    if (seq !== this.noteScopeSeq) return;
+    if (seq2 !== this.noteScopeSeq) return;
     const inflections = resolveWordlistSettings(this.plugin.store.settings.wordlists).inflections;
     const ids = computeNoteScope(this.plugin.store.entries, hits, text2, inflections);
     for (const e of this.plugin.store.entries) {
@@ -12775,7 +12872,7 @@ function defaultTouchable() {
   return navigator.maxTouchPoints || "ontouchstart" in this;
 }
 function drag_default() {
-  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners = dispatch_default("start", "drag", "end"), active2 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
+  var filter2 = defaultFilter, container = defaultContainer, subject = defaultSubject, touchable = defaultTouchable, gestures = {}, listeners2 = dispatch_default("start", "drag", "end"), active2 = 0, mousedownx, mousedowny, mousemoving, touchending, clickDistance2 = 0;
   function drag(selection2) {
     selection2.on("mousedown.drag", mousedowned).filter(touchable).on("touchstart.drag", touchstarted).on("touchmove.drag", touchmoved, nonpassive).on("touchend.drag touchcancel.drag", touchended).style("touch-action", "none").style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
@@ -12838,7 +12935,7 @@ function drag_default() {
     }
   }
   function beforestart(that, container2, event, d, identifier, touch) {
-    var dispatch2 = listeners.copy(), p = pointer_default(touch || event, container2), dx, dy, s2;
+    var dispatch2 = listeners2.copy(), p = pointer_default(touch || event, container2), dx, dy, s2;
     if ((s2 = subject.call(that, new DragEvent("beforestart", {
       sourceEvent: event,
       target: drag,
@@ -12897,8 +12994,8 @@ function drag_default() {
     return arguments.length ? (touchable = typeof _ === "function" ? _ : constant_default2(!!_), drag) : touchable;
   };
   drag.on = function() {
-    var value = listeners.on.apply(listeners, arguments);
-    return value === listeners ? drag : value;
+    var value = listeners2.on.apply(listeners2, arguments);
+    return value === listeners2 ? drag : value;
   };
   drag.clickDistance = function(_) {
     return arguments.length ? (clickDistance2 = (_ = +_) * _, drag) : Math.sqrt(clickDistance2);
@@ -13613,15 +13710,15 @@ function manyBody_default() {
     for (i = 0; i < n; ++i) node2 = nodes[i], strengths[node2.index] = +strength(node2, i, nodes);
   }
   function accumulate(quad) {
-    var strength2 = 0, q, c4, weight = 0, x3, y3, i;
+    var strength2 = 0, q, c4, weight2 = 0, x3, y3, i;
     if (quad.length) {
       for (x3 = y3 = i = 0; i < 4; ++i) {
         if ((q = quad[i]) && (c4 = Math.abs(q.value))) {
-          strength2 += q.value, weight += c4, x3 += c4 * q.x, y3 += c4 * q.y;
+          strength2 += q.value, weight2 += c4, x3 += c4 * q.x, y3 += c4 * q.y;
         }
       }
-      quad.x = x3 / weight;
-      quad.y = y3 / weight;
+      quad.x = x3 / weight2;
+      quad.y = y3 / weight2;
     } else {
       q = quad;
       q.x = q.data.x;
@@ -15165,7 +15262,7 @@ function defaultConstrain(transform2, extent, translateExtent) {
   );
 }
 function zoom_default2() {
-  var filter2 = defaultFilter2, extent = defaultExtent, constrain = defaultConstrain, wheelDelta = defaultWheelDelta, touchable = defaultTouchable2, scaleExtent = [0, Infinity], translateExtent = [[-Infinity, -Infinity], [Infinity, Infinity]], duration = 250, interpolate = zoom_default, listeners = dispatch_default("start", "zoom", "end"), touchstarting, touchfirst, touchending, touchDelay = 500, wheelDelay = 150, clickDistance2 = 0, tapDistance = 10;
+  var filter2 = defaultFilter2, extent = defaultExtent, constrain = defaultConstrain, wheelDelta = defaultWheelDelta, touchable = defaultTouchable2, scaleExtent = [0, Infinity], translateExtent = [[-Infinity, -Infinity], [Infinity, Infinity]], duration = 250, interpolate = zoom_default, listeners2 = dispatch_default("start", "zoom", "end"), touchstarting, touchfirst, touchending, touchDelay = 500, wheelDelay = 150, clickDistance2 = 0, tapDistance = 10;
   function zoom(selection2) {
     selection2.property("__zoom", defaultTransform).on("wheel.zoom", wheeled, { passive: false }).on("mousedown.zoom", mousedowned).on("dblclick.zoom", dblclicked).filter(touchable).on("touchstart.zoom", touchstarted).on("touchmove.zoom", touchmoved).on("touchend.zoom touchcancel.zoom", touchended).style("-webkit-tap-highlight-color", "rgba(0,0,0,0)");
   }
@@ -15277,7 +15374,7 @@ function zoom_default2() {
     },
     emit: function(type) {
       var d = select_default2(this.that).datum();
-      listeners.call(
+      listeners2.call(
         type,
         this.that,
         new ZoomEvent(type, {
@@ -15285,7 +15382,7 @@ function zoom_default2() {
           target: zoom,
           type,
           transform: this.that.__zoom,
-          dispatch: listeners
+          dispatch: listeners2
         }),
         d
       );
@@ -15435,8 +15532,8 @@ function zoom_default2() {
     return arguments.length ? (interpolate = _, zoom) : interpolate;
   };
   zoom.on = function() {
-    var value = listeners.on.apply(listeners, arguments);
-    return value === listeners ? zoom : value;
+    var value = listeners2.on.apply(listeners2, arguments);
+    return value === listeners2 ? zoom : value;
   };
   zoom.clickDistance = function(_) {
     return arguments.length ? (clickDistance2 = (_ = +_) * _, zoom) : Math.sqrt(clickDistance2);
@@ -16018,9 +16115,9 @@ function findFamily(families, topic) {
 }
 var MemberLookup = class {
   constructor(entries) {
-    const live = entries.filter((e) => !e.deletedAt);
-    this.byId = new Map(live.map((e) => [e.id, e]));
-    this.index = new WordIndex(live);
+    const live2 = entries.filter((e) => !e.deletedAt);
+    this.byId = new Map(live2.map((e) => [e.id, e]));
+    this.index = new WordIndex(live2);
   }
   entry(m2) {
     var _a;
@@ -16950,13 +17047,13 @@ function svgEl(parent, tag, attrs, cls) {
 }
 function drawRadar(host, axes) {
   const box = host.createDiv({ cls: "vt-report-radar" });
-  const L = radarLayout(axes);
-  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L.size} ${L.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
-  for (const ring2 of L.rings) svgEl(svg2, "polygon", { points: ring2 }, "vt-radar-ring");
-  L.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L.cx, y1: L.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
-  svgEl(svg2, "polygon", { points: L.polygon }, "vt-radar-area");
-  L.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
-  for (const l4 of L.labels) {
+  const L2 = radarLayout(axes);
+  const svg2 = svgEl(box, "svg", { viewBox: `0 0 ${L2.size} ${L2.size}`, role: "img", "aria-label": axes.map((a2) => a2.name).join("\u3001") }, "vt-radar-svg");
+  for (const ring2 of L2.rings) svgEl(svg2, "polygon", { points: ring2 }, "vt-radar-ring");
+  L2.spokes.forEach((s2, i) => svgEl(svg2, "line", { x1: L2.cx, y1: L2.cy, x2: s2.x, y2: s2.y }, axes[i].clear ? "vt-radar-spoke" : "vt-radar-spoke is-unclear"));
+  svgEl(svg2, "polygon", { points: L2.polygon }, "vt-radar-area");
+  L2.vertices.forEach((v5) => v5.clear && svgEl(svg2, "circle", { cx: v5.x, cy: v5.y, r: 2.5 }, "vt-radar-dot"));
+  for (const l4 of L2.labels) {
     const text2 = svgEl(svg2, "text", { x: l4.x, y: l4.y, "text-anchor": l4.anchor }, l4.clear ? "vt-radar-label" : "vt-radar-label is-unclear");
     text2.textContent = l4.text;
   }
@@ -18024,16 +18121,16 @@ function resolveDnaSelection(params, statsByType) {
 var DNA_FOCUS_TTL_MS = 1e4;
 function createDnaFocus(now2 = () => Date.now()) {
   let current;
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   return {
     request: () => current,
     onRequest(fn) {
-      listeners.add(fn);
-      return () => void listeners.delete(fn);
+      listeners2.add(fn);
+      return () => void listeners2.delete(fn);
     },
     focus(morphemeId) {
       current = { morphemeId, at: now2() };
-      for (const fn of listeners) fn();
+      for (const fn of listeners2) fn();
     }
   };
 }
@@ -18745,6 +18842,42 @@ function buildBatchRows(state, lookup) {
   return rows;
 }
 
+// src/ui/buddy/questionRegistry.ts
+var reports = /* @__PURE__ */ new WeakMap();
+var live = /* @__PURE__ */ new Set();
+var listeners = /* @__PURE__ */ new Set();
+var seq = 0;
+function emit() {
+  for (const fn of [...listeners]) fn();
+}
+function reportQuestion(el2, q) {
+  reports.set(el2, { q, seq: ++seq });
+  live.add(el2);
+  emit();
+}
+function clearQuestion(el2) {
+  reports.delete(el2);
+  live.delete(el2);
+  emit();
+}
+function currentQuestion(within) {
+  let best;
+  for (const el2 of [...live]) {
+    const r = reports.get(el2);
+    if (!r || !el2.isConnected) {
+      live.delete(el2);
+      continue;
+    }
+    if (!within.contains(el2)) continue;
+    if (!best || r.seq > best.seq) best = r;
+  }
+  return best == null ? void 0 : best.q;
+}
+function onQuestionChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
 // src/ui/blocks/wordHeader.ts
 var import_obsidian32 = require("obsidian");
 
@@ -18912,10 +19045,10 @@ function wordTarget(params, frontmatter3, sourcePath) {
 }
 function findTarget(entries, target) {
   var _a;
-  const live = entries.filter((e) => !e.deletedAt);
-  if (target.id) return live.find((e) => e.id === target.id);
+  const live2 = entries.filter((e) => !e.deletedAt);
+  if (target.id) return live2.find((e) => e.id === target.id);
   const word = (_a = target.word) == null ? void 0 : _a.trim().toLowerCase();
-  return word ? live.find((e) => e.word.toLowerCase() === word) : void 0;
+  return word ? live2.find((e) => e.word.toLowerCase() === word) : void 0;
 }
 function shortDay(d) {
   const pad9 = (n) => String(n).padStart(2, "0");
@@ -19321,7 +19454,25 @@ var FlashcardsBlock = class extends import_obsidian33.MarkdownRenderChild {
       if (this.opts.autoFocus) ((_a = this.root.querySelector("input")) != null ? _a : this.root).focus({ preventScroll: true });
     });
   }
+  // 規劃書 18 P2: tell the orb which card is on screen.
+  reportCurrent() {
+    const entry = this.phase === "card" ? this.current() : void 0;
+    if (!entry) {
+      clearQuestion(this.root);
+      return;
+    }
+    reportQuestion(this.root, {
+      source: "flashcard",
+      kind: "flashcard",
+      text: entry.word,
+      answered: this.flipped,
+      ...this.flipped ? { answer: zhOf(entry) } : {},
+      focus: { kind: "word", id: entry.id },
+      track: "vocab"
+    });
+  }
   onunload() {
+    clearQuestion(this.root);
     this.disposed = true;
     stopPronouncingIn(this.root);
   }
@@ -19458,6 +19609,7 @@ var FlashcardsBlock = class extends import_obsidian33.MarkdownRenderChild {
     this.root.empty();
     this.root.toggleClass("is-flipped", this.flipped);
     this.renderToolbar();
+    this.reportCurrent();
     if (this.phase === "card") this.renderCard();
     else if (this.phase === "empty") this.renderEmpty();
     else if (this.phase === "done") this.renderDone();
@@ -20115,9 +20267,9 @@ var GoalWriteBlock = class extends import_obsidian34.MarkdownRenderChild {
   }
   async render() {
     var _a;
-    const seq = ++this.seq;
+    const seq2 = ++this.seq;
     const text2 = await this.deps.read(this.path);
-    if (!this.alive || seq !== this.seq) return;
+    if (!this.alive || seq2 !== this.seq) return;
     this.root.empty();
     if (text2 === null) {
       this.root.createDiv({ cls: "vt-gr-empty", text: t("goal.write.noNote") });
@@ -21790,8 +21942,8 @@ function pruneValue(value, groups) {
   return out;
 }
 function sameFilter(a2, b) {
-  const norm = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
-  return norm(a2) === norm(b);
+  const norm2 = (v5) => Object.keys(v5).filter((k) => v5[k].length > 0).sort().map((k) => `${k}=${[...new Set(v5[k])].sort().join(",")}`).join("|");
+  return norm2(a2) === norm2(b);
 }
 
 // src/ui/blocks/practice/filterBar.ts
@@ -30087,7 +30239,8 @@ function toPlayerQuestion2(q, labels = {}) {
     ...q.optionNotes && Object.keys(q.optionNotes).length > 0 ? { optionNotes: q.optionNotes } : {},
     ...q.sentenceZh ? { sentenceZh: q.sentenceZh } : {},
     ...hints ? { hints } : {},
-    tag: questionTag(q, labels)
+    tag: questionTag(q, labels),
+    focus: q.focus
   };
 }
 
@@ -32941,9 +33094,38 @@ function mountScenarioPlayer(el2, opts, owner) {
     const nb = learnButton(row, { label: `${t("practice.player.next")}  \u21B5`, cta: true, onClick: next });
     nb.addClass("vt-pr-next");
   }
+  function report() {
+    var _a;
+    const q = state.current;
+    if (!q || state.phase === "empty") {
+      clearQuestion(root2);
+      return;
+    }
+    const answered = state.phase === "feedback";
+    const text2 = (id2) => {
+      var _a2;
+      return (_a2 = q.options.find((o) => o.id === id2)) == null ? void 0 : _a2.text;
+    };
+    const ref = {
+      source: "player",
+      kind: q.kind,
+      text: q.text,
+      options: q.options.map((o) => o.text),
+      answered,
+      ...q.tag ? { tag: q.tag } : {},
+      ...q.focus ? { focus: q.focus } : {}
+    };
+    if (answered) {
+      ref.answer = text2(q.answerId);
+      ref.given = text2((_a = state.chosen) != null ? _a : void 0);
+      ref.correct = state.correct;
+    }
+    reportQuestion(root2, ref);
+  }
   function render5() {
     var _a, _b, _c;
     if (dead) return;
+    report();
     const hadFocus = root2.contains(document.activeElement);
     root2.empty();
     renderHistory(root2);
@@ -32964,6 +33146,7 @@ function mountScenarioPlayer(el2, opts, owner) {
     },
     unload() {
       dead = true;
+      clearQuestion(root2);
       root2.remove();
     }
   };
@@ -33034,6 +33217,45 @@ function shouldWarnNinth(questionNumber, lastWarnedDay, today) {
   return questionNumber === WARN_AT && lastWarnedDay !== today;
 }
 
+// src/core/learner/buddySuggestions.ts
+var SUGGESTION_MAX_CHARS = 14;
+var MAX_SUGGESTIONS = 3;
+function parseSuggestions(text2) {
+  const m2 = /〔接著聊〕([^\n]*)/.exec(text2);
+  if (!m2) return [];
+  const out = [];
+  for (const raw of m2[1].split(/[｜|]/)) {
+    const s2 = raw.trim().replace(/^[\s\-•\d.、]+/, "").trim();
+    if (!s2 || [...s2].length > SUGGESTION_MAX_CHARS * 2 || out.includes(s2)) continue;
+    out.push(s2);
+    if (out.length === MAX_SUGGESTIONS) break;
+  }
+  return out;
+}
+var stripSuggestions = stripMarkers;
+function latestSuggestions(thread) {
+  var _a;
+  const turns = liveTurns(thread);
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const t2 = turns[i];
+    if (t2.role !== "assistant") continue;
+    return t2.status === "done" ? (_a = t2.suggestions) != null ? _a : [] : [];
+  }
+  return [];
+}
+function pickTwo(pool, previous, random) {
+  if (pool.length <= 2) return [...pool];
+  const same = (a2) => a2.length === previous.length && a2.every((x3) => previous.includes(x3));
+  for (let tries = 0; tries < 8; tries++) {
+    const rest = [...pool];
+    const pick = [];
+    for (let k = 0; k < 2; k++) pick.push(rest.splice(Math.min(rest.length - 1, Math.floor(random() * rest.length)), 1)[0]);
+    if (!same(pick)) return pick;
+  }
+  const i = pool.indexOf(previous[0]);
+  return [pool[(i + 1) % pool.length], pool[(i + 2) % pool.length]];
+}
+
 // src/core/learner/quickRotation.ts
 var ROTATION_SIZE = 2;
 var ROTATION_MS = 1e4;
@@ -33066,11 +33288,17 @@ ${WARM_TONE}
 5. \u5B78\u751F\u8CBC\u4E0A\u81EA\u5DF1\u5BEB\u7684\u82F1\u6587\u6642\uFF0C\u9019\u662F\u4ED6\u7684\u7DF4\u7FD2\uFF0C\u4E0D\u662F\u8981\u88AB\u8A55\u5206\uFF1A\u5148\u8AAA\u505A\u5F97\u597D\u7684\u5730\u65B9\uFF0C\u518D\u7528\u539F\u53E5\u8209\u4F8B\u8AAA\u54EA\u88E1\u53EF\u4EE5\u66F4\u81EA\u7136\u3001\u70BA\u4EC0\u9EBC\u3002
 6. \u5982\u679C\u4E0A\u4E00\u8F2A\u662F\u4F60\u628A\u4ED6\u6700\u8FD1\u8B80\u904E\u7684\u4E00\u6BB5\u6587\u5B57\u6216\u4E00\u500B\u5B57\u4E1F\u7D66\u4ED6\u3001\u8ACB\u4ED6\u8AAA\u8AAA\u7406\u89E3\uFF0C\u4ED6\u63A5\u8457\u7684\u56DE\u8986\u5C31\u662F\u4ED6\u7684\u7406\u89E3\uFF1A\u5148\u6EAB\u6696\u5730\u80AF\u5B9A\u4ED6\u6293\u5230\u7684\u90E8\u5206\uFF0C\u518D\u81EA\u7136\u5730\u88DC\u5145\u6216\u4FEE\u6B63\uFF0C\u9806\u4FBF\u5E36\u4E00\u500B\u9053\u5730\u7684\u7528\u6CD5\u6216\u4F8B\u53E5\uFF0C\u4E0D\u8981\u50CF\u5728\u6253\u5206\u6578\u3002
 7. \u6BCF\u6B21\u56DE\u7B54\u7684\u6700\u5F8C\uFF0C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\u4E09\u500B\u53EF\u4EE5\u63A5\u8457\u804A\u7684\u8A71\u984C\uFF0C\u683C\u5F0F\u56FA\u5B9A\u70BA\uFF1A\u3014\u63A5\u8457\u804A\u3015\u8A71\u984C\u4E00\uFF5C\u8A71\u984C\u4E8C\uFF5C\u8A71\u984C\u4E09
-   \u6BCF\u500B\u8A71\u984C 14 \u500B\u4E2D\u6587\u5B57\u4EE5\u5167\uFF0C\u8F15\u9B06\u6709\u8DA3\u3001\u9069\u5408\u7576\u6309\u9215\u6587\u5B57\u3001\u8DDF\u9019\u4E00\u8F2A\u7684\u5167\u5BB9\u76F8\u95DC\uFF1B\u9019\u4E00\u884C\u662F\u7D66\u4ECB\u9762\u7528\u7684\uFF0C\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u5B83\u3002`;
+   \u6BCF\u500B\u8A71\u984C 14 \u500B\u4E2D\u6587\u5B57\u4EE5\u5167\uFF0C\u8F15\u9B06\u6709\u8DA3\u3001\u9069\u5408\u7576\u6309\u9215\u6587\u5B57\u3001\u8DDF\u9019\u4E00\u8F2A\u7684\u5167\u5BB9\u76F8\u95DC\uFF1B\u9019\u4E00\u884C\u662F\u7D66\u4ECB\u9762\u7528\u7684\uFF0C\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u5B83\u3002
+8. \u5E36\u4F60\u53BB\uFF1A\u53EA\u6709\u8F38\u5165\u88E1\u6709\u3014\u53EF\u4EE5\u53BB\u7684\u5730\u65B9\u3015\u6E05\u55AE\u6642\u624D\u7528\u3002\u4F60\u5EFA\u8B70\u4ED6\u53BB\u7DF4\u7FD2\u67D0\u500B\u5730\u65B9\u6642\uFF0C\u624D\u81EA\u7136\u5730\u5E36\uFF08\u4E0D\u662F\u6BCF\u6B21\uFF09\uFF0C\u5728\u6B63\u6587\u5F8C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\uFF1A\u3014\u5E36\u4F60\u53BB\u3015id\uFF5Cid\uFF0C\u6700\u591A 3 \u500B\uFF0Cid \u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684\uFF0C\u4E0D\u80FD\u81EA\u5DF1\u7DE8\u3002\u6B63\u6587\u88E1\u4E0D\u8981\u63D0\u5230\u9019\u4E00\u884C\u3002
+9. \u8868\u60C5\uFF1A\u53EF\u4EE5\u9806\u624B\u6311\u4E00\u500B\u7B26\u5408\u7576\u4E0B\u6C23\u6C1B\u7684 emoji\uFF08\u7B54\u5C0D\u4E86 \u{1F389}\u3001\u8AAA\u7D2F\u4E86 \u{1F375}\u3001\u804A\u8A69 \u{1F4DC}\uFF09\uFF0C\u53E6\u8D77\u4E00\u884C\u8F38\u51FA\uFF1A\u3014\u8868\u60C5\u3015\u{1F375}\uFF0C\u53EA\u653E\u4E00\u500B emoji\uFF1B\u89BA\u5F97\u4E0D\u9700\u8981\u5C31\u4E0D\u8981\u7D66\u3002
+10. \u5C0F\u9A5A\u559C\uFF1A\u53EA\u6709\u8F38\u5165\u88E1\u6709\u3014\u9019\u8F2A\u53EF\u4EE5\u52A0\u4E00\u9EDE\uFF1AX\u3015\u6642\u624D\u52A0\uFF0C\u653E\u5728\u6B63\u6587\u6700\u5F8C\u4E00\u5C0F\u6BB5\uFF0C\u7167\u63D0\u793A\u7684\u7A2E\u985E\u548C\u8981\u6C42\uFF1B\u5176\u4ED6\u6642\u5019\u7D55\u5C0D\u4E0D\u52A0\u3002
+11. \u6A19\u8A18\u884C\u90FD\u653E\u5728\u6B63\u6587\u5F8C\u9762\uFF0C\u9806\u5E8F\u56FA\u5B9A\uFF1A\u3014\u8868\u60C5\u3015\u2192\u3014\u5E36\u4F60\u53BB\u3015\u2192\u3014\u63A5\u8457\u804A\u3015\uFF0C\u3014\u63A5\u8457\u804A\u3015\u6C38\u9060\u662F\u6700\u5F8C\u4E00\u884C\u3002`;
 var SELECTION_HEADER3 = `{{#selection}}\u3014\u9078\u53D6\u7684\u6587\u5B57\u3015
 {{selection}}
 
 {{/selection}}`;
+var Q_RULE = `\u8ACB\u770B\u3014\u9019\u4E00\u984C\u3015\u3002\u5982\u679C\u72C0\u614B\u662F\u300C\u9084\u6C92\u4F5C\u7B54\u300D\uFF0C\u53EA\u7D66\u63D0\u793A\uFF0C\u4E0D\u7D66\u7B54\u6848\uFF0C\u4E5F\u4E0D\u8981\u628A\u9078\u9805\u6392\u9664\u5230\u53EA\u5269\u4E00\u500B\uFF1B\u5DF2\u4F5C\u7B54\u5F8C\u624D\u5B8C\u6574\u8B1B\u89E3\u3002
+`;
 var EXTRA = `{{#question}}\u3014\u5B78\u751F\u88DC\u5145\u3015
 {{question}}
 {{/question}}`;
@@ -33113,8 +33341,35 @@ ${EXTRA}`,
   custom: `${SELECTION_HEADER3}\u3014\u5B78\u751F\u8AAA\u3015
 {{question}}
 
-\u63A5\u8457\u524D\u9762\u7684\u5C0D\u8A71\u56DE\u7B54\u3002`
+\u63A5\u8457\u524D\u9762\u7684\u5C0D\u8A71\u56DE\u7B54\u3002`,
+  "q.extend": `\u4EFB\u52D9\uFF1A\u9019\u984C\u9084\u80FD\u600E\u9EBC\u5EF6\u4F38
+${Q_RULE}\u91DD\u5C0D\u3014\u9019\u4E00\u984C\u3015\u7684\u91CD\u9EDE\uFF0C\u5E36\u4ED6\u5F80\u5916\u5EF6\u4F38\u4E00\u5169\u6B65\uFF08\u76F8\u95DC\u7684\u7528\u6CD5\u3001\u985E\u4F3C\u7684\u53E5\u578B\u3001\u5BB9\u6613\u4E00\u8D77\u641E\u6DF7\u7684\u5730\u65B9\uFF09\uFF0C\u8209\u5177\u9AD4\u4F8B\u5B50\u3002
+${EXTRA}`,
+  "q.why": `\u4EFB\u52D9\uFF1A\u70BA\u4EC0\u9EBC\u9019\u6A23\u932F
+${Q_RULE}\u8AAA\u660E\u3014\u9019\u4E00\u984C\u3015\u7684\u932F\u8AA4\u9078\u9805\u6216\u4ED6\u7684\u7B54\u6848\u70BA\u4EC0\u9EBC\u4E0D\u5C0D\u3001\u6B63\u78BA\u7684\u60F3\u6CD5\u662F\u4EC0\u9EBC\uFF1B\u9084\u6C92\u4F5C\u7B54\u6642\uFF0C\u53EA\u7D66\u601D\u8003\u65B9\u5411\u7684\u63D0\u793A\uFF0C\u4E0D\u8AAA\u54EA\u500B\u9078\u9805\u5C0D\u3002
+${EXTRA}`,
+  "q.more": `\u4EFB\u52D9\uFF1A\u63DB\u500B\u60C5\u5883\u518D\u51FA\u4E00\u984C
+${Q_RULE}\u4F9D\u3014\u9019\u4E00\u984C\u3015\u8003\u7684\u91CD\u9EDE\uFF0C\u63DB\u4E00\u500B\u4E0D\u540C\u7684\u60C5\u5883\u51FA\u4E00\u984C\u65B0\u7684\u5C0F\u984C\u76EE\uFF08\u9644\u9078\u9805\u6216\u8ACB\u4ED6\u81EA\u5DF1\u9020\u53E5\uFF09\uFF0C\u5148\u4E0D\u8981\u7D66\u7B54\u6848\uFF0C\u7B49\u4ED6\u56DE\u7B54\u3002
+${EXTRA}`,
+  "q.common": `\u4EFB\u52D9\uFF1A\u9019\u500B\u7528\u6CD5\u5E38\u898B\u55CE
+${Q_RULE}\u8AAA\u660E\u3014\u9019\u4E00\u984C\u3015\u88E1\u7684\u5B57\u6216\u7528\u6CD5\u5728\u65E5\u5E38\u82F1\u6587\u6709\u591A\u5E38\u898B\u3001\u4EC0\u9EBC\u5834\u5408\u7528\uFF08\u53E3\u8A9E\u6216\u66F8\u9762\u3001\u6709\u6C92\u6709\u66F4\u5E38\u807D\u5230\u7684\u8AAA\u6CD5\uFF09\uFF0C\u7C21\u77ED\u6709\u4F8B\u53E5\u3002
+${EXTRA}`
 };
+function withBlocks(user, input) {
+  var _a, _b, _c, _d;
+  const before = ((_a = input.practice) == null ? void 0 : _a.trim()) ? `\u3014\u9019\u4E00\u984C\u3015
+${input.practice.trim()}
+
+` : "";
+  const after = [
+    ((_b = input.nav) == null ? void 0 : _b.trim()) ? `\u3014\u53EF\u4EE5\u53BB\u7684\u5730\u65B9\u3015
+${input.nav.trim()}` : "",
+    (_d = (_c = input.surprise) == null ? void 0 : _c.trim()) != null ? _d : ""
+  ].filter(Boolean);
+  return before + user + (after.length ? `
+
+${after.join("\n\n")}` : "");
+}
 function buddyTask(id2, label) {
   const task = {
     id: `buddy.${id2}`,
@@ -33136,7 +33391,8 @@ function buddyTask(id2, label) {
         // 一起看看我寫的: the pasted English is the question text, or the selection.
         writing: id2 === "review" ? [(_g = input.question) == null ? void 0 : _g.trim(), (_h = input.selection) == null ? void 0 : _h.trim()].filter(Boolean).join("\n\n") : void 0
       };
-      const user = id2 === "review" ? renderTemplate(BUDDY_TEMPLATES.review, { writing: slots.writing }) : renderTemplate(BUDDY_TEMPLATES[id2], slots);
+      const text2 = id2 === "review" ? renderTemplate(BUDDY_TEMPLATES.review, { writing: slots.writing }) : renderTemplate(BUDDY_TEMPLATES[id2], slots);
+      const user = withBlocks(text2, input);
       return composeRequest({
         base: BUDDY_BASE_PROMPT,
         cached: input.context.trim() ? [`\u3014\u5B78\u7FD2\u8005\u80CC\u666F\u3015
@@ -33162,7 +33418,24 @@ var buddyReading = buddyTask("reading", "ai.task.buddy.reading");
 var buddyShare = buddyTask("share", "ai.task.buddy.share");
 var buddyPlan = buddyTask("plan", "ai.task.buddy.plan");
 var buddyCustom = buddyTask("custom");
-var BUDDY_TASKS = [buddyShare, buddyGrammar, buddyWriting, buddyReview, buddyLevel, buddyReading, buddyPlan, buddyCustom];
+var buddyQExtend = buddyTask("q.extend", "ai.task.buddy.q.extend");
+var buddyQWhy = buddyTask("q.why", "ai.task.buddy.q.why");
+var buddyQMore = buddyTask("q.more", "ai.task.buddy.q.more");
+var buddyQCommon = buddyTask("q.common", "ai.task.buddy.q.common");
+var BUDDY_TASKS = [
+  buddyShare,
+  buddyGrammar,
+  buddyWriting,
+  buddyReview,
+  buddyLevel,
+  buddyReading,
+  buddyPlan,
+  buddyCustom,
+  buddyQExtend,
+  buddyQWhy,
+  buddyQMore,
+  buddyQCommon
+];
 var BUDDY_DIGEST_PROMPT = `\u4F60\u5728\u5E6B\u5B78\u751F\u6574\u7406\u4E00\u6BB5\u82F1\u6587\u5B78\u7FD2\u5C0D\u8A71\u7684\u6536\u7A6B\u3002\u5C0D\u8A71\u88E1\u300C\uFF08\u2026\uFF09\u300D\u62EC\u865F\u7684\u5167\u5BB9\u662F\u4ECB\u9762\u6309\u9215\u7684\u8AAA\u660E\uFF0C\u4E0D\u662F\u5B78\u751F\u8AAA\u7684\u8A71\u3002
 \u53EA\u8F38\u51FA JSON\uFF08\u4E0D\u8981\u7A0B\u5F0F\u78BC\u5340\u584A\u3001\u4E0D\u8981\u5176\u4ED6\u6587\u5B57\uFF09\uFF0C\u683C\u5F0F\uFF1A
 {"topics":["\u2026"],"corrections":[{"yours":"\u2026","better":"\u2026","why":"\u2026"}],"understandings":[{"subject":"\u2026","yours":"\u2026","ok":true,"feedback":"\u2026"}],"words":["\u2026"]}
@@ -33172,6 +33445,8 @@ var BUDDY_DIGEST_PROMPT = `\u4F60\u5728\u5E6B\u5B78\u751F\u6574\u7406\u4E00\u6BB
 3. understandings\uFF1ABuddy\uFF08\u5B78\u7FD2\u5925\u4F34\uFF09\u8ACB\u5B78\u751F\u8AAA\u51FA\u7406\u89E3\u7684\u5B57\u6216\u6BB5\u843D\uFF1Bsubject \u662F\u90A3\u500B\u5B57\uFF0Cyours \u662F\u5B78\u751F\u7684\u7406\u89E3\uFF0Cok \u8868\u793A\u5927\u81F4\u6B63\u78BA\uFF0Cfeedback \u4E00\u53E5\u88DC\u5145\u3002\u6C92\u6709\u5C31\u7D66\u7A7A\u9663\u5217\u3002
 4. words\uFF1A\u5C0D\u8A71\u4E2D\u804A\u5230\u7684\u82F1\u6587\u55AE\u5B57\uFF08\u539F\u5F62\u3001\u5C0F\u5BEB\uFF09\uFF0C\u6700\u591A 12 \u500B\u3002
 5. \u53EA\u6839\u64DA\u5C0D\u8A71\u5167\u5BB9\uFF0C\u6C92\u6709\u7684\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u7DE8\u9020\u3002`;
+var BUDDY_DIGEST_KNOWLEDGE = `
+6. \u53E6\u5916\u591A\u4E00\u6B04 "knowledge":["\u2026"]\uFF08\u52A0\u5728 JSON \u6700\u5F8C\uFF09\uFF1A\u9019\u6BB5\u5C0D\u8A71\u78B0\u5230\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015\u88E1\u7684\u54EA\u4E9B\u77E5\u8B58\u9EDE\uFF0C\u53EA\u80FD\u7167\u6284\u6E05\u55AE\u88E1\u7684 id\uFF0C\u6700\u591A 8 \u500B\uFF1B\u6C92\u78B0\u5230\u5C31\u7D66\u7A7A\u9663\u5217\uFF0C\u4E0D\u8981\u81EA\u5DF1\u7DE8 id\u3002`;
 var buddyDigest = {
   id: "buddy.digest",
   version: 1,
@@ -33179,12 +33454,16 @@ var buddyDigest = {
   tier: "fast",
   maxTokens: 1500,
   build(input, ctx) {
+    var _a, _b;
     return composeRequest({
-      base: BUDDY_DIGEST_PROMPT,
+      base: ((_a = input.refs) == null ? void 0 : _a.trim()) ? BUDDY_DIGEST_PROMPT + BUDDY_DIGEST_KNOWLEDGE : BUDDY_DIGEST_PROMPT,
       profile: ctx.profile,
       history: [],
       user: `\u3014\u5C0D\u8A71\u3015
-${input.conversation}`,
+${input.conversation}` + (((_b = input.refs) == null ? void 0 : _b.trim()) ? `
+
+\u3014\u77E5\u8B58\u9EDE\u6E05\u55AE\u3015
+${input.refs.trim()}` : ""),
       tier: "fast",
       maxTokens: 1500
     });
@@ -33486,24 +33765,24 @@ function renderReviewFile(key7, period, body) {
 }
 function reportDigest(data) {
   var _a;
-  const L = [`\u671F\u9593\uFF1A${data.period.from} \uFF5E ${data.period.to}`];
+  const L2 = [`\u671F\u9593\uFF1A${data.period.from} \uFF5E ${data.period.to}`];
   const a2 = data.activity;
-  L.push(`\u6D3B\u8E8D ${a2.activeDays} \u5929\uFF0C\u8B80 ${a2.articles} \u7BC7\u6587\u7AE0`);
-  if (data.ai.total) L.push(`AI \u8A0E\u8AD6 ${data.ai.total} \u6B21\uFF1A${data.ai.byTask.map((t2) => `${taskName(t2.key)} ${t2.count}`).join("\u3001")}`);
+  L2.push(`\u6D3B\u8E8D ${a2.activeDays} \u5929\uFF0C\u8B80 ${a2.articles} \u7BC7\u6587\u7AE0`);
+  if (data.ai.total) L2.push(`AI \u8A0E\u8AD6 ${data.ai.total} \u6B21\uFF1A${data.ai.byTask.map((t2) => `${taskName(t2.key)} ${t2.count}`).join("\u3001")}`);
   const w2 = data.words;
-  if (w2.lookups) L.push(`\u67E5\u5B57 ${w2.lookups} \u6B21`);
-  if (w2.repeated.length) L.push(`\u53CD\u8986\u67E5\u7684\u5B57\uFF1A${w2.repeated.map((x3) => x3.word).join("\u3001")}`);
-  if (w2.savedStillLooked.length) L.push(`\u6536\u85CF\u537B\u9084\u5728\u67E5\uFF1A${w2.savedStillLooked.map((x3) => x3.word).join("\u3001")}`);
+  if (w2.lookups) L2.push(`\u67E5\u5B57 ${w2.lookups} \u6B21`);
+  if (w2.repeated.length) L2.push(`\u53CD\u8986\u67E5\u7684\u5B57\uFF1A${w2.repeated.map((x3) => x3.word).join("\u3001")}`);
+  if (w2.savedStillLooked.length) L2.push(`\u6536\u85CF\u537B\u9084\u5728\u67E5\uFF1A${w2.savedStillLooked.map((x3) => x3.word).join("\u3001")}`);
   const v5 = data.vocab;
-  if (v5.reviews) L.push(`\u55AE\u5B57\u8907\u7FD2 ${v5.reviews} \u6B21\uFF0C\u8A18\u4F4F\u7387 ${v5.recallRate === null ? "-" : pct5(v5.recallRate)}`);
-  if (v5.newSaved) L.push(`\u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
-  for (const t2 of data.practice.tracks) L.push(`${(_a = TRACK_NAMES[t2.track]) != null ? _a : t2.track}\u7DF4\u7FD2\u7B54\u5C0D\u7387 ${pct5(t2.rate)}\uFF08${t2.total} \u984C\uFF09`);
-  if (data.practice.weak.length) L.push(`\u5F31\u9EDE\uFF1A${data.practice.weak.map(weakLabel).join("\u3001")}`);
-  if (data.grammar.mastered) L.push(`\u6587\u6CD5\u5DF2\u7CBE\u719F ${data.grammar.mastered} \u500B\u4E3B\u984C`);
-  if (data.tags.length) L.push(`\u8003\u8A66\u6A19\u7C64\uFF1A${data.tags.map((t2) => t2.key).join("\u3001")}`);
-  L.push(`\u7A0B\u5EA6\u5224\u65B7\uFF1A${verdictHeadline(data.advice.verdict, data.advice.suggestedLevel)}`);
-  for (const s2 of data.advice.signals) L.push(`- ${s2.reason}`);
-  return L.join("\n");
+  if (v5.reviews) L2.push(`\u55AE\u5B57\u8907\u7FD2 ${v5.reviews} \u6B21\uFF0C\u8A18\u4F4F\u7387 ${v5.recallRate === null ? "-" : pct5(v5.recallRate)}`);
+  if (v5.newSaved) L2.push(`\u65B0\u6536\u85CF ${v5.newSaved} \u500B\u5B57`);
+  for (const t2 of data.practice.tracks) L2.push(`${(_a = TRACK_NAMES[t2.track]) != null ? _a : t2.track}\u7DF4\u7FD2\u7B54\u5C0D\u7387 ${pct5(t2.rate)}\uFF08${t2.total} \u984C\uFF09`);
+  if (data.practice.weak.length) L2.push(`\u5F31\u9EDE\uFF1A${data.practice.weak.map(weakLabel).join("\u3001")}`);
+  if (data.grammar.mastered) L2.push(`\u6587\u6CD5\u5DF2\u7CBE\u719F ${data.grammar.mastered} \u500B\u4E3B\u984C`);
+  if (data.tags.length) L2.push(`\u8003\u8A66\u6A19\u7C64\uFF1A${data.tags.map((t2) => t2.key).join("\u3001")}`);
+  L2.push(`\u7A0B\u5EA6\u5224\u65B7\uFF1A${verdictHeadline(data.advice.verdict, data.advice.suggestedLevel)}`);
+  for (const s2 of data.advice.signals) L2.push(`- ${s2.reason}`);
+  return L2.join("\n");
 }
 
 // src/core/learner/recentDiscussions.ts
@@ -33702,6 +33981,134 @@ function quoteCard(src) {
   return { heading, body: highlightWord(text2, word) };
 }
 
+// src/core/buddy/navTargets.ts
+function navPromptList(targets) {
+  return targets.map((t2) => `${t2.id} \u2014 ${t2.label}${t2.hint ? `\uFF08${t2.hint}\uFF09` : ""}`).join("\n");
+}
+function resolveGoTo(ids, targets) {
+  const out = [];
+  for (const id2 of ids) {
+    const t2 = targets.find((x3) => x3.id === id2);
+    if (t2 && !out.includes(t2)) out.push(t2);
+  }
+  return out;
+}
+
+// src/ui/buddy/turnDecor.ts
+var GAP2 = String.fromCharCode(12288);
+function questionCardModel(q) {
+  var _a;
+  const tag = (_a = q.tag) != null ? _a : q.source === "flashcard" ? t("buddy.turn.flashcard") : "";
+  if (!q.answered) return { tag, text: q.text, status: t("buddy.turn.notYet") };
+  const status = q.correct === void 0 ? "" : q.correct ? t("buddy.turn.right") : t("buddy.turn.wrong");
+  return { tag, text: q.text, result: { given: q.given, correct: q.correct, answer: q.answer }, status };
+}
+function questionCardEl(q) {
+  const m2 = questionCardModel(q);
+  const el2 = createDiv({ cls: "vt-buddy-quote vt-buddy-qcard" });
+  if (m2.tag) el2.createDiv({ cls: "vt-buddy-quote-head", text: m2.tag });
+  el2.createDiv({ cls: "vt-buddy-quote-body", text: m2.text });
+  if (m2.result) {
+    const r = el2.createDiv({ cls: `vt-buddy-qcard-result ${m2.result.correct ? "is-right" : m2.result.correct === false ? "is-wrong" : ""}` });
+    if (m2.result.given) r.createSpan({ text: `${t("buddy.turn.yours")}\uFF1A${m2.result.given}` });
+    if (m2.status) r.createSpan({ cls: "vt-buddy-qcard-verdict", text: m2.status });
+    if (m2.result.answer && m2.result.correct === false) r.createSpan({ text: `${t("buddy.turn.answer")}\uFF1A${m2.result.answer}` });
+  } else el2.createDiv({ cls: "vt-buddy-qcard-result", text: m2.status });
+  return el2;
+}
+function buddyTurnPreface(turn, _deps = {}) {
+  var _a;
+  const q = (_a = turn.ctx) == null ? void 0 : _a.question;
+  const share = quoteCard(turn.shareSource);
+  if (!share && !q) return null;
+  const wrap = createDiv({ cls: "vt-buddy-preface" });
+  if (share) {
+    const el2 = wrap.createDiv({ cls: "vt-buddy-quote" });
+    if (share.heading) el2.createDiv({ cls: "vt-buddy-quote-head", text: share.heading });
+    if (share.wordLine) {
+      const line2 = el2.createDiv({ cls: "vt-buddy-quote-body" });
+      line2.createEl("strong", { text: share.wordLine.word });
+      if (share.wordLine.meaning) line2.createSpan({ text: `${GAP2}${share.wordLine.meaning}` });
+    } else {
+      const body = el2.createDiv({ cls: "vt-buddy-quote-body" });
+      for (const seg of share.body) {
+        if (seg.hit) body.createEl("mark", { text: seg.text });
+        else body.appendText(seg.text);
+      }
+    }
+  }
+  if (q) wrap.appendChild(questionCardEl(q));
+  return wrap;
+}
+function goToRow(turn, deps) {
+  var _a;
+  if (turn.role !== "assistant" || turn.status !== "done" || !((_a = turn.goTo) == null ? void 0 : _a.length)) return null;
+  const hits = resolveGoTo(turn.goTo, deps.targets());
+  if (!hits.length) return null;
+  const row = createDiv({ cls: "vt-buddy-goto" });
+  for (const t2 of hits) {
+    const b = row.createEl("button", { cls: "vt-buddy-goto-btn", text: `\u2197 ${t2.label}`, attr: { type: "button", title: t2.hint } });
+    b.addEventListener("click", () => deps.go(t2.id));
+  }
+  return row;
+}
+
+// src/ui/buddy/stageBar.ts
+function todayLabel(it) {
+  if (it.kind === "review") return it.n > 0 ? t("buddy.today.review", { n: it.n }) : t("buddy.today.reviewDone");
+  if (it.kind === "newWords") return t("buddy.today.newWords", { n: it.n });
+  return t("buddy.today.grammar", { n: it.n });
+}
+function renderStageBar(el2, view, deps) {
+  el2.empty();
+  el2.addClass("vt-buddy-stagebar");
+  const goals = el2.createDiv({ cls: "vt-buddy-stagebar-goals" });
+  if (!view.goals.length) goals.createSpan({ cls: "vt-buddy-stagebar-empty", text: t("buddy.stage.noGoal") });
+  for (const g of view.goals) {
+    const row = goals.createDiv({ cls: "vt-buddy-stagebar-goal" });
+    row.createSpan({ cls: "vt-buddy-stagebar-title", text: g.title });
+    const meta = [g.stage, g.day].filter(Boolean).join(" \xB7 ");
+    if (meta) row.createSpan({ cls: "vt-buddy-stagebar-meta", text: meta });
+  }
+  if (view.today.length) {
+    const chips2 = el2.createDiv({ cls: "vt-buddy-stagebar-today" });
+    chips2.createSpan({ cls: "vt-buddy-stagebar-label", text: t("buddy.stage.today") });
+    for (const it of view.today) {
+      const label = todayLabel(it);
+      const chip2 = chips2.createEl("button", {
+        cls: `vt-buddy-chip${it.done ? " is-done" : ""}`,
+        attr: { type: "button", ...it.done ? { "aria-label": `${label}\uFF08${t("buddy.stage.done")}\uFF09` } : {} }
+      });
+      chip2.createSpan({ cls: "vt-buddy-chip-box", text: it.done ? "\u2713" : "" });
+      chip2.createSpan({ text: label });
+      chip2.addEventListener("click", () => deps.go(it.go));
+    }
+  }
+  if (view.reminder) {
+    const r = el2.createDiv({ cls: "vt-buddy-stagebar-reminder" });
+    r.createSpan({ text: view.reminder === "more" ? t("buddy.stage.more") : t("buddy.stage.less") });
+    learnButton(r, { label: t("buddy.stage.settings"), ghost: true, onClick: () => deps.openSettings() });
+  }
+}
+
+// src/ui/buddy/pageHooks.ts
+var hooks = null;
+function setBuddyPageHooks(h) {
+  hooks = h;
+}
+function buddyPageHooks() {
+  return hooks;
+}
+function latestEmoji(thread) {
+  var _a;
+  const turns = (_a = thread == null ? void 0 : thread.turns) != null ? _a : [];
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const turn = turns[i];
+    if (turn.role === "assistant" && !turn.deletedAt && turn.emoji) return turn.emoji;
+  }
+  return void 0;
+}
+
 // src/ui/blocks/buddy.ts
 var TITLE_CHARS2 = 30;
 var WARN_KEY = "buddy-nearfull-day";
@@ -33745,12 +34152,15 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     this.register(() => this.disposed = true);
     const head = this.root.createDiv({ cls: "vt-buddy-head" });
     const title = head.createSpan({ cls: "vt-buddy-title" });
-    (0, import_obsidian45.setIcon)(title.createSpan({ cls: "vt-buddy-title-icon" }), "message-circle");
+    this.avatarEl = title.createSpan({ cls: "vt-buddy-avatar" });
+    this.renderAvatar();
     title.createSpan({ text: t("buddy.title") });
     const listBtn = this.listBtn = head.createEl("button", { cls: "vt-chip vt-buddy-list-toggle", text: t("buddy.list"), attr: { type: "button" } });
     listBtn.addEventListener("click", () => this.root.toggleClass("is-list-open", !this.root.hasClass("is-list-open")));
     const newBtn = head.createEl("button", { cls: "vt-chip vt-buddy-new", text: t("buddy.new") });
     newBtn.addEventListener("click", () => this.startNew());
+    this.stageEl = this.root.createDiv({ cls: "vt-buddy-stage" });
+    this.renderStage();
     const body = this.root.createDiv({ cls: "vt-buddy-body" });
     this.chatHost = body.createDiv({ cls: "vt-buddy-chat" });
     this.listEl = body.createDiv({ cls: "vt-buddy-list" });
@@ -33764,21 +34174,42 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
       var _a, _b;
       if (th.anchor.kind !== "buddy") return;
       this.renderList();
+      this.renderStage();
       if (th.id === this.threadId) {
+        this.renderAvatar();
         (_a = this.chat) == null ? void 0 : _a.refreshQuick();
         if (tidiedUp(this.archivedSeen, th.archivedCount)) this.scrollToEnd();
         this.archivedSeen = (_b = th.archivedCount) != null ? _b : 0;
       }
     }));
-    this.register(this.plugin.threads.events.on("threads:reloaded", () => this.renderList()));
+    this.register(this.plugin.threads.events.on("threads:reloaded", () => {
+      this.renderList();
+      this.renderAvatar();
+    }));
     this.onFollowEvents();
     void this.plugin.threads.ensureLoaded().then(() => {
       var _a, _b;
       if (this.disposed) return;
       this.threadId = (_b = (_a = this.listed()[0]) == null ? void 0 : _a.id) != null ? _b : this.plugin.threads.newBuddyThreadId();
       this.renderList();
+      this.renderAvatar();
       this.mountChat();
     });
+  }
+  // 「B」 until the buddy has answered with an emoji; then the newest one.
+  renderAvatar() {
+    var _a, _b;
+    (_b = this.avatarEl) == null ? void 0 : _b.setText((_a = latestEmoji(this.plugin.threads.get(this.threadId))) != null ? _a : t("buddy.avatar"));
+  }
+  // Goal + stage + 今天 3 件事. Redrawn with the list (every buddy thread
+  // change); learner/goal changes show on the next one or on reopening.
+  renderStage() {
+    const hooks2 = buddyPageHooks();
+    if (!this.stageEl) return;
+    this.stageEl.empty();
+    this.stageEl.toggleClass("is-hidden", !hooks2);
+    if (!hooks2) return;
+    renderStageBar(this.stageEl, hooks2.stageBar(), { go: (id2) => hooks2.go(id2), openSettings: () => hooks2.openSettings() });
   }
   // Conversations worth listing: not deleted, at least one live question.
   listed() {
@@ -33788,6 +34219,7 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     if (id2 === this.threadId) return;
     this.threadId = id2;
     this.renderList();
+    this.renderAvatar();
     this.mountChat();
   }
   startNew() {
@@ -33993,7 +34425,8 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
       state: this.chatState,
       send: (req) => this.send(req),
       retry: (turnId) => this.plugin.threads.retryBuddy(this.threadId, turnId),
-      turnPreface: (turn) => this.quoteCardEl(turn),
+      turnPreface: (turn) => buddyTurnPreface(turn),
+      turnFooter: (turn) => this.turnFooter(turn),
       onOpenSettings: () => openPluginSettings(this.plugin.app, this.plugin.manifest.id)
     };
     this.chat = this.addChild(new ChatPanel(this.chatHost, opts));
@@ -34008,24 +34441,32 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     this.plugin.device.set(WARN_KEY, today);
     new BuddyNearFullModal(this.plugin.app).open();
   }
-  // 聊聊最近讀的: the picked word or paragraph, quoted above the buddy's question.
-  quoteCardEl(turn) {
-    const card2 = quoteCard(turn.shareSource);
-    if (!card2) return null;
-    const el2 = createDiv({ cls: "vt-buddy-quote" });
-    if (card2.heading) el2.createDiv({ cls: "vt-buddy-quote-head", text: card2.heading });
-    if (card2.wordLine) {
-      const line2 = el2.createDiv({ cls: "vt-buddy-quote-body" });
-      line2.createEl("strong", { text: card2.wordLine.word });
-      if (card2.wordLine.meaning) line2.createSpan({ text: `\u3000${card2.wordLine.meaning}` });
-      return el2;
+  // 〔帶你去〕 buttons and the 喜歡／少一點 vote under an answer.
+  turnFooter(turn) {
+    const hooks2 = buddyPageHooks();
+    if (!hooks2) return null;
+    const go = goToRow(turn, { targets: () => hooks2.navTargets(), go: (id2) => hooks2.go(id2) });
+    const vote = turn.role === "assistant" && turn.status === "done" && turn.surprise ? this.voteRow(turn) : null;
+    if (!go && !vote) return null;
+    const wrap = createDiv({ cls: "vt-buddy-footer" });
+    if (go) wrap.appendChild(go);
+    if (vote) wrap.appendChild(vote);
+    return wrap;
+  }
+  voteRow(turn) {
+    const row = createDiv({ cls: "vt-buddy-vote" });
+    const btns = /* @__PURE__ */ new Map();
+    for (const [verdict, label] of [["like", t("buddy.surprise.like")], ["less", t("buddy.surprise.less")]]) {
+      const b = row.createEl("button", { cls: "vt-buddy-vote-btn", text: label, attr: { type: "button" } });
+      btns.set(verdict, b);
+      b.toggleClass("is-picked", turn.surpriseVerdict === verdict);
+      b.addEventListener("click", () => {
+        var _a;
+        (_a = buddyPageHooks()) == null ? void 0 : _a.voteSurprise(this.threadId, turn.id, verdict);
+        for (const [v5, el2] of btns) el2.toggleClass("is-picked", v5 === verdict);
+      });
     }
-    const body = el2.createDiv({ cls: "vt-buddy-quote-body" });
-    for (const seg of card2.body) {
-      if (seg.hit) body.createEl("mark", { text: seg.text });
-      else body.appendText(seg.text);
-    }
-    return el2;
+    return row;
   }
   async send(req) {
     var _a;
@@ -34041,7 +34482,7 @@ var BuddyBlock = class extends import_obsidian45.MarkdownRenderChild {
     this.maybeWarnNinth();
     this.following = true;
     this.awaitingTurn = true;
-    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question });
+    await this.plugin.threads.askBuddy(this.threadId, { taskId: req.taskId, question, ctx: { via: "page", page: "buddy" } });
   }
 };
 
@@ -34213,13 +34654,13 @@ var DAY_MS6 = 24 * 60 * 60 * 1e3;
 function triviaRounds(thread) {
   var _a;
   if (!thread) return [];
-  const live = thread.turns.filter((t2) => !t2.deletedAt);
+  const live2 = thread.turns.filter((t2) => !t2.deletedAt);
   const out = [];
-  for (let i = live.length - 1; i >= 0; i--) {
-    const t2 = live[i];
+  for (let i = live2.length - 1; i >= 0; i--) {
+    const t2 = live2[i];
     if (t2.role !== "assistant" || t2.status === "error") continue;
     if (!((_a = t2.taskId) == null ? void 0 : _a.startsWith("trivia.")) || t2.taskId === "trivia.followup") continue;
-    const q = live[i - 1];
+    const q = live2[i - 1];
     out.push({ answer: t2, question: (q == null ? void 0 : q.role) === "user" ? q : void 0 });
   }
   return out;
@@ -34246,13 +34687,13 @@ function recentSubjects(thread, n = EXCLUDE_LAST) {
 }
 function pickSubject(entries, recent, opts) {
   var _a, _b, _c;
-  const live = entries.filter((e) => !e.deletedAt && e.word.trim() && e.liked === true);
-  if (!live.length) return void 0;
+  const live2 = entries.filter((e) => !e.deletedAt && e.word.trim() && e.liked === true);
+  if (!live2.length) return void 0;
   const excluded = new Set(recent.slice(0, (_a = opts.excludeLast) != null ? _a : EXCLUDE_LAST));
-  const candidates = live.filter((e) => !excluded.has(e.id));
+  const candidates = live2.filter((e) => !excluded.has(e.id));
   if (!candidates.length) {
     const lastTold = (e) => recent.indexOf(e.id);
-    return [...live].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
+    return [...live2].sort((a2, b) => lastTold(b) - lastTold(a2))[0];
   }
   const since = opts.now.getTime() - ((_b = opts.recentDays) != null ? _b : RECENT_DAYS2) * DAY_MS6;
   const fresh = candidates.filter((e) => entryAddedMs2(e) >= since);
@@ -40835,6 +41276,11 @@ var learnerSection = {
       for (const m2 of [10, 15, 20]) d.addOption(String(m2), t("settings.learner.dailyMinutes.opt", { n: m2 }));
       d.setValue(String((_a = profile().dailyMinutes) != null ? _a : 15)).onChange((v5) => void update((p) => p.dailyMinutes = Number(v5)));
     });
+    new import_obsidian55.Setting(el2).setName(t("settings.learner.surprise.name")).setDesc(t("settings.learner.surprise.desc")).addDropdown((d) => {
+      var _a;
+      for (const m2 of ["off", "sometimes", "often"]) d.addOption(m2, t(`settings.learner.surprise.${m2}`));
+      d.setValue((_a = profile().surprise) != null ? _a : "sometimes").onChange((v5) => void update((p) => p.surprise = v5));
+    });
     const stepName = (i) => t(`settings.learner.english.${ENGLISH_STEPS[i]}`);
     let slider = null;
     const showSlider = () => {
@@ -41271,29 +41717,29 @@ function pickMorpheme(local, remote) {
   return pickNewer2(local, remote);
 }
 function dedupeMorphemes(list2) {
-  const live = list2.filter((m2) => !m2.deletedAt && !m2.mergedInto);
+  const live2 = list2.filter((m2) => !m2.deletedAt && !m2.mergedInto);
   const rest = list2.filter((m2) => m2.deletedAt || m2.mergedInto);
-  if (live.length < 2) return list2.slice();
+  if (live2.length < 2) return list2.slice();
   const keysOf = (m2) => /* @__PURE__ */ new Set([normalizeForm(m2.form), ...m2.variants.map(normalizeForm)]);
-  const keys = live.map(keysOf);
+  const keys = live2.map(keysOf);
   const intersects = (a2, b) => {
     for (const k of a2) if (b.has(k)) return true;
     return false;
   };
-  const parent = live.map((_, i) => i);
+  const parent = live2.map((_, i) => i);
   const find3 = (i) => parent[i] === i ? i : parent[i] = find3(parent[i]);
   const union = (a2, b) => {
     const ra = find3(a2);
     const rb = find3(b);
     if (ra !== rb) parent[ra] = rb;
   };
-  for (let i = 0; i < live.length; i++) {
-    for (let j = i + 1; j < live.length; j++) {
-      if (live[i].type === live[j].type && intersects(keys[i], keys[j])) union(i, j);
+  for (let i = 0; i < live2.length; i++) {
+    for (let j = i + 1; j < live2.length; j++) {
+      if (live2[i].type === live2[j].type && intersects(keys[i], keys[j])) union(i, j);
     }
   }
   const groups = /* @__PURE__ */ new Map();
-  live.forEach((m2, i) => {
+  live2.forEach((m2, i) => {
     const root2 = find3(i);
     const g = groups.get(root2);
     if (g) g.push(m2);
@@ -41380,9 +41826,9 @@ var str12 = (v5) => typeof v5 === "string" && v5 !== "";
 var isObj11 = (v5) => typeof v5 === "object" && v5 !== null && !Array.isArray(v5);
 function normalizeScenario(raw) {
   if (!isObj11(raw) || !str12(raw.id) || !str12(raw.scene)) return null;
-  const seq = typeof raw.seq === "number" && Number.isFinite(raw.seq) && raw.seq >= 0 ? Math.floor(raw.seq) : null;
-  if (seq === null) return null;
-  const out = { id: raw.id, scene: raw.scene, seq };
+  const seq2 = typeof raw.seq === "number" && Number.isFinite(raw.seq) && raw.seq >= 0 ? Math.floor(raw.seq) : null;
+  if (seq2 === null) return null;
+  const out = { id: raw.id, scene: raw.scene, seq: seq2 };
   if (str12(raw.speaker)) out.speaker = raw.speaker;
   if (Array.isArray(raw.lead)) {
     const lead = [];
@@ -41614,6 +42060,20 @@ function mergeGoals(a2, b) {
     if (!cur || ms7(g.updatedAt) > ms7(cur.updatedAt)) map.set(g.id, g);
   }
   return [...map.values()].sort((x3, y3) => x3.createdAt < y3.createdAt ? -1 : x3.createdAt > y3.createdAt ? 1 : x3.id < y3.id ? -1 : 1);
+}
+
+// src/core/learner/topicLog.ts
+var MAX_TOPIC_LOG = 500;
+function topicLogKey(e) {
+  return `${e.threadId}|${e.start}`;
+}
+function mergeTopicLog(a2, b) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const e of [...a2, ...b]) {
+    const old = seen.get(topicLogKey(e));
+    if (!old || Date.parse(e.at) > Date.parse(old.at)) seen.set(topicLogKey(e), e);
+  }
+  return [...seen.values()].sort((x3, y3) => Date.parse(x3.at) - Date.parse(y3.at)).slice(-MAX_TOPIC_LOG);
 }
 
 // src/services/learner/learnerMerge.ts
@@ -41889,7 +42349,48 @@ function mergePlacement(a2, b) {
   const [win, lose] = ms8(b.at) > ms8(a2.at) ? [b, a2] : [a2, b];
   return { ...win, knownWords: [...new Set([...win.knownWords, ...lose.knownWords].map((w2) => w2.toLowerCase()))] };
 }
-function withNote(shard, note, goals, placement) {
+var MAX_VOTES = 50;
+var SURPRISE_KINDS = ["joke", "quote", "poem", "song"];
+function normalizeBuddyPrefs(raw) {
+  if (!isObj13(raw)) return void 0;
+  const votes = [];
+  for (const v5 of Array.isArray(raw.votes) ? raw.votes : []) {
+    if (isObj13(v5) && SURPRISE_KINDS.includes(v5.kind) && (v5.verdict === "like" || v5.verdict === "less") && isIso2(v5.at)) {
+      votes.push({ kind: v5.kind, verdict: v5.verdict, at: v5.at });
+    }
+  }
+  const surpriseAt = isIso2(raw.surpriseAt) ? raw.surpriseAt : void 0;
+  if (!votes.length && !surpriseAt) return void 0;
+  return mergeBuddyPrefs({ surpriseAt, votes }, void 0);
+}
+function mergeBuddyPrefs(a2, b) {
+  if (!a2 || !b) {
+    const one2 = a2 != null ? a2 : b;
+    if (!one2) return void 0;
+    a2 = one2;
+    b = { votes: [] };
+  }
+  const seen = /* @__PURE__ */ new Map();
+  for (const v5 of [...a2.votes, ...b.votes]) seen.set(`${v5.kind}|${v5.at}`, v5);
+  const votes = [...seen.values()].sort((x3, y3) => ms8(x3.at) - ms8(y3.at)).slice(-MAX_VOTES);
+  const at = [a2.surpriseAt, b.surpriseAt].filter((x3) => !!x3).sort((x3, y3) => ms8(y3) - ms8(x3))[0];
+  return at ? { surpriseAt: at, votes } : { votes };
+}
+function normalizeTopicLog(raw) {
+  const out = [];
+  for (const r of Array.isArray(raw) ? raw : []) {
+    if (!isObj13(r) || !isIso2(r.at) || !str14(r.threadId) || typeof r.start !== "number" || !Number.isFinite(r.start)) continue;
+    const refs = (Array.isArray(r.refs) ? r.refs : []).flatMap(
+      (f) => isObj13(f) && FOCUS_KINDS.includes(f.kind) && str14(f.id) ? [{ kind: f.kind, id: f.id }] : []
+    );
+    const topics = (Array.isArray(r.topics) ? r.topics : []).filter(str14);
+    out.push({ at: r.at, threadId: r.threadId, start: r.start, ...str14(r.notePath) ? { notePath: r.notePath } : {}, refs, topics });
+  }
+  return mergeTopicLog(out, []);
+}
+function withNote(shard, note, goals, placement, prefs, topicLog) {
+  if (topicLog == null ? void 0 : topicLog.length) shard.topicLog = topicLog;
+  if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
   if (goals == null ? void 0 : goals.length) shard.goals = goals;
   if (placement) shard.placement = placement;
@@ -41922,13 +42423,13 @@ function normalizeLearnerShard(raw) {
     wordTouches: normList2(s2.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList2(s2.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList2(s2.glosses, normalizeGloss), [])
-  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement));
+  }, normalizeGrammarNote(s2.grammarNote), mergeGoals(normList2(s2.goals, normalizeGoal), []), normalizePlacement(s2.placement), normalizeBuddyPrefs(s2.buddyPrefs), normalizeTopicLog(s2.topicLog));
 }
 function sortEvents(list2) {
   return list2.sort((a2, b) => ms8(a2.at) - ms8(b.at) || (a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0));
 }
 function mergeLearner(local, remote) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
   const a2 = local.meta.grammarMigratedAt;
   const b = remote.meta.grammarMigratedAt;
   const migrated = a2 && b ? ms8(a2) <= ms8(b) ? a2 : b : a2 != null ? a2 : b;
@@ -41951,10 +42452,10 @@ function mergeLearner(local, remote) {
     wordTouches: mergeTouches((_g = local.wordTouches) != null ? _g : [], (_h = remote.wordTouches) != null ? _h : []),
     wordCefr: mergeWordCefr((_i = local.wordCefr) != null ? _i : [], (_j = remote.wordCefr) != null ? _j : []),
     glosses: mergeGlosses((_k = local.glosses) != null ? _k : [], (_l = remote.glosses) != null ? _l : [])
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals((_m = local.goals) != null ? _m : [], (_n = remote.goals) != null ? _n : []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs), mergeTopicLog((_o = local.topicLog) != null ? _o : [], (_p = remote.topicLog) != null ? _p : []));
 }
 function learnerFingerprint(shard) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
   const rows = [`m|${(_a = shard.meta.grammarMigratedAt) != null ? _a : ""}|${(_b = shard.meta.asksMigratedAt) != null ? _b : ""}`];
   for (const e of shard.events) rows.push(`e|${e.id}`);
   for (const p of shard.pool) rows.push(`p|${p.id}|${p.updatedAt}|${(_c = p.removedAt) != null ? _c : ""}`);
@@ -41969,6 +42470,8 @@ function learnerFingerprint(shard) {
   for (const g of (_j = shard.glosses) != null ? _j : []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of (_k = shard.goals) != null ? _k : []) rows.push(`G|${g.id}|${g.updatedAt}`);
+  if (shard.buddyPrefs) rows.push(`B|${(_l = shard.buddyPrefs.surpriseAt) != null ? _l : ""}|${shard.buddyPrefs.votes.map((v5) => v5.at).join(",")}`);
+  for (const t2 of (_m = shard.topicLog) != null ? _m : []) rows.push(`T|${t2.threadId}|${t2.start}|${t2.at}`);
   if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
@@ -41989,7 +42492,7 @@ function pruneLearner(shard, now2) {
     wordTouches: ((_d = shard.wordTouches) != null ? _d : []).filter((w2) => w2.day >= touchCutoff),
     wordCefr: (_e = shard.wordCefr) != null ? _e : [],
     glosses: (_f = shard.glosses) != null ? _f : []
-  }, shard.grammarNote, shard.goals, shard.placement);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs, shard.topicLog);
 }
 function pruneQuestions(shard, now2) {
   const used = /* @__PURE__ */ new Set();
@@ -42124,13 +42627,13 @@ function tombstone(rec, now2) {
   return out;
 }
 function rebaseRecords(current, backup, opts, counts, changed) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       if (!c4.deletedAt && canonical(c4) === canonical(b)) {
         out.push(c4);
@@ -42152,7 +42655,7 @@ function rebaseRecords(current, backup, opts, counts, changed) {
     }
     changed.push(out[out.length - 1]);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     out.push(restored(b, void 0, opts.now));
     counts.revived++;
@@ -42169,15 +42672,15 @@ function restoredTurn(turn, now2) {
   return out;
 }
 function rebaseTurns(current, backup, opts, questions2) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const turns = [];
   let touched = false;
   const isQ = (t2) => t2.role === "user";
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       if (!c4.deletedAt && canonical(c4, TURN_META) === canonical(b, TURN_META)) {
         turns.push(c4);
@@ -42197,7 +42700,7 @@ function rebaseTurns(current, backup, opts, questions2) {
       } else turns.push(c4);
     } else turns.push(c4);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     turns.push(restoredTurn(b, opts.now));
     touched = true;
@@ -42207,13 +42710,13 @@ function rebaseTurns(current, backup, opts, questions2) {
   return { turns, touched };
 }
 function rebaseThreads(current, backup, opts, counts, changed) {
-  const live = /* @__PURE__ */ new Map();
-  for (const b of backup) if (!b.deletedAt) live.set(b.id, b);
+  const live2 = /* @__PURE__ */ new Map();
+  for (const b of backup) if (!b.deletedAt) live2.set(b.id, b);
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const c4 of current) {
     seen.add(c4.id);
-    const b = live.get(c4.id);
+    const b = live2.get(c4.id);
     if (b) {
       const { turns, touched } = rebaseTurns(c4.turns, b.turns, opts, counts.questions);
       const fieldsSame = !c4.deletedAt && canonical(c4, THREAD_META) === canonical(b, THREAD_META);
@@ -42238,7 +42741,7 @@ function rebaseThreads(current, backup, opts, counts, changed) {
     }
     changed.push(out[out.length - 1]);
   }
-  for (const b of live.values()) {
+  for (const b of live2.values()) {
     if (seen.has(b.id)) continue;
     const turns = b.turns.filter((t2) => !t2.deletedAt).map((t2) => restoredTurn(t2, opts.now));
     out.push({ ...restored(b, void 0, opts.now), turns });
@@ -42800,12 +43303,12 @@ function paragraphNumber2(content, anchor) {
 }
 function noteLearnerContext(content, words, paragraphThreads, now2) {
   const lines4 = ["\u3014\u5B78\u7FD2\u72C0\u6CC1\u3015\uFF08\u5B78\u7FD2\u8005\u5728\u9019\u7BC7\u505A\u904E\u7684\u4E8B\uFF0C\u51FA\u984C\u6642\u512A\u5148\u8003\u9019\u4E9B\u5730\u65B9\uFF09"];
-  const live = words.filter((w2) => !w2.deletedAt);
-  if (live.length) {
-    const list2 = live.slice(0, MAX_WORDS3).map((w2) => `${w2.word}\uFF08${wordStatus(w2, now2)}\uFF09`);
-    lines4.push(`- \u9019\u7BC7\u6536\u9304\u7684\u55AE\u5B57\uFF08${live.length}\uFF09\uFF1A${list2.join("\u3001")}${live.length > MAX_WORDS3 ? "\u2026" : ""}`);
+  const live2 = words.filter((w2) => !w2.deletedAt);
+  if (live2.length) {
+    const list2 = live2.slice(0, MAX_WORDS3).map((w2) => `${w2.word}\uFF08${wordStatus(w2, now2)}\uFF09`);
+    lines4.push(`- \u9019\u7BC7\u6536\u9304\u7684\u55AE\u5B57\uFF08${live2.length}\uFF09\uFF1A${list2.join("\u3001")}${live2.length > MAX_WORDS3 ? "\u2026" : ""}`);
   }
-  const wordAsks = live.flatMap((w2) => {
+  const wordAsks = live2.flatMap((w2) => {
     const asks = asksOf(w2.thread);
     return asks.length ? [`${w2.word} ${asks.join("\u3001")}`] : [];
   });
@@ -43076,10 +43579,33 @@ function parseDigest(text2) {
     const yours = str15(u.yours);
     if (subject && yours) understandings.push({ subject, yours, ok: u.ok === true, feedback: str15(u.feedback) });
   }
-  return { topics: strings2(raw.topics, 3), corrections, understandings, words: strings2(raw.words, 20) };
+  const knowledge = strings2(raw.knowledge, 12);
+  return { topics: strings2(raw.topics, 3), corrections, understandings, words: strings2(raw.words, 20), ...knowledge.length ? { knowledge } : {} };
 }
 function digestIsEmpty(d) {
   return !d.topics.length && !d.corrections.length && !d.understandings.length && !d.words.length;
+}
+
+// src/core/buddy/questionBlock.ts
+function formatQuestion(q) {
+  var _a;
+  const lines4 = [];
+  if (q.tag) lines4.push(q.tag);
+  lines4.push(q.source === "flashcard" ? `\u55AE\u5B57\u5361\uFF1A${q.text}` : `\u984C\u76EE\uFF1A${q.text}`);
+  if ((_a = q.options) == null ? void 0 : _a.length) {
+    lines4.push("\u9078\u9805\uFF1A");
+    for (const o of q.options) lines4.push(`- ${o}`);
+  }
+  if (!q.answered) {
+    lines4.push("\u72C0\u614B\uFF1A\u9084\u6C92\u4F5C\u7B54\uFF08\u53EA\u7D66\u63D0\u793A\uFF0C\u4E0D\u8981\u7D66\u7B54\u6848\uFF09");
+  } else {
+    const parts = ["\u72C0\u614B\uFF1A\u5DF2\u4F5C\u7B54"];
+    if (q.given) parts.push(`\u4ED6\u9078\uFF0F\u7B54\u7684\u662F\uFF1A${q.given}`);
+    if (q.correct !== void 0) parts.push(q.correct ? "\u7D50\u679C\uFF1A\u7B54\u5C0D" : "\u7D50\u679C\uFF1A\u7B54\u932F");
+    lines4.push(parts.join("\uFF1B"));
+    if (q.answer) lines4.push(`\u6B63\u78BA\u7B54\u6848\uFF1A${q.answer}`);
+  }
+  return lines4.join("\n");
 }
 
 // src/services/threads/pin.ts
@@ -43198,7 +43724,7 @@ var ThreadService = class {
     this.deps.ai.cancel(threadId);
   }
   async ask(p) {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f, _g;
     await this.ensureLoaded();
     if (this.disposed || this.active.has(p.threadId)) return;
     let thread = this.get(p.threadId);
@@ -43222,6 +43748,7 @@ var ThreadService = class {
     if (p.subjectEntryId) user.subjectEntryId = p.subjectEntryId;
     if (p.shareSubject) user.shareSubject = p.shareSubject;
     if (p.shareSource) user.shareSource = p.shareSource;
+    if (p.ctx) user.ctx = p.ctx;
     const answer2 = {
       id: this.newId(),
       role: "assistant",
@@ -43258,11 +43785,19 @@ var ThreadService = class {
       if (p.anchor.kind === "buddy") {
         const suggestions = parseSuggestions(r.text);
         if (suggestions.length) answer2.suggestions = suggestions;
+        const goTo2 = parseGoTo(r.text);
+        if (goTo2.length) answer2.goTo = goTo2;
+        const emoji = parseEmoji(r.text);
+        if (emoji) answer2.emoji = emoji;
+        if (p.surprise) {
+          answer2.surprise = p.surprise;
+          (_c = (_b = this.deps).onSurpriseShown) == null ? void 0 : _c.call(_b, p.surprise);
+        }
       }
     } catch (e) {
       if (this.disposed) return;
-      const streamed = (_b = this.partial.get(answer2.id)) != null ? _b : "";
-      answer2.content = (_c = isAiError(e) ? e.extra.partialText : void 0) != null ? _c : streamed;
+      const streamed = (_d = this.partial.get(answer2.id)) != null ? _d : "";
+      answer2.content = (_e = isAiError(e) ? e.extra.partialText : void 0) != null ? _e : streamed;
       if (isAiError(e) && e.code === "aborted") {
         answer2.status = "aborted";
       } else {
@@ -43277,7 +43812,7 @@ var ThreadService = class {
         this.partial.delete(answer2.id);
         this.changed(thread);
         this.reportAsked(user, answer2, thread.anchor);
-        (_e = (_d = this.deps).onDiscussed) == null ? void 0 : _e.call(_d, thread.anchor, answer2.status === "done");
+        (_g = (_f = this.deps).onDiscussed) == null ? void 0 : _g.call(_f, thread.anchor, answer2.status === "done");
       }
     }
   }
@@ -43321,7 +43856,7 @@ var ThreadService = class {
   async retryWord(entry, turnId) {
     const question = this.dropFailedRound(this.wordThread(entry.id), turnId);
     if (!(question == null ? void 0 : question.taskId)) return;
-    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection });
+    await this.askWord(entry, { taskId: question.taskId, question: question.question, selection: question.selection, ...question.ctx ? { ctx: question.ctx } : {} });
   }
   // Tombstones an answer and the question before it; returns the question.
   // Public for TriviaService.retry, which re-asks the round its own way.
@@ -43357,7 +43892,7 @@ var ThreadService = class {
   // one (or starts it, when nothing is stored under it yet). Resolves to the
   // thread id, or null when the id belongs to another kind of thread.
   async askBuddy(threadId, req) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
     await this.ensureLoaded();
     const id2 = threadId != null ? threadId : this.newBuddyThreadId();
     const existing = this.threads.find((th) => th.id === id2 && !th.deletedAt);
@@ -43369,19 +43904,52 @@ var ThreadService = class {
       console.error("Vocab Tracker: buddy context failed", e);
     }
     const share = req.taskId === "buddy.share" ? await this.pickShareBrief() : void 0;
+    const ctx = this.withGoals(req.ctx);
+    const targets = (_f = (_e = (_d = this.deps).navTargets) == null ? void 0 : _e.call(_d)) != null ? _f : [];
+    const surprise = (ctx == null ? void 0 : ctx.question) ? null : (_k = (_j = (_i = this.deps).surpriseHint) == null ? void 0 : _j.call(_i, `${(_g = req.question) != null ? _g : ""}
+${(_h = req.selection) != null ? _h : ""}`.trim())) != null ? _k : null;
     await this.ask({
       threadId: id2,
       anchor: { kind: "buddy" },
       taskId: req.taskId,
-      input: { context, question: req.question, selection: req.selection, ...share ? { share: share.brief, shareStyle: share.style, ...share.source } : {} },
+      input: {
+        context,
+        question: req.question,
+        selection: req.selection,
+        ...share ? { share: share.brief, shareStyle: share.style, ...share.source } : {},
+        ...(ctx == null ? void 0 : ctx.question) ? { practice: formatQuestion(ctx.question) } : {},
+        ...targets.length ? { nav: navPromptList(targets) } : {},
+        ...surprise ? { surprise: surprise.hint } : {}
+      },
       display: this.displayFor(req),
       question: req.question,
       selection: req.selection,
       ...(share == null ? void 0 : share.subject) ? { shareSubject: share.subject } : {},
-      ...(share == null ? void 0 : share.card) ? { shareSource: share.card } : {}
+      ...(share == null ? void 0 : share.card) ? { shareSource: share.card } : {},
+      ...ctx ? { ctx } : {},
+      ...surprise ? { surprise: surprise.kind } : {}
     });
     void this.archiveBuddy(id2).catch((e) => console.error("Vocab Tracker: buddy archive failed", e));
     return id2;
+  }
+  // The context with the goals in progress filled in (when the caller left them out).
+  withGoals(ctx) {
+    var _a, _b;
+    if (!ctx) return void 0;
+    if (ctx.goals) return ctx;
+    const goals = (_b = (_a = this.deps).activeGoals) == null ? void 0 : _b.call(_a);
+    return (goals == null ? void 0 : goals.length) ? { ...ctx, goals } : ctx;
+  }
+  // 喜歡／少一點 on an answer's surprise.
+  setSurpriseVerdict(threadId, turnId, verdict) {
+    var _a, _b;
+    const thread = this.get(threadId);
+    const turn = thread == null ? void 0 : thread.turns.find((x3) => x3.id === turnId && !x3.deletedAt);
+    if (!thread || !turn || turn.role !== "assistant" || !turn.surprise) return;
+    turn.surpriseVerdict = verdict;
+    turn.updatedAt = this.nowIso();
+    this.changed(thread);
+    (_b = (_a = this.deps).onSurpriseVote) == null ? void 0 : _b.call(_a, turn.surprise, verdict);
   }
   async pickShareBrief() {
     var _a, _b, _c, _d;
@@ -43421,6 +43989,7 @@ var ThreadService = class {
     };
     const entries = buildEntries(batch, (_b = pairs[ARCHIVE_TAKE]) == null ? void 0 : _b.user, labelOf2);
     const digest = await this.digestOf(entries, cfg);
+    const refs = this.knowledgeRefs(batch, digest);
     const words = (digest == null ? void 0 : digest.words.length) ? digest.words : fallbackWords(entries, (_c = cfg.isSavedWord) != null ? _c : (() => false));
     const section4 = renderBatchSection({ threadId, start: start4, entries, digest, words, now: now2, wordLink: cfg.wordLink });
     const existing = (_e = (_d = cfg.findNote) == null ? void 0 : _d.call(cfg, `buddy-day-${day}`)) != null ? _e : null;
@@ -43437,6 +44006,9 @@ var ThreadService = class {
       await cfg.create(path, renderDayNote(day, words, section4, now2));
       (_g = cfg.onSaved) == null ? void 0 : _g.call(cfg, path);
     }
+    if (this.deps.saveTopicLog && (refs.refs.length || refs.topics.length)) {
+      this.deps.saveTopicLog({ at: this.nowIso(), threadId, start: start4, notePath: path, ...refs });
+    }
     const stamp = this.nowIso();
     for (const p of batch) {
       for (const turn of [p.user, p.assistant]) {
@@ -43447,12 +44019,39 @@ var ThreadService = class {
     thread.archivedCount = start4 + ARCHIVE_TAKE;
     this.changed(thread);
   }
+  // The knowledge points the eight groups touched: the questions asked about
+  // plus what the digest picked (only ids validRef accepts).
+  knowledgeRefs(batch, digest) {
+    var _a, _b, _c, _d, _e;
+    const refs = [];
+    const add4 = (r) => {
+      if (!refs.some((x3) => x3.kind === r.kind && x3.id === r.id)) refs.push(r);
+    };
+    for (const p of batch) {
+      const f = (_b = (_a = p.user.ctx) == null ? void 0 : _a.question) == null ? void 0 : _b.focus;
+      if (f) add4(f);
+    }
+    const topics = [];
+    for (const id2 of (_c = digest == null ? void 0 : digest.knowledge) != null ? _c : []) {
+      const r = (_e = (_d = this.deps).validRef) == null ? void 0 : _e.call(_d, id2);
+      if (!r) continue;
+      add4(r);
+      if (!topics.includes(id2)) topics.push(id2);
+    }
+    return { refs, topics };
+  }
   // The AI's 這次的收穫; null when it is off or fails (the note then lists words only).
   async digestOf(entries, cfg) {
-    var _a;
+    var _a, _b, _c, _d;
     if (!((_a = cfg.digestReady) == null ? void 0 : _a.call(cfg))) return null;
+    let refsText = "";
     try {
-      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries) }, []);
+      refsText = (_d = (_c = (_b = this.deps).digestRefs) == null ? void 0 : _c.call(_b)) != null ? _d : "";
+    } catch (e) {
+      console.error("Vocab Tracker: digest refs failed", e);
+    }
+    try {
+      const { request } = this.deps.ai.prepare("buddy.digest", { conversation: digestConversation(entries), ...refsText ? { refs: refsText } : {} }, []);
       const r = await this.deps.ai.complete(request, { threadId: `digest:${this.newId()}` });
       const d = parseDigest(r.text);
       return d && !digestIsEmpty(d) ? d : null;
@@ -43573,8 +44172,8 @@ ${ref.lineStart}`;
   // The note's discussion: the live one anchored to it, else the id a first
   // question will create (the hash of the path; a deleted one's id isn't reused).
   noteThreadId(path) {
-    const live = this.threads.find((th) => !th.deletedAt && th.anchor.kind === "note" && th.anchor.path === path);
-    if (live) return live.id;
+    const live2 = this.threads.find((th) => !th.deletedAt && th.anchor.kind === "note" && th.anchor.path === path);
+    if (live2) return live2.id;
     const base2 = `note:${sha1(path).slice(0, 12)}`;
     let id2 = base2;
     for (let n = 2; this.threads.some((th) => th.id === id2); n++) id2 = `${base2}-${n}`;
@@ -43922,8 +44521,8 @@ var LearnStore = class {
   // same id as a fresh record — a newer updatedAt than the tombstone, so
   // the save wins the merge on every device.
   favoriteVerb(entry) {
-    const live = this.verbFavorite(entry.id);
-    if (live) return live;
+    const live2 = this.verbFavorite(entry.id);
+    if (live2) return live2;
     const id2 = verbFavoriteId(entry.id);
     const dead = this.verbList.find((v5) => v5.id === id2);
     const rec = { id: id2, entryId: entry.id, word: entry.word, rev: dead == null ? void 0 : dead.rev };
@@ -43954,8 +44553,8 @@ var LearnStore = class {
   }
   favoriteUsage(entry, pos) {
     if (pos === "v") return this.favoriteVerb(entry);
-    const live = this.usageFavorite(entry.id, pos);
-    if (live) return live;
+    const live2 = this.usageFavorite(entry.id, pos);
+    if (live2) return live2;
     const id2 = usageFavoriteId(entry.id, pos);
     const dead = this.verbList.find((v5) => v5.id === id2);
     const rec = { id: id2, entryId: entry.id, word: entry.word, pos, rev: dead == null ? void 0 : dead.rev };
@@ -44247,7 +44846,7 @@ function poolRoom(items, track2) {
 }
 function addToPool(items, track2, add4, now2) {
   const seen = new Set(items.filter((i) => i.track === track2).map((i) => i.questionId));
-  let seq = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
+  let seq2 = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
   let room = poolRoom(items, track2);
   const iso = now2.toISOString();
   const out = [];
@@ -44260,7 +44859,7 @@ function addToPool(items, track2, add4, now2) {
       id: `${track2}:${a2.questionId}`,
       track: track2,
       questionId: a2.questionId,
-      seq: ++seq,
+      seq: ++seq2,
       addedAt: iso,
       updatedAt: iso
     };
@@ -44602,6 +45201,25 @@ var LearnerStore = class {
   setPlacement(p) {
     this.data.placement = p;
     this.events.emit("placement:change", p);
+    this.scheduleWrite();
+  }
+  // ── 驚喜偏好 (規劃書 18 P2) ───────────────────────────────────
+  buddyPrefs() {
+    return this.data.buddyPrefs;
+  }
+  setBuddyPrefs(p) {
+    this.data.buddyPrefs = p;
+    this.events.emit("buddyPrefs:change", p);
+    this.scheduleWrite();
+  }
+  // ── 知識點紀錄 (規劃書 18 P2 §6.2 ②) ──────────────────────────
+  topicLog() {
+    var _a;
+    return (_a = this.data.topicLog) != null ? _a : [];
+  }
+  addTopicLog(e) {
+    var _a;
+    this.data.topicLog = mergeTopicLog((_a = this.data.topicLog) != null ? _a : [], [e]);
     this.scheduleWrite();
   }
   // ── Migration ─────────────────────────────────────────────────
@@ -46816,9 +47434,9 @@ var QuestionService = class {
   // of the pool, so the next one carries on from it.
   previousScenario() {
     var _a;
-    const live = this.deps.learner.pool(GRAMMAR, this.deps.lane);
-    for (let i = live.length - 1; i >= 0; i--) {
-      const last2 = (_a = this.deps.grammar.question(live[i].questionId)) == null ? void 0 : _a.scenario;
+    const live2 = this.deps.learner.pool(GRAMMAR, this.deps.lane);
+    for (let i = live2.length - 1; i >= 0; i--) {
+      const last2 = (_a = this.deps.grammar.question(live2[i].questionId)) == null ? void 0 : _a.scenario;
       if (!last2) continue;
       const lines4 = this.deps.grammar.questions().filter((q) => {
         var _a2;
@@ -47321,9 +47939,9 @@ var ScenarioService = class {
   previousScenario(track2) {
     var _a;
     const learner = this.deps.learner;
-    const live = learner.pool(track2, this.deps.lane);
-    for (let i = live.length - 1; i >= 0; i--) {
-      const last2 = (_a = learner.practiceQuestion(live[i].questionId)) == null ? void 0 : _a.scenario;
+    const live2 = learner.pool(track2, this.deps.lane);
+    for (let i = live2.length - 1; i >= 0; i--) {
+      const last2 = (_a = learner.practiceQuestion(live2[i].questionId)) == null ? void 0 : _a.scenario;
       if (!last2) continue;
       const lines4 = learner.practiceQuestions(track2).filter((q) => q.scenario.id === last2.id).sort((x3, y3) => x3.scenario.seq - y3.scenario.seq).flatMap((q) => {
         var _a2;
@@ -47520,17 +48138,17 @@ var LearnerModel = class {
   senseStats(id2) {
     let correct = 0;
     let wrong = 0;
-    const seq = [];
+    const seq2 = [];
     for (const e of this.deps.learner.learnEvents({ focusId: id2 })) {
       if (e.focus.kind !== "sense") continue;
       if (e.result !== "correct" && e.result !== "wrong" && e.result !== "hinted") continue;
       const ok = e.result === "correct";
       if (ok) correct++;
       else wrong++;
-      seq.push({ at: Date.parse(e.at), ok });
+      seq2.push({ at: Date.parse(e.at), ok });
     }
-    seq.sort((a2, b) => a2.at - b.at);
-    return { correct, wrong, recent: seq.slice(-3).map((x3) => x3.ok) };
+    seq2.sort((a2, b) => a2.at - b.at);
+    return { correct, wrong, recent: seq2.slice(-3).map((x3) => x3.ok) };
   }
   vocab(now2) {
     const out = { total: 0, learning: 0, mature: 0, due: 0 };
@@ -49665,7 +50283,7 @@ var MorphemeService = class {
   stats(type) {
     var _a;
     const list2 = this.deps.learn.morphemes();
-    const live = list2.filter((m2) => !m2.mergedInto && m2.type === type);
+    const live2 = list2.filter((m2) => !m2.mergedInto && m2.type === type);
     const liked = new Map(this.deps.vocab.entries.filter((e) => e.liked === true).map((e) => [e.id, e]));
     const learnedMap = /* @__PURE__ */ new Map();
     for (const meta of this.deps.learn.allWordMeta()) {
@@ -49683,7 +50301,7 @@ var MorphemeService = class {
       }
     }
     const out = [];
-    for (const m2 of live) {
+    for (const m2 of live2) {
       const learned = (_a = learnedMap.get(m2.id)) != null ? _a : [];
       if (!learned.length) continue;
       const learnedWords = new Set(learned.map((e) => key6(e.word)));
@@ -49900,11 +50518,697 @@ var SelectionTracker = class {
   }
 };
 
-// src/platform/ObsidianWordlists.ts
+// src/ui/buddy/buddyWiring.ts
 var import_obsidian69 = require("obsidian");
+
+// src/core/goals/today.ts
+var TODAY_GRAMMAR_TARGET = 3;
+var MINUTES_GAP = 5;
+var MIN_DAYS = 3;
+function todayThings(goals, p) {
+  const due = p.dueCards();
+  const items = [{ kind: "review", n: due, done: due <= 0, go: "page:flashcards" }];
+  const active2 = activeStagedGoals(goals);
+  if (!active2.length) return items;
+  const words = [];
+  for (const g of active2) for (const w2 of p.addedToday(g.id)) if (!words.includes(w2)) words.push(w2);
+  if (words.length) {
+    items.push({ kind: "newWords", n: words.length, done: words.every((w2) => p.wordState(w2) === "studied"), go: "page:flashcards" });
+  }
+  for (const g of active2) {
+    const ids = goalTopicIds(g);
+    if (!ids.length || !currentStage(g)) continue;
+    items.push({ kind: "grammar", n: TODAY_GRAMMAR_TARGET, done: p.grammarAnsweredToday(ids) >= TODAY_GRAMMAR_TARGET, go: `goal:${g.id}` });
+    break;
+  }
+  return items.slice(0, 3);
+}
+function actualDailyMinutes(events, now2, days = 14) {
+  var _a, _b;
+  const since = now2.getTime() - days * 864e5;
+  const perDay = /* @__PURE__ */ new Map();
+  for (const e of events) {
+    const t2 = Date.parse(e.at);
+    if (Number.isNaN(t2) || t2 < since || t2 > now2.getTime()) continue;
+    const day = localDayOf(new Date(t2));
+    perDay.set(day, ((_a = perDay.get(day)) != null ? _a : 0) + ((_b = e.ms) != null ? _b : 0));
+  }
+  if (perDay.size < MIN_DAYS) return null;
+  let total2 = 0;
+  for (const v5 of perDay.values()) total2 += v5;
+  return total2 / perDay.size / 6e4;
+}
+function minutesReminder(setting, actual) {
+  if (actual === null) return null;
+  if (actual - setting >= MINUTES_GAP) return "more";
+  if (setting - actual >= MINUTES_GAP) return "less";
+  return null;
+}
+
+// src/core/buddy/surprise.ts
+var KINDS4 = ["joke", "quote", "poem", "song"];
+var DAY_MS8 = 864e5;
+var TIRED_RE = /累|疲|沒力|沒精神|想放棄|撐不住|好煩|\b(?:tired|exhausted|sleepy|drained|burn(?:ed|t)?[ -]?out)\b|\bgive up\b/i;
+function looksTired(text2) {
+  return TIRED_RE.test(text2);
+}
+function weight(kind, votes) {
+  let like = 0;
+  let less = 0;
+  for (const v5 of votes) {
+    if (v5.kind !== kind) continue;
+    if (v5.verdict === "like") like++;
+    else less++;
+  }
+  const w2 = 1 + Math.min(2, like * 0.5);
+  return less > like ? w2 * 0.3 : w2;
+}
+function pickSurprise(i) {
+  if (i.mode === "off") return null;
+  const last2 = i.lastAt ? Date.parse(i.lastAt) : NaN;
+  if (!Number.isNaN(last2)) {
+    if (localDay(new Date(last2)) === localDay(i.now)) return null;
+    if (i.mode === "sometimes" && i.now.getTime() - last2 < 2 * DAY_MS8 && !i.signals.firstToday && !i.signals.tired) return null;
+  }
+  if (i.mode === "sometimes" && i.random() >= 0.5) return null;
+  const pool = i.signals.tired ? KINDS4.filter((k) => k !== "joke") : KINDS4;
+  const ws = pool.map((k) => weight(k, i.votes));
+  const total2 = ws.reduce((a2, b) => a2 + b, 0);
+  let r = i.random() * total2;
+  for (let n = 0; n < pool.length; n++) {
+    r -= ws[n];
+    if (r < 0) return pool[n];
+  }
+  return pool[pool.length - 1];
+}
+var KIND_LABEL2 = { joke: "\u7B11\u8A71", quote: "\u5F15\u7D93\u64DA\u5178", poem: "\u8A69\u8A5E", song: "\u6B4C\u66F2" };
+var KIND_GUIDE = {
+  joke: "\u7B11\u8A71\uFF1AA1\u2013A2 \u7684\u5B78\u751F\u7528\u7C21\u55AE\u7684\u5B57\u4E26\u9644\u4E2D\u6587\u89E3\u91CB\u7B11\u9EDE\uFF0CB1 \u4EE5\u4E0A\u76F4\u63A5\u7528\u82F1\u6587\u3002",
+  quote: "\u5F15\u7D93\u64DA\u5178\uFF1A\u4E00\u53E5\u82F1\u6587\u8AFA\u8A9E\u6216\u540D\u8A00\uFF0C\u9644\u4E2D\u6587\u5C0D\u7167\u548C\u51FA\u8655\uFF0C\u9806\u4FBF\u5E36\u4E00\u500B\u53EF\u4EE5\u5B78\u7684\u5B57\u6216\u53E5\u578B\u3002",
+  poem: "\u8A69\u8A5E\uFF1A\u82F1\u6587\u8A69\u53E5\u914D\u4E2D\u6587\u7FFB\u8B6F\uFF1B\u4E2D\u6587\u53E4\u5178\u8A69\u8A5E\u5247\u914D\u82F1\u6587\u7FFB\u8B6F\u3002",
+  song: "\u6B4C\u66F2\uFF1A\u53EA\u7D66\u66F2\u540D\u3001\u6B4C\u624B\u548C\u63A8\u85A6\u539F\u56E0\uFF0C\u6B4C\u8A5E\u6700\u591A\u5F15\u4E00\u53E5\u77ED\u53E5\uFF1B\u4E0D\u8981\u7DE8\u9020\u4E0D\u5B58\u5728\u7684\u6B4C\u3002"
+};
+function surpriseHintText(kind, tired) {
+  const lines4 = [
+    `\u3014\u9019\u8F2A\u53EF\u4EE5\u52A0\u4E00\u9EDE\uFF1A${KIND_LABEL2[kind]}\u3015`,
+    KIND_GUIDE[kind],
+    "\u653E\u5728\u6B63\u6587\u6700\u5F8C\u4E00\u5C0F\u6BB5\uFF0C\u7C21\u77ED\u81EA\u7136\uFF1B\u540D\u8A00\u8A69\u53E5\u8981\u9644\u51FA\u8655\uFF0C\u4E0D\u78BA\u5B9A\u51FA\u8655\u5C31\u4E0D\u5BEB\u51FA\u8655\u3002"
+  ];
+  if (tired) lines4.push("\u4ED6\u8AAA\u6709\u9EDE\u7D2F\uFF0C\u6311\u6EAB\u6696\u3001\u5B89\u6170\u7684\u5167\u5BB9\uFF0C\u4E0D\u8981\u958B\u73A9\u7B11\u3002");
+  return lines4.join("\n");
+}
+
+// src/ui/buddy/orbModel.ts
+var DEFAULT_ORB_POS = { side: "right", yFrac: 0.8 };
+var ORB_SIZE = 52;
+var CLICK_SLOP = 5;
+var EDGE_GAP = 12;
+var TOP_GAP = 8;
+var BOTTOM_GAP = 8;
+var MOBILE_BOTTOM_GAP = 80;
+var POP_W = 360;
+var POP_H = 480;
+var POP_GAP = 8;
+function norm(p) {
+  return p.replace(/\/+$/, "");
+}
+function orbScope(input) {
+  if (input.viewType && input.viewTypes.includes(input.viewType)) return true;
+  const { path } = input;
+  const folder = norm(input.folder);
+  if (!path || !folder) return false;
+  if (path === input.buddyPath) return false;
+  return path.startsWith(`${folder}/`) && path.endsWith(".md");
+}
+function orbKey(mobile) {
+  return `buddy.orb.pos.${mobile ? "mobile" : "desktop"}`;
+}
+function yRange(h, size, mobile) {
+  const min = TOP_GAP;
+  const max = Math.max(min, h - size - (mobile ? MOBILE_BOTTOM_GAP : BOTTOM_GAP));
+  return { min, max };
+}
+function snapPosition(x3, y3, w2, h, size, mobile) {
+  const side2 = x3 + size / 2 < w2 / 2 ? "left" : "right";
+  const { min, max } = yRange(h, size, mobile);
+  const yFrac = max === min ? 0 : Math.min(1, Math.max(0, (y3 - min) / (max - min)));
+  return { side: side2, yFrac };
+}
+function placeOrb(pos, w2, h, size, mobile) {
+  const { min, max } = yRange(h, size, mobile);
+  const left = pos.side === "left" ? EDGE_GAP : Math.max(EDGE_GAP, w2 - size - EDGE_GAP);
+  const top = Math.round(min + (max - min) * pos.yFrac);
+  return { left, top };
+}
+function clampDrag(x3, y3, w2, h, size, mobile) {
+  const { min, max } = yRange(h, size, mobile);
+  return {
+    left: Math.min(Math.max(EDGE_GAP, x3), Math.max(EDGE_GAP, w2 - size - EDGE_GAP)),
+    top: Math.min(Math.max(min, y3), max)
+  };
+}
+function parseOrbPos(raw) {
+  if (!raw) return { ...DEFAULT_ORB_POS };
+  try {
+    const v5 = JSON.parse(raw);
+    if (!v5 || v5.side !== "left" && v5.side !== "right") return { ...DEFAULT_ORB_POS };
+    if (typeof v5.yFrac !== "number" || !Number.isFinite(v5.yFrac)) return { ...DEFAULT_ORB_POS };
+    return { side: v5.side, yFrac: Math.min(1, Math.max(0, v5.yFrac)) };
+  } catch (e) {
+    return { ...DEFAULT_ORB_POS };
+  }
+}
+function serializeOrbPos(pos) {
+  return JSON.stringify({ side: pos.side, yFrac: Math.round(pos.yFrac * 1e3) / 1e3 });
+}
+function orbFace(thread) {
+  const turns = liveTurns(thread);
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const t2 = turns[i];
+    if (t2.role === "assistant" && t2.emoji) return t2.emoji;
+  }
+  return "B";
+}
+function badgeCount(today) {
+  return today.filter((i) => !i.done).length;
+}
+function popoverPlacement(orb, w2, h, mobile) {
+  if (mobile) {
+    const height2 = Math.round(h * 0.78);
+    return { left: 0, top: h - height2, width: w2, height: height2, sheet: true };
+  }
+  const width = Math.min(POP_W, w2 - 16);
+  const height = Math.min(POP_H, h - 16);
+  let left = orb.side === "right" ? orb.left + orb.size - width : orb.left;
+  left = Math.min(Math.max(8, left), Math.max(8, w2 - width - 8));
+  let top = orb.top - height - POP_GAP;
+  if (top < 8) top = orb.top + orb.size + POP_GAP;
+  top = Math.min(Math.max(8, top), Math.max(8, h - height - 8));
+  return { left, top, width, height, sheet: false };
+}
+
+// src/ui/buddy/buddyWiring.ts
+var L = {
+  hint: {
+    flashcards: "\u8907\u7FD2\u55AE\u5B57\u5361",
+    families: "\u770B\u5B57\u65CF\u6A39",
+    verbs: "\u67E5\u52D5\u8A5E\u7528\u6CD5",
+    trivia: "\u770B\u55AE\u5B57\u51B7\u77E5\u8B58",
+    dna: "\u770B\u5B57\u6839\u5B57\u9996",
+    grammar: "\u6587\u6CD5\u5730\u5716\u8207\u6211\u7684\u76EE\u6A19",
+    practice: "\u7DF4\u7FD2\u4E2D\u5FC3",
+    polysemy: "\u4E00\u5B57\u591A\u7FA9\u5730\u5716",
+    buddy: "\u548C Buddy \u804A\u5929"
+  },
+  goal: "\u6211\u7684\u76EE\u6A19",
+  topic: "\u6587\u6CD5\u4E3B\u984C"
+};
+var TRACKS2 = ["grammar", "poly", "vocab", "mix", "para"];
+var MAX_REFS = 60;
+var BuddyWiring = class {
+  constructor(plugin) {
+    this.plugin = plugin;
+    this.orbThread = null;
+  }
+  // ── 導航 ──────────────────────────────────────────────────────
+  navTargets() {
+    var _a, _b;
+    const p = this.plugin;
+    const out = ENTRY_FILES.map((d) => ({ id: `page:${d.id}`, label: d.name, hint: L.hint[d.id] }));
+    for (const tr of TRACKS2) out.push({ id: `practice:${tr}`, label: t(`buddy.nav.practice.${tr}`), hint: "" });
+    const goals = activeStagedGoals((_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : []);
+    for (const g of goals) {
+      const title = g.title.zh || g.text;
+      out.push({ id: `goal:${g.id}`, label: title, hint: L.goal });
+      for (const id2 of goalTopicIds(g)) {
+        const t2 = topicById(id2);
+        if (t2 && !out.some((x3) => x3.id === `topic:${id2}`)) out.push({ id: `topic:${id2}`, label: t2.title, hint: L.topic });
+      }
+    }
+    return out;
+  }
+  go(id2) {
+    const p = this.plugin;
+    const at = id2.indexOf(":");
+    const kind = id2.slice(0, at);
+    const rest = id2.slice(at + 1);
+    if (kind === "page" && ENTRY_FILES.some((d) => d.id === rest)) void p.openEntryFile(rest);
+    else if (kind === "practice" && TRACKS2.includes(rest)) void p.openPracticeTab(rest);
+    else if (kind === "goal") void p.openGoal(rest);
+    else if (kind === "topic" && topicById(rest)) void p.grammarPages.open(rest);
+  }
+  // ── 今天 3 件事 + 階段列 ────────────────────────────────────────
+  todayProviders(now2) {
+    const p = this.plugin;
+    const stageState2 = p.stageProviders().wordState;
+    return {
+      // Scheduled (non-new) cards the review queue offers right now.
+      dueCards: () => p.srs.queue().filter((e) => !isNewCard(e)).length,
+      addedToday: (goalId) => {
+        const origin = goalOrigin(goalId);
+        return p.store.entries.filter((e) => !e.deletedAt && e.origin === origin && e.createdAt && localDayOf(new Date(e.createdAt)) === localDayOf(now2)).map((e) => e.word.trim().toLowerCase());
+      },
+      wordState: stageState2,
+      grammarAnsweredToday: (topicIds) => {
+        const today = localDayOf(now2);
+        return p.learner.learnEvents({ track: "grammar" }).filter((e) => localDayOf(new Date(e.at)) === today && topicIds.some((id2) => e.focus.id === id2 || e.focus.id.startsWith(`${id2}/`))).length;
+      }
+    };
+  }
+  stageBar() {
+    var _a, _b, _c, _d;
+    const p = this.plugin;
+    const now2 = /* @__PURE__ */ new Date();
+    const goals = (_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [];
+    const active2 = activeStagedGoals(goals);
+    const view = {
+      goals: active2.map((g) => {
+        var _a2, _b2;
+        const s2 = currentStage(g);
+        const n = s2 ? ((_b2 = (_a2 = g.stages) == null ? void 0 : _a2.indexOf(s2)) != null ? _b2 : 0) + 1 : 0;
+        return { title: g.title.zh || g.text, stage: s2 ? t("buddy.nav.stage", { n, title: s2.title }) : void 0, day: s2 ? t("buddy.nav.day", { d: stageDay(s2, now2), n: stageLength(s2) }) : void 0 };
+      }),
+      today: todayThings(goals, this.todayProviders(now2)),
+      reminder: active2.length ? minutesReminder((_d = (_c = p.store.settings.learner) == null ? void 0 : _c.dailyMinutes) != null ? _d : 15, this.actualMinutes(now2)) : null
+    };
+    return view;
+  }
+  actualMinutes(now2 = /* @__PURE__ */ new Date()) {
+    return this.plugin.learner ? actualDailyMinutes(this.plugin.learner.learnEvents(), now2) : null;
+  }
+  activeGoals() {
+    var _a, _b;
+    return activeStagedGoals((_b = (_a = this.plugin.learner) == null ? void 0 : _a.goals()) != null ? _b : []).map((g) => {
+      var _a2;
+      return { goalId: g.id, stageId: (_a2 = currentStage(g)) == null ? void 0 : _a2.id };
+    });
+  }
+  // ── 小驚喜 ────────────────────────────────────────────────────
+  firstToday(now2) {
+    const today = localDayOf(now2);
+    return !this.plugin.threads.buddyThreads().some((th) => th.turns.some((t2) => t2.role === "user" && !t2.deletedAt && localDayOf(new Date(t2.at)) === today));
+  }
+  surpriseHint(text2) {
+    var _a, _b, _c, _d;
+    const p = this.plugin;
+    const now2 = /* @__PURE__ */ new Date();
+    const tired = looksTired(text2);
+    const prefs = (_a = p.learner) == null ? void 0 : _a.buddyPrefs();
+    const mode = (_c = (_b = p.store.settings.learner) == null ? void 0 : _b.surprise) != null ? _c : "sometimes";
+    const kind = pickSurprise({ mode, lastAt: prefs == null ? void 0 : prefs.surpriseAt, votes: (_d = prefs == null ? void 0 : prefs.votes) != null ? _d : [], signals: { firstToday: this.firstToday(now2), tired }, now: now2, random: Math.random });
+    return kind ? { kind, hint: surpriseHintText(kind, tired) } : null;
+  }
+  onSurpriseShown(_kind) {
+    const l4 = this.plugin.learner;
+    const prefs = l4.buddyPrefs();
+    l4.setBuddyPrefs({ votes: [], ...prefs, surpriseAt: (/* @__PURE__ */ new Date()).toISOString() });
+  }
+  onSurpriseVote(kind, verdict) {
+    var _a;
+    const l4 = this.plugin.learner;
+    const prefs = l4.buddyPrefs();
+    l4.setBuddyPrefs({ ...prefs, votes: [...(_a = prefs == null ? void 0 : prefs.votes) != null ? _a : [], { kind, verdict, at: (/* @__PURE__ */ new Date()).toISOString() }] });
+  }
+  // ── 整理時的知識點 ─────────────────────────────────────────────
+  // Current stage of each active goal: its grammar objectives, senses, words.
+  refList() {
+    var _a, _b, _c, _d, _e;
+    const p = this.plugin;
+    const out = [];
+    const add4 = (kind, id2, label) => {
+      const key7 = `${kind}:${id2}`;
+      if (out.length < MAX_REFS && !out.some((x3) => x3.id === key7)) out.push({ id: key7, label, ref: { kind, id: id2 } });
+    };
+    for (const g of activeStagedGoals((_b = (_a = p.learner) == null ? void 0 : _a.goals()) != null ? _b : [])) {
+      for (const pr of (_d = (_c = currentStage(g)) == null ? void 0 : _c.practices) != null ? _d : []) {
+        if (pr.kind === "grammar") {
+          for (const tid of pr.topicIds) {
+            const topic = topicById(tid);
+            for (const o of (_e = topic == null ? void 0 : topic.objectives) != null ? _e : []) add4("grammar-objective", `${tid}/${o.id}`, `${topic == null ? void 0 : topic.title}\uFF1A${o.text}`);
+          }
+        } else if (pr.kind === "poly") {
+          for (const sid of pr.senseIds) {
+            const s2 = senseById(sid);
+            if (s2) add4("sense", sid, `${s2.word}\uFF1A${s2.zh}`);
+          }
+        } else if (pr.kind === "vocab") {
+          for (const w2 of pr.words) {
+            const e = p.store.entries.find((x3) => !x3.deletedAt && x3.word.trim().toLowerCase() === w2);
+            if (e) add4("word", e.id, e.word);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  digestRefs() {
+    return this.refList().map((r) => `${r.id} \u2014 ${r.label}`).join("\n");
+  }
+  validRef(id2) {
+    var _a, _b;
+    return (_b = (_a = this.refList().find((r) => r.id === id2)) == null ? void 0 : _a.ref) != null ? _b : null;
+  }
+  // ── Buddy 頁 ──────────────────────────────────────────────────
+  pageHooks() {
+    return {
+      stageBar: () => this.stageBar(),
+      navTargets: () => this.navTargets(),
+      go: (id2) => this.go(id2),
+      openSettings: () => this.openSettings(),
+      voteSurprise: (threadId, turnId, verdict) => this.plugin.threads.setSurpriseVerdict(threadId, turnId, verdict)
+    };
+  }
+  openSettings() {
+    openPluginSettings(this.plugin.app, this.plugin.manifest.id);
+  }
+  // ── 懸浮球 ────────────────────────────────────────────────────
+  pageOf(path) {
+    var _a, _b;
+    if (!path) return void 0;
+    const base2 = (_a = path.split("/").pop()) == null ? void 0 : _a.replace(/\.md$/, "");
+    return (_b = ENTRY_FILES.find((d) => d.name === base2 || this.plugin.files.entryFilePath(d.id) === path)) == null ? void 0 : _b.id;
+  }
+  scope(leaf) {
+    var _a;
+    const p = this.plugin;
+    const view = leaf == null ? void 0 : leaf.view;
+    const viewType = view == null ? void 0 : view.getViewType();
+    const path = (_a = view == null ? void 0 : view.file) == null ? void 0 : _a.path;
+    const show = orbScope({
+      path,
+      viewType,
+      folder: p.files.paths().folder,
+      buddyPath: p.files.entryFilePath("buddy"),
+      viewTypes: [GALAXY_VIEW_TYPE, VOCAB_VIEW_TYPE]
+    });
+    if (!show) return { show: false };
+    const page = viewType === GALAXY_VIEW_TYPE ? "galaxy" : viewType === VOCAB_VIEW_TYPE ? "sidebar" : this.pageOf(path);
+    return { show, ...page ? { page } : {} };
+  }
+  // The newest buddy conversation, else one fresh id (kept until it is used).
+  currentThreadId() {
+    var _a;
+    const th = this.plugin.threads;
+    const live2 = th.buddyThreads()[0];
+    if (live2) {
+      this.orbThread = null;
+      return live2.id;
+    }
+    return (_a = this.orbThread) != null ? _a : this.orbThread = th.newBuddyThreadId();
+  }
+  orbDeps() {
+    const p = this.plugin;
+    return {
+      app: p.app,
+      enabled: () => p.ai.status() === "ready",
+      scope: (leaf) => this.scope(leaf),
+      threads: p.threads,
+      ai: p.ai,
+      selection: p.selection,
+      currentThreadId: () => this.currentThreadId(),
+      ask: (threadId, req) => p.threads.askBuddy(threadId, req),
+      stageBar: () => this.stageBar(),
+      navTargets: () => this.navTargets(),
+      go: (id2) => this.go(id2),
+      openBuddyPage: () => void p.openEntryFile("buddy"),
+      openSettings: () => this.openSettings(),
+      activeGoals: () => this.activeGoals(),
+      memory: p.device,
+      isMobile: () => import_obsidian69.Platform.isMobile
+    };
+  }
+};
+
+// src/ui/buddy/BuddyOrb.ts
+var import_obsidian71 = require("obsidian");
+
+// src/ui/buddy/OrbPopover.ts
+var import_obsidian70 = require("obsidian");
+var QUICK = [
+  { taskId: "buddy.q.extend", key: "buddy.orb.q.extend" },
+  { taskId: "buddy.q.why", key: "buddy.orb.q.why" },
+  { taskId: "buddy.q.more", key: "buddy.orb.q.more" },
+  { taskId: "buddy.q.common", key: "buddy.orb.q.common" }
+];
+var OrbPopover = class extends import_obsidian70.Component {
+  constructor(o) {
+    super();
+    this.o = o;
+    this.el = createDiv({ cls: "vt vt-orb-pop", attr: { role: "dialog", "aria-label": t("buddy.orb.title") } });
+  }
+  onload() {
+    document.body.appendChild(this.el);
+    this.register(() => this.el.remove());
+    const head = this.el.createDiv({ cls: "vt-orb-pop-head" });
+    head.createSpan({ cls: "vt-orb-av", text: "B" });
+    head.createEl("b", { text: t("buddy.orb.title") });
+    const expand = head.createEl("button", { cls: "vt-orb-icon-btn", text: t("buddy.orb.expand"), attr: { type: "button" } });
+    expand.addEventListener("click", () => this.o.onExpand());
+    const close = head.createEl("button", { cls: "vt-orb-icon-btn", text: "\u2715", attr: { type: "button", "aria-label": t("buddy.orb.close") } });
+    close.addEventListener("click", () => this.o.onClose());
+    this.barEl = this.el.createDiv();
+    this.cardEl = this.el.createDiv({ cls: "vt-orb-card-host" });
+    this.chatHost = this.el.createDiv({ cls: "vt-orb-chat" });
+    this.refresh();
+    this.addChild(
+      new ChatPanel(this.chatHost, {
+        app: this.o.app,
+        threads: this.o.threads,
+        ai: this.o.ai,
+        selection: this.o.selection,
+        threadId: this.o.threadId,
+        surface: "buddy",
+        customTaskId: buddyCustom.id,
+        sourcePath: "",
+        quickTasks: () => [],
+        attachSelection: false,
+        placeholder: t("buddy.orb.placeholder"),
+        state: this.o.chatState,
+        send: (req) => this.send(req),
+        retry: (turnId) => this.o.threads.retryBuddy(this.o.threadId, turnId),
+        turnPreface: (turn) => buddyTurnPreface(turn),
+        turnFooter: (turn) => goToRow(turn, { targets: () => this.o.navTargets(), go: (id2) => this.o.go(id2) }),
+        onOpenSettings: () => this.o.openSettings()
+      })
+    );
+  }
+  place(box) {
+    const s2 = this.el.style;
+    s2.left = `${box.left}px`;
+    s2.top = `${box.top}px`;
+    s2.width = `${box.width}px`;
+    s2.height = `${box.height}px`;
+    this.el.toggleClass("is-sheet", box.sheet);
+  }
+  // Re-draw the stage bar and the question card (the practice page moved on).
+  refresh() {
+    renderStageBar(this.barEl, this.o.stageBar(), { go: (id2) => this.o.go(id2), openSettings: () => this.o.openSettings() });
+    this.renderCard(this.o.question());
+  }
+  renderCard(q) {
+    var _a;
+    this.cardEl.empty();
+    if (!q) return;
+    const m2 = questionCardModel(q);
+    const card2 = this.cardEl.createDiv({ cls: "vt-orb-card" });
+    const top = card2.createDiv({ cls: "vt-orb-card-top" });
+    top.createSpan({ text: t("buddy.orb.about") });
+    top.createSpan({ text: [m2.tag, m2.status].filter(Boolean).join(" \xB7 ") });
+    const body = card2.createDiv({ cls: "vt-orb-card-q", text: m2.text });
+    if ((_a = m2.result) == null ? void 0 : _a.given) body.createDiv({ cls: "vt-orb-card-sub", text: `${m2.result.given}${m2.result.correct === false && m2.result.answer ? ` \u2192 ${m2.result.answer}` : ""}` });
+    const chips2 = card2.createDiv({ cls: "vt-orb-chips" });
+    for (const c4 of QUICK) {
+      const text2 = t(c4.key);
+      const b = chips2.createEl("button", { cls: "vt-orb-chip", text: text2, attr: { type: "button" } });
+      b.addEventListener("click", () => void this.send({ taskId: c4.taskId, question: text2 }));
+    }
+  }
+  async send(req) {
+    const question = this.o.question();
+    const ctx = { via: "orb", page: this.o.page(), goals: this.o.goals() };
+    if (question) ctx.question = question;
+    await this.o.ask(this.o.threadId, { taskId: req.taskId, question: req.question, ctx });
+  }
+};
+
+// src/ui/buddy/BuddyOrb.ts
+var BADGE_REFRESH_MS = 6e4;
+var BuddyOrb = class extends import_obsidian71.Component {
+  constructor(deps) {
+    super();
+    this.deps = deps;
+    this.leaf = null;
+    this.shown = false;
+    this.pop = null;
+    this.chatState = createChatUiState();
+    this.pos = parseOrbPos(deps.memory.get(orbKey(deps.isMobile())));
+  }
+  onload() {
+    this.el = document.body.createEl("button", { cls: "vt vt-orb", attr: { type: "button", "aria-label": t("buddy.orb.title") } });
+    this.faceEl = this.el.createSpan({ cls: "vt-orb-face", text: "B" });
+    this.dotEl = this.el.createSpan({ cls: "vt-orb-dot" });
+    this.el.hide();
+    this.register(() => this.el.remove());
+    this.bindDrag();
+    const ws = this.deps.app.workspace;
+    const refresh = () => this.refresh();
+    this.registerEvent(ws.on("active-leaf-change", refresh));
+    this.registerEvent(ws.on("layout-change", refresh));
+    this.registerEvent(ws.on("file-open", refresh));
+    this.registerDomEvent(window, "resize", () => this.layout());
+    this.register(onQuestionChange(() => this.onQuestion()));
+    const events = this.deps.threads.events;
+    this.register(events.on("thread:upsert", () => this.refreshFace()));
+    this.registerInterval(window.setInterval(() => this.refreshBadge(), BADGE_REFRESH_MS));
+    this.registerDomEvent(document, "keydown", (e) => {
+      if (e.key === "Escape" && this.pop) this.closePop();
+    });
+    this.registerDomEvent(document, "pointerdown", (e) => {
+      if (!this.pop || this.deps.isMobile()) return;
+      const target = e.target;
+      if (target && (this.pop.el.contains(target) || this.el.contains(target))) return;
+      this.closePop();
+    });
+    refresh();
+  }
+  onunload() {
+    this.closePop();
+  }
+  // The leaf the learner is working in; a non-plugin sidebar leaf (file
+  // explorer, outline) doesn't take the orb away.
+  pickLeaf() {
+    var _a;
+    const ws = this.deps.app.workspace;
+    const active2 = (_a = ws.activeLeaf) != null ? _a : null;
+    if (active2 && this.deps.scope(active2).show) return active2;
+    const main = ws.getMostRecentLeaf(ws.rootSplit);
+    if (active2 && main && active2.getRoot() !== ws.rootSplit) return main;
+    return active2 != null ? active2 : main;
+  }
+  refresh() {
+    const leaf = this.pickLeaf();
+    const s2 = this.deps.enabled() ? this.deps.scope(leaf) : { show: false };
+    this.leaf = leaf;
+    this.page = "page" in s2 ? s2.page : void 0;
+    this.shown = s2.show;
+    if (!this.shown) {
+      this.closePop();
+      this.el.hide();
+      return;
+    }
+    this.el.show();
+    this.layout();
+    this.refreshFace();
+    this.refreshBadge();
+  }
+  refreshFace() {
+    if (!this.shown) return;
+    const th = this.deps.threads.get(this.deps.currentThreadId());
+    this.faceEl.setText(orbFace(th));
+  }
+  refreshBadge() {
+    if (!this.shown) return;
+    const n = badgeCount(this.deps.stageBar().today);
+    this.dotEl.setText(String(n));
+    this.dotEl.toggle(n > 0);
+  }
+  onQuestion() {
+    var _a;
+    if (!this.shown) return;
+    (_a = this.pop) == null ? void 0 : _a.refresh();
+    this.refreshBadge();
+  }
+  layout() {
+    const { innerWidth: w2, innerHeight: h } = window;
+    const at = placeOrb(this.pos, w2, h, ORB_SIZE, this.deps.isMobile());
+    this.el.style.left = `${at.left}px`;
+    this.el.style.top = `${at.top}px`;
+    this.placePop();
+  }
+  bindDrag() {
+    let drag = null;
+    this.el.addEventListener("pointerdown", (e) => {
+      this.el.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, l: this.el.offsetLeft, t: this.el.offsetTop, moved: false };
+    });
+    this.el.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < CLICK_SLOP) return;
+      drag.moved = true;
+      this.el.addClass("is-dragging");
+      const at = clampDrag(drag.l + dx, drag.t + dy, window.innerWidth, window.innerHeight, ORB_SIZE, this.deps.isMobile());
+      this.el.style.left = `${at.left}px`;
+      this.el.style.top = `${at.top}px`;
+    });
+    const end = (cancel) => {
+      if (!drag) return;
+      const { moved } = drag;
+      drag = null;
+      this.el.removeClass("is-dragging");
+      if (moved) {
+        const mobile = this.deps.isMobile();
+        this.pos = snapPosition(this.el.offsetLeft, this.el.offsetTop, window.innerWidth, window.innerHeight, ORB_SIZE, mobile);
+        this.deps.memory.set(orbKey(mobile), serializeOrbPos(this.pos));
+        this.layout();
+      } else if (!cancel) this.togglePop();
+    };
+    this.el.addEventListener("pointerup", () => end(false));
+    this.el.addEventListener("pointercancel", () => end(true));
+  }
+  togglePop() {
+    if (this.pop) return this.closePop();
+    const threadId = this.deps.currentThreadId();
+    const pop = new OrbPopover({
+      app: this.deps.app,
+      threads: this.deps.threads,
+      ai: this.deps.ai,
+      selection: this.deps.selection,
+      threadId,
+      chatState: this.chatState,
+      question: () => this.leaf ? currentQuestion(this.leaf.view.containerEl) : void 0,
+      page: () => this.page,
+      goals: () => this.deps.activeGoals(),
+      stageBar: () => this.deps.stageBar(),
+      navTargets: () => this.deps.navTargets(),
+      go: (id2) => this.deps.go(id2),
+      ask: (id2, req) => this.deps.ask(id2, req),
+      openSettings: () => this.deps.openSettings(),
+      onExpand: () => {
+        this.closePop();
+        this.deps.openBuddyPage(threadId);
+      },
+      onClose: () => this.closePop()
+    });
+    this.pop = this.addChild(pop);
+    this.placePop();
+    this.el.addClass("is-open");
+  }
+  placePop() {
+    if (!this.pop) return;
+    const box = popoverPlacement(
+      { left: this.el.offsetLeft, top: this.el.offsetTop, size: ORB_SIZE, side: this.pos.side },
+      window.innerWidth,
+      window.innerHeight,
+      this.deps.isMobile()
+    );
+    this.pop.place(box);
+  }
+  closePop() {
+    var _a;
+    if (!this.pop) return;
+    this.removeChild(this.pop);
+    this.pop = null;
+    (_a = this.el) == null ? void 0 : _a.removeClass("is-open");
+  }
+};
+
+// src/platform/ObsidianWordlists.ts
+var import_obsidian72 = require("obsidian");
 var EXTENSIONS = /* @__PURE__ */ new Set(["md", "txt", "csv", "tsv"]);
 function inFolder(path, folder) {
-  return path.startsWith((0, import_obsidian69.normalizePath)(folder) + "/");
+  return path.startsWith((0, import_obsidian72.normalizePath)(folder) + "/");
 }
 var ObsidianWordlists = class {
   constructor(app) {
@@ -49915,7 +51219,7 @@ var ObsidianWordlists = class {
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian69.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian72.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
@@ -50080,7 +51384,7 @@ var WordlistService = class extends TypedEmitter {
 };
 
 // src/ui/reading/examHighlight.ts
-var import_obsidian70 = require("obsidian");
+var import_obsidian73 = require("obsidian");
 var EXAM_WORD_CLS = "vt-exam-word";
 var SKIP3 = [
   "code",
@@ -50124,7 +51428,7 @@ function highlightExamWords(el2, lookup, colorOf) {
       const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
       span.dataset.vtTags = seg.tags.join(" ");
       span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
-      (0, import_obsidian70.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
+      (0, import_obsidian73.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
     }
     node.replaceWith(frag);
   }
@@ -50293,10 +51597,10 @@ function planImport(hits, lookup, labelsOf, opts) {
   for (const hit of hits) {
     const labels = labelsOf(hit.tags);
     if (labels.length === 0) continue;
-    const live = lookup.live(hit.word);
-    if (live) {
-      const level = mergeLevel(live.level, labels);
-      if (level !== live.level) plan.retag.push({ entry: live, level });
+    const live2 = lookup.live(hit.word);
+    if (live2) {
+      const level = mergeLevel(live2.level, labels);
+      if (level !== live2.level) plan.retag.push({ entry: live2, level });
       continue;
     }
     const dead = lookup.latestTombstone(hit.word);
@@ -50493,7 +51797,7 @@ async function refreshStaleDictionary(entry, dictionary) {
 }
 
 // src/platform/ObsidianVault.ts
-var import_obsidian71 = require("obsidian");
+var import_obsidian74 = require("obsidian");
 var Unchanged = class {
   constructor(text2) {
     this.text = text2;
@@ -50518,7 +51822,7 @@ var ObsidianVault = class {
   // ── shared ────────────────────────────────────────────────────────────
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian71.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian74.TFile ? this.app.vault.cachedRead(file) : null;
   }
   // ── task G ────────────────────────────────────────────────────────────
   // vault.process(file, fn). Rethrow whatever `fn` throws unchanged:
@@ -50528,7 +51832,7 @@ var ObsidianVault = class {
   // minAppVersion ≥ 1.1.0 in manifest.json.
   async process(path, fn) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian71.TFile)) throw new Error(`File not found: ${path}`);
+    if (!(file instanceof import_obsidian74.TFile)) throw new Error(`File not found: ${path}`);
     try {
       return await this.app.vault.process(file, (text2) => {
         const next = fn(text2);
@@ -50574,19 +51878,19 @@ var ObsidianVault = class {
     component.registerEvent(
       vault.on("delete", (file) => {
         var _a, _b;
-        if (file instanceof import_obsidian71.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
+        if (file instanceof import_obsidian74.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
         else (_b = this.managed) == null ? void 0 : _b.delete(file.path);
       })
     );
     if (workspace.layoutReady) this.markResolved();
   }
   exists(path) {
-    return this.app.vault.getAbstractFileByPath((0, import_obsidian71.normalizePath)(path)) !== null;
+    return this.app.vault.getAbstractFileByPath((0, import_obsidian74.normalizePath)(path)) !== null;
   }
   // Creates missing parent folders; rejects when the file already exists.
   async create(path, content) {
     var _a;
-    const target = (0, import_obsidian71.normalizePath)(path);
+    const target = (0, import_obsidian74.normalizePath)(path);
     if (this.app.vault.getAbstractFileByPath(target)) throw new Error(`File already exists: ${target}`);
     await this.ensureFolder(parentOf(target));
     const file = await this.app.vault.create(target, content);
@@ -50597,8 +51901,8 @@ var ObsidianVault = class {
   // target exists (never overwrites).
   async rename(from, to) {
     var _a;
-    const source = (0, import_obsidian71.normalizePath)(from);
-    const target = (0, import_obsidian71.normalizePath)(to);
+    const source = (0, import_obsidian74.normalizePath)(from);
+    const target = (0, import_obsidian74.normalizePath)(to);
     const file = this.app.vault.getAbstractFileByPath(source);
     if (!file) throw new Error(`File not found: ${source}`);
     if (source === target) return;
@@ -50654,11 +51958,11 @@ var ObsidianVault = class {
     var _a;
     const index2 = this.managed;
     if (!index2) return;
-    if (file instanceof import_obsidian71.TFolder) {
+    if (file instanceof import_obsidian74.TFolder) {
       index2.moveUnder(oldPath, file.path);
     } else if (index2.has(oldPath)) {
       index2.move(oldPath, file.path);
-    } else if (file instanceof import_obsidian71.TFile) {
+    } else if (file instanceof import_obsidian74.TFile) {
       index2.set(file.path, managedRefOf((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter));
     }
   }
@@ -50680,12 +51984,12 @@ var ObsidianVault = class {
     for (let i = 1; i <= parts.length; i++) {
       const path = parts.slice(0, i).join("/");
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian71.TFolder) continue;
+      if (existing instanceof import_obsidian74.TFolder) continue;
       if (existing) throw new Error(`Not a folder: ${path}`);
       try {
         await this.app.vault.createFolder(path);
       } catch (e) {
-        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian71.TFolder)) throw e;
+        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian74.TFolder)) throw e;
       }
     }
   }
@@ -51801,8 +53105,8 @@ var SeedRecord = class {
 };
 
 // src/ui/blocks/wordReview.ts
-var import_obsidian72 = require("obsidian");
-var WordReviewModal = class extends import_obsidian72.Modal {
+var import_obsidian75 = require("obsidian");
+var WordReviewModal = class extends import_obsidian75.Modal {
   constructor(host, entry) {
     super(host.app);
     this.host = host;
@@ -51833,7 +53137,7 @@ function openWordReview(host, entry) {
 }
 
 // src/ui/reading/PluginNoteChrome.ts
-var import_obsidian73 = require("obsidian");
+var import_obsidian76 = require("obsidian");
 var PLUGIN_NOTE_CLASS = "vt-plugin-note";
 var HIDE_TITLE_CLASS = "vt-hide-inline-title";
 var HIDE_FIRST_HEADING_CLASS = "vt-hide-first-heading";
@@ -51868,7 +53172,7 @@ var PluginNoteChrome = class {
     if (this.disposed) return;
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian73.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian76.MarkdownView)) continue;
       const file = view.file;
       const cache2 = file ? this.app.metadataCache.getFileCache(file) : null;
       const el2 = view.containerEl;
@@ -51890,7 +53194,7 @@ var PluginNoteChrome = class {
 };
 
 // src/ui/reading/openInPreview.ts
-var import_obsidian74 = require("obsidian");
+var import_obsidian77 = require("obsidian");
 function isInFolder(path, folder) {
   if (!/\.md$/i.test(path)) return false;
   const trimmed = folder.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -51915,7 +53219,7 @@ function installOpenInPreview(plugin, folder) {
   let lastActive = null;
   const processLeaf = (leaf) => {
     const view = leaf.view;
-    if (!(view instanceof import_obsidian74.MarkdownView) || !view.file) return;
+    if (!(view instanceof import_obsidian77.MarkdownView) || !view.file) return;
     const next = { leafId: idOf(leaf), path: view.file.path };
     const switchNow = shouldSwitchToPreview(lastActive, next, folder());
     lastActive = next;
@@ -51925,7 +53229,7 @@ function installOpenInPreview(plugin, folder) {
       var _a;
       if (attempt > 20) return;
       const currentView = leaf.view;
-      if (!(currentView instanceof import_obsidian74.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
+      if (!(currentView instanceof import_obsidian77.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
       if (currentView.getMode() !== "source") return;
       const viewState = leaf.getViewState();
       void leaf.setViewState({ ...viewState, state: { ...viewState.state, mode: "preview" } }).then(() => {
@@ -51967,10 +53271,10 @@ function planTap(action, tracked) {
 }
 
 // src/ui/mobile/WordSheet.ts
-var import_obsidian76 = require("obsidian");
+var import_obsidian79 = require("obsidian");
 
 // src/ui/mobile/BottomSheet.ts
-var import_obsidian75 = require("obsidian");
+var import_obsidian78 = require("obsidian");
 
 // src/ui/mobile/sheetGeometry.ts
 var TAP_SLOP_PX = 6;
@@ -52111,7 +53415,7 @@ var BottomSheet = class {
     grab.createDiv({ cls: "vt-sheet-grab" });
     const close = grab.createEl("button", { cls: "vt-sheet-close clickable-icon" });
     close.setAttr("aria-label", opts.closeLabel);
-    (0, import_obsidian75.setIcon)(close, "x");
+    (0, import_obsidian78.setIcon)(close, "x");
     close.addEventListener("click", () => this.close());
     grab.addEventListener("pointerdown", this.onPointerDown);
     grab.addEventListener("pointermove", this.onPointerMove);
@@ -52255,7 +53559,7 @@ function isTextInput(target) {
 
 // src/ui/mobile/WordSheet.ts
 var KEYBOARD_PROBE_PATH = "Vocab Tracker \u9375\u76E4\u8A3A\u65B7.md";
-var WordSheet = class extends import_obsidian76.Component {
+var WordSheet = class extends import_obsidian79.Component {
   constructor(plugin, opts = {}) {
     super();
     this.plugin = plugin;
@@ -52518,12 +53822,12 @@ ${block}`);
     this.cancelRebind();
     try {
       if (!await this.plugin.threads.rebindParagraph(threadId, ref)) return;
-      new import_obsidian76.Notice(t("paragraph.rebind.done"));
+      new import_obsidian79.Notice(t("paragraph.rebind.done"));
       this.view = { kind: "paragraph", route: { name: "paragraph", threadId } };
       this.show();
     } catch (e) {
       console.error("Vocab Tracker: rebind failed", e);
-      new import_obsidian76.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian79.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 };
@@ -52724,8 +54028,8 @@ var EntryLinkageService = class {
   async sync() {
     await this.deps.learn.ensureLoaded();
     const entries = this.deps.vocab.entries;
-    const live = new Set(entries.map((e) => e.id));
-    for (const id2 of [...this.last.keys()]) if (!live.has(id2)) this.last.delete(id2);
+    const live2 = new Set(entries.map((e) => e.id));
+    for (const id2 of [...this.last.keys()]) if (!live2.has(id2)) this.last.delete(id2);
     for (const e of entries) {
       const before = this.last.get(e.id);
       const now2 = snapshot(e);
@@ -52793,7 +54097,7 @@ function snapshot(e) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var import_obsidian77 = require("obsidian");
+var import_obsidian80 = require("obsidian");
 
 // src/ui/word/deleteEntryImpact.ts
 function deletionImpactLines(impact) {
@@ -52807,7 +54111,7 @@ function deletionImpactLines(impact) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var DeleteEntryModal = class extends import_obsidian77.Modal {
+var DeleteEntryModal = class extends import_obsidian80.Modal {
   constructor(app, word, impact, onResult) {
     super(app);
     this.word = word;
@@ -52836,11 +54140,11 @@ var DeleteEntryModal = class extends import_obsidian77.Modal {
       el2.createEl("p", { text: t("deleteEntry.noLinks"), cls: "vt-settings-muted" });
     }
     if (this.impact.wordPageExists) {
-      new import_obsidian77.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
+      new import_obsidian80.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
         (toggle2) => toggle2.setValue(this.trashWordPage).onChange((v5) => this.trashWordPage = v5)
       );
     }
-    new import_obsidian77.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian80.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("deleteEntry.confirm")).setWarning().onClick(() => {
         this.confirmed = true;
         this.onResult({ trashWordPage: this.trashWordPage });
@@ -52885,7 +54189,7 @@ function rerenderKeepingScroll(view) {
     requestAnimationFrame(() => preview2.applyScroll(line2));
   });
 }
-var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
+var VocabTrackerPlugin = class extends import_obsidian81.Plugin {
   constructor() {
     super(...arguments);
     this.vocabData = { entries: [] };
@@ -52972,6 +54276,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       mode: () => resolveAnchorSettings(this.store.settings).mode
     });
     this.device = new ObsidianDeviceState(this.app);
+    this.buddyWiring = new BuddyWiring(this);
     this.threads = new ThreadService({
       storage: this.storage,
       store: this.store,
@@ -53005,7 +54310,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         create: (p, c4) => this.vault.create(p, c4),
         process: (p, fn) => this.vault.process(p, fn),
         findNote: (id2) => this.vault.findManaged("ai-note", id2),
-        onSaved: (path) => new import_obsidian78.Notice(t("buddy.archived", { path })),
+        onSaved: (path) => new import_obsidian81.Notice(t("buddy.archived", { path })),
         digestReady: () => this.ai.status() === "ready",
         isSavedWord: (w2) => this.isWordSaved(w2),
         // 單字頁 of a word in the list; null when it has none yet.
@@ -53020,6 +54325,18 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         var _a;
         return (_a = this.learner) == null ? void 0 : _a.recordAsk(e);
       },
+      // 規劃書 18 P2: 帶你去、小驚喜、整理時的知識點.
+      navTargets: () => this.buddyWiring.navTargets(),
+      surpriseHint: (text2) => this.buddyWiring.surpriseHint(text2),
+      onSurpriseShown: (k) => this.buddyWiring.onSurpriseShown(k),
+      onSurpriseVote: (k, v5) => this.buddyWiring.onSurpriseVote(k, v5),
+      activeGoals: () => this.buddyWiring.activeGoals(),
+      saveTopicLog: (e) => {
+        var _a;
+        return (_a = this.learner) == null ? void 0 : _a.addTopicLog(e);
+      },
+      digestRefs: () => this.buddyWiring.digestRefs(),
+      validRef: (id2) => this.buddyWiring.validRef(id2),
       onDiscussed: (anchor, ok) => {
         var _a;
         return void ((_a = this.glosses) == null ? void 0 : _a.afterDiscussion(anchor, ok));
@@ -53151,7 +54468,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
           return {
             ...await this.planContext("goal.stages"),
             dailyMinutes: (_b = (_a = this.store.settings.learner) == null ? void 0 : _a.dailyMinutes) != null ? _b : 15,
-            actualMinutes: null
+            actualMinutes: this.buddyWiring.actualMinutes()
           };
         }
       }
@@ -53180,7 +54497,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian81.TFolder ? f.children.map((c4) => c4.path) : [];
         }
       },
       folder: () => this.files.paths().goals,
@@ -53245,7 +54562,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian81.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -53271,7 +54588,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         process: (p, fn) => this.vault.process(p, fn),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian78.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian81.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -53338,6 +54655,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     this.returnNav = createReturnNav(this.app, this.locator);
     this.selection = new SelectionTracker(this.app);
     this.registerDomEvent(document, "selectionchange", () => this.selection.update());
+    setBuddyPageHooks(this.buddyWiring.pageHooks());
     this.registerDomEvent(document, "visibilitychange", () => {
       if (document.visibilityState !== "visible") return;
       void this.threads.reload();
@@ -53379,13 +54697,13 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       openPath: (p) => this.openNote(p)
     });
     this.registerEvent(
-      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian78.TFolder))
+      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian81.TFolder))
     );
-    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian78.TFolder)));
+    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian81.TFolder)));
     this.app.workspace.onLayoutReady(() => {
       this.registerEvent(
         this.app.vault.on("create", (file) => {
-          if (file instanceof import_obsidian78.TFile && file.extension === "md") void this.restoreArticle(file);
+          if (file instanceof import_obsidian81.TFile && file.extension === "md") void this.restoreArticle(file);
         })
       );
       window.setTimeout(() => void this.restoreLostArticles().catch((e) => console.error("Vocab Tracker: restore sweep failed", e)), 5e3);
@@ -53413,7 +54731,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         trivia: this.trivia,
         // The bottom sheet on iPhone.
         openInSidebar: (entry) => this.surfaces.openWordCard(entry.id, "ai"),
-        notify: (m2) => new import_obsidian78.Notice(m2)
+        notify: (m2) => new import_obsidian81.Notice(m2)
       })
     );
     new PluginNoteChrome(this.app).attach(this);
@@ -53451,7 +54769,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         var _a;
         for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
           const view = leaf.view;
-          if (view instanceof import_obsidian78.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
+          if (view instanceof import_obsidian81.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
             rerenderKeepingScroll(view);
           }
         }
@@ -53482,8 +54800,8 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       callback: () => {
         const key7 = previousWeek(this.report.today()).key;
         void this.report.write(key7, { overwrite: true }).then((r) => {
-          if (r === "written") new import_obsidian78.Notice(t("dashboard.report.written", { key: key7 }));
-          else if (r === "empty") new import_obsidian78.Notice(t("dashboard.report.empty"));
+          if (r === "written") new import_obsidian81.Notice(t("dashboard.report.written", { key: key7 }));
+          else if (r === "empty") new import_obsidian81.Notice(t("dashboard.report.empty"));
         });
       }
     });
@@ -53567,7 +54885,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", async (file, oldPath) => {
-        if (!(file instanceof import_obsidian78.TFile)) return;
+        if (!(file instanceof import_obsidian81.TFile)) return;
         const changed = updateSourcePaths(this.vocabData.entries, oldPath, file.path);
         if (changed.length) await this.store.touchMany(changed);
         await this.noteImports.rename(oldPath, file.path);
@@ -53599,12 +54917,14 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       const dnaTimer = window.setTimeout(() => this.morphemes.startAuto(), DNA_AUTO_START_DELAY_MS);
       this.register(() => window.clearTimeout(dnaTimer));
     });
+    this.addChild(new BuddyOrb(this.buddyWiring.orbDeps()));
   }
   // So a debounced write (VocabStore's 500ms coalescing) isn't lost if
   // Obsidian closes right after an edit, before the timer fires.
   async onunload() {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
     disposePronouncer();
+    setBuddyPageHooks(null);
     this.unloaded = true;
     flushUndoables();
     (_a = this.autoLike) == null ? void 0 : _a.dispose();
@@ -53689,7 +55009,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian78.Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian81.Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w2.word.trim(), {
@@ -53701,7 +55021,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian78.Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian81.Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
   goalModalDeps() {
@@ -53739,11 +55059,11 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     try {
       await this.loadLearner();
       const path = await this.goalWrite.openOrCreate(goalId);
-      if (!path) return void new import_obsidian78.Notice(t("goal.write.noGoal"));
+      if (!path) return void new import_obsidian81.Notice(t("goal.write.noGoal"));
       await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: open writing note failed", e);
-      new import_obsidian78.Notice(t("goal.write.openFailed"));
+      new import_obsidian81.Notice(t("goal.write.openFailed"));
     }
   }
   // Shows a goal on the grammar map's 我的目標 tab.
@@ -53888,7 +55208,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       if (plan.retag.length) await this.store.touchMany(plan.retag.map((r) => r.entry));
       await this.noteImports.mark(file.path, nowIso());
       if (created2.length || plan.retag.length) {
-        new import_obsidian78.Notice(
+        new import_obsidian81.Notice(
           t("exam.import.done", { note: file.basename, added: created2.length, tagged: plan.retag.length })
         );
         this.renderSidebar();
@@ -53938,7 +55258,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     (_a = this.sidebarView()) == null ? void 0 : _a.render();
   }
   registerWordlistEvents() {
-    const reload = (0, import_obsidian78.debounce)(() => void this.wordlists.reload(), 800, true);
+    const reload = (0, import_obsidian81.debounce)(() => void this.wordlists.reload(), 800, true);
     const inLists = (path) => inFolder(path, this.wordlistSettings().folder);
     const onChange = (file, oldPath) => {
       if (inLists(file.path) || oldPath && inLists(oldPath)) reload();
@@ -53946,7 +55266,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     this.registerEvent(this.app.vault.on("create", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("delete", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("rename", (f, oldPath) => onChange(f, oldPath)));
-    const rescanActive = (0, import_obsidian78.debounce)(() => this.refreshExamStrip(), 1500, true);
+    const rescanActive = (0, import_obsidian81.debounce)(() => this.refreshExamStrip(), 1500, true);
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
         var _a;
@@ -53969,7 +55289,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof import_obsidian78.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof import_obsidian81.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
   }
   refreshExamStrip() {
@@ -54010,7 +55330,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
   }
   // Live Preview hint's 「切換到閱讀模式」.
   async switchToReadingView() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian78.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian81.MarkdownView);
     if (!view) return;
     await view.setState({ ...view.getState(), mode: "preview" }, { history: false });
   }
@@ -54043,7 +55363,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       await this.openNote(await this.files.ensure(id2), where);
     } catch (e) {
       console.error(`Vocab Tracker: couldn't open the ${id2} entry file`, e);
-      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian81.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // The 「單字頁」 button: the word's page, created now if it has none.
@@ -54055,7 +55375,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       if (path) await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: couldn't open the word page", e);
-      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian81.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // "tab": a new tab, or the tab already showing the note.
@@ -54067,12 +55387,12 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
   }
   async openNote(path, where = "current") {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian78.TFile)) return;
+    if (!(file instanceof import_obsidian81.TFile)) return;
     const { workspace } = this.app;
     if (where === "tab") {
       const open = workspace.getLeavesOfType("markdown").find((leaf) => {
         var _a;
-        return leaf.view instanceof import_obsidian78.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
+        return leaf.view instanceof import_obsidian81.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
       });
       if (open) {
         workspace.setActiveLeaf(open, { focus: true });
@@ -54109,13 +55429,13 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       (p) => !!this.app.vault.getAbstractFileByPath(p)
     );
     const old = rename ? this.app.vault.getAbstractFileByPath(rename[0]) : null;
-    if (rename && old instanceof import_obsidian78.TFile) await this.app.fileManager.renameFile(old, rename[1]);
+    if (rename && old instanceof import_obsidian81.TFile) await this.app.fileManager.renameFile(old, rename[1]);
     if (this.app.vault.getAbstractFileByPath(VOCAB_FILE)) return;
     if (!this.app.vault.getAbstractFileByPath(VOCAB_FOLDER)) {
       await this.app.vault.createFolder(VOCAB_FOLDER);
     }
     const legacy = this.app.vault.getAbstractFileByPath(VOCAB_FILE_LEGACY);
-    if (legacy instanceof import_obsidian78.TFile) {
+    if (legacy instanceof import_obsidian81.TFile) {
       await this.app.fileManager.renameFile(legacy, VOCAB_FILE);
       return;
     }
@@ -54177,13 +55497,13 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     }
   }
   showWordMenu(evt, word, ctx, exists) {
-    const menu = new import_obsidian78.Menu();
+    const menu = new import_obsidian81.Menu();
     menu.addItem((item) => {
       item.setTitle(t(exists ? "mobile.menu.open" : "mobile.menu.add", { word }));
       item.setIcon(exists ? "book-open" : "plus");
       item.onClick(async () => {
         const added2 = await this.addWordToVocab(word, ctx);
-        if (added2) new import_obsidian78.Notice(t("mobile.menu.added", { word }));
+        if (added2) new import_obsidian81.Notice(t("mobile.menu.added", { word }));
       });
     });
     menu.showAtMouseEvent(evt);
@@ -54203,13 +55523,13 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
           await this.deleteEntry(entry);
           this.renderSidebar();
         },
-        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian78.Notice(text2)
+        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian81.Notice(text2)
       });
       this.renderSidebar();
       (_a = this.sidebarView()) == null ? void 0 : _a.locateWord(word);
     } catch (e) {
       console.error("Vocab Tracker: couldn't save the word", e);
-      new import_obsidian78.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian81.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   getWordContext(x3, y3) {
@@ -54324,7 +55644,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     if (!entry.source || !entry.source.path) return;
     const file = this.app.vault.getAbstractFileByPath(entry.source.path);
     if (!file) {
-      new import_obsidian78.Notice("Source note not found: " + entry.source.path);
+      new import_obsidian81.Notice("Source note not found: " + entry.source.path);
       return;
     }
     const leaf = this.app.workspace.getLeaf(false);
@@ -54349,13 +55669,13 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
       await this.store.touch(entry);
       if (opts.quiet) return;
       this.renderSidebar();
-      if (opts.verbose) new import_obsidian78.Notice(`Vocab Tracker: fetched "${entry.word}"`);
+      if (opts.verbose) new import_obsidian81.Notice(`Vocab Tracker: fetched "${entry.word}"`);
     } catch (e) {
       console.error("Vocab Tracker: dictionary fetch failed", e);
       const kind = dictionaryErrorKind(e);
       if (kind === "network") this.unreachable.add(entry.id);
       if (opts.quiet) return;
-      new import_obsidian78.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
+      new import_obsidian81.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
     }
   }
   // See `unreachable`. At most every NETWORK_RETRY_GAP_MS: iPhone fires
@@ -54430,7 +55750,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
         return r.content;
       });
       if (result.rebound || result.highlighted) {
-        new import_obsidian78.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
+        new import_obsidian81.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
       }
     } catch (e) {
       console.error("Vocab Tracker: couldn't restore the article's anchors", e);
@@ -54446,7 +55766,7 @@ var VocabTrackerPlugin = class extends import_obsidian78.Plugin {
     for (const e of this.store.entries) if (!e.deletedAt && ((_a = e.source) == null ? void 0 : _a.path)) paths.add(e.source.path);
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (file instanceof import_obsidian78.TFile && file.extension === "md") await this.restoreArticle(file, true);
+      if (file instanceof import_obsidian81.TFile && file.extension === "md") await this.restoreArticle(file, true);
     }
   }
   async unhighlightWord(word, path) {
