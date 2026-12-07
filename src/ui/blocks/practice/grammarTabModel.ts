@@ -206,6 +206,7 @@ export function toPlayerQuestion(q: GrammarQuestionLike): PlayerQuestion | null 
     ...(q.distractors && Object.keys(q.distractors).length > 0 ? { optionNotes: q.distractors } : {}),
     ...(q.sentenceZh ? { sentenceZh: q.sentenceZh } : {}),
     tag: topic ? `${tr("practice.grammar.tag")} · ${topic.title}` : tr("practice.grammar.tag"),
+    focus: { kind: "grammar-objective" as const, id: q.objectiveId ? `${q.topicId}/${q.objectiveId}` : q.topicId },
   };
   if (q.type === "choice") {
     if ((q.stem.match(/_{3,}/g) ?? []).length !== 1) return null;

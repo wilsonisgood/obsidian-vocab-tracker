@@ -4,6 +4,8 @@
 import type { Component } from "obsidian";
 import { t } from "../../../core/i18n";
 import { AnswerTimer } from "../../../core/learner/answerPace";
+import { clearQuestion, reportQuestion } from "../../buddy/questionRegistry";
+import type { QuestionRef } from "../../../core/model/thread";
 import { learnButton } from "../learnUi";
 import type { PlayerHandle, PlayerOptions, PlayerQuestion } from "./playerTypes";
 import {
@@ -203,8 +205,35 @@ export function mountScenarioPlayer(el: HTMLElement, opts: PlayerOptions, owner:
     nb.addClass("vt-pr-next");
   }
 
+  // 規劃書 18 P2: tell the orb which question is on screen.
+  function report(): void {
+    const q = state.current;
+    if (!q || state.phase === "empty") {
+      clearQuestion(root);
+      return;
+    }
+    const answered = state.phase === "feedback";
+    const text = (id: string | undefined) => q.options.find((o) => o.id === id)?.text;
+    const ref: QuestionRef = {
+      source: "player",
+      kind: q.kind,
+      text: q.text,
+      options: q.options.map((o) => o.text),
+      answered,
+      ...(q.tag ? { tag: q.tag } : {}),
+      ...(q.focus ? { focus: q.focus } : {}),
+    };
+    if (answered) {
+      ref.answer = text(q.answerId);
+      ref.given = text(state.chosen ?? undefined);
+      ref.correct = state.correct;
+    }
+    reportQuestion(root, ref);
+  }
+
   function render(): void {
     if (dead) return;
+    report();
     const hadFocus = root.contains(document.activeElement);
     root.empty();
     renderHistory(root);
@@ -227,6 +256,7 @@ export function mountScenarioPlayer(el: HTMLElement, opts: PlayerOptions, owner:
     },
     unload() {
       dead = true;
+      clearQuestion(root);
       root.remove();
     },
   };

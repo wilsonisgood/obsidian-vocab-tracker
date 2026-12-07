@@ -26,6 +26,7 @@ import {
 import { digestIsEmpty, parseDigest, type Digest } from "../../core/learner/buddyDigest";
 import { answeredPairs, ARCHIVE_TAKE, ARCHIVE_TRIGGER, localDay } from "../../core/learner/buddyGroups";
 import { parseSuggestions } from "../../core/learner/buddySuggestions";
+import { parseEmoji, parseGoTo } from "../../core/learner/buddyMarkers";
 import { pickShare, pickShareStyle, rememberShare, shareBrief, shareSource, shareSourceOf, shareSubject, type ShareItem } from "../../core/learner/sharePick";
 import { addPin, pinText, removePin } from "./pin";
 import { findWordSource, wordInput } from "./wordInput";
@@ -311,6 +312,10 @@ export class ThreadService {
       if (p.anchor.kind === "buddy") {
         const suggestions = parseSuggestions(r.text);
         if (suggestions.length) answer.suggestions = suggestions;
+        const goTo = parseGoTo(r.text);
+        if (goTo.length) answer.goTo = goTo;
+        const emoji = parseEmoji(r.text);
+        if (emoji) answer.emoji = emoji;
       }
     } catch (e) {
       if (this.disposed) return;

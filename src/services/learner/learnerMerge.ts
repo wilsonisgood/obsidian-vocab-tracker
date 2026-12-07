@@ -17,11 +17,14 @@ import type {
   PoolRemoveReason,
   ReadingKind,
   ReadingVisit,
+  BuddyPrefs,
+  SurpriseVote,
   Track,
   TrackFilter,
   WordCefr,
   WordTouch,
 } from "../../core/model/learner";
+import type { SurpriseKind } from "../../core/model/thread";
 import { isCefrTier } from "../../core/wordlists/cefr";
 import type { GoalRecord } from "../../core/goals/model";
 import { mergeGoals, normalizeGoal } from "../../core/goals/normalize";
@@ -339,7 +342,39 @@ export function mergePlacement(a: PlacementResult | undefined, b: PlacementResul
   return { ...win, knownWords: [...new Set([...win.knownWords, ...lose.knownWords].map((w) => w.toLowerCase()))] };
 }
 
-function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult): LearnerShard {
+const MAX_VOTES = 50;
+const SURPRISE_KINDS: readonly SurpriseKind[] = ["joke", "quote", "poem", "song"];
+
+export function normalizeBuddyPrefs(raw: unknown): BuddyPrefs | undefined {
+  if (!isObj(raw)) return undefined;
+  const votes: SurpriseVote[] = [];
+  for (const v of Array.isArray(raw.votes) ? raw.votes : []) {
+    if (isObj(v) && SURPRISE_KINDS.includes(v.kind as SurpriseKind) && (v.verdict === "like" || v.verdict === "less") && isIso(v.at)) {
+      votes.push({ kind: v.kind as SurpriseKind, verdict: v.verdict, at: v.at });
+    }
+  }
+  const surpriseAt = isIso(raw.surpriseAt) ? raw.surpriseAt : undefined;
+  if (!votes.length && !surpriseAt) return undefined;
+  return mergeBuddyPrefs({ surpriseAt, votes }, undefined)!;
+}
+
+// surpriseAt: the newer one; votes: union by (kind, at), newest 50 kept.
+export function mergeBuddyPrefs(a: BuddyPrefs | undefined, b: BuddyPrefs | undefined): BuddyPrefs | undefined {
+  if (!a || !b) {
+    const one = a ?? b;
+    if (!one) return undefined;
+    a = one;
+    b = { votes: [] };
+  }
+  const seen = new Map<string, SurpriseVote>();
+  for (const v of [...a.votes, ...b.votes]) seen.set(`${v.kind}|${v.at}`, v);
+  const votes = [...seen.values()].sort((x, y) => ms(x.at) - ms(y.at)).slice(-MAX_VOTES);
+  const at = [a.surpriseAt, b.surpriseAt].filter((x): x is string => !!x).sort((x, y) => ms(y) - ms(x))[0];
+  return at ? { surpriseAt: at, votes } : { votes };
+}
+
+function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs): LearnerShard {
+  if (prefs) shard.buddyPrefs = prefs;
   if (note) shard.grammarNote = note;
   if (goals?.length) shard.goals = goals;
   if (placement) shard.placement = placement;
@@ -374,7 +409,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     wordTouches: normList(s.wordTouches, normalizeTouch),
     wordCefr: mergeWordCefr(normList(s.wordCefr, normalizeWordCefr), []),
     glosses: mergeGlosses(normList(s.glosses, normalizeGloss), []),
-  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement));
+  }, normalizeGrammarNote(s.grammarNote), mergeGoals(normList(s.goals, normalizeGoal), []), normalizePlacement(s.placement), normalizeBuddyPrefs(s.buddyPrefs));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -404,7 +439,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     wordTouches: mergeTouches(local.wordTouches ?? [], remote.wordTouches ?? []),
     wordCefr: mergeWordCefr(local.wordCefr ?? [], remote.wordCefr ?? []),
     glosses: mergeGlosses(local.glosses ?? [], remote.glosses ?? []),
-  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement));
+  }, newerNote(local.grammarNote, remote.grammarNote), mergeGoals(local.goals ?? [], remote.goals ?? []), mergePlacement(local.placement, remote.placement), mergeBuddyPrefs(local.buddyPrefs, remote.buddyPrefs));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -423,6 +458,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const g of shard.glosses ?? []) rows.push(`g|${g.id}|${g.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
+  if (shard.buddyPrefs) rows.push(`B|${shard.buddyPrefs.surpriseAt ?? ""}|${shard.buddyPrefs.votes.map((v) => v.at).join(",")}`);
   if (shard.placement) rows.push(`P|${shard.placement.at}|${shard.placement.knownWords.length}`);
   return rows.sort().join("\n");
 }
@@ -443,7 +479,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     wordTouches: (shard.wordTouches ?? []).filter((w) => w.day >= touchCutoff),
     wordCefr: shard.wordCefr ?? [],
     glosses: shard.glosses ?? [],
-  }, shard.grammarNote, shard.goals, shard.placement);
+  }, shard.grammarNote, shard.goals, shard.placement, shard.buddyPrefs);
 }
 
 // Questions that no live pool item and no open mistake points at go once

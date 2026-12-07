@@ -10,6 +10,7 @@ import { isNewCard, matchesFilter, type QueueFilter } from "../../services/srs/q
 import { bindPronounceButton, preloadPronunciation, pronounce, stopPronouncingIn } from "../kit/pronounce";
 import { buildBatchRows, type BatchRow } from "./flashcardsBatch";
 import { parseFlashcardParams, type FlashcardParams } from "./params";
+import { clearQuestion, reportQuestion } from "../buddy/questionRegistry";
 import { findTarget } from "./wordHeader";
 import { nextReviewText, parseCardMode, timingText } from "./wordReviewModel";
 
@@ -154,7 +155,26 @@ export class FlashcardsBlock extends MarkdownRenderChild {
     });
   }
 
+  // 規劃書 18 P2: tell the orb which card is on screen.
+  private reportCurrent() {
+    const entry = this.phase === "card" ? this.current() : undefined;
+    if (!entry) {
+      clearQuestion(this.root);
+      return;
+    }
+    reportQuestion(this.root, {
+      source: "flashcard",
+      kind: "flashcard",
+      text: entry.word,
+      answered: this.flipped,
+      ...(this.flipped ? { answer: zhOf(entry) } : {}),
+      focus: { kind: "word", id: entry.id },
+      track: "vocab",
+    });
+  }
+
   onunload() {
+    clearQuestion(this.root);
     this.disposed = true;
     // A recording still loading would otherwise start after the block
     // (or the 「複習這個字」 modal) is gone.
@@ -332,6 +352,7 @@ export class FlashcardsBlock extends MarkdownRenderChild {
     this.root.toggleClass("is-flipped", this.flipped);
 
     this.renderToolbar();
+    this.reportCurrent();
     if (this.phase === "card") this.renderCard();
     else if (this.phase === "empty") this.renderEmpty();
     else if (this.phase === "done") this.renderDone();

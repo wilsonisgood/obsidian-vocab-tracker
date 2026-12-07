@@ -60,6 +60,8 @@ export interface ChatPanelOptions {
   // A line above an answer, e.g. 「冷知識 · apron」 (trivia, design L7).
   // Something drawn between a question and its answer (the buddy's quote card).
   turnPreface?(turn: Turn): HTMLElement | null;
+  // 規劃書 18 P2: something drawn right under an answer bubble (the 〔帶你去〕 buttons).
+  turnFooter?(turn: Turn): HTMLElement | null;
   turnHeader?(turn: Turn): { text: string; icon?: string } | undefined;
   // Extra meta-line text that needs I/O, e.g. 「出自 ¶12」.
   origin?: Promise<string | undefined>;
@@ -241,6 +243,8 @@ export class ChatPanel extends Component {
       if (preface) pair.appendChild(preface);
       if (answer) {
         pair.appendChild(this.answerBubble(answer));
+        const footer = this.opts.turnFooter?.(answer);
+        if (footer) pair.appendChild(footer);
         i++;
       }
     }

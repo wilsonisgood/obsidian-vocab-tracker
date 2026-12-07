@@ -1,4 +1,5 @@
 import type { Record_ } from "./entry";
+import type { FocusRef } from "./learner";
 
 // AI discussion threads (規劃書 06 §4.1). Persisted in store/threads.json,
 // owned by services/threads/ThreadService.
@@ -42,6 +43,37 @@ export interface ShareSource {
   text?: string;
 }
 
+// 規劃書 18 §4.3: the practice question a buddy turn is about.
+export interface QuestionRef {
+  source: "player" | "flashcard";
+  // PlayerKind or "flashcard".
+  kind: string;
+  // The stem (player) or the word (flashcard).
+  text: string;
+  options?: string[];
+  answered: boolean;
+  // The right option text — only filled once answered.
+  answer?: string;
+  given?: string;
+  correct?: boolean;
+  // 「文法 · 現在完成式」.
+  tag?: string;
+  focus?: FocusRef;
+  track?: string;
+}
+
+// 規劃書 18 §6.2 ①: what was known when the question was asked.
+export interface TurnContext {
+  via: "orb" | "page";
+  // EntryFileId (or a view type) the learner was on.
+  page?: string;
+  question?: QuestionRef;
+  // Active staged goals then.
+  goals?: { goalId: string; stageId?: string }[];
+}
+
+export type SurpriseKind = "joke" | "quote" | "poem" | "song";
+
 export interface Turn {
   id: string;
   role: "user" | "assistant";
@@ -80,6 +112,14 @@ export interface Turn {
   feedback?: "up" | "down";
   // Buddy answers: the 〔接著聊〕 topics parsed from the answer's last line.
   suggestions?: string[];
+  // User turns (規劃書 18 §6.2 ①): what was known when this was asked.
+  ctx?: TurnContext;
+  // Assistant: the 〔帶你去〕 target ids, and the 〔表情〕 emoji.
+  goTo?: string[];
+  emoji?: string;
+  // Assistant: this answer carried a surprise, and what the learner said of it.
+  surprise?: SurpriseKind;
+  surpriseVerdict?: "like" | "less";
   pinnedToGrammar?: boolean;
 }
 

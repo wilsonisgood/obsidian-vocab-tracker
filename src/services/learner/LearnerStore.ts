@@ -1,4 +1,5 @@
 import { TypedEmitter } from "../../core/events";
+import type { BuddyPrefs } from "../../core/model/learner";
 import type { PlacementResult } from "../../core/learner/placement";
 import type { GoalRecord } from "../../core/goals/model";
 import { migrateGrammar } from "../../core/learner/migrateGrammar";
@@ -38,6 +39,7 @@ export interface LearnerEvents {
   "note:change": GrammarNote;
   "goal:change": GoalRecord;
   "placement:change": PlacementResult;
+  "buddyPrefs:change": BuddyPrefs;
   // The in-memory data was replaced by a merge with the disk copy (sync).
   "learner:reloaded": void;
 }
@@ -338,6 +340,18 @@ export class LearnerStore {
   setPlacement(p: PlacementResult): void {
     this.data.placement = p;
     this.events.emit("placement:change", p);
+    this.scheduleWrite();
+  }
+
+  // ── 驚喜偏好 (規劃書 18 P2) ───────────────────────────────────
+
+  buddyPrefs(): BuddyPrefs | undefined {
+    return this.data.buddyPrefs;
+  }
+
+  setBuddyPrefs(p: BuddyPrefs): void {
+    this.data.buddyPrefs = p;
+    this.events.emit("buddyPrefs:change", p);
     this.scheduleWrite();
   }
 
