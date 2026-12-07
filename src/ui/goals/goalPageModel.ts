@@ -141,3 +141,33 @@ export function sameRouteTopics(goal: GoalRecord, routeTopicsOf: (topicId: strin
   for (const id of have) for (const t of routeTopicsOf(id)) if (!have.has(t) && !out.includes(t)) out.push(t);
   return out;
 }
+
+// ── Stage planning (規劃書 18 P1) ────────────────────────────────
+
+export const STAGE_TEXT = {
+  aiOff: "要先打開 AI，Buddy 才能幫你排階段。",
+  noPlacement: "先做一下起點檢測，Buddy 才知道從哪裡開始。",
+  tooManyActive: "已經有三個目標在進行，先暫停一個。",
+  rejected: "這次沒排成，晚點再試一次。",
+  error: "排階段時出了點問題，晚點再試一次。",
+} as const;
+
+// One line for a failed plan; null when it worked.
+export function planFailText(o: { ok: true } | { ok: false; reason: "ai-off" | "no-placement" | "too-many-active" | "rejected" | "error"; message?: string }): string | null {
+  if (o.ok) return null;
+  switch (o.reason) {
+    case "ai-off":
+      return STAGE_TEXT.aiOff;
+    case "no-placement":
+      return STAGE_TEXT.noPlacement;
+    case "too-many-active":
+      return STAGE_TEXT.tooManyActive;
+    case "rejected":
+      return o.message || STAGE_TEXT.rejected;
+    default:
+      return STAGE_TEXT.error;
+  }
+}
+
+// Buddy's words: the latest round's note wins over the original one.
+export const buddyText = (g: { stagesNote?: string; buddy?: string }): string | undefined => g.stagesNote || g.buddy || undefined;
