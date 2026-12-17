@@ -1002,7 +1002,7 @@ export const zhTW: Record<keyof typeof en, string> = {
   "noteReview.cloze.skip": "跳過",
   "noteReview.scramble.tab": "拼句",
   "noteReview.scramble.loading": "讀取這篇的句子…",
-  "noteReview.scramble.none": "這篇找不到可以拼的句子：要有加愛心的字，句子 8–18 個字，又能切成 6–8 塊。",
+  "noteReview.scramble.none": "這篇找不到可以拼的句子：要有加愛心的字，句子 8–18 個字，又能切成 5–8 塊。",
   "noteReview.scramble.progress": "第 {n} / {total} 句",
   "noteReview.scramble.stage1": "重組",
   "noteReview.scramble.stage2": "重組＋挖字",

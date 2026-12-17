@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  unwrapQuotes,
   blankChunks,
   blankText,
   buildScrambleQuestion,
@@ -56,7 +57,7 @@ describe("splitSentences", () => {
 });
 
 describe("chunkSentence", () => {
-  it("cuts into 6-8 chunks that join back to the sentence", () => {
+  it("cuts into 5-8 chunks that join back to the sentence", () => {
     const c = chunkSentence(S)!;
     expect(c.length).toBeGreaterThanOrEqual(6);
     expect(c.length).toBeLessThanOrEqual(8);
@@ -175,5 +176,14 @@ describe("buildScrambleQuestion", () => {
     expect(blankText(sentence)).toContain("____");
     expect(q.explanation).toBe("");
     expect(blankChunks(sentence).filter((c) => c.includes("____"))).toHaveLength(1);
+  });
+});
+
+describe("unwrapQuotes (2026-12-17)", () => {
+  it("drops a quote left without its pair, keeps balanced ones", () => {
+    expect(unwrapQuotes('The whole decade in ordinary things: menus, bowls, photographs."')).toBe("The whole decade in ordinary things: menus, bowls, photographs.");
+    expect(unwrapQuotes('"Somebody left this for you, he said and smiled.')).toBe("Somebody left this for you, he said and smiled.");
+    expect(unwrapQuotes('"Come in," she said.')).toBe('"Come in," she said.');
+    expect(unwrapQuotes('"Come in."')).toBe("Come in.");
   });
 });

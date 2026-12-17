@@ -1011,7 +1011,7 @@ export const en = {
   "noteReview.cloze.skip": "Skip",
   "noteReview.scramble.tab": "Scramble",
   "noteReview.scramble.loading": "Reading this note's sentences…",
-  "noteReview.scramble.none": "No sentence here to scramble: it needs a hearted word, 8–18 words, and to cut into 6–8 chunks.",
+  "noteReview.scramble.none": "No sentence here to scramble: it needs a hearted word, 8–18 words, and to cut into 5–8 chunks.",
   "noteReview.scramble.progress": "Sentence {n} / {total}",
   "noteReview.scramble.stage1": "Reorder",
   "noteReview.scramble.stage2": "Reorder + fill the blank",

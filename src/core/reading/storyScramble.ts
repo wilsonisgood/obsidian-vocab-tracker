@@ -11,7 +11,8 @@ import { shuffled } from "./storyCloze";
 
 export const SCRAMBLE_MIN_WORDS = 8;
 export const SCRAMBLE_MAX_WORDS = 18;
-export const SCRAMBLE_MIN_CHUNKS = 6;
+// 2026-12-17 使用者：6 → 5（6 塊時 Ch.1 只有 1 句出得來）。
+export const SCRAMBLE_MIN_CHUNKS = 5;
 export const SCRAMBLE_MAX_CHUNKS = 8;
 // Right answers of stage 1 (the same sentence) before it turns into stage 2.
 export const SCRAMBLE_STAGE2_AT = 2;
@@ -78,10 +79,17 @@ export function splitSentences(paragraph: string): string[] {
   return out.map(unwrapQuotes);
 }
 
-// "Come in," she said stays; "Come in." loses its wrapping quotes.
-function unwrapQuotes(s: string): string {
+// "Come in," she said stays; "Come in." loses its wrapping quotes; a quote
+// left without its pair (a sentence that starts or ends a longer quotation,
+// e.g. `…bowls, photographs."`) is dropped.
+export function unwrapQuotes(s: string): string {
   const m = /^["“]([^"“”]*)["”]$/.exec(s);
-  return m ? m[1] : s;
+  if (m) return m[1];
+  const n = (s.match(/["“”]/g) ?? []).length;
+  if (n % 2 === 0) return s;
+  if (/^["“]/.test(s)) return s.replace(/^["“]\s*/, "");
+  if (/["”]$/.test(s)) return s.replace(/\s*["”]$/, "");
+  return s;
 }
 
 export function wordCount(s: string): number {
@@ -110,7 +118,7 @@ export function firstLiked(text: string, lookup: Lookup): { lemma: string; surfa
 }
 
 // Every sentence of the note that is 8–18 words, has a hearted word and can
-// be cut into 6–8 chunks; in the note's order.
+// be cut into 5–8 chunks; in the note's order.
 export function extractScrambleSentences(markdown: string, lookup: Lookup): ScrambleSentence[] {
   const out: ScrambleSentence[] = [];
   const seen = new Set<string>();
@@ -146,7 +154,7 @@ const bare = (tok: string) => tok.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, ""
 // Cut before a preposition, conjunction, article / determiner or relative
 // word (not between two of them: "in the" stays together) and after a
 // comma / semicolon / colon / dash, then merge the two shortest neighbours
-// until at most 8 are left. null = can't make 6–8.
+// until at most 8 are left. null = can't make 5–8.
 export function chunkSentence(text: string): string[] | null {
   const toks = text.split(/\s+/).filter(Boolean);
   if (toks.length === 0) return null;

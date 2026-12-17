@@ -2026,7 +2026,7 @@ var en = {
   "noteReview.cloze.skip": "Skip",
   "noteReview.scramble.tab": "Scramble",
   "noteReview.scramble.loading": "Reading this note's sentences\u2026",
-  "noteReview.scramble.none": "No sentence here to scramble: it needs a hearted word, 8\u201318 words, and to cut into 6\u20138 chunks.",
+  "noteReview.scramble.none": "No sentence here to scramble: it needs a hearted word, 8\u201318 words, and to cut into 5\u20138 chunks.",
   "noteReview.scramble.progress": "Sentence {n} / {total}",
   "noteReview.scramble.stage1": "Reorder",
   "noteReview.scramble.stage2": "Reorder + fill the blank",
@@ -3389,7 +3389,7 @@ var zhTW = {
   "noteReview.cloze.skip": "\u8DF3\u904E",
   "noteReview.scramble.tab": "\u62FC\u53E5",
   "noteReview.scramble.loading": "\u8B80\u53D6\u9019\u7BC7\u7684\u53E5\u5B50\u2026",
-  "noteReview.scramble.none": "\u9019\u7BC7\u627E\u4E0D\u5230\u53EF\u4EE5\u62FC\u7684\u53E5\u5B50\uFF1A\u8981\u6709\u52A0\u611B\u5FC3\u7684\u5B57\uFF0C\u53E5\u5B50 8\u201318 \u500B\u5B57\uFF0C\u53C8\u80FD\u5207\u6210 6\u20138 \u584A\u3002",
+  "noteReview.scramble.none": "\u9019\u7BC7\u627E\u4E0D\u5230\u53EF\u4EE5\u62FC\u7684\u53E5\u5B50\uFF1A\u8981\u6709\u52A0\u611B\u5FC3\u7684\u5B57\uFF0C\u53E5\u5B50 8\u201318 \u500B\u5B57\uFF0C\u53C8\u80FD\u5207\u6210 5\u20138 \u584A\u3002",
   "noteReview.scramble.progress": "\u7B2C {n} / {total} \u53E5",
   "noteReview.scramble.stage1": "\u91CD\u7D44",
   "noteReview.scramble.stage2": "\u91CD\u7D44\uFF0B\u6316\u5B57",
@@ -49041,7 +49041,7 @@ function buildCloze(o) {
 // src/core/reading/storyScramble.ts
 var SCRAMBLE_MIN_WORDS = 8;
 var SCRAMBLE_MAX_WORDS = 18;
-var SCRAMBLE_MIN_CHUNKS = 6;
+var SCRAMBLE_MIN_CHUNKS = 5;
 var SCRAMBLE_MAX_CHUNKS = 8;
 var SCRAMBLE_STAGE2_AT = 2;
 var SCRAMBLE_BLANK = "____";
@@ -49084,8 +49084,14 @@ function splitSentences2(paragraph) {
   return out.map(unwrapQuotes);
 }
 function unwrapQuotes(s2) {
+  var _a;
   const m2 = /^["“]([^"“”]*)["”]$/.exec(s2);
-  return m2 ? m2[1] : s2;
+  if (m2) return m2[1];
+  const n = ((_a = s2.match(/["“”]/g)) != null ? _a : []).length;
+  if (n % 2 === 0) return s2;
+  if (/^["“]/.test(s2)) return s2.replace(/^["“]\s*/, "");
+  if (/["”]$/.test(s2)) return s2.replace(/\s*["”]$/, "");
+  return s2;
 }
 function wordCount(s2) {
   return s2.split(/\s+/).filter((w2) => /[A-Za-z]/.test(w2)).length;
@@ -57975,6 +57981,28 @@ function rerenderKeepingScroll(view) {
     requestAnimationFrame(() => preview2.applyScroll(line2));
   });
 }
+var KEEP_PIXELS_MS = 1200;
+function rerenderKeepingPixels(view) {
+  var _a;
+  const preview2 = view.previewMode;
+  const scroller = (_a = preview2.containerEl.querySelector(".markdown-preview-view")) != null ? _a : preview2.containerEl;
+  const top = scroller.scrollTop;
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    for (const ev2 of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.removeEventListener(ev2, stop);
+  };
+  preview2.rerender(true);
+  for (const ev2 of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.addEventListener(ev2, stop, { passive: true });
+  const until = Date.now() + KEEP_PIXELS_MS;
+  const tick = () => {
+    if (stopped) return;
+    if (Math.abs(scroller.scrollTop - top) > 1) scroller.scrollTop = top;
+    if (Date.now() < until) requestAnimationFrame(tick);
+    else stop();
+  };
+  requestAnimationFrame(tick);
+}
 var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   constructor() {
     super(...arguments);
@@ -59138,7 +59166,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   }
   // NoteReviewHost: the 挖空 switch.
   rerenderKeepingScroll(view) {
-    rerenderKeepingScroll(view);
+    rerenderKeepingPixels(view);
   }
   resetCloze(path) {
     this.storyCloze.reset(path);

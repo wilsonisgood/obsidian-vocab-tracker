@@ -217,6 +217,34 @@ function rerenderKeepingScroll(view: MarkdownView): void {
   });
 }
 
+// 規劃書 19 §1.5 挖空: 「同一個位置，不跳走」. Restoring by line (above) puts
+// the top line's section at the top and loses the offset inside it, and a
+// story's figures load after the re-render — on the device the switch moved
+// the text 100–145 px. Keep the scroller's pixel offset instead (blanks
+// barely change heights), re-applied while figures settle; stops as soon as
+// the reader scrolls.
+const KEEP_PIXELS_MS = 1200;
+function rerenderKeepingPixels(view: MarkdownView): void {
+  const preview = view.previewMode;
+  const scroller = preview.containerEl.querySelector<HTMLElement>(".markdown-preview-view") ?? preview.containerEl;
+  const top = scroller.scrollTop;
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.removeEventListener(ev, stop);
+  };
+  preview.rerender(true);
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.addEventListener(ev, stop, { passive: true });
+  const until = Date.now() + KEEP_PIXELS_MS;
+  const tick = () => {
+    if (stopped) return;
+    if (Math.abs(scroller.scrollTop - top) > 1) scroller.scrollTop = top;
+    if (Date.now() < until) requestAnimationFrame(tick);
+    else stop();
+  };
+  requestAnimationFrame(tick);
+}
+
 export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost, WordLinkHost {
   vocabData: VocabData = { entries: [] };
   store!: VocabStore;
@@ -1556,7 +1584,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
 
   // NoteReviewHost: the 挖空 switch.
   rerenderKeepingScroll(view: MarkdownView): void {
-    rerenderKeepingScroll(view);
+    rerenderKeepingPixels(view);
   }
 
   resetCloze(path: string): void {
