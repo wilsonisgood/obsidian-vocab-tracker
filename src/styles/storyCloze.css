@@ -138,3 +138,109 @@ body.is-mobile .vt-cloze-pop .vt-cloze-opt {
   box-shadow: none;
   color: var(--text-muted);
 }
+
+/* 「我是猜的」 beside a right blank (規劃書 19 §1.7). */
+.vt-cloze.is-guessed {
+  border-bottom: 2px solid var(--color-orange, var(--text-warning, var(--interactive-accent)));
+}
+.vt-cloze.is-guessed .vt-cloze-word {
+  color: var(--color-orange, var(--text-warning, inherit));
+  font-weight: var(--font-semibold);
+}
+.vt-cloze .vt-cloze-tag {
+  margin-left: 0.4em;
+  color: var(--text-faint);
+  font-size: 0.8em;
+}
+.vt-cloze-guess {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 0 0.4em;
+  padding: 0 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 0.8em;
+  line-height: 1.2;
+  box-shadow: none;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.vt-cloze-guess:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.vt-cloze-guess:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
+body.is-mobile .vt-cloze-guess {
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+/* 錯題區: one opened mistake (規劃書 19 §1.5). */
+.vt-pr-mistake-line {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+.vt-pr-mistake-line:hover {
+  background: var(--background-modifier-hover);
+}
+.vt-pr-mistake-line:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
+body.is-mobile .vt-pr-mistake-line {
+  min-height: 44px;
+}
+.vt-pr-mistake-detail {
+  margin: 2px 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+.vt-pr-mistake-detail.is-hidden {
+  display: none;
+}
+.vt-pr-mistake-row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+.vt-pr-mistake-label {
+  flex: 0 0 5em;
+  color: var(--text-muted);
+}
+.vt-pr-mistake-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vt-pr-mistake-value.is-wrong {
+  color: var(--text-error);
+}
+.vt-pr-mistake-value.is-right {
+  color: var(--text-success, var(--interactive-accent));
+}
+.vt-pr-mistake-explain {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--background-modifier-border);
+  overflow-wrap: anywhere;
+}
+.vt-pr-mistake-explain.is-muted {
+  color: var(--text-muted);
+}
+.vt-pr-mistake-explain.is-error {
+  color: var(--text-error);
+}

@@ -27,7 +27,7 @@ export interface StoryClozeDeps {
   prefs: (path: string) => ReviewPrefs;
   frontmatterOf: (path: string) => Record<string, unknown> | null | undefined;
   learner: { ensureLoaded(): Promise<void>; upsertPracticeQuestions(qs: readonly PracticeQuestion[]): void };
-  scenario: (path: string) => Pick<ScenarioService, "answer" | "skip">;
+  scenario: (path: string) => Pick<ScenarioService, "answer" | "skip" | "markGuessed">;
 }
 
 interface Occurrence {
@@ -40,8 +40,12 @@ interface Occurrence {
   nth: number; // among this lemma's occurrences in the paragraph
 }
 
-type Answered = { state: "correct" | "wrong" | "skipped"; given?: string };
+type ClozeScenario = Pick<ScenarioService, "answer" | "skip" | "markGuessed">;
 
+type Answered = { state: "correct" | "wrong" | "skipped" | "guessed"; given?: string };
+
+// How long 「我是猜的」 stays beside a right blank.
+const GUESS_MS = 5000;
 
 export class StoryCloze {
   // Same-session answers survive a re-render; not kept across restarts.
@@ -51,6 +55,7 @@ export class StoryCloze {
   private lookup: Lookup | null = null;
   private byWord = new Map<string, VocabEntry>();
   private popup: { el: HTMLElement; off: () => void } | null = null;
+  private guessTimers = new WeakMap<HTMLElement, number>();
 
   constructor(private deps: StoryClozeDeps) {
     this.units = new UnitWords(deps.app);
@@ -184,24 +189,40 @@ export class StoryCloze {
     const key = `${path}\n${c.q.id}`;
     const done = this.answered.get(key);
     span.empty();
-    span.removeClasses(["is-open", "is-correct", "is-wrong", "is-skipped", "is-flash"]);
+    span.removeClasses(["is-open", "is-correct", "is-wrong", "is-skipped", "is-guessed", "is-flash"]);
     if (done) {
       this.showAnswered(span, c.answerText, done);
-      return;
+    } else {
+      this.paintBlank(span);
     }
+    span.addEventListener("click", (e) => {
+      const a = this.answered.get(key);
+      if (a) {
+        // A right blank tapped again brings 「我是猜的」 back.
+        if (a.state === "correct" && !(e.target as HTMLElement).closest(".vt-cloze-guess")) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.showGuess(span, c, path);
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation(); // not the reading view's tap-a-word menu
+      this.openPopup(span, c, path);
+    });
+    span.addEventListener("keydown", (e) => {
+      if ((e.key !== "Enter" && e.key !== " ") || this.answered.has(key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.openPopup(span, c, path);
+    });
+  }
+
+  private paintBlank(span: HTMLElement): void {
     span.setText(BLANK);
     span.setAttr("role", "button");
     span.setAttr("tabindex", "0");
     span.setAttr("aria-label", t("noteReview.cloze.pick"));
-    const open = (e: Event) => {
-      e.preventDefault();
-      e.stopPropagation(); // not the reading view's tap-a-word menu
-      this.openPopup(span, c, path);
-    };
-    span.addEventListener("click", open);
-    span.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") open(e);
-    });
   }
 
   private showAnswered(span: HTMLElement, answer: string, a: Answered): void {
@@ -210,7 +231,48 @@ export class StoryCloze {
     span.removeAttribute("aria-label");
     span.addClass("is-answered", `is-${a.state}`);
     span.createSpan({ cls: "vt-cloze-word", text: answer });
+    if (a.state === "guessed") span.createSpan({ cls: "vt-cloze-tag", text: t("noteReview.cloze.guessed") });
     if (a.state === "wrong" && a.given) span.createEl("s", { cls: "vt-cloze-given", text: a.given });
+  }
+
+  private async record(path: string, q: PracticeQuestion, fn: (s: ClozeScenario) => void): Promise<void> {
+    try {
+      await this.deps.learner.ensureLoaded();
+      this.deps.learner.upsertPracticeQuestions([q]);
+      fn(this.deps.scenario(path));
+    } catch (err) {
+      console.error("Vocab Tracker: couldn't record the cloze answer", err);
+    }
+  }
+
+  // 「我是猜的」 (規劃書 19 §1.7): beside a right blank for a few seconds.
+  // Pressed, the question goes to the 錯題區 like a wrong one and the blank
+  // shows as guessed.
+  private showGuess(span: HTMLElement, c: { q: PracticeQuestion; answerText: string }, path: string): void {
+    this.hideGuess(span);
+    const b = span.createEl("button", {
+      cls: "vt-cloze-guess",
+      text: t("noteReview.cloze.guess"),
+      attr: { type: "button", "aria-label": t("noteReview.cloze.guessAria") },
+    });
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // not the options box, not the tap-a-word menu
+      this.hideGuess(span);
+      this.answered.set(`${path}\n${c.q.id}`, { state: "guessed" });
+      span.empty();
+      span.removeClasses(["is-correct", "is-flash"]);
+      this.showAnswered(span, c.answerText, { state: "guessed" });
+      void this.record(path, c.q, (s) => s.markGuessed(c.q));
+    });
+    this.guessTimers.set(span, window.setTimeout(() => this.hideGuess(span), GUESS_MS));
+  }
+
+  private hideGuess(span: HTMLElement): void {
+    const timer = this.guessTimers.get(span);
+    if (timer !== undefined) window.clearTimeout(timer);
+    this.guessTimers.delete(span);
+    span.querySelector(".vt-cloze-guess")?.remove();
   }
 
   private openPopup(span: HTMLElement, c: { o: Occurrence; q: PracticeQuestion; answerText: string }, path: string): void {
@@ -226,17 +288,10 @@ export class StoryCloze {
       if (state === "correct") {
         span.addClass("is-flash");
         window.setTimeout(() => span.removeClass("is-flash"), 1200);
+        this.showGuess(span, c, path);
       }
     };
-    const run = async (fn: (s: Pick<ScenarioService, "answer" | "skip">) => void) => {
-      try {
-        await this.deps.learner.ensureLoaded();
-        this.deps.learner.upsertPracticeQuestions([c.q]);
-        fn(this.deps.scenario(path));
-      } catch (err) {
-        console.error("Vocab Tracker: couldn't record the cloze answer", err);
-      }
-    };
+    const run = (fn: (s: ClozeScenario) => void) => this.record(path, c.q, fn);
     for (const o of c.q.options) {
       const b = el.createEl("button", { cls: "vt-cloze-opt", text: o.text, attr: { role: "option" } });
       b.addEventListener("click", (e) => {

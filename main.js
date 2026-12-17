@@ -2180,6 +2180,19 @@ var en = {
   "practice.player.ask.paraphrase": "Which sentence means the same as the one above?",
   "practice.mistakes.kind.paraphrase": "Paraphrase",
   "practice.mistakes.kind.scramble": "Sentence order",
+  "practice.mistakes.explain.original": "Sentence",
+  "practice.mistakes.explain.given": "You picked",
+  "practice.mistakes.explain.givenOrder": "Your order",
+  "practice.mistakes.explain.guessed": "I guessed",
+  "practice.mistakes.explain.noGiven": "(no record)",
+  "practice.mistakes.explain.correct": "Correct answer",
+  "practice.mistakes.explain.title": "Explanation",
+  "practice.mistakes.explain.loading": "Writing the explanation\u2026",
+  "practice.mistakes.explain.retry": "Retry",
+  "practice.mistakes.explain.unavailable": "AI isn't available right now (off, no key or offline), so no explanation can be written.",
+  "noteReview.cloze.guess": "I guessed",
+  "noteReview.cloze.guessAria": "I guessed: send this question to the mistakes area",
+  "noteReview.cloze.guessed": "guessed",
   "practice.mistakes.tag.para-negation": "Negation",
   "practice.mistakes.tag.para-cause": "Cause and condition",
   "practice.mistakes.tag.para-scope": "Scope and degree",
@@ -3508,6 +3521,19 @@ var zhTW = {
   "practice.player.ask.paraphrase": "\u54EA\u4E00\u53E5\u7684\u610F\u601D\u8DDF\u4E0A\u9762\u9019\u53E5\u76F8\u540C\uFF1F",
   "practice.mistakes.kind.paraphrase": "\u63DB\u53E5\u8A71\u8AAA",
   "practice.mistakes.kind.scramble": "\u62FC\u53E5",
+  "practice.mistakes.explain.original": "\u539F\u53E5",
+  "practice.mistakes.explain.given": "\u4F60\u9078\u7684",
+  "practice.mistakes.explain.givenOrder": "\u4F60\u6392\u7684",
+  "practice.mistakes.explain.guessed": "\u6211\u662F\u731C\u7684",
+  "practice.mistakes.explain.noGiven": "\uFF08\u6C92\u6709\u7D00\u9304\uFF09",
+  "practice.mistakes.explain.correct": "\u6B63\u78BA\u7B54\u6848",
+  "practice.mistakes.explain.title": "\u89E3\u91CB",
+  "practice.mistakes.explain.loading": "\u5BEB\u89E3\u91CB\u4E2D\u2026",
+  "practice.mistakes.explain.retry": "\u91CD\u8A66",
+  "practice.mistakes.explain.unavailable": "AI \u73FE\u5728\u4E0D\u80FD\u7528\uFF08\u6C92\u958B\u3001\u6C92\u91D1\u9470\u6216\u96E2\u7DDA\uFF09\uFF0C\u6C92\u8FA6\u6CD5\u5BEB\u89E3\u91CB\u3002",
+  "noteReview.cloze.guess": "\u6211\u662F\u731C\u7684",
+  "noteReview.cloze.guessAria": "\u6211\u662F\u731C\u7684\uFF1A\u628A\u9019\u4E00\u984C\u9001\u9032\u932F\u984C\u5340",
+  "noteReview.cloze.guessed": "\u731C\u7684",
   "practice.mistakes.tag.para-negation": "\u5426\u5B9A\u610F\u601D",
   "practice.mistakes.tag.para-cause": "\u56E0\u679C\u8207\u689D\u4EF6",
   "practice.mistakes.tag.para-scope": "\u7BC4\u570D\u8207\u7A0B\u5EA6",
@@ -20675,6 +20701,71 @@ function sessionWhen(iso, now2) {
   return t("grammar.map.when.date", { m: d.getMonth() + 1, d: d.getDate(), wd });
 }
 
+// src/core/practice/mistakes.ts
+function recordWrong(existing, track2, questionId, focus, now2) {
+  const iso = now2.toISOString();
+  if (existing) {
+    const reopened = { ...existing, focus, lastWrongAt: iso, updatedAt: iso };
+    delete reopened.resolvedAt;
+    return reopened;
+  }
+  return { id: `${track2}:${questionId}`, track: track2, questionId, focus, addedAt: iso, lastWrongAt: iso, updatedAt: iso };
+}
+function resolveMistake(item, now2) {
+  const iso = now2.toISOString();
+  return { ...item, resolvedAt: iso, updatedAt: iso };
+}
+function openMistakes(items, track2) {
+  return items.filter((m2) => !m2.resolvedAt && (track2 === void 0 || m2.track === track2)).sort((a2, b) => a2.lastWrongAt < b.lastWrongAt ? 1 : a2.lastWrongAt > b.lastWrongAt ? -1 : 0);
+}
+
+// src/core/practice/pool.ts
+var POOL_SIZE = 10;
+var REFILL_AT = 4;
+function livePool(items, track2) {
+  return items.filter((i) => i.track === track2 && !i.removedAt).sort((a2, b) => a2.seq - b.seq);
+}
+function laneItems(items, lane) {
+  return items.filter((i) => {
+    var _a;
+    return ((_a = i.lane) != null ? _a : "") === (lane != null ? lane : "");
+  });
+}
+function needsRefill(items, track2) {
+  return livePool(items, track2).length <= REFILL_AT;
+}
+function poolRoom(items, track2) {
+  return Math.max(0, POOL_SIZE - livePool(items, track2).length);
+}
+function addToPool(items, track2, add4, now2) {
+  const seen = new Set(items.filter((i) => i.track === track2).map((i) => i.questionId));
+  let seq2 = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
+  let room = poolRoom(items, track2);
+  const iso = now2.toISOString();
+  const out = [];
+  for (const a2 of add4) {
+    if (room <= 0) break;
+    if (seen.has(a2.questionId)) continue;
+    seen.add(a2.questionId);
+    room--;
+    const item = {
+      id: `${track2}:${a2.questionId}`,
+      track: track2,
+      questionId: a2.questionId,
+      seq: ++seq2,
+      addedAt: iso,
+      updatedAt: iso
+    };
+    if (a2.scenarioId) item.scenarioId = a2.scenarioId;
+    out.push(item);
+  }
+  return out;
+}
+function removeFromPool(item, reason, now2) {
+  const iso = now2.toISOString();
+  return { ...item, removedAt: iso, removeReason: reason, updatedAt: iso };
+}
+
 // src/services/ai/transport/sse.ts
 var SseParser = class {
   constructor() {
@@ -22057,6 +22148,663 @@ function practiceParaphraseFor(p) {
 }
 var PARAPHRASE_TASKS = [practiceParaphrase];
 
+// src/core/grammar/sentences.ts
+var MIN_WORDS = 8;
+var MAX_WORDS2 = 40;
+var DEFAULT_MAX_SENTENCES = 3;
+var WORD_RE4 = /[A-Za-z][A-Za-z'’-]*/g;
+var CJK_RE3 = /[぀-ヿ㐀-鿿가-힯]/g;
+var PLACEHOLDERS = /* @__PURE__ */ new Set(["do", "doing", "done", "ing", "pp", "vs", "or", "and", "ed", "en", "v"]);
+function plain(text2) {
+  return text2.replace(/```[\s\S]*?```/g, "\n\n").replace(/`([^`]*)`/g, "$1").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "").replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, "").replace(/^[ \t]*>+[ \t]?/gm, "").replace(/(\*\*|__|\*|~~|==)/g, "").replace(/[ \t]+/g, " ");
+}
+function splitSentences(text2) {
+  const out = [];
+  for (const block of plain(text2).split(/\n\s*\n/)) {
+    const flat3 = block.replace(/\s*\n\s*/g, " ").trim();
+    if (!flat3) continue;
+    for (const part of flat3.split(/(?<=[.!?…]["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/)) {
+      const s2 = part.trim();
+      if (s2) out.push(s2);
+    }
+  }
+  return out;
+}
+function englishWords2(s2) {
+  var _a;
+  return (_a = s2.match(WORD_RE4)) != null ? _a : [];
+}
+function isUsableSentence(s2) {
+  var _a;
+  const n = englishWords2(s2).length;
+  if (n < MIN_WORDS || n > MAX_WORDS2) return false;
+  const cjk = ((_a = s2.match(CJK_RE3)) != null ? _a : []).length;
+  return cjk <= s2.length * 0.1;
+}
+var key3 = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
+function patternWords(pattern) {
+  var _a;
+  const out = [];
+  for (const w2 of (_a = pattern.toLowerCase().match(/[a-z]+/g)) != null ? _a : []) {
+    if (w2.length < 2 || PLACEHOLDERS.has(w2) || out.includes(w2)) continue;
+    out.push(w2);
+  }
+  return out;
+}
+function score(sentence2, words) {
+  if (!words.length) return 0;
+  const have = new Set(englishWords2(sentence2).map((w2) => w2.toLowerCase().replace(/’/g, "'")));
+  return words.reduce((n, w2) => n + (have.has(w2) ? 1 : 0), 0);
+}
+function pickSentence(candidates, pattern) {
+  const words = patternWords(pattern);
+  let best;
+  for (const s2 of candidates) {
+    if (!isUsableSentence(s2)) continue;
+    const cur = { s: s2, score: score(s2, words), len: englishWords2(s2).length };
+    if (!best || cur.score > best.score || cur.score === best.score && cur.len > best.len) best = cur;
+  }
+  return best == null ? void 0 : best.s;
+}
+function candidatesOf(s2) {
+  var _a;
+  const sel = (_a = s2.selection) == null ? void 0 : _a.trim();
+  const all = splitSentences(s2.snapshot);
+  if (!sel) return all;
+  const flatSel = key3(plain(sel));
+  const inside = all.filter((x3) => key3(x3).includes(flatSel));
+  if (inside.length) return inside;
+  const own = splitSentences(sel);
+  return own.some(isUsableSentence) ? own : all;
+}
+function topicSentences(sightings, topicId, max = DEFAULT_MAX_SENTENCES) {
+  var _a, _b, _c;
+  const pattern = (_b = (_a = topicById(topicId)) == null ? void 0 : _a.pattern) != null ? _b : "";
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const s2 of sightings) {
+    if (out.length >= max) break;
+    if (s2.topicId !== topicId) continue;
+    const sentence2 = (_c = pickSentence(candidatesOf(s2), pattern)) != null ? _c : pickSentence(splitSentences(s2.snapshot), pattern);
+    if (!sentence2 || seen.has(key3(sentence2))) continue;
+    seen.add(key3(sentence2));
+    out.push({ path: s2.path, sentence: sentence2 });
+  }
+  return out;
+}
+
+// src/core/practice/paraphrase.ts
+var PARA_MIN_WORDS = 6;
+var PARA_MAX_WORDS = 60;
+var MAX_PARA_SENTENCES = 12;
+var MAX_DISCUSSED = 8;
+var MAX_POINT_CHARS = 80;
+var WORD_RE5 = /[A-Za-z][A-Za-z'’-]*/g;
+var CJK_RE4 = /[぀-ヿ㐀-鿿가-힯]/g;
+function isParaphrasable(s2) {
+  var _a, _b;
+  const n = ((_a = s2.match(WORD_RE5)) != null ? _a : []).length;
+  if (n < PARA_MIN_WORDS || n > PARA_MAX_WORDS) return false;
+  return ((_b = s2.match(CJK_RE4)) != null ? _b : []).length <= s2.length * 0.1;
+}
+function paragraphSentences(snapshot2) {
+  return splitSentences(snapshot2).filter(isParaphrasable).slice(0, MAX_PARA_SENTENCES);
+}
+var flat = (s2) => s2.replace(/\s+/g, " ").trim();
+var cut = (s2) => s2.length > MAX_POINT_CHARS ? `${s2.slice(0, MAX_POINT_CHARS - 1).trimEnd()}\u2026` : s2;
+function discussedPoints(thread) {
+  var _a, _b;
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const turns = thread.turns.filter((t2) => t2.role === "user" && !t2.deletedAt);
+  for (let i = turns.length - 1; i >= 0 && out.length < MAX_DISCUSSED; i--) {
+    const sel = cut(flat((_a = turns[i].selection) != null ? _a : ""));
+    const q = cut(flat((_b = turns[i].question) != null ? _b : ""));
+    const line2 = sel && q ? `\u300C${sel}\u300D\uFF5C${q}` : sel ? `\u300C${sel}\u300D` : q;
+    if (!line2 || seen.has(line2.toLowerCase())) continue;
+    seen.add(line2.toLowerCase());
+    out.push(line2);
+  }
+  return out;
+}
+function noteTitle2(path) {
+  var _a;
+  return ((_a = path.split("/").pop()) != null ? _a : path).replace(/\.md$/i, "");
+}
+function paragraphRef(thread) {
+  if (thread.deletedAt || thread.anchor.kind !== "paragraph") return null;
+  const sentences = paragraphSentences(thread.anchor.snapshot);
+  if (!sentences.length) return null;
+  const path = thread.anchor.path;
+  return { threadId: thread.id, path, title: noteTitle2(path), sentences, discussed: discussedPoints(thread) };
+}
+function parseParaFilter(raw) {
+  if (typeof raw === "object" && raw !== null) {
+    const r = raw;
+    if (r.scope === "note" && typeof r.path === "string" && r.path) return { scope: "note", path: r.path };
+    if (r.scope === "thread" && typeof r.threadId === "string" && r.threadId) {
+      return { scope: "thread", threadId: r.threadId };
+    }
+  }
+  return { scope: "all" };
+}
+var lastTouched = (th) => {
+  var _a, _b;
+  let at = (_b = (_a = th.updatedAt) != null ? _a : th.createdAt) != null ? _b : "";
+  for (const t2 of th.turns) if (!t2.deletedAt && t2.at > at) at = t2.at;
+  return at;
+};
+function paragraphsInFilter(threads, filter2) {
+  const picked2 = threads.filter((th) => {
+    if (th.deletedAt || th.anchor.kind !== "paragraph") return false;
+    if (filter2.scope === "note") return th.anchor.path === filter2.path;
+    if (filter2.scope === "thread") return th.id === filter2.threadId;
+    return true;
+  });
+  return [...picked2].sort((a2, b) => lastTouched(b).localeCompare(lastTouched(a2))).map(paragraphRef).filter((r) => r !== null);
+}
+function paraScopeOptions(threads) {
+  var _a;
+  const refs = paragraphsInFilter(threads, { scope: "all" });
+  const byPath = /* @__PURE__ */ new Map();
+  for (const r of refs) byPath.set(r.path, ((_a = byPath.get(r.path)) != null ? _a : 0) + 1);
+  const notes = [...byPath.entries()].map(([path, count2]) => ({ filter: { scope: "note", path }, key: path, title: noteTitle2(path), count: count2 })).sort((a2, b) => b.count - a2.count || a2.title.localeCompare(b.title));
+  return { all: refs.length, notes };
+}
+function filterKey(f) {
+  return f.scope === "all" ? "all" : f.scope === "note" ? `note:${f.path}` : `thread:${f.threadId}`;
+}
+function nextParagraph(refs, asked) {
+  let best;
+  let bestN = Infinity;
+  for (const r of refs) {
+    const n = asked(r.threadId);
+    if (n < bestN) {
+      best = r;
+      bestN = n;
+    }
+  }
+  return best;
+}
+function excerpt(text2, max = 40) {
+  const s2 = flat(text2);
+  return s2.length > max ? `${s2.slice(0, max - 1).trimEnd()}\u2026` : s2;
+}
+
+// src/services/learn/structured.ts
+function rawOutput(r) {
+  if (r.text.trim()) return r.text;
+  if (r.json === void 0) return "";
+  try {
+    return JSON.stringify(r.json, null, 2);
+  } catch (e) {
+    return String(r.json);
+  }
+}
+async function runStructured(ai, task, input, opts = {}) {
+  const prompt = () => {
+    try {
+      return ai.prepare ? formatAiRequest(ai.prepare(task, input).request) : "";
+    } catch (e) {
+      return "";
+    }
+  };
+  const debug = (extra) => ({ taskId: task.id, prompt: prompt(), output: "", ...extra });
+  let result;
+  try {
+    result = await ai.run(task, input, opts);
+  } catch (e) {
+    throw withDebug(e, () => {
+      var _a, _b;
+      return debug({ output: (_b = (_a = e.extra) == null ? void 0 : _a.partialText) != null ? _b : "" });
+    });
+  }
+  if (!task.parse) throw new Error(`Task ${task.id} has no parser`);
+  try {
+    return { result, value: task.parse(result) };
+  } catch (e) {
+    throw withDebug(e, () => debug({ output: rawOutput(result), model: result.model, stop: result.stop }));
+  }
+}
+
+// src/core/learner/answerPace.ts
+var PACE_WINDOW = 15;
+var MAX_ANSWER_MS = 3 * 6e4;
+var OUTLIER_FACTOR = 5;
+var AnswerTimer = class {
+  constructor() {
+    this.id = null;
+    this.startedAt = 0;
+    this.spoiled = false;
+  }
+  start(id2, now2) {
+    if (this.id === id2) return;
+    this.id = id2;
+    this.startedAt = now2;
+    this.spoiled = false;
+  }
+  interrupt() {
+    if (this.id) this.spoiled = true;
+  }
+  stop(id2, now2) {
+    if (this.id !== id2) return void 0;
+    const ms10 = now2 - this.startedAt;
+    const ok = !this.spoiled && ms10 > 0 && ms10 <= MAX_ANSWER_MS;
+    this.id = null;
+    return ok ? Math.round(ms10) : void 0;
+  }
+};
+function timed(events, qtype) {
+  const out = [];
+  for (const e of events) if (e.qtype === qtype && typeof e.ms === "number" && e.ms > 0) out.push(e.ms);
+  return out;
+}
+var mean = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
+function acceptAnswerMs(ms10, qtype, events) {
+  if (ms10 === void 0 || !qtype || !Number.isFinite(ms10) || ms10 <= 0 || ms10 > MAX_ANSWER_MS) return void 0;
+  const past = timed(events, qtype);
+  if (past.length >= PACE_WINDOW && ms10 > OUTLIER_FACTOR * mean(past.slice(-PACE_WINDOW))) return void 0;
+  return Math.round(ms10);
+}
+function answerPace(events) {
+  const types = [...new Set(events.filter((e) => e.qtype && typeof e.ms === "number").map((e) => e.qtype))];
+  const out = [];
+  for (const qtype of types) {
+    const all = timed(events, qtype);
+    if (!all.length) continue;
+    const last2 = all.slice(-PACE_WINDOW);
+    const p = { qtype, avgMs: mean(last2), n: last2.length };
+    const prev = all.slice(-2 * PACE_WINDOW, -PACE_WINDOW);
+    if (prev.length === PACE_WINDOW) p.prevAvgMs = mean(prev);
+    out.push(p);
+  }
+  return out.sort((a2, b) => b.n - a2.n || (a2.qtype < b.qtype ? -1 : 1));
+}
+var QTYPE_NAMES = {
+  choice: "\u9078\u586B\u7A7A",
+  "find-error": "\u627E\u932F",
+  paraphrase: "\u63DB\u53E5\u8A71\u8AAA",
+  "which-sense": "\u54EA\u500B\u610F\u601D",
+  "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
+  "pick-word": "\u9078\u55AE\u5B57",
+  "story-scramble": "\u62FC\u53E5",
+  "story-cloze": "\u6316\u7A7A"
+};
+function qtypeName(qtype) {
+  var _a;
+  return (_a = QTYPE_NAMES[qtype]) != null ? _a : qtype;
+}
+var sec = (ms10) => Math.max(1, Math.round(ms10 / 1e3));
+function paceLines(pace) {
+  return pace.map((p) => {
+    const prev = p.prevAvgMs !== void 0 ? `\uFF08\u4E0A\u4E00\u7D44 ${sec(p.prevAvgMs)} \u79D2\uFF09` : "";
+    return `${qtypeName(p.qtype)}\uFF1A\u6700\u8FD1 ${p.n} \u984C\u5E73\u5747 ${sec(p.avgMs)} \u79D2${prev}`;
+  });
+}
+function stampPace(e, opts, events) {
+  if (!opts.qtype) return;
+  e.qtype = opts.qtype;
+  const ms10 = acceptAnswerMs(opts.ms, opts.qtype, events);
+  if (ms10 !== void 0) e.ms = ms10;
+}
+
+// src/services/practice/ScenarioService.ts
+var SCENARIO_REFILL_COUNT = 6;
+var GUESSED = "\uFF08\u6211\u662F\u731C\u7684\uFF09";
+function refillThreadId(track2, lane) {
+  return lane ? `practice:pool:${track2}:${lane}` : `practice:pool:${track2}`;
+}
+function defaultId(now2) {
+  return `${now2.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+var poolItemId = (track2, questionId) => `${track2}:${questionId}`;
+var textKey = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
+var questionKey = (q) => {
+  var _a, _b;
+  return q.kind === "paraphrase" ? `${textKey(q.text)}|${textKey((_b = (_a = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _a.text) != null ? _b : "")}` : textKey(q.text);
+};
+var PARA_WEAK_DAYS = 30;
+var unmark = (s2) => s2.replace(/\[\[([^[\]]+)\]\]/g, "$1");
+function practiceLine(q) {
+  var _a;
+  let text2 = unmark(q.text);
+  if (q.kind === "pick-word" || q.kind === "choice") {
+    const ans = (_a = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _a.text;
+    if (ans) text2 = text2.replace(/_{3,}/, ans);
+  }
+  return q.scenario.speaker ? `${q.scenario.speaker}: ${text2}` : text2;
+}
+var ScenarioService = class {
+  constructor(deps) {
+    this.deps = deps;
+    this.events = new TypedEmitter();
+    this.refilling = /* @__PURE__ */ new Set();
+    // 第十八波 T: the scope each track last applied and a version that grows
+    // with every applyScope. A refill that returns after the scope changed
+    // keeps only the questions the new scope covers.
+    this.scopes = /* @__PURE__ */ new Map();
+    this.scopeVersions = /* @__PURE__ */ new Map();
+    var _a, _b;
+    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
+    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId(this.clock()));
+  }
+  isRefilling(track2) {
+    return this.refilling.has(track2);
+  }
+  scopeVersion(track2) {
+    var _a;
+    return (_a = this.scopeVersions.get(track2)) != null ? _a : 0;
+  }
+  // ── Refill ────────────────────────────────────────────────────
+  async refill(req, opts = {}) {
+    var _a;
+    const track2 = req.track;
+    const learner = this.deps.learner;
+    if (this.refilling.has(track2)) return;
+    this.refilling.add(track2);
+    const version0 = this.scopeVersion(track2);
+    let started = false;
+    try {
+      await learner.ensureLoaded();
+      this.dropUnaskable(track2);
+      if (!needsRefill(learner.pool(track2, this.deps.lane), track2)) return;
+      if (!this.aiReady()) return;
+      const count2 = Math.min(SCENARIO_REFILL_COUNT, poolRoom(learner.pool(track2, this.deps.lane), track2));
+      if (count2 <= 0) return;
+      const job = req.track === "para" ? this.paraJob(req, count2) : this.storyJob(req, count2);
+      if (!job) return;
+      started = true;
+      this.events.emit("refill:start", track2);
+      const draft = await job(opts.signal);
+      const now2 = this.clock().toISOString();
+      const taken = new Set(learner.practiceQuestions(track2).map(questionKey));
+      const scenarioId = `sc-${this.newId()}`;
+      const saved = [];
+      const scope = this.scopeVersion(track2) !== version0 ? this.scopes.get(track2) : void 0;
+      let outOfScope = 0;
+      for (const d of draft.questions) {
+        if (scope && !scope.has(d.focus.id)) {
+          outOfScope++;
+          continue;
+        }
+        const key7 = questionKey(d);
+        if (taken.has(key7)) continue;
+        taken.add(key7);
+        const scenario = { id: scenarioId, scene: draft.scene, seq: saved.length + 1 };
+        if (d.speaker) scenario.speaker = d.speaker;
+        if ((_a = d.lead) == null ? void 0 : _a.length) scenario.lead = d.lead;
+        const q = {
+          id: this.newId(),
+          track: track2,
+          scenario,
+          kind: d.kind,
+          text: d.text,
+          options: d.options,
+          answerId: d.answerId,
+          explanation: d.explanation,
+          focus: d.focus,
+          createdAt: now2,
+          updatedAt: now2
+        };
+        if (d.optionNotes) q.optionNotes = d.optionNotes;
+        if (d.sentenceZh) q.sentenceZh = d.sentenceZh;
+        if (d.errorTag) q.errorTag = d.errorTag;
+        saved.push(q);
+      }
+      if (!saved.length && outOfScope > 0) {
+        this.refilling.delete(track2);
+        this.events.emit("refill:end", { track: track2 });
+        return;
+      }
+      if (!saved.length) throw new AiError("bad_output", "practice.scenario: every question was already stored");
+      learner.upsertPracticeQuestions(saved);
+      const added2 = addToPool(
+        learner.pool(track2, this.deps.lane),
+        track2,
+        saved.map((q) => ({ questionId: q.id, scenarioId: q.scenario.id })),
+        this.clock()
+      );
+      const lane = this.deps.lane;
+      if (added2.length) learner.upsertPool(lane ? added2.map((i) => ({ ...i, lane })) : added2);
+      this.refilling.delete(track2);
+      this.events.emit("refill:end", { track: track2 });
+      this.events.emit("pool:change", track2);
+    } catch (e) {
+      this.refilling.delete(track2);
+      if (started) this.events.emit("refill:end", { track: track2, error: e });
+    } finally {
+      this.refilling.delete(track2);
+    }
+  }
+  storyJob(req, count2) {
+    if (!refsOf(req).tested.size) return null;
+    const track2 = req.track;
+    const input = {
+      request: req,
+      count: count2,
+      weakness: this.weakness(req),
+      previous: this.previousScenario(track2),
+      words: this.words(),
+      avoid: this.avoid(track2)
+    };
+    return async (signal) => (await runStructured(this.deps.ai, practiceScenarioFor(req), input, { threadId: refillThreadId(track2, this.deps.lane), signal })).value;
+  }
+  // 換句話說: one paragraph per refill — the one asked about least so far —
+  // with the numbers of its sentences that already have a question.
+  paraJob(req, count2) {
+    const stored = this.deps.learner.practiceQuestions("para");
+    const paragraph = nextParagraph(req.paragraphs, (id2) => stored.filter((q) => q.focus.id === id2).length);
+    if (!paragraph) return null;
+    const mine = new Set(stored.filter((q) => q.focus.id === paragraph.threadId).map((q) => textKey(q.text)));
+    const asked = paragraph.sentences.flatMap((s2, i) => mine.has(textKey(s2)) ? [i + 1] : []);
+    const input = { paragraph, count: count2, weakness: this.paraWeakness(), asked };
+    return async (signal) => (await runStructured(this.deps.ai, practiceParaphraseFor(paragraph), input, { threadId: refillThreadId("para", this.deps.lane), signal })).value;
+  }
+  // 〔學習弱點〕 of 換句話說: the error types missed most in the last 30 days.
+  paraWeakness() {
+    var _a;
+    const since = new Date(this.clock().getTime() - PARA_WEAK_DAYS * 864e5).toISOString();
+    const counts = /* @__PURE__ */ new Map();
+    for (const e of this.deps.learner.learnEvents({ track: "para" })) {
+      if (e.result !== "wrong" || !e.errorTag || e.at < since) continue;
+      counts.set(e.errorTag, ((_a = counts.get(e.errorTag)) != null ? _a : 0) + 1);
+    }
+    return [...counts.entries()].sort((a2, b) => b[1] - a2[1]).slice(0, 3).map(([tag, n]) => `${tag}\uFF5C\u6700\u8FD1 ${PARA_WEAK_DAYS} \u5929\u932F ${n} \u6B21`).join("\n");
+  }
+  aiReady() {
+    const status = this.deps.ai.status;
+    if (!status) return true;
+    try {
+      return status.call(this.deps.ai) === "ready";
+    } catch (e) {
+      return false;
+    }
+  }
+  // 〔學習弱點〕: scoped to the ids this request sends.
+  weakness(req) {
+    var _a, _b, _c, _d;
+    const refs = refsOf(req);
+    const label = /* @__PURE__ */ new Map();
+    if (req.track === "poly") for (const s2 of req.tested) label.set(s2.id, s2.zh);
+    if (req.track === "vocab") for (const v5 of req.words) label.set(v5.id, v5.word);
+    if (req.track === "mix") {
+      for (const s2 of (_b = (_a = req.poly) == null ? void 0 : _a.tested) != null ? _b : []) label.set(s2.id, s2.zh);
+      for (const v5 of (_c = req.vocab) != null ? _c : []) label.set(v5.id, v5.word);
+      for (const g of (_d = req.grammar) != null ? _d : []) label.set(`${g.topicId}/${g.objectiveId}`, g.text);
+    }
+    const weak = weakFocuses(this.deps.learner.learnEvents(), {
+      now: this.clock(),
+      scope: new Set(refs.tested.keys()),
+      limit: 5
+    });
+    return weaknessDigest(weak, (f) => label.has(f.id) ? `${f.id}\uFF08${label.get(f.id)}\uFF09` : f.id);
+  }
+  // 〔上一段〕: the scene and last two sentences of the scenario at the end
+  // of the pool, so the next one carries on from it.
+  previousScenario(track2) {
+    var _a;
+    const learner = this.deps.learner;
+    const live2 = learner.pool(track2, this.deps.lane);
+    for (let i = live2.length - 1; i >= 0; i--) {
+      const last2 = (_a = learner.practiceQuestion(live2[i].questionId)) == null ? void 0 : _a.scenario;
+      if (!last2) continue;
+      const lines4 = learner.practiceQuestions(track2).filter((q) => q.scenario.id === last2.id).sort((x3, y3) => x3.scenario.seq - y3.scenario.seq).flatMap((q) => {
+        var _a2;
+        return [...((_a2 = q.scenario.lead) != null ? _a2 : []).map((l4) => l4.speaker ? `${l4.speaker}: ${l4.text}` : l4.text), practiceLine(q)];
+      });
+      return { scene: last2.scene, lastLines: lines4.slice(-2) };
+    }
+    return void 0;
+  }
+  avoid(track2) {
+    return [...this.deps.learner.practiceQuestions(track2)].sort((a2, b) => b.createdAt.localeCompare(a2.createdAt)).slice(0, MAX_AVOID).map((q) => unmark(q.text));
+  }
+  words() {
+    var _a, _b, _c;
+    try {
+      return ((_c = (_b = (_a = this.deps).recentWords) == null ? void 0 : _b.call(_a)) != null ? _c : []).slice(0, MAX_WORDS);
+    } catch (e) {
+      return [];
+    }
+  }
+  // Pool entries whose question is gone or retired leave the pool, so they
+  // don't hold a place or block a refill.
+  dropUnaskable(track2) {
+    const learner = this.deps.learner;
+    const now2 = this.clock();
+    const out = learner.pool(track2, this.deps.lane).filter((i) => {
+      const q = learner.practiceQuestion(i.questionId);
+      return !q || !!q.retiredAt;
+    }).map((i) => {
+      var _a;
+      return removeFromPool(i, ((_a = learner.practiceQuestion(i.questionId)) == null ? void 0 : _a.retiredAt) ? "retired" : "filtered", now2);
+    });
+    if (out.length) learner.upsertPool(out);
+  }
+  // ── Pool / 錯題區 for the practice tabs ───────────────────────
+  poolQuestions(track2) {
+    const out = [];
+    for (const i of this.deps.learner.pool(track2, this.deps.lane)) {
+      const q = this.deps.learner.practiceQuestion(i.questionId);
+      if (q && !q.retiredAt) out.push(q);
+    }
+    return out;
+  }
+  mistakeQuestions(track2) {
+    const out = [];
+    for (const m2 of this.deps.learner.mistakes(track2)) {
+      if (m2.track === "grammar") continue;
+      const q = this.deps.learner.practiceQuestion(m2.questionId);
+      if (q && !q.retiredAt) out.push(q);
+    }
+    return out;
+  }
+  applyScope(track2, focusIds) {
+    this.scopes.set(track2, new Set(focusIds));
+    this.scopeVersions.set(track2, this.scopeVersion(track2) + 1);
+    const learner = this.deps.learner;
+    const now2 = this.clock();
+    const gone = learner.pool(track2, this.deps.lane).filter((i) => {
+      const q = learner.practiceQuestion(i.questionId);
+      return !q || !focusIds.has(q.focus.id);
+    });
+    if (!gone.length) return;
+    learner.upsertPool(gone.map((i) => removeFromPool(i, "filtered", now2)));
+    this.events.emit("pool:change", track2);
+  }
+  // ── Answers ───────────────────────────────────────────────────
+  answer(q, optionId, correct, opts) {
+    var _a, _b, _c, _d;
+    const learner = this.deps.learner;
+    const now2 = this.clock();
+    const result = !correct ? "wrong" : opts.hinted ? "hinted" : "correct";
+    const e = {
+      id: `p:${q.id}:${this.newId()}`,
+      at: now2.toISOString(),
+      track: q.track,
+      focus: q.focus,
+      result,
+      given: (_b = (_a = q.options.find((o) => o.id === optionId)) == null ? void 0 : _a.text) != null ? _b : optionId,
+      questionId: q.id
+    };
+    if (!correct && q.errorTag) e.errorTag = q.errorTag;
+    stampPace(e, opts, learner.learnEvents());
+    learner.addEvent(e);
+    const existing = learner.mistake(poolItemId(q.track, q.id));
+    if (!correct) {
+      learner.upsertMistake(recordWrong(existing, q.track, q.id, q.focus, now2));
+    } else if (opts.fromMistakes && !opts.hinted && existing && !existing.resolvedAt) {
+      learner.upsertMistake(resolveMistake(existing, now2));
+    }
+    if (!opts.fromMistakes) this.leavePool(q, "answered");
+    if (!correct && !opts.fromMistakes && q.focus.kind === "word") {
+      try {
+        (_d = (_c = this.deps).rateVocabAgain) == null ? void 0 : _d.call(_c, q.focus.id);
+      } catch (err) {
+        console.error("Vocab Tracker: couldn't rate the word", err);
+      }
+    }
+  }
+  // 規劃書 19 §1.7 「我是猜的」 (story types only: 拼句, 挖空): pressed after a
+  // right answer, the question goes to 錯題本 like a wrong one — a "wrong"
+  // event (given GUESSED), the mistake, and the word rated Again. The right
+  // answer's own event stays (events are append-only).
+  markGuessed(q) {
+    var _a, _b;
+    const learner = this.deps.learner;
+    const now2 = this.clock();
+    learner.addEvent({
+      id: `p:guess:${q.id}:${this.newId()}`,
+      at: now2.toISOString(),
+      track: q.track,
+      focus: q.focus,
+      result: "wrong",
+      given: GUESSED,
+      questionId: q.id
+    });
+    learner.upsertMistake(recordWrong(learner.mistake(poolItemId(q.track, q.id)), q.track, q.id, q.focus, now2));
+    if (q.focus.kind === "word") {
+      try {
+        (_b = (_a = this.deps).rateVocabAgain) == null ? void 0 : _b.call(_a, q.focus.id);
+      } catch (err) {
+        console.error("Vocab Tracker: couldn't rate the word", err);
+      }
+    }
+  }
+  // 1030 #2: 跳過 = leaves the pool and 錯題本, and doesn't count (no
+  // rating: only answers are scored).
+  skip(q) {
+    const learner = this.deps.learner;
+    learner.addEvent(this.plainEvent(q, "skipped", `p:skip:${q.id}:${this.newId()}`));
+    const m2 = learner.mistake(poolItemId(q.track, q.id));
+    if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, this.clock()));
+    this.leavePool(q, "skipped");
+  }
+  // 👎: the question is retired for good (events keep pointing at it).
+  retire(q) {
+    var _a;
+    const learner = this.deps.learner;
+    const stored = (_a = learner.practiceQuestion(q.id)) != null ? _a : q;
+    const now2 = this.clock();
+    const retired = stored.retiredAt ? stored : { ...stored, retiredAt: now2.toISOString(), updatedAt: now2.toISOString() };
+    if (!stored.retiredAt) learner.upsertPracticeQuestions([retired]);
+    learner.addEvent(this.plainEvent(retired, "retired", `p:retired:${q.id}`));
+    const m2 = learner.mistake(poolItemId(q.track, q.id));
+    if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, now2));
+    this.leavePool(retired, "retired");
+  }
+  plainEvent(q, result, id2) {
+    return { id: id2, at: this.clock().toISOString(), track: q.track, focus: q.focus, result, questionId: q.id };
+  }
+  leavePool(q, reason) {
+    const learner = this.deps.learner;
+    const item = learner.pool(q.track, this.deps.lane).find((i) => i.questionId === q.id);
+    if (!item) return;
+    learner.upsertPool([removeFromPool(item, reason, this.clock())]);
+    this.events.emit("pool:change", q.track);
+  }
+};
+
 // src/ui/blocks/practice/mistakesPanelModel.ts
 function mistakeKey(q) {
   return q.errorTag ? q.errorTag : `kind:${q.kind}`;
@@ -22097,6 +22845,36 @@ var MISTAKE_LINE_MAX = 60;
 function mistakeLine(text2, max = MISTAKE_LINE_MAX) {
   const flat3 = text2.replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
   return flat3.length > max ? `${flat3.slice(0, max - 1).trimEnd()}\u2026` : flat3;
+}
+function latestWrongGiven(events, questionId) {
+  let best;
+  for (const e of events) {
+    if (e.questionId !== questionId || e.result !== "wrong") continue;
+    if (!best || e.at >= best.at) best = e;
+  }
+  return best == null ? void 0 : best.given;
+}
+function mistakeDetail(q, events) {
+  var _a, _b, _c, _d;
+  const raw = latestWrongGiven(events, q.id);
+  const guessed = raw === GUESSED;
+  const picked2 = raw && !guessed ? (_b = (_a = q.options.find((o) => o.id === raw)) == null ? void 0 : _a.text) != null ? _b : raw : "";
+  const original = q.text.replace(/\[\[|\]\]/g, "").trim();
+  const correct = q.kind === "scramble" ? original : (_d = (_c = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _c.text) != null ? _d : "";
+  return { original, given: picked2, guessed, correct, explanation: q.explanation.trim() };
+}
+function needsExplanation(q) {
+  return q.explanation.trim() === "";
+}
+function explainInput(q, d) {
+  return {
+    kind: q.kind,
+    text: d.original,
+    options: q.kind === "scramble" ? [] : q.options.map((o) => o.text),
+    correct: d.correct,
+    given: d.given,
+    guessed: d.guessed
+  };
 }
 
 // src/ui/blocks/practice/filterBarModel.ts
@@ -31963,189 +32741,6 @@ function start2(el2, deps, filters, owner) {
   apply();
 }
 
-// src/core/grammar/sentences.ts
-var MIN_WORDS = 8;
-var MAX_WORDS2 = 40;
-var DEFAULT_MAX_SENTENCES = 3;
-var WORD_RE4 = /[A-Za-z][A-Za-z'’-]*/g;
-var CJK_RE3 = /[぀-ヿ㐀-鿿가-힯]/g;
-var PLACEHOLDERS = /* @__PURE__ */ new Set(["do", "doing", "done", "ing", "pp", "vs", "or", "and", "ed", "en", "v"]);
-function plain(text2) {
-  return text2.replace(/```[\s\S]*?```/g, "\n\n").replace(/`([^`]*)`/g, "$1").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "").replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, "").replace(/^[ \t]*>+[ \t]?/gm, "").replace(/(\*\*|__|\*|~~|==)/g, "").replace(/[ \t]+/g, " ");
-}
-function splitSentences(text2) {
-  const out = [];
-  for (const block of plain(text2).split(/\n\s*\n/)) {
-    const flat3 = block.replace(/\s*\n\s*/g, " ").trim();
-    if (!flat3) continue;
-    for (const part of flat3.split(/(?<=[.!?…]["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/)) {
-      const s2 = part.trim();
-      if (s2) out.push(s2);
-    }
-  }
-  return out;
-}
-function englishWords2(s2) {
-  var _a;
-  return (_a = s2.match(WORD_RE4)) != null ? _a : [];
-}
-function isUsableSentence(s2) {
-  var _a;
-  const n = englishWords2(s2).length;
-  if (n < MIN_WORDS || n > MAX_WORDS2) return false;
-  const cjk = ((_a = s2.match(CJK_RE3)) != null ? _a : []).length;
-  return cjk <= s2.length * 0.1;
-}
-var key3 = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
-function patternWords(pattern) {
-  var _a;
-  const out = [];
-  for (const w2 of (_a = pattern.toLowerCase().match(/[a-z]+/g)) != null ? _a : []) {
-    if (w2.length < 2 || PLACEHOLDERS.has(w2) || out.includes(w2)) continue;
-    out.push(w2);
-  }
-  return out;
-}
-function score(sentence2, words) {
-  if (!words.length) return 0;
-  const have = new Set(englishWords2(sentence2).map((w2) => w2.toLowerCase().replace(/’/g, "'")));
-  return words.reduce((n, w2) => n + (have.has(w2) ? 1 : 0), 0);
-}
-function pickSentence(candidates, pattern) {
-  const words = patternWords(pattern);
-  let best;
-  for (const s2 of candidates) {
-    if (!isUsableSentence(s2)) continue;
-    const cur = { s: s2, score: score(s2, words), len: englishWords2(s2).length };
-    if (!best || cur.score > best.score || cur.score === best.score && cur.len > best.len) best = cur;
-  }
-  return best == null ? void 0 : best.s;
-}
-function candidatesOf(s2) {
-  var _a;
-  const sel = (_a = s2.selection) == null ? void 0 : _a.trim();
-  const all = splitSentences(s2.snapshot);
-  if (!sel) return all;
-  const flatSel = key3(plain(sel));
-  const inside = all.filter((x3) => key3(x3).includes(flatSel));
-  if (inside.length) return inside;
-  const own = splitSentences(sel);
-  return own.some(isUsableSentence) ? own : all;
-}
-function topicSentences(sightings, topicId, max = DEFAULT_MAX_SENTENCES) {
-  var _a, _b, _c;
-  const pattern = (_b = (_a = topicById(topicId)) == null ? void 0 : _a.pattern) != null ? _b : "";
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const s2 of sightings) {
-    if (out.length >= max) break;
-    if (s2.topicId !== topicId) continue;
-    const sentence2 = (_c = pickSentence(candidatesOf(s2), pattern)) != null ? _c : pickSentence(splitSentences(s2.snapshot), pattern);
-    if (!sentence2 || seen.has(key3(sentence2))) continue;
-    seen.add(key3(sentence2));
-    out.push({ path: s2.path, sentence: sentence2 });
-  }
-  return out;
-}
-
-// src/core/practice/paraphrase.ts
-var PARA_MIN_WORDS = 6;
-var PARA_MAX_WORDS = 60;
-var MAX_PARA_SENTENCES = 12;
-var MAX_DISCUSSED = 8;
-var MAX_POINT_CHARS = 80;
-var WORD_RE5 = /[A-Za-z][A-Za-z'’-]*/g;
-var CJK_RE4 = /[぀-ヿ㐀-鿿가-힯]/g;
-function isParaphrasable(s2) {
-  var _a, _b;
-  const n = ((_a = s2.match(WORD_RE5)) != null ? _a : []).length;
-  if (n < PARA_MIN_WORDS || n > PARA_MAX_WORDS) return false;
-  return ((_b = s2.match(CJK_RE4)) != null ? _b : []).length <= s2.length * 0.1;
-}
-function paragraphSentences(snapshot2) {
-  return splitSentences(snapshot2).filter(isParaphrasable).slice(0, MAX_PARA_SENTENCES);
-}
-var flat = (s2) => s2.replace(/\s+/g, " ").trim();
-var cut = (s2) => s2.length > MAX_POINT_CHARS ? `${s2.slice(0, MAX_POINT_CHARS - 1).trimEnd()}\u2026` : s2;
-function discussedPoints(thread) {
-  var _a, _b;
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  const turns = thread.turns.filter((t2) => t2.role === "user" && !t2.deletedAt);
-  for (let i = turns.length - 1; i >= 0 && out.length < MAX_DISCUSSED; i--) {
-    const sel = cut(flat((_a = turns[i].selection) != null ? _a : ""));
-    const q = cut(flat((_b = turns[i].question) != null ? _b : ""));
-    const line2 = sel && q ? `\u300C${sel}\u300D\uFF5C${q}` : sel ? `\u300C${sel}\u300D` : q;
-    if (!line2 || seen.has(line2.toLowerCase())) continue;
-    seen.add(line2.toLowerCase());
-    out.push(line2);
-  }
-  return out;
-}
-function noteTitle2(path) {
-  var _a;
-  return ((_a = path.split("/").pop()) != null ? _a : path).replace(/\.md$/i, "");
-}
-function paragraphRef(thread) {
-  if (thread.deletedAt || thread.anchor.kind !== "paragraph") return null;
-  const sentences = paragraphSentences(thread.anchor.snapshot);
-  if (!sentences.length) return null;
-  const path = thread.anchor.path;
-  return { threadId: thread.id, path, title: noteTitle2(path), sentences, discussed: discussedPoints(thread) };
-}
-function parseParaFilter(raw) {
-  if (typeof raw === "object" && raw !== null) {
-    const r = raw;
-    if (r.scope === "note" && typeof r.path === "string" && r.path) return { scope: "note", path: r.path };
-    if (r.scope === "thread" && typeof r.threadId === "string" && r.threadId) {
-      return { scope: "thread", threadId: r.threadId };
-    }
-  }
-  return { scope: "all" };
-}
-var lastTouched = (th) => {
-  var _a, _b;
-  let at = (_b = (_a = th.updatedAt) != null ? _a : th.createdAt) != null ? _b : "";
-  for (const t2 of th.turns) if (!t2.deletedAt && t2.at > at) at = t2.at;
-  return at;
-};
-function paragraphsInFilter(threads, filter2) {
-  const picked2 = threads.filter((th) => {
-    if (th.deletedAt || th.anchor.kind !== "paragraph") return false;
-    if (filter2.scope === "note") return th.anchor.path === filter2.path;
-    if (filter2.scope === "thread") return th.id === filter2.threadId;
-    return true;
-  });
-  return [...picked2].sort((a2, b) => lastTouched(b).localeCompare(lastTouched(a2))).map(paragraphRef).filter((r) => r !== null);
-}
-function paraScopeOptions(threads) {
-  var _a;
-  const refs = paragraphsInFilter(threads, { scope: "all" });
-  const byPath = /* @__PURE__ */ new Map();
-  for (const r of refs) byPath.set(r.path, ((_a = byPath.get(r.path)) != null ? _a : 0) + 1);
-  const notes = [...byPath.entries()].map(([path, count2]) => ({ filter: { scope: "note", path }, key: path, title: noteTitle2(path), count: count2 })).sort((a2, b) => b.count - a2.count || a2.title.localeCompare(b.title));
-  return { all: refs.length, notes };
-}
-function filterKey(f) {
-  return f.scope === "all" ? "all" : f.scope === "note" ? `note:${f.path}` : `thread:${f.threadId}`;
-}
-function nextParagraph(refs, asked) {
-  let best;
-  let bestN = Infinity;
-  for (const r of refs) {
-    const n = asked(r.threadId);
-    if (n < bestN) {
-      best = r;
-      bestN = n;
-    }
-  }
-  return best;
-}
-function excerpt(text2, max = 40) {
-  const s2 = flat(text2);
-  return s2.length > max ? `${s2.slice(0, max - 1).trimEnd()}\u2026` : s2;
-}
-
 // src/ui/blocks/practice/paraTab.ts
 function paraTab(deps) {
   return {
@@ -32237,6 +32832,8 @@ function renderMistakesPanel(el2, deps, owner) {
   let redoKey = null;
   let redoHandle = null;
   let alive = true;
+  const openIds = /* @__PURE__ */ new Set();
+  const runs = /* @__PURE__ */ new Map();
   const toggle2 = box.createEl("button", {
     cls: "vt-pr-mistakes-toggle",
     attr: { type: "button", "aria-expanded": "false" }
@@ -32249,6 +32846,92 @@ function renderMistakesPanel(el2, deps, owner) {
   const closeRedo = () => {
     redoHandle == null ? void 0 : redoHandle.unload();
     redoHandle = null;
+  };
+  const renderItem = (ul, q0) => {
+    let q = q0;
+    const li = ul.createEl("li", { cls: "vt-pr-mistake-item" });
+    const line2 = li.createEl("button", {
+      cls: "vt-pr-mistake-line",
+      text: mistakeLine(q.text),
+      attr: { type: "button", "aria-expanded": String(openIds.has(q.id)) }
+    });
+    const detail = li.createDiv({ cls: "vt-pr-mistake-detail" });
+    detail.toggleClass("is-hidden", !openIds.has(q.id));
+    const start4 = (d) => {
+      const ex2 = deps.explain;
+      if (!ex2) return;
+      runs.set(q.id, { working: true, error: "" });
+      void (async () => {
+        try {
+          const explanation = await ex2.write(explainInput(q, d));
+          q = { ...q, explanation, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+          ex2.save(q);
+          runs.delete(q.id);
+        } catch (e) {
+          runs.set(q.id, { working: false, error: learnErrorText(e) });
+        }
+        if (alive && detail.isConnected) fill2();
+      })();
+    };
+    const fill2 = () => {
+      var _a, _b, _c;
+      detail.empty();
+      const d = mistakeDetail(q, (_b = (_a = deps.explain) == null ? void 0 : _a.events()) != null ? _b : []);
+      const row = (label, value, cls = "") => {
+        const r = detail.createDiv({ cls: "vt-pr-mistake-row" });
+        r.createSpan({ cls: "vt-pr-mistake-label", text: label });
+        r.createSpan({ cls: ["vt-pr-mistake-value", cls].filter(Boolean), text: value });
+      };
+      row(t("practice.mistakes.explain.original"), d.original);
+      row(
+        q.kind === "scramble" ? t("practice.mistakes.explain.givenOrder") : t("practice.mistakes.explain.given"),
+        d.guessed ? t("practice.mistakes.explain.guessed") : d.given || t("practice.mistakes.explain.noGiven"),
+        "is-wrong"
+      );
+      row(t("practice.mistakes.explain.correct"), d.correct, "is-right");
+      const box2 = detail.createDiv({ cls: "vt-pr-mistake-explain", attr: { "aria-live": "polite" } });
+      if (!needsExplanation(q)) {
+        box2.setText(d.explanation);
+        return;
+      }
+      const ex2 = deps.explain;
+      if (!ex2) return;
+      if (ex2.aiStatus() !== "ready" && !((_c = runs.get(q.id)) == null ? void 0 : _c.working)) {
+        box2.addClass("is-muted");
+        box2.setText(t("practice.mistakes.explain.unavailable"));
+        return;
+      }
+      const run = runs.get(q.id);
+      if (!run) {
+        start4(d);
+        box2.addClass("is-muted");
+        box2.setText(t("practice.mistakes.explain.loading"));
+      } else if (run.working) {
+        box2.addClass("is-muted");
+        box2.setText(t("practice.mistakes.explain.loading"));
+      } else {
+        box2.addClass("is-error");
+        box2.createSpan({ text: run.error });
+        learnButton(box2, {
+          label: t("practice.mistakes.explain.retry"),
+          icon: "refresh-cw",
+          ghost: true,
+          onClick: () => {
+            runs.delete(q.id);
+            fill2();
+          }
+        });
+      }
+    };
+    if (openIds.has(q.id)) fill2();
+    line2.addEventListener("click", () => {
+      const nowOpen = !openIds.has(q.id);
+      if (nowOpen) openIds.add(q.id);
+      else openIds.delete(q.id);
+      line2.setAttr("aria-expanded", String(nowOpen));
+      detail.toggleClass("is-hidden", !nowOpen);
+      if (nowOpen) fill2();
+    });
   };
   const draw = () => {
     closeRedo();
@@ -32266,7 +32949,7 @@ function renderMistakesPanel(el2, deps, owner) {
       row.createSpan({ cls: "vt-pr-mistake-tag", text: g.label });
       row.createSpan({ cls: "vt-pr-mistake-count", text: t("practice.mistakes.count", { n: g.questions.length }) });
       const list3 = group.createEl("ul", { cls: "vt-pr-mistake-list" });
-      for (const q of g.questions) list3.createEl("li", { cls: "vt-pr-mistake-item", text: mistakeLine(q.text) });
+      for (const q of g.questions) renderItem(list3, q);
       const isOpen2 = redoKey === g.key;
       learnButton(row, {
         label: isOpen2 ? t("practice.mistakes.fold") : t("practice.mistakes.redo"),
@@ -32538,7 +33221,8 @@ var PolyTabView = class {
         api,
         track: "poly",
         mountPlayer: this.deps.mountPlayer,
-        toPlayer: (q) => toPlayerQuestion2(q, {})
+        toPlayer: (q) => toPlayerQuestion2(q, {}),
+        ...this.deps.explain ? { explain: this.deps.explain } : {}
       },
       this.owner
     );
@@ -32714,6 +33398,49 @@ var PolyTabView = class {
   }
 };
 
+// src/services/ai/tasks/mistakeExplain.ts
+var MISTAKE_EXPLAIN_MAX_CHARS = 120;
+var MISTAKE_EXPLAIN_BASE_PROMPT = `\u4F60\u662F\u4E00\u4F4D\u82F1\u6587\u8001\u5E2B\uFF0C\u5B78\u7FD2\u8005\u505A\u932F\uFF08\u6216\u731C\u5C0D\uFF09\u4E86\u4E00\u984C\uFF0C\u8981\u4F60\u7528\u7E41\u9AD4\u4E2D\u6587\u7C21\u77ED\u89E3\u91CB\u3002
+
+\u898F\u5247\uFF1A
+1. \u8AAA\u660E\u300C\u70BA\u4EC0\u9EBC\u6B63\u78BA\u7B54\u6848\u5C0D\u300D\uFF0C\u4EE5\u53CA\u300C\u5B78\u7FD2\u8005\u9078\u7684\u90A3\u500B\u5728\u9019\u53E5\u70BA\u4EC0\u9EBC\u4E0D\u884C\u300D\u3002\u62FC\u53E5\u984C\u6539\u8AAA\u5B78\u7FD2\u8005\u6392\u7684\u9806\u5E8F\u54EA\u88E1\u4E0D\u81EA\u7136\u3001\u539F\u53E5\u70BA\u4EC0\u9EBC\u9019\u6A23\u6392\u3002
+2. \u5B78\u7FD2\u8005\u6A19\u4E86\u300C\u6211\u662F\u731C\u7684\u300D\u6642\uFF0C\u53EA\u8AAA\u6B63\u78BA\u7B54\u6848\u70BA\u4EC0\u9EBC\u5C0D\uFF0C\u4E26\u63D0\u9192\u4E00\u500B\u8FA8\u8A8D\u7684\u7DDA\u7D22\u3002
+3. \u4E0D\u8D85\u904E ${MISTAKE_EXPLAIN_MAX_CHARS} \u500B\u5B57\uFF0C\u76F4\u63A5\u5BEB\u89E3\u91CB\uFF0C\u4E0D\u8981\u91CD\u8907\u984C\u76EE\u3001\u4E0D\u8981\u524D\u8A00\u3001\u4E0D\u8981\u6A19\u984C\u6216 code fence\u3002
+4. \u53E5\u5B50\u88E1\u7684\u82F1\u6587\u4FDD\u7559\u539F\u6587\uFF0C\u4E0D\u78BA\u5B9A\u7684\u4E8B\u4E0D\u8981\u7DE8\u9020\u3002`;
+function buildUser(i) {
+  const blocks = [`\u3014\u984C\u578B\u3015${i.kind === "scramble" ? "\u62FC\u53E5\uFF08\u628A\u6253\u6563\u7684\u5B57\u6392\u56DE\u539F\u53E5\uFF09" : i.kind}`, `\u3014\u984C\u76EE\u3015${i.text}`];
+  if (i.options.length) blocks.push(`\u3014\u9078\u9805\u3015${i.options.join(" / ")}`);
+  blocks.push(`\u3014\u6B63\u78BA\u7B54\u6848\u3015${i.correct}`);
+  if (i.guessed) blocks.push("\u3014\u5B78\u7FD2\u8005\u3015\u7B54\u5C0D\u4E86\uFF0C\u4F46\u6A19\u4E86\u300C\u6211\u662F\u731C\u7684\u300D");
+  else blocks.push(`\u3014\u5B78\u7FD2\u8005${i.kind === "scramble" ? "\u6392\u7684\u9806\u5E8F" : "\u9078\u7684"}\u3015${i.given || "\uFF08\u6C92\u6709\u7D00\u9304\uFF09"}`);
+  return blocks.join("\n");
+}
+function parseMistakeExplain(text2) {
+  return text2.split(/\r?\n/).filter((l4) => !/^\s*```/.test(l4) && !/^\s*#{1,6}\s/.test(l4)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+var mistakeExplain = {
+  id: "mistake.explain",
+  version: 1,
+  surface: "grammar",
+  tier: "fast",
+  maxTokens: 512,
+  build(input, ctx) {
+    return composeRequest({
+      base: MISTAKE_EXPLAIN_BASE_PROMPT,
+      profile: ctx.profile,
+      history: [],
+      user: buildUser(input),
+      tier: "fast",
+      maxTokens: 512
+    });
+  },
+  parse(r) {
+    const out = parseMistakeExplain(r.text);
+    if (!out) throw new Error("empty explanation");
+    return out;
+  }
+};
+
 // src/ui/blocks/polysemyMap.ts
 var import_obsidian43 = require("obsidian");
 
@@ -32860,87 +33587,6 @@ var PolysemyMapBlock = class extends import_obsidian43.MarkdownRenderChild {
     });
   }
 };
-
-// src/core/learner/answerPace.ts
-var PACE_WINDOW = 15;
-var MAX_ANSWER_MS = 3 * 6e4;
-var OUTLIER_FACTOR = 5;
-var AnswerTimer = class {
-  constructor() {
-    this.id = null;
-    this.startedAt = 0;
-    this.spoiled = false;
-  }
-  start(id2, now2) {
-    if (this.id === id2) return;
-    this.id = id2;
-    this.startedAt = now2;
-    this.spoiled = false;
-  }
-  interrupt() {
-    if (this.id) this.spoiled = true;
-  }
-  stop(id2, now2) {
-    if (this.id !== id2) return void 0;
-    const ms10 = now2 - this.startedAt;
-    const ok = !this.spoiled && ms10 > 0 && ms10 <= MAX_ANSWER_MS;
-    this.id = null;
-    return ok ? Math.round(ms10) : void 0;
-  }
-};
-function timed(events, qtype) {
-  const out = [];
-  for (const e of events) if (e.qtype === qtype && typeof e.ms === "number" && e.ms > 0) out.push(e.ms);
-  return out;
-}
-var mean = (xs) => xs.reduce((a2, b) => a2 + b, 0) / xs.length;
-function acceptAnswerMs(ms10, qtype, events) {
-  if (ms10 === void 0 || !qtype || !Number.isFinite(ms10) || ms10 <= 0 || ms10 > MAX_ANSWER_MS) return void 0;
-  const past = timed(events, qtype);
-  if (past.length >= PACE_WINDOW && ms10 > OUTLIER_FACTOR * mean(past.slice(-PACE_WINDOW))) return void 0;
-  return Math.round(ms10);
-}
-function answerPace(events) {
-  const types = [...new Set(events.filter((e) => e.qtype && typeof e.ms === "number").map((e) => e.qtype))];
-  const out = [];
-  for (const qtype of types) {
-    const all = timed(events, qtype);
-    if (!all.length) continue;
-    const last2 = all.slice(-PACE_WINDOW);
-    const p = { qtype, avgMs: mean(last2), n: last2.length };
-    const prev = all.slice(-2 * PACE_WINDOW, -PACE_WINDOW);
-    if (prev.length === PACE_WINDOW) p.prevAvgMs = mean(prev);
-    out.push(p);
-  }
-  return out.sort((a2, b) => b.n - a2.n || (a2.qtype < b.qtype ? -1 : 1));
-}
-var QTYPE_NAMES = {
-  choice: "\u9078\u586B\u7A7A",
-  "find-error": "\u627E\u932F",
-  paraphrase: "\u63DB\u53E5\u8A71\u8AAA",
-  "which-sense": "\u54EA\u500B\u610F\u601D",
-  "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
-  "pick-word": "\u9078\u55AE\u5B57",
-  "story-scramble": "\u62FC\u53E5",
-  "story-cloze": "\u6316\u7A7A"
-};
-function qtypeName(qtype) {
-  var _a;
-  return (_a = QTYPE_NAMES[qtype]) != null ? _a : qtype;
-}
-var sec = (ms10) => Math.max(1, Math.round(ms10 / 1e3));
-function paceLines(pace) {
-  return pace.map((p) => {
-    const prev = p.prevAvgMs !== void 0 ? `\uFF08\u4E0A\u4E00\u7D44 ${sec(p.prevAvgMs)} \u79D2\uFF09` : "";
-    return `${qtypeName(p.qtype)}\uFF1A\u6700\u8FD1 ${p.n} \u984C\u5E73\u5747 ${sec(p.avgMs)} \u79D2${prev}`;
-  });
-}
-function stampPace(e, opts, events) {
-  if (!opts.qtype) return;
-  e.qtype = opts.qtype;
-  const ms10 = acceptAnswerMs(opts.ms, opts.qtype, events);
-  if (ms10 !== void 0) e.ms = ms10;
-}
 
 // src/ui/blocks/practice/scenarioPlayerModel.ts
 function segmentBlanks(text2) {
@@ -36672,10 +37318,19 @@ function mountMistakes(plugin) {
       toPlayer: (q) => toPlayerQuestion2(q, { topicTitle: (id2) => {
         var _a, _b;
         return (_b = (_a = topicById(id2)) == null ? void 0 : _a.title) != null ? _b : "";
-      } })
+      } }),
+      explain: mistakeExplainer(plugin)
     },
     owner
   );
+}
+function mistakeExplainer(plugin) {
+  return {
+    aiStatus: () => plugin.ai.status(),
+    events: () => plugin.learner.learnEvents(),
+    save: (q) => plugin.learner.upsertPracticeQuestions([q]),
+    write: async (input) => (await runStructured(plugin.ai, mistakeExplain, input)).value
+  };
 }
 function mixGrammarRefs(plugin) {
   var _a, _b;
@@ -36731,7 +37386,8 @@ function practiceHost(plugin) {
           (w2) => w2.focus.id
         ),
         senseStats: senseStats(plugin),
-        aiStatus: () => plugin.ai.status()
+        aiStatus: () => plugin.ai.status(),
+        explain: mistakeExplainer(plugin)
       }),
       mixTab({
         api: plugin.scenario,
@@ -38715,7 +39371,7 @@ function reviewLogsFingerprint(logs) {
 // src/services/srs/SrsService.ts
 var REVIEWS_SHARD = "reviews";
 var WRITE_DEBOUNCE_MS2 = 500;
-function defaultId(now2) {
+function defaultId2(now2) {
   return `${now2.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 var SrsService = class {
@@ -38729,7 +39385,7 @@ var SrsService = class {
     this.scheduler = null;
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
-    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId(this.clock()));
+    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId2(this.clock()));
   }
   settings() {
     var _a;
@@ -39852,7 +40508,7 @@ function renderDiaryMaterial(m2) {
   if (lines4.length === 1) lines4.push("\uFF08\u4ECA\u5929\u6C92\u6709\u7279\u5225\u7684\u7D20\u6750\uFF09");
   return lines4.join("\n");
 }
-function buildUser(input) {
+function buildUser2(input) {
   const blocks = [
     KIND_PROMPTS[input.kind],
     `\u3014CEFR \u7A0B\u5EA6\u3015${input.level || "\u672A\u6307\u5B9A"}`,
@@ -39907,7 +40563,7 @@ var diaryWrite = {
       base: DIARY_BASE_PROMPT,
       profile: ctx.profile,
       history: [],
-      user: buildUser(input),
+      user: buildUser2(input),
       tier: "smart",
       maxTokens: 4096
     });
@@ -40508,7 +41164,7 @@ function wordLine4(w2) {
   const pos = w2.pos.trim();
   return `- ${w2.word}${pos ? `\uFF08${pos}\uFF09` : ""}${w2.zh ? ` ${w2.zh}` : ""}`;
 }
-function buildUser2(input) {
+function buildUser3(input) {
   const n = input.words.length;
   const blocks = [
     `\u3014\u6587\u7AE0\u6A19\u984C\u3015${input.title}`,
@@ -40534,7 +41190,7 @@ var notePassageWrite = {
       base: NOTE_PASSAGE_BASE_PROMPT,
       profile: ctx.profile,
       history: [],
-      user: buildUser2(input),
+      user: buildUser3(input),
       tier: "smart",
       maxTokens: 4096
     });
@@ -41642,6 +42298,7 @@ function defaultTaskRegistry() {
     ...NOTE_TASKS,
     diaryWrite,
     notePassageWrite,
+    mistakeExplain,
     reportAdvise,
     reportAnalyze,
     reportReview
@@ -44895,7 +45552,7 @@ var THREADS_SHARD = "threads";
 var WRITE_DEBOUNCE_MS3 = 500;
 var PARAGRAPH_THREAD_PREFIX = "paragraph:";
 var BUDDY_THREAD_PREFIX = "buddy:";
-function defaultId2(now2) {
+function defaultId3(now2) {
   return `${now2.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 function historyOf(thread) {
@@ -44936,7 +45593,7 @@ var ThreadService = class {
     this.recentShares = [];
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
-    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId2(this.clock()));
+    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId3(this.clock()));
   }
   // store/threads.json is read the first time a discussion is opened
   // (規劃書 06 §4.2). Memoized, so callers can await it freely.
@@ -46124,53 +46781,6 @@ var GrammarStore = class {
   }
 };
 
-// src/core/practice/pool.ts
-var POOL_SIZE = 10;
-var REFILL_AT = 4;
-function livePool(items, track2) {
-  return items.filter((i) => i.track === track2 && !i.removedAt).sort((a2, b) => a2.seq - b.seq);
-}
-function laneItems(items, lane) {
-  return items.filter((i) => {
-    var _a;
-    return ((_a = i.lane) != null ? _a : "") === (lane != null ? lane : "");
-  });
-}
-function needsRefill(items, track2) {
-  return livePool(items, track2).length <= REFILL_AT;
-}
-function poolRoom(items, track2) {
-  return Math.max(0, POOL_SIZE - livePool(items, track2).length);
-}
-function addToPool(items, track2, add4, now2) {
-  const seen = new Set(items.filter((i) => i.track === track2).map((i) => i.questionId));
-  let seq2 = items.reduce((m2, i) => i.track === track2 ? Math.max(m2, i.seq) : m2, 0);
-  let room = poolRoom(items, track2);
-  const iso = now2.toISOString();
-  const out = [];
-  for (const a2 of add4) {
-    if (room <= 0) break;
-    if (seen.has(a2.questionId)) continue;
-    seen.add(a2.questionId);
-    room--;
-    const item = {
-      id: `${track2}:${a2.questionId}`,
-      track: track2,
-      questionId: a2.questionId,
-      seq: ++seq2,
-      addedAt: iso,
-      updatedAt: iso
-    };
-    if (a2.scenarioId) item.scenarioId = a2.scenarioId;
-    out.push(item);
-  }
-  return out;
-}
-function removeFromPool(item, reason, now2) {
-  const iso = now2.toISOString();
-  return { ...item, removedAt: iso, removeReason: reason, updatedAt: iso };
-}
-
 // src/core/learner/migrateGrammar.ts
 var created = (q) => {
   var _a;
@@ -46220,24 +46830,6 @@ function migrateGrammar(questions2, attempts, now2, existingPool = []) {
   const fresh = usable.filter((q) => !byQuestion.has(q.id)).sort((a2, b) => created(a2) - created(b)).map((q) => ({ questionId: q.id }));
   const pool = addToPool(existingPool, "grammar", fresh, now2);
   return { events, mistakes, pool };
-}
-
-// src/core/practice/mistakes.ts
-function recordWrong(existing, track2, questionId, focus, now2) {
-  const iso = now2.toISOString();
-  if (existing) {
-    const reopened = { ...existing, focus, lastWrongAt: iso, updatedAt: iso };
-    delete reopened.resolvedAt;
-    return reopened;
-  }
-  return { id: `${track2}:${questionId}`, track: track2, questionId, focus, addedAt: iso, lastWrongAt: iso, updatedAt: iso };
-}
-function resolveMistake(item, now2) {
-  const iso = now2.toISOString();
-  return { ...item, resolvedAt: iso, updatedAt: iso };
-}
-function openMistakes(items, track2) {
-  return items.filter((m2) => !m2.resolvedAt && (track2 === void 0 || m2.track === track2)).sort((a2, b) => a2.lastWrongAt < b.lastWrongAt ? 1 : a2.lastWrongAt > b.lastWrongAt ? -1 : 0);
 }
 
 // src/services/learner/LearnerStore.ts
@@ -47735,42 +48327,6 @@ function passageParagraphs(text2) {
 function quizScopeOf(checked, scope) {
   const hit = checked.filter((id2) => scope.has(id2));
   return hit.length ? new Set(hit) : new Set(scope);
-}
-
-// src/services/learn/structured.ts
-function rawOutput(r) {
-  if (r.text.trim()) return r.text;
-  if (r.json === void 0) return "";
-  try {
-    return JSON.stringify(r.json, null, 2);
-  } catch (e) {
-    return String(r.json);
-  }
-}
-async function runStructured(ai, task, input, opts = {}) {
-  const prompt = () => {
-    try {
-      return ai.prepare ? formatAiRequest(ai.prepare(task, input).request) : "";
-    } catch (e) {
-      return "";
-    }
-  };
-  const debug = (extra) => ({ taskId: task.id, prompt: prompt(), output: "", ...extra });
-  let result;
-  try {
-    result = await ai.run(task, input, opts);
-  } catch (e) {
-    throw withDebug(e, () => {
-      var _a, _b;
-      return debug({ output: (_b = (_a = e.extra) == null ? void 0 : _a.partialText) != null ? _b : "" });
-    });
-  }
-  if (!task.parse) throw new Error(`Task ${task.id} has no parser`);
-  try {
-    return { result, value: task.parse(result) };
-  } catch (e) {
-    throw withDebug(e, () => debug({ output: rawOutput(result), model: result.model, stop: result.stop }));
-  }
 }
 
 // src/ui/reading/PassageTab.ts
@@ -49273,6 +49829,7 @@ ${String(unit)}`;
 var CLOZE_CLS = "vt-cloze";
 var MAX_PER_PARAGRAPH = 2;
 var BLANK2 = "____";
+var GUESS_MS = 5e3;
 var StoryCloze = class {
   constructor(deps) {
     this.deps = deps;
@@ -49282,6 +49839,7 @@ var StoryCloze = class {
     this.lookup = null;
     this.byWord = /* @__PURE__ */ new Map();
     this.popup = null;
+    this.guessTimers = /* @__PURE__ */ new WeakMap();
     this.process = (el2, ctx) => {
       const path = ctx.sourcePath;
       if (!path || this.deps.prefs(path).cloze !== true) return;
@@ -49406,24 +49964,38 @@ var StoryCloze = class {
 ${c4.q.id}`;
     const done = this.answered.get(key7);
     span.empty();
-    span.removeClasses(["is-open", "is-correct", "is-wrong", "is-skipped", "is-flash"]);
+    span.removeClasses(["is-open", "is-correct", "is-wrong", "is-skipped", "is-guessed", "is-flash"]);
     if (done) {
       this.showAnswered(span, c4.answerText, done);
-      return;
+    } else {
+      this.paintBlank(span);
     }
+    span.addEventListener("click", (e) => {
+      const a2 = this.answered.get(key7);
+      if (a2) {
+        if (a2.state === "correct" && !e.target.closest(".vt-cloze-guess")) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.showGuess(span, c4, path);
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      this.openPopup(span, c4, path);
+    });
+    span.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " " || this.answered.has(key7)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.openPopup(span, c4, path);
+    });
+  }
+  paintBlank(span) {
     span.setText(BLANK2);
     span.setAttr("role", "button");
     span.setAttr("tabindex", "0");
     span.setAttr("aria-label", t("noteReview.cloze.pick"));
-    const open = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      this.openPopup(span, c4, path);
-    };
-    span.addEventListener("click", open);
-    span.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") open(e);
-    });
   }
   showAnswered(span, answer2, a2) {
     span.removeAttribute("role");
@@ -49431,7 +50003,47 @@ ${c4.q.id}`;
     span.removeAttribute("aria-label");
     span.addClass("is-answered", `is-${a2.state}`);
     span.createSpan({ cls: "vt-cloze-word", text: answer2 });
+    if (a2.state === "guessed") span.createSpan({ cls: "vt-cloze-tag", text: t("noteReview.cloze.guessed") });
     if (a2.state === "wrong" && a2.given) span.createEl("s", { cls: "vt-cloze-given", text: a2.given });
+  }
+  async record(path, q, fn) {
+    try {
+      await this.deps.learner.ensureLoaded();
+      this.deps.learner.upsertPracticeQuestions([q]);
+      fn(this.deps.scenario(path));
+    } catch (err) {
+      console.error("Vocab Tracker: couldn't record the cloze answer", err);
+    }
+  }
+  // 「我是猜的」 (規劃書 19 §1.7): beside a right blank for a few seconds.
+  // Pressed, the question goes to the 錯題區 like a wrong one and the blank
+  // shows as guessed.
+  showGuess(span, c4, path) {
+    this.hideGuess(span);
+    const b = span.createEl("button", {
+      cls: "vt-cloze-guess",
+      text: t("noteReview.cloze.guess"),
+      attr: { type: "button", "aria-label": t("noteReview.cloze.guessAria") }
+    });
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this.hideGuess(span);
+      this.answered.set(`${path}
+${c4.q.id}`, { state: "guessed" });
+      span.empty();
+      span.removeClasses(["is-correct", "is-flash"]);
+      this.showAnswered(span, c4.answerText, { state: "guessed" });
+      void this.record(path, c4.q, (s2) => s2.markGuessed(c4.q));
+    });
+    this.guessTimers.set(span, window.setTimeout(() => this.hideGuess(span), GUESS_MS));
+  }
+  hideGuess(span) {
+    var _a;
+    const timer2 = this.guessTimers.get(span);
+    if (timer2 !== void 0) window.clearTimeout(timer2);
+    this.guessTimers.delete(span);
+    (_a = span.querySelector(".vt-cloze-guess")) == null ? void 0 : _a.remove();
   }
   openPopup(span, c4, path) {
     var _a;
@@ -49448,17 +50060,10 @@ ${c4.q.id}`, { state, given });
       if (state === "correct") {
         span.addClass("is-flash");
         window.setTimeout(() => span.removeClass("is-flash"), 1200);
+        this.showGuess(span, c4, path);
       }
     };
-    const run = async (fn) => {
-      try {
-        await this.deps.learner.ensureLoaded();
-        this.deps.learner.upsertPracticeQuestions([c4.q]);
-        fn(this.deps.scenario(path));
-      } catch (err) {
-        console.error("Vocab Tracker: couldn't record the cloze answer", err);
-      }
-    };
+    const run = (fn) => this.record(path, c4.q, fn);
     for (const o of c4.q.options) {
       const b = el2.createEl("button", { cls: "vt-cloze-opt", text: o.text, attr: { role: "option" } });
       b.addEventListener("click", (e) => {
@@ -49623,7 +50228,7 @@ function refillThreadOf(lane) {
 function gradeThreadId(questionId) {
   return `grammar-grade:${questionId}`;
 }
-function defaultId3(now2) {
+function defaultId4(now2) {
   return `${now2.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 var stemKey = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
@@ -49631,7 +50236,7 @@ var MAX_SCENARIO_TOPICS = 3;
 var MAX_WEAK_TOPICS = 2;
 var GRAMMAR = "grammar";
 var CLICK_TYPES = /* @__PURE__ */ new Set(["choice", "find-error"]);
-var poolItemId = (questionId) => `${GRAMMAR}:${questionId}`;
+var poolItemId2 = (questionId) => `${GRAMMAR}:${questionId}`;
 var focusOf2 = (q) => ({
   kind: "grammar-objective",
   id: `${q.topicId}/${q.objectiveId}`
@@ -49656,7 +50261,7 @@ var QuestionService = class {
     this.currentFilter = null;
     var _a, _b;
     this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
-    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId3(this.clock()));
+    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId4(this.clock()));
   }
   isBusy(topicId) {
     return this.busy.has(topicId);
@@ -49931,7 +50536,7 @@ var QuestionService = class {
     stampPace(e, opts, learner.learnEvents());
     learner.addEvent(e);
     const now2 = this.clock();
-    const existing = learner.mistake(poolItemId(q.id));
+    const existing = learner.mistake(poolItemId2(q.id));
     if (!correct) {
       learner.upsertMistake(recordWrong(existing, GRAMMAR, q.id, focusOf2(q), now2));
     } else if (opts.fromMistakes && !opts.hinted && existing && !existing.resolvedAt) {
@@ -49943,7 +50548,7 @@ var QuestionService = class {
     const learner = this.deps.learner;
     if (!learner) return;
     learner.addEvent(this.plainEvent(q, "skipped", `g:skip:${this.newId()}`));
-    const m2 = learner.mistake(poolItemId(q.id));
+    const m2 = learner.mistake(poolItemId2(q.id));
     if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, this.clock()));
     this.leavePool(q, "skipped");
   }
@@ -49956,7 +50561,7 @@ var QuestionService = class {
     const learner = this.deps.learner;
     if (learner) {
       learner.addEvent(this.plainEvent(retired, "retired", `g:retired:${id2}`));
-      const m2 = learner.mistake(poolItemId(id2));
+      const m2 = learner.mistake(poolItemId2(id2));
       if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, this.clock()));
       this.leavePool(retired, "retired");
     }
@@ -50147,363 +50752,6 @@ var VisualService = class {
   }
   stop(topicId) {
     this.deps.ai.cancel(visualThreadId(topicId));
-  }
-};
-
-// src/services/practice/ScenarioService.ts
-var SCENARIO_REFILL_COUNT = 6;
-var GUESSED = "\uFF08\u6211\u662F\u731C\u7684\uFF09";
-function refillThreadId(track2, lane) {
-  return lane ? `practice:pool:${track2}:${lane}` : `practice:pool:${track2}`;
-}
-function defaultId4(now2) {
-  return `${now2.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
-var poolItemId2 = (track2, questionId) => `${track2}:${questionId}`;
-var textKey = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
-var questionKey = (q) => {
-  var _a, _b;
-  return q.kind === "paraphrase" ? `${textKey(q.text)}|${textKey((_b = (_a = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _a.text) != null ? _b : "")}` : textKey(q.text);
-};
-var PARA_WEAK_DAYS = 30;
-var unmark = (s2) => s2.replace(/\[\[([^[\]]+)\]\]/g, "$1");
-function practiceLine(q) {
-  var _a;
-  let text2 = unmark(q.text);
-  if (q.kind === "pick-word" || q.kind === "choice") {
-    const ans = (_a = q.options.find((o) => o.id === q.answerId)) == null ? void 0 : _a.text;
-    if (ans) text2 = text2.replace(/_{3,}/, ans);
-  }
-  return q.scenario.speaker ? `${q.scenario.speaker}: ${text2}` : text2;
-}
-var ScenarioService = class {
-  constructor(deps) {
-    this.deps = deps;
-    this.events = new TypedEmitter();
-    this.refilling = /* @__PURE__ */ new Set();
-    // 第十八波 T: the scope each track last applied and a version that grows
-    // with every applyScope. A refill that returns after the scope changed
-    // keeps only the questions the new scope covers.
-    this.scopes = /* @__PURE__ */ new Map();
-    this.scopeVersions = /* @__PURE__ */ new Map();
-    var _a, _b;
-    this.clock = (_a = deps.clock) != null ? _a : (() => /* @__PURE__ */ new Date());
-    this.newId = (_b = deps.newId) != null ? _b : (() => defaultId4(this.clock()));
-  }
-  isRefilling(track2) {
-    return this.refilling.has(track2);
-  }
-  scopeVersion(track2) {
-    var _a;
-    return (_a = this.scopeVersions.get(track2)) != null ? _a : 0;
-  }
-  // ── Refill ────────────────────────────────────────────────────
-  async refill(req, opts = {}) {
-    var _a;
-    const track2 = req.track;
-    const learner = this.deps.learner;
-    if (this.refilling.has(track2)) return;
-    this.refilling.add(track2);
-    const version0 = this.scopeVersion(track2);
-    let started = false;
-    try {
-      await learner.ensureLoaded();
-      this.dropUnaskable(track2);
-      if (!needsRefill(learner.pool(track2, this.deps.lane), track2)) return;
-      if (!this.aiReady()) return;
-      const count2 = Math.min(SCENARIO_REFILL_COUNT, poolRoom(learner.pool(track2, this.deps.lane), track2));
-      if (count2 <= 0) return;
-      const job = req.track === "para" ? this.paraJob(req, count2) : this.storyJob(req, count2);
-      if (!job) return;
-      started = true;
-      this.events.emit("refill:start", track2);
-      const draft = await job(opts.signal);
-      const now2 = this.clock().toISOString();
-      const taken = new Set(learner.practiceQuestions(track2).map(questionKey));
-      const scenarioId = `sc-${this.newId()}`;
-      const saved = [];
-      const scope = this.scopeVersion(track2) !== version0 ? this.scopes.get(track2) : void 0;
-      let outOfScope = 0;
-      for (const d of draft.questions) {
-        if (scope && !scope.has(d.focus.id)) {
-          outOfScope++;
-          continue;
-        }
-        const key7 = questionKey(d);
-        if (taken.has(key7)) continue;
-        taken.add(key7);
-        const scenario = { id: scenarioId, scene: draft.scene, seq: saved.length + 1 };
-        if (d.speaker) scenario.speaker = d.speaker;
-        if ((_a = d.lead) == null ? void 0 : _a.length) scenario.lead = d.lead;
-        const q = {
-          id: this.newId(),
-          track: track2,
-          scenario,
-          kind: d.kind,
-          text: d.text,
-          options: d.options,
-          answerId: d.answerId,
-          explanation: d.explanation,
-          focus: d.focus,
-          createdAt: now2,
-          updatedAt: now2
-        };
-        if (d.optionNotes) q.optionNotes = d.optionNotes;
-        if (d.sentenceZh) q.sentenceZh = d.sentenceZh;
-        if (d.errorTag) q.errorTag = d.errorTag;
-        saved.push(q);
-      }
-      if (!saved.length && outOfScope > 0) {
-        this.refilling.delete(track2);
-        this.events.emit("refill:end", { track: track2 });
-        return;
-      }
-      if (!saved.length) throw new AiError("bad_output", "practice.scenario: every question was already stored");
-      learner.upsertPracticeQuestions(saved);
-      const added2 = addToPool(
-        learner.pool(track2, this.deps.lane),
-        track2,
-        saved.map((q) => ({ questionId: q.id, scenarioId: q.scenario.id })),
-        this.clock()
-      );
-      const lane = this.deps.lane;
-      if (added2.length) learner.upsertPool(lane ? added2.map((i) => ({ ...i, lane })) : added2);
-      this.refilling.delete(track2);
-      this.events.emit("refill:end", { track: track2 });
-      this.events.emit("pool:change", track2);
-    } catch (e) {
-      this.refilling.delete(track2);
-      if (started) this.events.emit("refill:end", { track: track2, error: e });
-    } finally {
-      this.refilling.delete(track2);
-    }
-  }
-  storyJob(req, count2) {
-    if (!refsOf(req).tested.size) return null;
-    const track2 = req.track;
-    const input = {
-      request: req,
-      count: count2,
-      weakness: this.weakness(req),
-      previous: this.previousScenario(track2),
-      words: this.words(),
-      avoid: this.avoid(track2)
-    };
-    return async (signal) => (await runStructured(this.deps.ai, practiceScenarioFor(req), input, { threadId: refillThreadId(track2, this.deps.lane), signal })).value;
-  }
-  // 換句話說: one paragraph per refill — the one asked about least so far —
-  // with the numbers of its sentences that already have a question.
-  paraJob(req, count2) {
-    const stored = this.deps.learner.practiceQuestions("para");
-    const paragraph = nextParagraph(req.paragraphs, (id2) => stored.filter((q) => q.focus.id === id2).length);
-    if (!paragraph) return null;
-    const mine = new Set(stored.filter((q) => q.focus.id === paragraph.threadId).map((q) => textKey(q.text)));
-    const asked = paragraph.sentences.flatMap((s2, i) => mine.has(textKey(s2)) ? [i + 1] : []);
-    const input = { paragraph, count: count2, weakness: this.paraWeakness(), asked };
-    return async (signal) => (await runStructured(this.deps.ai, practiceParaphraseFor(paragraph), input, { threadId: refillThreadId("para", this.deps.lane), signal })).value;
-  }
-  // 〔學習弱點〕 of 換句話說: the error types missed most in the last 30 days.
-  paraWeakness() {
-    var _a;
-    const since = new Date(this.clock().getTime() - PARA_WEAK_DAYS * 864e5).toISOString();
-    const counts = /* @__PURE__ */ new Map();
-    for (const e of this.deps.learner.learnEvents({ track: "para" })) {
-      if (e.result !== "wrong" || !e.errorTag || e.at < since) continue;
-      counts.set(e.errorTag, ((_a = counts.get(e.errorTag)) != null ? _a : 0) + 1);
-    }
-    return [...counts.entries()].sort((a2, b) => b[1] - a2[1]).slice(0, 3).map(([tag, n]) => `${tag}\uFF5C\u6700\u8FD1 ${PARA_WEAK_DAYS} \u5929\u932F ${n} \u6B21`).join("\n");
-  }
-  aiReady() {
-    const status = this.deps.ai.status;
-    if (!status) return true;
-    try {
-      return status.call(this.deps.ai) === "ready";
-    } catch (e) {
-      return false;
-    }
-  }
-  // 〔學習弱點〕: scoped to the ids this request sends.
-  weakness(req) {
-    var _a, _b, _c, _d;
-    const refs = refsOf(req);
-    const label = /* @__PURE__ */ new Map();
-    if (req.track === "poly") for (const s2 of req.tested) label.set(s2.id, s2.zh);
-    if (req.track === "vocab") for (const v5 of req.words) label.set(v5.id, v5.word);
-    if (req.track === "mix") {
-      for (const s2 of (_b = (_a = req.poly) == null ? void 0 : _a.tested) != null ? _b : []) label.set(s2.id, s2.zh);
-      for (const v5 of (_c = req.vocab) != null ? _c : []) label.set(v5.id, v5.word);
-      for (const g of (_d = req.grammar) != null ? _d : []) label.set(`${g.topicId}/${g.objectiveId}`, g.text);
-    }
-    const weak = weakFocuses(this.deps.learner.learnEvents(), {
-      now: this.clock(),
-      scope: new Set(refs.tested.keys()),
-      limit: 5
-    });
-    return weaknessDigest(weak, (f) => label.has(f.id) ? `${f.id}\uFF08${label.get(f.id)}\uFF09` : f.id);
-  }
-  // 〔上一段〕: the scene and last two sentences of the scenario at the end
-  // of the pool, so the next one carries on from it.
-  previousScenario(track2) {
-    var _a;
-    const learner = this.deps.learner;
-    const live2 = learner.pool(track2, this.deps.lane);
-    for (let i = live2.length - 1; i >= 0; i--) {
-      const last2 = (_a = learner.practiceQuestion(live2[i].questionId)) == null ? void 0 : _a.scenario;
-      if (!last2) continue;
-      const lines4 = learner.practiceQuestions(track2).filter((q) => q.scenario.id === last2.id).sort((x3, y3) => x3.scenario.seq - y3.scenario.seq).flatMap((q) => {
-        var _a2;
-        return [...((_a2 = q.scenario.lead) != null ? _a2 : []).map((l4) => l4.speaker ? `${l4.speaker}: ${l4.text}` : l4.text), practiceLine(q)];
-      });
-      return { scene: last2.scene, lastLines: lines4.slice(-2) };
-    }
-    return void 0;
-  }
-  avoid(track2) {
-    return [...this.deps.learner.practiceQuestions(track2)].sort((a2, b) => b.createdAt.localeCompare(a2.createdAt)).slice(0, MAX_AVOID).map((q) => unmark(q.text));
-  }
-  words() {
-    var _a, _b, _c;
-    try {
-      return ((_c = (_b = (_a = this.deps).recentWords) == null ? void 0 : _b.call(_a)) != null ? _c : []).slice(0, MAX_WORDS);
-    } catch (e) {
-      return [];
-    }
-  }
-  // Pool entries whose question is gone or retired leave the pool, so they
-  // don't hold a place or block a refill.
-  dropUnaskable(track2) {
-    const learner = this.deps.learner;
-    const now2 = this.clock();
-    const out = learner.pool(track2, this.deps.lane).filter((i) => {
-      const q = learner.practiceQuestion(i.questionId);
-      return !q || !!q.retiredAt;
-    }).map((i) => {
-      var _a;
-      return removeFromPool(i, ((_a = learner.practiceQuestion(i.questionId)) == null ? void 0 : _a.retiredAt) ? "retired" : "filtered", now2);
-    });
-    if (out.length) learner.upsertPool(out);
-  }
-  // ── Pool / 錯題區 for the practice tabs ───────────────────────
-  poolQuestions(track2) {
-    const out = [];
-    for (const i of this.deps.learner.pool(track2, this.deps.lane)) {
-      const q = this.deps.learner.practiceQuestion(i.questionId);
-      if (q && !q.retiredAt) out.push(q);
-    }
-    return out;
-  }
-  mistakeQuestions(track2) {
-    const out = [];
-    for (const m2 of this.deps.learner.mistakes(track2)) {
-      if (m2.track === "grammar") continue;
-      const q = this.deps.learner.practiceQuestion(m2.questionId);
-      if (q && !q.retiredAt) out.push(q);
-    }
-    return out;
-  }
-  applyScope(track2, focusIds) {
-    this.scopes.set(track2, new Set(focusIds));
-    this.scopeVersions.set(track2, this.scopeVersion(track2) + 1);
-    const learner = this.deps.learner;
-    const now2 = this.clock();
-    const gone = learner.pool(track2, this.deps.lane).filter((i) => {
-      const q = learner.practiceQuestion(i.questionId);
-      return !q || !focusIds.has(q.focus.id);
-    });
-    if (!gone.length) return;
-    learner.upsertPool(gone.map((i) => removeFromPool(i, "filtered", now2)));
-    this.events.emit("pool:change", track2);
-  }
-  // ── Answers ───────────────────────────────────────────────────
-  answer(q, optionId, correct, opts) {
-    var _a, _b, _c, _d;
-    const learner = this.deps.learner;
-    const now2 = this.clock();
-    const result = !correct ? "wrong" : opts.hinted ? "hinted" : "correct";
-    const e = {
-      id: `p:${q.id}:${this.newId()}`,
-      at: now2.toISOString(),
-      track: q.track,
-      focus: q.focus,
-      result,
-      given: (_b = (_a = q.options.find((o) => o.id === optionId)) == null ? void 0 : _a.text) != null ? _b : optionId,
-      questionId: q.id
-    };
-    if (!correct && q.errorTag) e.errorTag = q.errorTag;
-    stampPace(e, opts, learner.learnEvents());
-    learner.addEvent(e);
-    const existing = learner.mistake(poolItemId2(q.track, q.id));
-    if (!correct) {
-      learner.upsertMistake(recordWrong(existing, q.track, q.id, q.focus, now2));
-    } else if (opts.fromMistakes && !opts.hinted && existing && !existing.resolvedAt) {
-      learner.upsertMistake(resolveMistake(existing, now2));
-    }
-    if (!opts.fromMistakes) this.leavePool(q, "answered");
-    if (!correct && !opts.fromMistakes && q.focus.kind === "word") {
-      try {
-        (_d = (_c = this.deps).rateVocabAgain) == null ? void 0 : _d.call(_c, q.focus.id);
-      } catch (err) {
-        console.error("Vocab Tracker: couldn't rate the word", err);
-      }
-    }
-  }
-  // 規劃書 19 §1.7 「我是猜的」 (story types only: 拼句, 挖空): pressed after a
-  // right answer, the question goes to 錯題本 like a wrong one — a "wrong"
-  // event (given GUESSED), the mistake, and the word rated Again. The right
-  // answer's own event stays (events are append-only).
-  markGuessed(q) {
-    var _a, _b;
-    const learner = this.deps.learner;
-    const now2 = this.clock();
-    learner.addEvent({
-      id: `p:guess:${q.id}:${this.newId()}`,
-      at: now2.toISOString(),
-      track: q.track,
-      focus: q.focus,
-      result: "wrong",
-      given: GUESSED,
-      questionId: q.id
-    });
-    learner.upsertMistake(recordWrong(learner.mistake(poolItemId2(q.track, q.id)), q.track, q.id, q.focus, now2));
-    if (q.focus.kind === "word") {
-      try {
-        (_b = (_a = this.deps).rateVocabAgain) == null ? void 0 : _b.call(_a, q.focus.id);
-      } catch (err) {
-        console.error("Vocab Tracker: couldn't rate the word", err);
-      }
-    }
-  }
-  // 1030 #2: 跳過 = leaves the pool and 錯題本, and doesn't count (no
-  // rating: only answers are scored).
-  skip(q) {
-    const learner = this.deps.learner;
-    learner.addEvent(this.plainEvent(q, "skipped", `p:skip:${q.id}:${this.newId()}`));
-    const m2 = learner.mistake(poolItemId2(q.track, q.id));
-    if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, this.clock()));
-    this.leavePool(q, "skipped");
-  }
-  // 👎: the question is retired for good (events keep pointing at it).
-  retire(q) {
-    var _a;
-    const learner = this.deps.learner;
-    const stored = (_a = learner.practiceQuestion(q.id)) != null ? _a : q;
-    const now2 = this.clock();
-    const retired = stored.retiredAt ? stored : { ...stored, retiredAt: now2.toISOString(), updatedAt: now2.toISOString() };
-    if (!stored.retiredAt) learner.upsertPracticeQuestions([retired]);
-    learner.addEvent(this.plainEvent(retired, "retired", `p:retired:${q.id}`));
-    const m2 = learner.mistake(poolItemId2(q.track, q.id));
-    if (m2 && !m2.resolvedAt) learner.upsertMistake(resolveMistake(m2, now2));
-    this.leavePool(retired, "retired");
-  }
-  plainEvent(q, result, id2) {
-    return { id: id2, at: this.clock().toISOString(), track: q.track, focus: q.focus, result, questionId: q.id };
-  }
-  leavePool(q, reason) {
-    const learner = this.deps.learner;
-    const item = learner.pool(q.track, this.deps.lane).find((i) => i.questionId === q.id);
-    if (!item) return;
-    learner.upsertPool([removeFromPool(item, reason, this.clock())]);
-    this.events.emit("pool:change", q.track);
   }
 };
 

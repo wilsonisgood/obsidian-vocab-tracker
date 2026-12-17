@@ -449,6 +449,8 @@ describe("task registry", () => {
       // 第二十一波 R4: ReportService calls these directly.
       "report.analyze",
       "report.review",
+      // 規劃書 19 §1.5: the 錯題區 calls this when a mistake is opened.
+      "mistake.explain",
     ]);
     for (const t of defaultTaskRegistry().all()) {
       expect(t.version).toBeGreaterThanOrEqual(1);
