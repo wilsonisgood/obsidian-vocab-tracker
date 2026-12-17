@@ -49228,11 +49228,7 @@ function highlightExamWords(el2, lookup, colorOf) {
   }
 }
 
-// src/ui/reading/StoryCloze.ts
-var CLOZE_CLS = "vt-cloze";
-var MAX_PER_PARAGRAPH = 2;
-var UNIT_TTL_MS = 5e3;
-var BLANK2 = "____";
+// src/ui/reading/storyWords.ts
 function wordsOf3(fm) {
   const raw = fm == null ? void 0 : fm["rf-words"];
   if (!Array.isArray(raw)) return [];
@@ -49245,12 +49241,43 @@ function wordsOf3(fm) {
   }
   return out;
 }
+var UNIT_TTL_MS = 5e3;
+var UnitWords = class {
+  constructor(app) {
+    this.app = app;
+    this.cache = /* @__PURE__ */ new Map();
+  }
+  of(path, fm) {
+    var _a;
+    const book = fm == null ? void 0 : fm["book"];
+    const unit = fm == null ? void 0 : fm["rf-unit"];
+    if (book === void 0 || unit === void 0) return [];
+    const key7 = `${path}
+${String(book)}
+${String(unit)}`;
+    const hit = this.cache.get(key7);
+    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
+    const words = [];
+    const { vault, metadataCache } = this.app;
+    for (const f of vault.getMarkdownFiles()) {
+      if (f.path === path) continue;
+      const o = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.frontmatter;
+      if ((o == null ? void 0 : o["rf-source"]) === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf3(o));
+    }
+    this.cache.set(key7, { at: Date.now(), words });
+    return words;
+  }
+};
+
+// src/ui/reading/StoryCloze.ts
+var CLOZE_CLS = "vt-cloze";
+var MAX_PER_PARAGRAPH = 2;
+var BLANK2 = "____";
 var StoryCloze = class {
   constructor(deps) {
     this.deps = deps;
     // Same-session answers survive a re-render; not kept across restarts.
     this.answered = /* @__PURE__ */ new Map();
-    this.unitCache = /* @__PURE__ */ new Map();
     this.lookupKey = "";
     this.lookup = null;
     this.byWord = /* @__PURE__ */ new Map();
@@ -49271,10 +49298,11 @@ var StoryCloze = class {
         if (p.closest(SKIP3) || p.querySelector(`.${CLOZE_CLS}`)) return;
         const found = this.occurrences(p);
         if (!found) return;
-        unit != null ? unit : unit = this.unitWords(path, fm);
+        unit != null ? unit : unit = this.units.of(path, fm);
         this.blank(p, found.occ, found.text, path, chapter, unit, ((_a = info == null ? void 0 : info.lineStart) != null ? _a : 0) * 100 + idx);
       });
     };
+    this.units = new UnitWords(deps.app);
   }
   reset(path) {
     for (const k of [...this.answered.keys()]) if (k.startsWith(`${path}
@@ -49333,26 +49361,6 @@ var StoryCloze = class {
       text2 += v5;
     }
     return occ.length ? { occ, text: text2 } : null;
-  }
-  unitWords(path, fm) {
-    var _a;
-    const book = fm == null ? void 0 : fm["book"];
-    const unit = fm == null ? void 0 : fm["rf-unit"];
-    if (book === void 0 || unit === void 0) return [];
-    const key7 = `${path}
-${String(book)}
-${String(unit)}`;
-    const hit = this.unitCache.get(key7);
-    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
-    const words = [];
-    const { vault, metadataCache } = this.deps.app;
-    for (const f of vault.getMarkdownFiles()) {
-      if (f.path === path) continue;
-      const o = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.frontmatter;
-      if ((o == null ? void 0 : o["rf-source"]) === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf3(o));
-    }
-    this.unitCache.set(key7, { at: Date.now(), words });
-    return words;
   }
   blank(p, occ, text2, path, chapter, unit, seq2) {
     var _a;

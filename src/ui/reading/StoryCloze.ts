@@ -9,6 +9,7 @@ import { vocabLookup } from "../../core/wordlists/vocabLookup";
 import type { ScenarioService } from "../../services/practice/ScenarioService";
 import { SKIP } from "./examHighlight";
 import type { ReviewPrefs } from "./noteReviewModel";
+import { UnitWords, wordsOf } from "./storyWords";
 
 // 規劃書 19 §1: 挖空 in a story note's reading view. A post-processor blanks
 // the note's hearted words (at most two per paragraph), a tap opens four
@@ -17,7 +18,6 @@ import type { ReviewPrefs } from "./noteReviewModel";
 
 export const CLOZE_CLS = "vt-cloze";
 const MAX_PER_PARAGRAPH = 2;
-const UNIT_TTL_MS = 5000;
 const BLANK = "____";
 
 export interface StoryClozeDeps {
@@ -42,29 +42,19 @@ interface Occurrence {
 
 type Answered = { state: "correct" | "wrong" | "skipped"; given?: string };
 
-function wordsOf(fm: Record<string, unknown> | null | undefined): ClozeWord[] {
-  const raw = fm?.["rf-words"];
-  if (!Array.isArray(raw)) return [];
-  const out: ClozeWord[] = [];
-  for (const r of raw) {
-    if (typeof r === "object" && r !== null && typeof (r as { w?: unknown }).w === "string") {
-      const o = r as { w: string; pos?: unknown };
-      out.push({ w: o.w, pos: typeof o.pos === "string" ? o.pos : "" });
-    }
-  }
-  return out;
-}
 
 export class StoryCloze {
   // Same-session answers survive a re-render; not kept across restarts.
   private answered = new Map<string, Answered>();
-  private unitCache = new Map<string, { at: number; words: ClozeWord[] }>();
+  private units: UnitWords;
   private lookupKey = "";
   private lookup: Lookup | null = null;
   private byWord = new Map<string, VocabEntry>();
   private popup: { el: HTMLElement; off: () => void } | null = null;
 
-  constructor(private deps: StoryClozeDeps) {}
+  constructor(private deps: StoryClozeDeps) {
+    this.units = new UnitWords(deps.app);
+  }
 
   reset(path: string): void {
     for (const k of [...this.answered.keys()]) if (k.startsWith(`${path}\n`)) this.answered.delete(k);
@@ -86,7 +76,7 @@ export class StoryCloze {
       if (p.closest(SKIP) || p.querySelector(`.${CLOZE_CLS}`)) return;
       const found = this.occurrences(p);
       if (!found) return;
-      unit ??= this.unitWords(path, fm);
+      unit ??= this.units.of(path, fm);
       this.blank(p, found.occ, found.text, path, chapter, unit, (info?.lineStart ?? 0) * 100 + idx);
     });
   };
@@ -140,24 +130,6 @@ export class StoryCloze {
       text += v;
     }
     return occ.length ? { occ, text } : null;
-  }
-
-  private unitWords(path: string, fm: Record<string, unknown> | null | undefined): ClozeWord[] {
-    const book = fm?.["book"];
-    const unit = fm?.["rf-unit"];
-    if (book === undefined || unit === undefined) return [];
-    const key = `${path}\n${String(book)}\n${String(unit)}`;
-    const hit = this.unitCache.get(key);
-    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
-    const words: ClozeWord[] = [];
-    const { vault, metadataCache } = this.deps.app;
-    for (const f of vault.getMarkdownFiles()) {
-      if (f.path === path) continue;
-      const o = metadataCache.getFileCache(f)?.frontmatter;
-      if (o?.["rf-source"] === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf(o));
-    }
-    this.unitCache.set(key, { at: Date.now(), words });
-    return words;
   }
 
   private blank(
