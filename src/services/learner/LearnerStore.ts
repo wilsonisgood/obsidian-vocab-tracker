@@ -325,6 +325,17 @@ export class LearnerStore {
     this.scheduleWrite();
   }
 
+  // A renamed note keeps its passage and ticks (規劃書 19 §1.2). Copied to the
+  // new path; the old record stays, since the merge has no tombstones and
+  // another device would bring it back anyway. An existing record at the new
+  // path wins.
+  renameNotePassage(oldPath: string, newPath: string): boolean {
+    const cur = this.notePassage(oldPath);
+    if (!cur || oldPath === newPath || this.notePassage(newPath)) return false;
+    this.setNotePassage({ ...cur, id: newPath, path: newPath, at: this.clock().toISOString() });
+    return true;
+  }
+
   // ── Buddy's grammar note (規劃書 17 §1.6) ──────────────────────
 
   grammarNote(): GrammarNote | undefined {

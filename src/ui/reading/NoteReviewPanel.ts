@@ -68,6 +68,7 @@ export interface NoteReviewHost {
     learnEvents(opts?: { track?: "vocab" }): readonly LearnEvent[];
     notePassage(path: string): NotePassage | undefined;
     setNotePassage(p: NotePassage): void;
+    renameNotePassage(oldPath: string, newPath: string): boolean;
     events: { on(e: "gloss:change" | "event:add" | "passage:change", fn: () => void): () => void };
   };
   manifest: { id: string };
@@ -105,6 +106,7 @@ export class NoteReviewPanels {
     owner.registerEvent(
       vault.on("rename", (f, oldPath) => {
         if (renameReviewPrefs(this.prefs, oldPath, f.path)) this.savePrefs();
+        void this.host.learner.ensureLoaded().then(() => this.host.learner.renameNotePassage(oldPath, f.path));
         later();
       })
     );

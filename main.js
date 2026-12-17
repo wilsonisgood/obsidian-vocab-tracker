@@ -46466,6 +46466,16 @@ var LearnerStore = class {
     this.events.emit("passage:change", p);
     this.scheduleWrite();
   }
+  // A renamed note keeps its passage and ticks (規劃書 19 §1.2). Copied to the
+  // new path; the old record stays, since the merge has no tombstones and
+  // another device would bring it back anyway. An existing record at the new
+  // path wins.
+  renameNotePassage(oldPath, newPath) {
+    const cur = this.notePassage(oldPath);
+    if (!cur || oldPath === newPath || this.notePassage(newPath)) return false;
+    this.setNotePassage({ ...cur, id: newPath, path: newPath, at: this.clock().toISOString() });
+    return true;
+  }
   // ── Buddy's grammar note (規劃書 17 §1.6) ──────────────────────
   grammarNote() {
     return this.data.grammarNote;
@@ -48355,6 +48365,7 @@ var NoteReviewPanels = class {
     owner.registerEvent(
       vault.on("rename", (f, oldPath) => {
         if (renameReviewPrefs(this.prefs, oldPath, f.path)) this.savePrefs();
+        void this.host.learner.ensureLoaded().then(() => this.host.learner.renameNotePassage(oldPath, f.path));
         later2();
       })
     );
