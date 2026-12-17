@@ -492,6 +492,16 @@ class ReviewPanel extends Component {
 }
 
 // Where the panel goes in the view's current mode.
+// Reading Feed puts its reading-percent badge (`.rf-pbadge`) right after the
+// title too. Sit after it, not between it and the title: otherwise each
+// plugin keeps moving its element back next to the title and the badge
+// visibly jumps below the panel and back (2026-12-17).
+function afterTitleBadges(title: Element): Element {
+  let at = title;
+  while (at.nextElementSibling?.classList.contains("rf-pbadge")) at = at.nextElementSibling;
+  return at;
+}
+
 function slotFor(view: MarkdownView): { parent: HTMLElement; after: Element | null } | null {
   if (view.getMode() === "preview") {
     // Inside the header, not beside it: reading view lays its sections out
@@ -500,7 +510,8 @@ function slotFor(view: MarkdownView): { parent: HTMLElement; after: Element | nu
     // swapped in (1030: the jolt at headings).
     const header = view.previewMode.containerEl.querySelector<HTMLElement>(".markdown-preview-sizer > .mod-header");
     if (!header) return null;
-    return { parent: header, after: header.querySelector(":scope > .inline-title") };
+    const title = header.querySelector(":scope > .inline-title");
+    return { parent: header, after: title ? afterTitleBadges(title) : null };
   }
   const sizer = view.containerEl.querySelector<HTMLElement>(".markdown-source-view .cm-sizer");
   if (!sizer) return null;

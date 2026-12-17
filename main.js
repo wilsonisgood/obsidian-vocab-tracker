@@ -48724,11 +48724,18 @@ var ReviewPanel = class extends import_obsidian68.Component {
     owner.addChild(chat);
   }
 };
+function afterTitleBadges(title) {
+  var _a;
+  let at = title;
+  while ((_a = at.nextElementSibling) == null ? void 0 : _a.classList.contains("rf-pbadge")) at = at.nextElementSibling;
+  return at;
+}
 function slotFor(view) {
   if (view.getMode() === "preview") {
     const header = view.previewMode.containerEl.querySelector(".markdown-preview-sizer > .mod-header");
     if (!header) return null;
-    return { parent: header, after: header.querySelector(":scope > .inline-title") };
+    const title = header.querySelector(":scope > .inline-title");
+    return { parent: header, after: title ? afterTitleBadges(title) : null };
   }
   const sizer = view.containerEl.querySelector(".markdown-source-view .cm-sizer");
   if (!sizer) return null;
