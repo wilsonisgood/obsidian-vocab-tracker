@@ -315,8 +315,10 @@ class ReviewPanel extends Component {
       const p = this.prefs();
       this.panels.setPrefs(this.path, { ...p, cloze: p.cloze === true ? undefined : true });
       this.host.resetCloze(this.path);
-      this.draw();
+      // Re-render first: it reads the scroll position, and redrawing the
+      // panel already moves it (device: 900 → 662 px).
       if (this.view) this.host.rerenderKeepingScroll(this.view);
+      this.draw();
     };
     sw.addEventListener("click", flip);
     sw.addEventListener("keydown", (e) => {

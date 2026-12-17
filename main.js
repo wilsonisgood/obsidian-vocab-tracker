@@ -50183,8 +50183,8 @@ var ReviewPanel = class extends import_obsidian68.Component {
       const p = this.prefs();
       this.panels.setPrefs(this.path, { ...p, cloze: p.cloze === true ? void 0 : true });
       this.host.resetCloze(this.path);
-      this.draw();
       if (this.view) this.host.rerenderKeepingScroll(this.view);
+      this.draw();
     };
     sw.addEventListener("click", flip);
     sw.addEventListener("keydown", (e) => {
