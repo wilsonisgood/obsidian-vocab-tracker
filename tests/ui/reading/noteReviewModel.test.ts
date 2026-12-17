@@ -27,6 +27,7 @@ describe("noteReviewModel (1030 #4 複習這篇筆記)", () => {
   it("remembers open / tab per note for good, defaulting to closed on 單字, and follows renames", () => {
     const all = parseReviewPrefs({ "a.md": { open: true, tab: "ai" }, "b.md": { open: "yes" }, bad: 3 });
     expect(reviewPrefsOf(all, "a.md")).toEqual({ open: true, tab: "ai" });
+    expect(reviewPrefsOf(parseReviewPrefs({ "p.md": { open: true, tab: "passage" } }), "p.md").tab).toBe("passage");
     expect(reviewPrefsOf(all, "b.md")).toEqual({ open: false, tab: "vocab" });
     expect(reviewPrefsOf(all, "new.md")).toEqual({ open: false, tab: "vocab" });
     expect(renameReviewPrefs(all, "a.md", "x/a.md")).toBe(true);

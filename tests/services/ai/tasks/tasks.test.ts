@@ -409,6 +409,7 @@ describe("task registry", () => {
       "trivia.followup",
       "family.expand",
       "word.emoji",
+      "notePassage.write",
       "dna.analyze",
       "dna.expand",
       "dna.examples",

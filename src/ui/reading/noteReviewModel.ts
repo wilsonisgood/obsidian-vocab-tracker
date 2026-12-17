@@ -8,7 +8,7 @@ import { SCENARIO_MAX_WORDS } from "../blocks/practice/vocabFilterModel";
 // 「複習這篇筆記」(1030 #4), pure parts: which notes get the panel, which
 // words its 單字 tab asks about, and what's remembered of it per device.
 
-export type ReviewTab = "vocab" | "ai";
+export type ReviewTab = "vocab" | "ai" | "passage";
 
 export interface ReviewPrefs {
   open: boolean;
@@ -28,7 +28,7 @@ export function parseReviewPrefs(raw: unknown): Map<string, ReviewPrefs> {
   for (const [path, v] of Object.entries(raw as Record<string, unknown>)) {
     if (typeof v !== "object" || v === null) continue;
     const r = v as Record<string, unknown>;
-    const p: ReviewPrefs = { open: r.open === true, tab: r.tab === "ai" ? "ai" : "vocab" };
+    const p: ReviewPrefs = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" ? r.tab : "vocab" };
     if (typeof r.roundAt === "string" && r.roundAt) p.roundAt = r.roundAt;
     out.set(path, p);
   }

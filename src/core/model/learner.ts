@@ -103,6 +103,16 @@ export interface ParagraphGloss {
   at: string; // ISO
 }
 
+// 「生字集短文」 (規劃書 19): one per note, id = the note's path.
+export interface NotePassage {
+  id: string; // = note path
+  path: string;
+  text?: string; // the AI passage with **bold** liked words; absent until written
+  words?: string[]; // entry ids it was written with
+  checked: string[]; // ticked entry ids: the 單字 tab's scope
+  at: string; // ISO, last change (newer wins when merging)
+}
+
 export interface LearnerShard {
   events: LearnEvent[];
   pool: PoolItem[];
@@ -121,6 +131,8 @@ export interface LearnerShard {
   wordCefr?: WordCefr[];
   // 1030 #3; absent in older files.
   glosses?: ParagraphGloss[];
+  // 規劃書 19 step 5; absent until the first passage is written or ticked.
+  notePassages?: NotePassage[];
   // 規劃書 17 §1.6; absent until the first one is written.
   grammarNote?: GrammarNote;
   // 規劃書 17 M2 我的目標; absent until the first goal.
