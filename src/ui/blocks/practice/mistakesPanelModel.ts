@@ -27,6 +27,7 @@ const KIND_LABEL: Record<PracticeKind, I18nKey> = {
   choice: "practice.mistakes.kind.choice",
   "find-error": "practice.mistakes.kind.find-error",
   paraphrase: "practice.mistakes.kind.paraphrase",
+  scramble: "practice.mistakes.kind.scramble",
 };
 
 // S's lists (practiceScenario task): the tags the scenario AI may put on a miss.

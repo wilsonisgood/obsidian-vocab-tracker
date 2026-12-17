@@ -11,7 +11,9 @@ import type { FocusRef, Track } from "./learner";
 // find-error: the options are fragments of `text`, pick the wrong one;
 // paraphrase: `text` is a sentence of the learner's own paragraph, pick the
 // English sentence that means the same.
-export type PracticeKind = "which-sense" | "pick-word" | "same-sense" | "choice" | "find-error" | "paraphrase";
+// scramble (規劃書 19 §1.6 拼句): `text` is the original sentence, `options`
+// its phrase chunks in the right order, `answerId` their ids joined by ",".
+export type PracticeKind = "which-sense" | "pick-word" | "same-sense" | "choice" | "find-error" | "paraphrase" | "scramble";
 
 export const PRACTICE_KINDS: readonly PracticeKind[] = [
   "which-sense",
@@ -20,6 +22,7 @@ export const PRACTICE_KINDS: readonly PracticeKind[] = [
   "choice",
   "find-error",
   "paraphrase",
+  "scramble",
 ];
 
 export type ScenarioTrack = Exclude<Track, "grammar">;

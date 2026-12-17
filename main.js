@@ -2179,6 +2179,7 @@ var en = {
   "practice.para.nothing": "The paragraphs here have no English sentence to ask about.",
   "practice.player.ask.paraphrase": "Which sentence means the same as the one above?",
   "practice.mistakes.kind.paraphrase": "Paraphrase",
+  "practice.mistakes.kind.scramble": "Sentence order",
   "practice.mistakes.tag.para-negation": "Negation",
   "practice.mistakes.tag.para-cause": "Cause and condition",
   "practice.mistakes.tag.para-scope": "Scope and degree",
@@ -3506,6 +3507,7 @@ var zhTW = {
   "practice.para.nothing": "\u9019\u500B\u7BC4\u570D\u88E1\u7684\u6BB5\u843D\u6C92\u6709\u53EF\u4EE5\u51FA\u984C\u7684\u82F1\u6587\u53E5\u5B50\u3002",
   "practice.player.ask.paraphrase": "\u54EA\u4E00\u53E5\u7684\u610F\u601D\u8DDF\u4E0A\u9762\u9019\u53E5\u76F8\u540C\uFF1F",
   "practice.mistakes.kind.paraphrase": "\u63DB\u53E5\u8A71\u8AAA",
+  "practice.mistakes.kind.scramble": "\u62FC\u53E5",
   "practice.mistakes.tag.para-negation": "\u5426\u5B9A\u610F\u601D",
   "practice.mistakes.tag.para-cause": "\u56E0\u679C\u8207\u689D\u4EF6",
   "practice.mistakes.tag.para-scope": "\u7BC4\u570D\u8207\u7A0B\u5EA6",
@@ -22065,7 +22067,8 @@ var KIND_LABEL = {
   "same-sense": "practice.mistakes.kind.same-sense",
   choice: "practice.mistakes.kind.choice",
   "find-error": "practice.mistakes.kind.find-error",
-  paraphrase: "practice.mistakes.kind.paraphrase"
+  paraphrase: "practice.mistakes.kind.paraphrase",
+  scramble: "practice.mistakes.kind.scramble"
 };
 var POLY_TAGS = [
   .../* @__PURE__ */ new Set([...POLY_ERROR_TAGS, ...VOCAB_ERROR_TAGS, ...PARAPHRASE_ERROR_TAGS])
@@ -30531,6 +30534,8 @@ function toPlayerQuestion2(q, labels = {}) {
     scene: sc2.scene,
     ...sc2.lead && sc2.lead.length > 0 ? { lead: sc2.lead.map((l4) => ({ ...l4.speaker ? { speaker: l4.speaker } : {}, text: l4.text })) } : {},
     ...sc2.speaker ? { speaker: sc2.speaker } : {},
+    // 拼句 (scramble) never reaches the player: it has its own tab and 錯題本's
+    // redo leaves it out (isPlayable).
     kind: q.kind,
     text: q.text,
     options: q.options.map((o) => ({ id: o.id, text: o.text })),
@@ -32285,7 +32290,7 @@ function renderMistakesPanel(el2, deps, owner) {
           byId.clear();
           const out = [];
           for (const q of api.mistakeQuestions(deps.track)) {
-            if (mistakeKey(q) !== key7 || done.has(q.id)) continue;
+            if (mistakeKey(q) !== key7 || done.has(q.id) || q.kind === "scramble") continue;
             byId.set(q.id, q);
             out.push(deps.toPlayer(q));
           }
@@ -32916,6 +32921,7 @@ var QTYPE_NAMES = {
   "which-sense": "\u54EA\u500B\u610F\u601D",
   "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
   "pick-word": "\u9078\u55AE\u5B57",
+  "story-scramble": "\u62FC\u53E5",
   "story-cloze": "\u6316\u7A7A"
 };
 function qtypeName(qtype) {
@@ -43033,7 +43039,8 @@ var PRACTICE_KINDS = [
   "same-sense",
   "choice",
   "find-error",
-  "paraphrase"
+  "paraphrase",
+  "scramble"
 ];
 
 // src/core/goals/normalize.ts
@@ -50137,6 +50144,7 @@ var VisualService = class {
 
 // src/services/practice/ScenarioService.ts
 var SCENARIO_REFILL_COUNT = 6;
+var GUESSED = "\uFF08\u6211\u662F\u731C\u7684\uFF09";
 function refillThreadId(track2, lane) {
   return lane ? `practice:pool:${track2}:${lane}` : `practice:pool:${track2}`;
 }
@@ -50426,6 +50434,32 @@ var ScenarioService = class {
     if (!correct && !opts.fromMistakes && q.focus.kind === "word") {
       try {
         (_d = (_c = this.deps).rateVocabAgain) == null ? void 0 : _d.call(_c, q.focus.id);
+      } catch (err) {
+        console.error("Vocab Tracker: couldn't rate the word", err);
+      }
+    }
+  }
+  // 規劃書 19 §1.7 「我是猜的」 (story types only: 拼句, 挖空): pressed after a
+  // right answer, the question goes to 錯題本 like a wrong one — a "wrong"
+  // event (given GUESSED), the mistake, and the word rated Again. The right
+  // answer's own event stays (events are append-only).
+  markGuessed(q) {
+    var _a, _b;
+    const learner = this.deps.learner;
+    const now2 = this.clock();
+    learner.addEvent({
+      id: `p:guess:${q.id}:${this.newId()}`,
+      at: now2.toISOString(),
+      track: q.track,
+      focus: q.focus,
+      result: "wrong",
+      given: GUESSED,
+      questionId: q.id
+    });
+    learner.upsertMistake(recordWrong(learner.mistake(poolItemId2(q.track, q.id)), q.track, q.id, q.focus, now2));
+    if (q.focus.kind === "word") {
+      try {
+        (_b = (_a = this.deps).rateVocabAgain) == null ? void 0 : _b.call(_a, q.focus.id);
       } catch (err) {
         console.error("Vocab Tracker: couldn't rate the word", err);
       }

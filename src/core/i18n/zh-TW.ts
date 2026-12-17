@@ -1155,6 +1155,7 @@ export const zhTW: Record<keyof typeof en, string> = {
   "practice.para.nothing": "這個範圍裡的段落沒有可以出題的英文句子。",
   "practice.player.ask.paraphrase": "哪一句的意思跟上面這句相同？",
   "practice.mistakes.kind.paraphrase": "換句話說",
+  "practice.mistakes.kind.scramble": "拼句",
   "practice.mistakes.tag.para-negation": "否定意思",
   "practice.mistakes.tag.para-cause": "因果與條件",
   "practice.mistakes.tag.para-scope": "範圍與程度",

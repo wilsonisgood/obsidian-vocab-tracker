@@ -92,7 +92,7 @@ export function renderMistakesPanel(
           byId.clear();
           const out: PlayerQuestion[] = [];
           for (const q of api.mistakeQuestions(deps.track)) {
-            if (mistakeKey(q) !== key || done.has(q.id)) continue;
+            if (mistakeKey(q) !== key || done.has(q.id) || q.kind === "scramble") continue;
             byId.set(q.id, q);
             out.push(deps.toPlayer(q));
           }

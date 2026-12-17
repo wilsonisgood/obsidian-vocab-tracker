@@ -3,7 +3,7 @@ import type { PolySense } from "../../../src/core/model/poly";
 import type { PracticeQuestion } from "../../../src/core/model/practice";
 import { POOL_SIZE } from "../../../src/core/practice/pool";
 import { LearnerStore } from "../../../src/services/learner/LearnerStore";
-import { practiceLine, refillThreadId, ScenarioService } from "../../../src/services/practice/ScenarioService";
+import { GUESSED, practiceLine, refillThreadId, ScenarioService } from "../../../src/services/practice/ScenarioService";
 import type { ScenarioRequest } from "../../../src/services/practice/scenarioApi";
 import { MemoryStorage } from "../ai/fakes";
 import { FakePreparingAi, result } from "../learn/fakes";
@@ -275,6 +275,20 @@ describe("ScenarioService answers", () => {
     const v = qs.find((q) => q.focus.kind === "word")!;
     ctx.service.answer(v, "b", false, { hinted: false, fromMistakes: false });
     expect(ctx.learner.learnEvents({ track: "mix" })[0].focus).toEqual({ kind: "word", id: "e1" });
+    expect(ctx.rated).toEqual(["e1"]);
+  });
+
+  it("19 §1.7: 我是猜的 after a right answer sends the question to 錯題本 and rates the word", async () => {
+    const mix: ScenarioRequest = { track: "mix", vocab: [{ id: "e1", word: "reluctant", zh: "不情願的", pos: "adj." }], poly: { tested: [ARRIVE], reference: [OBTAIN, BECOME] } };
+    const ctx = await filled(mix, scenario(6, (k) => (k % 2 ? polyAsk(k * 2 + 1) : vocabAsk(k))));
+    const v = ctx.service.poolQuestions("mix").find((q) => q.focus.kind === "word")!;
+    ctx.service.answer(v, v.answerId, true, { hinted: false, fromMistakes: false });
+    expect(ctx.service.mistakeQuestions("mix")).toEqual([]);
+    ctx.service.markGuessed(v);
+    expect(ctx.service.mistakeQuestions("mix").map((q) => q.id)).toEqual([v.id]);
+    const evs = ctx.learner.learnEvents({ track: "mix" });
+    expect(evs.map((e) => e.result)).toEqual(["correct", "wrong"]);
+    expect(evs[1].given).toBe(GUESSED);
     expect(ctx.rated).toEqual(["e1"]);
   });
 

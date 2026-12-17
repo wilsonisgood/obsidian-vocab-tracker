@@ -1164,6 +1164,7 @@ export const en = {
   "practice.para.nothing": "The paragraphs here have no English sentence to ask about.",
   "practice.player.ask.paraphrase": "Which sentence means the same as the one above?",
   "practice.mistakes.kind.paraphrase": "Paraphrase",
+  "practice.mistakes.kind.scramble": "Sentence order",
   "practice.mistakes.tag.para-negation": "Negation",
   "practice.mistakes.tag.para-cause": "Cause and condition",
   "practice.mistakes.tag.para-scope": "Scope and degree",
