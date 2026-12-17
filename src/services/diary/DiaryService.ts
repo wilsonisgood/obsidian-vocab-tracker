@@ -7,6 +7,7 @@ import type { VocabEntry } from "../../core/model/entry";
 import type { DiaryPick, LearnEvent, ReadingVisit } from "../../core/model/learner";
 import type { CefrLevel, DiarySettings } from "../../core/model/settings";
 import type { TriviaItem } from "../../core/model/trivia";
+import { recentLikedWords, recentRange, storyChapters, type LikedWord } from "../../core/learner/storyWeek";
 import { diaryWrite, type DiaryAnswer } from "../ai/tasks/diary";
 import type { LearnAi } from "../learn/ports";
 import { runStructured } from "../learn/structured";
@@ -32,7 +33,8 @@ export interface DiaryVaultPort {
 
 export interface DiaryLearnerPort {
   readingOn(day: string): ReadingVisit[];
-  learnEvents(opts?: { track?: "grammar" }): LearnEvent[];
+  readingBetween?(fromDay: string, toDay: string): ReadingVisit[];
+  learnEvents(opts?: { track?: "grammar" | "vocab" }): LearnEvent[];
   diaryPicks(): DiaryPick[];
   recordDiaryPick(p: { kind: "quote" | "place"; key: string; day: string }): void;
 }
@@ -50,6 +52,8 @@ export interface DiaryServiceDeps {
   labels: () => { subtitleFrom: string; disclaimer: string };
   // Resolves once the lazily loaded shards (learner, learn) are in.
   ready?: () => Promise<void>;
+  // 規劃書 19 step 7: liked words of a story chapter (entries with a heart in it).
+  likedWords?: (path: string) => Promise<LikedWord[]>;
   now?: () => Date;
   random?: () => number;
 }
@@ -224,7 +228,25 @@ export class DiaryService {
 
   // ── writing ───────────────────────────────────────────────────
 
-  private boldWords(m: DiaryMaterial): string[] {
+  // Liked, not-yet-mature (< 5 correct) words from story chapters read in the
+  // 7 days up to `day`, newest chapter first; they lead the bold list.
+  async priorityWords(day: string): Promise<string[]> {
+    const { likedWords } = this.deps;
+    const { readingBetween } = this.deps.learner;
+    if (!likedWords || !readingBetween) return [];
+    try {
+      const { from, to } = recentRange(day, LOOKBACK_DAYS);
+      const chapters = storyChapters(readingBetween.call(this.deps.learner, from, to), (p) => this.deps.vault.frontmatterOf(p)).reverse();
+      const liked = new Map<string, LikedWord[]>();
+      for (const c of chapters) liked.set(c.path, await likedWords(c.path));
+      return recentLikedWords(chapters, (p) => liked.get(p) ?? [], this.deps.learner.learnEvents({ track: "vocab" }), MAX_BOLD);
+    } catch (e) {
+      console.error("Vocab Tracker: diary priority words failed", e);
+      return [];
+    }
+  }
+
+  private boldWords(m: DiaryMaterial, priority: string[] = []): string[] {
     const own = m.points.filter((p) => p.kind === "new-word" || p.kind === "review-word").map((p) => p.label);
     const text = [...m.articles.flatMap((a) => [a.title, ...a.headings]), ...m.points.filter((p) => p.kind === "trivia").map((p) => p.label)]
       .join(" ")
@@ -232,7 +254,7 @@ export class DiaryService {
     const inText = this.deps.vocab.entries
       .map((e) => e.word.trim())
       .filter((w) => /^[a-z][a-z' -]*$/i.test(w) && new RegExp(`(^|[^a-z])${w.toLowerCase().replace(/[^a-z ' -]/g, "")}([^a-z]|$)`).test(text));
-    return uniq([...own, ...inText]).slice(0, MAX_BOLD);
+    return uniq([...priority, ...own, ...inText]).slice(0, MAX_BOLD);
   }
 
   private async ask(kind: DiaryKind, m: DiaryMaterial, avoid: string[], bold: string[]): Promise<DiaryAnswer> {
@@ -267,7 +289,7 @@ export class DiaryService {
       });
       const picks = this.deps.learner.diaryPicks();
       const avoid = picks.filter((p) => kind === "diary" || p.kind === kind).map((p) => p.key);
-      const bold = this.boldWords(material);
+      const bold = this.boldWords(material, await this.priorityWords(day));
       const asked = await this.ask(kind, material, avoid, bold);
       if (!asked.paragraphs.length) throw new Error("empty diary");
       const finalKind: DiaryKind = kind === "quote" && asked.quote ? "quote" : kind === "place" && asked.place ? "place" : "diary";
