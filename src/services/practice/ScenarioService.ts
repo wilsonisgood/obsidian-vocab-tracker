@@ -29,6 +29,8 @@ import { stampPace } from "../../core/learner/answerPace";
 // answer. Same pool / 錯題區 / event handling as the grammar QuestionService.
 
 export const SCENARIO_REFILL_COUNT = 6;
+// LearnEvent.given of a 「我是猜的」 (markGuessed).
+export const GUESSED = "（我是猜的）";
 
 export type ScenarioLearnerPort = Pick<
   LearnerStore,
@@ -393,6 +395,32 @@ export class ScenarioService implements ScenarioPracticeApi {
     }
     if (!opts.fromMistakes) this.leavePool(q, "answered");
     if (!correct && !opts.fromMistakes && q.focus.kind === "word") {
+      try {
+        this.deps.rateVocabAgain?.(q.focus.id);
+      } catch (err) {
+        console.error("Vocab Tracker: couldn't rate the word", err);
+      }
+    }
+  }
+
+  // 規劃書 19 §1.7 「我是猜的」 (story types only: 拼句, 挖空): pressed after a
+  // right answer, the question goes to 錯題本 like a wrong one — a "wrong"
+  // event (given GUESSED), the mistake, and the word rated Again. The right
+  // answer's own event stays (events are append-only).
+  markGuessed(q: PracticeQuestion): void {
+    const learner = this.deps.learner;
+    const now = this.clock();
+    learner.addEvent({
+      id: `p:guess:${q.id}:${this.newId()}`,
+      at: now.toISOString(),
+      track: q.track,
+      focus: q.focus,
+      result: "wrong",
+      given: GUESSED,
+      questionId: q.id,
+    });
+    learner.upsertMistake(recordWrong(learner.mistake(poolItemId(q.track, q.id)), q.track, q.id, q.focus, now));
+    if (q.focus.kind === "word") {
       try {
         this.deps.rateVocabAgain?.(q.focus.id);
       } catch (err) {

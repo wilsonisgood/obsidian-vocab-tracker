@@ -8,7 +8,7 @@ import { SCENARIO_MAX_WORDS } from "../blocks/practice/vocabFilterModel";
 // 「複習這篇筆記」(1030 #4), pure parts: which notes get the panel, which
 // words its 單字 tab asks about, and what's remembered of it per device.
 
-export type ReviewTab = "vocab" | "ai" | "passage";
+export type ReviewTab = "vocab" | "ai" | "passage" | "scramble";
 
 export interface ReviewPrefs {
   open: boolean;
@@ -16,6 +16,8 @@ export interface ReviewPrefs {
   // 1031: when this round of 單字 started (ISO): words answered since then
   // count as reviewed — 「單字 (3)17」. Absent = from the beginning.
   roundAt?: string;
+  // 規劃書 19: the 挖空 switch of a story note's reading view.
+  cloze?: boolean;
 }
 
 export const REVIEW_STORAGE_KEY = "vt-note-review";
@@ -28,8 +30,9 @@ export function parseReviewPrefs(raw: unknown): Map<string, ReviewPrefs> {
   for (const [path, v] of Object.entries(raw as Record<string, unknown>)) {
     if (typeof v !== "object" || v === null) continue;
     const r = v as Record<string, unknown>;
-    const p: ReviewPrefs = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" ? r.tab : "vocab" };
+    const p: ReviewPrefs = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" || r.tab === "scramble" ? r.tab : "vocab" };
     if (typeof r.roundAt === "string" && r.roundAt) p.roundAt = r.roundAt;
+    if (r.cloze === true) p.cloze = true;
     out.set(path, p);
   }
   return out;

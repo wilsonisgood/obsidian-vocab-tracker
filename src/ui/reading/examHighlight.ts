@@ -11,7 +11,7 @@ export const SKIP = [
   "code", "pre", "a", "mark", "button", "input", "textarea", "script", "style",
   ".math", ".tag", ".internal-link", ".external-link", ".frontmatter",
   ".frontmatter-container", ".metadata-container", "[class*='block-language-']",
-  `.${EXAM_WORD_CLS}`,
+  `.${EXAM_WORD_CLS}`, ".vt-cloze",
 ].join(", ");
 
 // Underlines every list word inside a rendered reading-view section.

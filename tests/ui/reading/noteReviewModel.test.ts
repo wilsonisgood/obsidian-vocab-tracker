@@ -28,11 +28,20 @@ describe("noteReviewModel (1030 #4 複習這篇筆記)", () => {
     const all = parseReviewPrefs({ "a.md": { open: true, tab: "ai" }, "b.md": { open: "yes" }, bad: 3 });
     expect(reviewPrefsOf(all, "a.md")).toEqual({ open: true, tab: "ai" });
     expect(reviewPrefsOf(parseReviewPrefs({ "p.md": { open: true, tab: "passage" } }), "p.md").tab).toBe("passage");
+    expect(reviewPrefsOf(parseReviewPrefs({ "s.md": { open: true, tab: "scramble" } }), "s.md").tab).toBe("scramble");
     expect(reviewPrefsOf(all, "b.md")).toEqual({ open: false, tab: "vocab" });
     expect(reviewPrefsOf(all, "new.md")).toEqual({ open: false, tab: "vocab" });
     expect(renameReviewPrefs(all, "a.md", "x/a.md")).toBe(true);
     expect(serializeReviewPrefs(all)).toEqual({ "b.md": { open: false, tab: "vocab" }, "x/a.md": { open: true, tab: "ai" } });
     expect(parseReviewPrefs(null).size).toBe(0);
+  });
+
+  it("keeps the 挖空 switch (only when on)", () => {
+    const all = parseReviewPrefs({ "s.md": { open: true, tab: "vocab", cloze: true }, "t.md": { cloze: "yes" }, "u.md": { cloze: false } });
+    expect(reviewPrefsOf(all, "s.md").cloze).toBe(true);
+    expect(reviewPrefsOf(all, "t.md").cloze).toBeUndefined();
+    expect(reviewPrefsOf(all, "u.md").cloze).toBeUndefined();
+    expect(serializeReviewPrefs(all)["s.md"]).toEqual({ open: true, tab: "vocab", cloze: true });
   });
 
   it("asks about the note's words with their meaning in this note, due first, then newest", () => {

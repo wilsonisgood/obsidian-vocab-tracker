@@ -3,6 +3,7 @@ import { t } from "../../core/i18n";
 import { glossOf } from "../../core/learner/gloss";
 import type { VocabEntry } from "../../core/model/entry";
 import type { LearnEvent, NotePassage } from "../../core/model/learner";
+import type { PracticeQuestion } from "../../core/model/practice";
 import { correctCounts, quizScopeOf } from "../../core/reading/passage";
 import { resolveWordlistSettings } from "../../core/model/wordlists";
 import type { AiService } from "../../services/ai/AiService";
@@ -18,6 +19,8 @@ import { ChatPanel, createChatUiState } from "../chat/ChatPanel";
 import type { SelectionTracker } from "../chat/SelectionTracker";
 import { openPluginSettings } from "../kit/openSettings";
 import { mountPassageTab } from "./PassageTab";
+import { mountScrambleTab } from "./StoryScramble";
+import { UnitWords } from "./storyWords";
 import { mountScenarioPane } from "../blocks/practice/scenarioPane";
 import { mountScenarioPlayer } from "../blocks/practice/scenarioPlayer";
 import { toPlayerQuestion } from "../blocks/practice/scenarioQuestionView";
@@ -69,11 +72,15 @@ export interface NoteReviewHost {
     notePassage(path: string): NotePassage | undefined;
     setNotePassage(p: NotePassage): void;
     renameNotePassage(oldPath: string, newPath: string): boolean;
+    upsertPracticeQuestions(qs: PracticeQuestion[]): void;
     events: { on(e: "gloss:change" | "event:add" | "passage:change", fn: () => void): () => void };
   };
   manifest: { id: string };
   frontmatterOf(path: string): Record<string, unknown> | null | undefined;
   noteScenario(path: string): ScenarioService;
+  // 規劃書 19 挖空: redraw one note's reading view in place; forget its answers.
+  rerenderKeepingScroll(view: MarkdownView): void;
+  resetCloze(path: string): void;
 }
 
 const SETTLE_MS = 120;
@@ -176,6 +183,9 @@ export class NoteReviewPanels {
   private drop(view: MarkdownView, panel: ReviewPanel): void {
     panel.unload();
     this.panels.delete(view);
+    // 19 §1.5: answers aren't kept — the note closed (or left this view), so
+    // its blanks start over next time.
+    if (![...this.panels.values()].some((p) => p.path === panel.path)) this.host.resetCloze(panel.path);
   }
 
   // Shown on notes with a word of their own (本篇) or a discussion.
@@ -221,6 +231,7 @@ class ReviewPanel extends Component {
   private observer: MutationObserver | null = null;
   private view: MarkdownView | null = null;
   private vocabTabEl: HTMLElement | null = null;
+  private clozeShown = false;
 
   constructor(
     private host: NoteReviewHost,
@@ -255,11 +266,14 @@ class ReviewPanel extends Component {
     this.updateCount();
     this.tabBodies.get("vocab")?.refresh?.();
     this.tabBodies.get("passage")?.refresh?.();
+    this.tabBodies.get("scramble")?.refresh?.();
   }
 
   // Under the title of whichever mode the view shows now.
   place(view: MarkdownView): void {
     this.view = view;
+    // The reading ↔ editing switch shows or hides the 挖空 switch.
+    if (this.wantsCloze(view) !== this.clozeShown) this.draw();
     const target = slotFor(view);
     if (!target) return;
     if (this.root.parentElement !== target.parent || this.root.previousElementSibling !== target.after) {
@@ -278,6 +292,43 @@ class ReviewPanel extends Component {
     return this.panels.prefsFor(this.path);
   }
 
+  // 規劃書 19: the 挖空 switch sits at the right end of the head, only on a
+  // story note (rf-source: story) in reading view.
+  private wantsCloze(view: MarkdownView | null): boolean {
+    return !!view && view.getMode() === "preview" && this.host.frontmatterOf(this.path)?.["rf-source"] === "story";
+  }
+
+  private isStory(): boolean {
+    return this.host.frontmatterOf(this.path)?.["rf-source"] === "story";
+  }
+
+  private drawClozeSwitch(head: HTMLElement, on: boolean): void {
+    const sw = head.createSpan({
+      cls: "vt-nr-cloze",
+      attr: { role: "switch", tabindex: "0", "aria-checked": String(on), "aria-label": t("noteReview.cloze.aria") },
+    });
+    sw.toggleClass("is-on", on);
+    sw.createSpan({ cls: "vt-nr-cloze-label", text: t("noteReview.cloze.label") });
+    sw.createSpan({ cls: "vt-nr-cloze-track" }).createSpan({ cls: "vt-nr-cloze-knob" });
+    const flip = (e: Event) => {
+      e.stopPropagation(); // not the head's collapse / expand
+      const p = this.prefs();
+      this.panels.setPrefs(this.path, { ...p, cloze: p.cloze === true ? undefined : true });
+      this.host.resetCloze(this.path);
+      // Re-render first: it reads the scroll position, and redrawing the
+      // panel already moves it (device: 900 → 662 px).
+      if (this.view) this.host.rerenderKeepingScroll(this.view);
+      this.draw();
+    };
+    sw.addEventListener("click", flip);
+    sw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flip(e);
+      }
+    });
+  }
+
   private draw(): void {
     this.root.empty();
     const prefs = this.prefs();
@@ -285,6 +336,8 @@ class ReviewPanel extends Component {
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
     setIcon(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
+    this.clozeShown = this.wantsCloze(this.view);
+    if (this.clozeShown) this.drawClozeSwitch(head, prefs.cloze === true);
     const toggle = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
       this.draw();
@@ -303,10 +356,12 @@ class ReviewPanel extends Component {
     this.body = this.root.createDiv({ cls: "vt-nr-body" });
     const tabs = this.body.createDiv({ cls: ["vt-pr-tabs", "vt-nr-tabs"], attr: { role: "tablist" } });
     const holder = this.body.createDiv({ cls: "vt-nr-tab-body" });
-    for (const id of ["passage", "vocab", "ai"] as const) {
-      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: t(`noteReview.tab.${id}`) });
+    const ids: ReviewTab[] = this.isStory() ? ["passage", "vocab", "scramble", "ai"] : ["passage", "vocab", "ai"];
+    const active: ReviewTab = ids.includes(prefs.tab) ? prefs.tab : "vocab";
+    for (const id of ids) {
+      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: id === "scramble" ? t("noteReview.scramble.tab") : t(`noteReview.tab.${id}`) });
       if (id === "vocab") this.vocabTabEl = btn;
-      btn.toggleClass("is-active", prefs.tab === id);
+      btn.toggleClass("is-active", active === id);
       btn.addEventListener("click", () => {
         if (this.prefs().tab === id) return;
         this.panels.setPrefs(this.path, { ...this.prefs(), tab: id });
@@ -314,7 +369,7 @@ class ReviewPanel extends Component {
       });
     }
     this.closeTabs();
-    this.mountTab(prefs.tab, holder);
+    this.mountTab(active, holder);
     this.updateCount();
   }
 
@@ -366,6 +421,7 @@ class ReviewPanel extends Component {
     const entry: { el: HTMLElement; owner: Component; refresh?: () => void } = { el, owner };
     this.tabBodies.set(tab, entry);
     if (tab === "ai") this.mountAi(el, owner);
+    else if (tab === "scramble") entry.refresh = this.mountScramble(el, owner);
     else if (tab === "passage") entry.refresh = this.mountPassage(el, owner);
     else entry.refresh = this.mountVocab(el, owner);
   }
@@ -393,6 +449,23 @@ class ReviewPanel extends Component {
     owner.register(this.host.store.events.on("data:changed", draw));
     void this.host.learner.ensureLoaded().then(draw);
     return draw;
+  }
+
+  // 拼句 (規劃書 19 §1.6): story notes only.
+  private mountScramble(el: HTMLElement, owner: Component): () => void {
+    const units = new UnitWords(this.host.app);
+    const refresh = mountScrambleTab(el, owner, {
+      path: this.path,
+      scene: this.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
+      liked: () => this.likedWords(),
+      inflections: () => resolveWordlistSettings(this.host.store.settings.wordlists).inflections,
+      read: () => this.host.notes.read(this.path),
+      frontmatter: () => this.host.frontmatterOf(this.path),
+      unitWords: (fm) => units.of(this.path, fm),
+      api: this.host.noteScenario(this.path),
+      learner: this.host.learner,
+    });
+    return refresh;
   }
 
   private async writePassage(words: VocabEntry[]): Promise<string> {

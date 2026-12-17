@@ -5,6 +5,7 @@ import { EMOJI_TASKS } from "./emoji";
 import { FAMILY_TASKS } from "./family";
 import { GLOSS_TASKS } from "./gloss";
 import { NOTE_TASKS } from "./note";
+import { mistakeExplain } from "./mistakeExplain";
 import { notePassageWrite } from "./notePassage";
 import { GRAMMAR_TASKS as GRAMMAR_EXPLAIN_TASKS } from "./grammarExplain";
 import { GRAMMAR_TASKS as GRAMMAR_GRADE_TASKS } from "./grammarGrade";
@@ -84,6 +85,7 @@ export function defaultTaskRegistry(): TaskRegistry {
     ...NOTE_TASKS,
     diaryWrite,
     notePassageWrite,
+    mistakeExplain,
     reportAdvise,
     reportAnalyze,
     reportReview,

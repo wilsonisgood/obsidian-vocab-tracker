@@ -1,5 +1,8 @@
 import { t, type I18nKey } from "../../../core/i18n";
 import { ERROR_TAGS } from "../../../core/model/grammar";
+import type { LearnEvent } from "../../../core/model/learner";
+import { GUESSED } from "../../../services/practice/ScenarioService";
+import type { MistakeExplainInput } from "../../../services/ai/tasks/mistakeExplain";
 import { PARAPHRASE_ERROR_TAGS } from "../../../services/ai/tasks/paraphrase";
 import { POLY_ERROR_TAGS, VOCAB_ERROR_TAGS } from "../../../services/ai/tasks/practiceScenario";
 import type { PracticeKind, PracticeQuestion } from "../../../core/model/practice";
@@ -27,6 +30,7 @@ const KIND_LABEL: Record<PracticeKind, I18nKey> = {
   choice: "practice.mistakes.kind.choice",
   "find-error": "practice.mistakes.kind.find-error",
   paraphrase: "practice.mistakes.kind.paraphrase",
+  scramble: "practice.mistakes.kind.scramble",
 };
 
 // S's lists (practiceScenario task): the tags the scenario AI may put on a miss.
@@ -70,4 +74,50 @@ export const MISTAKE_LINE_MAX = 60;
 export function mistakeLine(text: string, max = MISTAKE_LINE_MAX): string {
   const flat = text.replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
   return flat.length > max ? `${flat.slice(0, max - 1).trimEnd()}…` : flat;
+}
+
+// ── 點開一題 (規劃書 19 §1.5) ──────────────────────────────────────
+
+export interface MistakeDetail {
+  original: string;
+  // What the learner picked; "" when no event says.
+  given: string;
+  guessed: boolean;
+  correct: string;
+  explanation: string;
+}
+
+// The `given` of the newest "wrong" event of a question (events in any order).
+export function latestWrongGiven(events: readonly LearnEvent[], questionId: string): string | undefined {
+  let best: LearnEvent | undefined;
+  for (const e of events) {
+    if (e.questionId !== questionId || e.result !== "wrong") continue;
+    if (!best || e.at >= best.at) best = e;
+  }
+  return best?.given;
+}
+
+export function mistakeDetail(q: PracticeQuestion, events: readonly LearnEvent[]): MistakeDetail {
+  const raw = latestWrongGiven(events, q.id);
+  const guessed = raw === GUESSED;
+  const picked = raw && !guessed ? (q.options.find((o) => o.id === raw)?.text ?? raw) : "";
+  const original = q.text.replace(/\[\[|\]\]/g, "").trim();
+  const correct = q.kind === "scramble" ? original : (q.options.find((o) => o.id === q.answerId)?.text ?? "");
+  return { original, given: picked, guessed, correct, explanation: q.explanation.trim() };
+}
+
+// An empty explanation is what asks the AI (once; the answer is saved on the question).
+export function needsExplanation(q: PracticeQuestion): boolean {
+  return q.explanation.trim() === "";
+}
+
+export function explainInput(q: PracticeQuestion, d: MistakeDetail): MistakeExplainInput {
+  return {
+    kind: q.kind,
+    text: d.original,
+    options: q.kind === "scramble" ? [] : q.options.map((o) => o.text),
+    correct: d.correct,
+    given: d.given,
+    guessed: d.guessed,
+  };
 }

@@ -40,6 +40,11 @@ export function questionHints(q: PracticeQuestion): Record<string, string> | und
   return Object.keys(hints).length > 0 ? hints : undefined;
 }
 
+// 規劃書 19 §1.6: the kinds the scenario player can play.
+export function isPlayable(q: Pick<PracticeQuestion, "kind">): boolean {
+  return q.kind !== "scramble";
+}
+
 export function toPlayerQuestion(q: PracticeQuestion, labels: QuestionLabels = {}): PlayerQuestion {
   const sc = q.scenario;
   const hints = questionHints(q);
@@ -51,7 +56,9 @@ export function toPlayerQuestion(q: PracticeQuestion, labels: QuestionLabels = {
       ? { lead: sc.lead.map((l) => ({ ...(l.speaker ? { speaker: l.speaker } : {}), text: l.text })) }
       : {}),
     ...(sc.speaker ? { speaker: sc.speaker } : {}),
-    kind: q.kind,
+    // 拼句 (scramble) never reaches the player: it has its own tab and 錯題本's
+    // redo leaves it out (isPlayable).
+    kind: q.kind as PlayerQuestion["kind"],
     text: q.text,
     options: q.options.map((o) => ({ id: o.id, text: o.text })),
     answerId: q.answerId,

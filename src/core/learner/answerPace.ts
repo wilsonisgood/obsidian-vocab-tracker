@@ -89,6 +89,8 @@ const QTYPE_NAMES: Record<string, string> = {
   "which-sense": "哪個意思",
   "same-sense": "同一個意思",
   "pick-word": "選單字",
+  "story-scramble": "拼句",
+  "story-cloze": "挖空",
 };
 
 export function qtypeName(qtype: string): string {

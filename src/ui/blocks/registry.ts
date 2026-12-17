@@ -21,7 +21,9 @@ import { polyWord, senseById } from "../../core/poly/catalog";
 import { mixTab } from "./practice/mixTab";
 import { paraTab } from "./practice/paraTab";
 import { polyTab } from "./practice/polyTab";
-import { renderMistakesPanel } from "./practice/mistakesPanel";
+import { renderMistakesPanel, type MistakeExplainer } from "./practice/mistakesPanel";
+import { mistakeExplain } from "../../services/ai/tasks/mistakeExplain";
+import { runStructured } from "../../services/learn/structured";
 import { pickVocabRefs, vocabScopeIds } from "./practice/vocabFilterModel";
 import { toPlayerQuestion } from "./practice/scenarioQuestionView";
 import { routeToPractice } from "./practice/grammarTabModel";
@@ -297,9 +299,20 @@ function mountMistakes(plugin: VocabTrackerPlugin): MountMistakes {
         ...(track === "mix" ? {} : { track }),
         mountPlayer: mountScenarioPlayer,
         toPlayer: (q) => toPlayerQuestion(q, { topicTitle: (id) => topicById(id)?.title ?? "" }),
+        explain: mistakeExplainer(plugin),
       },
       owner
     );
+}
+
+// 規劃書 19 §1.5: opening a mistake asks the AI for its explanation (once).
+export function mistakeExplainer(plugin: VocabTrackerPlugin): MistakeExplainer {
+  return {
+    aiStatus: () => plugin.ai.status(),
+    events: () => plugin.learner.learnEvents(),
+    save: (q) => plugin.learner.upsertPracticeQuestions([q]),
+    write: async (input) => (await runStructured(plugin.ai, mistakeExplain, input)).value,
+  };
 }
 
 // Objectives of the topics the 文法 filter selects, at most 12 (混合 tab).
@@ -357,6 +370,7 @@ function practiceHost(plugin: VocabTrackerPlugin): PracticeHost {
           ),
         senseStats: senseStats(plugin),
         aiStatus: () => plugin.ai.status(),
+        explain: mistakeExplainer(plugin),
       }),
       mixTab({
         api: plugin.scenario,

@@ -6,7 +6,7 @@ import { parsePolyFilter, sensesInFilter } from "../../../core/poly/catalog";
 import type { AiStatus } from "../../../services/ai/AiService";
 import { renderFilterBar } from "./filterBar";
 import type { MountPlayer } from "./grammarTab";
-import { renderMistakesPanel } from "./mistakesPanel";
+import { renderMistakesPanel, type MistakeExplainer } from "./mistakesPanel";
 import type { PlayerHandle, PlayerQuestion } from "./playerTypes";
 import { RefillController } from "./refillGuardModel";
 import { renderRefillError } from "./refillUi";
@@ -48,6 +48,7 @@ export interface PolyTabDeps {
   // LearnModel / LearnerStore: counts and the latest results of one sense.
   senseStats(id: string): SenseStats;
   aiStatus(): AiStatus;
+  explain?: MistakeExplainer;
 }
 
 export function polyTab(deps: PolyTabDeps): PracticeTabDef {
@@ -137,6 +138,7 @@ class PolyTabView {
         track: "poly",
         mountPlayer: this.deps.mountPlayer,
         toPlayer: (q) => toPlayerQuestion(q, {}),
+        ...(this.deps.explain ? { explain: this.deps.explain } : {}),
       },
       this.owner
     );
