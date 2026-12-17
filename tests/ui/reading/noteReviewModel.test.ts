@@ -35,6 +35,14 @@ describe("noteReviewModel (1030 #4 複習這篇筆記)", () => {
     expect(parseReviewPrefs(null).size).toBe(0);
   });
 
+  it("keeps the 挖空 switch (only when on)", () => {
+    const all = parseReviewPrefs({ "s.md": { open: true, tab: "vocab", cloze: true }, "t.md": { cloze: "yes" }, "u.md": { cloze: false } });
+    expect(reviewPrefsOf(all, "s.md").cloze).toBe(true);
+    expect(reviewPrefsOf(all, "t.md").cloze).toBeUndefined();
+    expect(reviewPrefsOf(all, "u.md").cloze).toBeUndefined();
+    expect(serializeReviewPrefs(all)["s.md"]).toEqual({ open: true, tab: "vocab", cloze: true });
+  });
+
   it("asks about the note's words with their meaning in this note, due first, then newest", () => {
     const entries = [
       entry("trade", { createdAt: "2026-10-05" }),

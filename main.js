@@ -465,11 +465,11 @@ var DictionaryService = class {
     const antPromise = fetchDatamuseRelated(this.http, w2, "rel_ant");
     const found = await defPromise;
     let { definition, partOfSpeech } = found;
-    let formOf = "";
+    let formOf2 = "";
     if (found.baseForm && found.baseForm.toLowerCase() !== w2) {
       try {
         const base2 = await fetchWiktionaryDefinition(this.http, found.baseForm.toLowerCase());
-        formOf = definition;
+        formOf2 = definition;
         definition = base2.definition;
         partOfSpeech = base2.partOfSpeech;
       } catch (e) {
@@ -479,7 +479,7 @@ var DictionaryService = class {
     const definitionZh = wordZh && wordZh.trim().toLowerCase() !== w2 ? wordZh : await this.translateToZhTW(definition);
     const synonyms = await synPromise;
     const antonyms = await antPromise;
-    return { phonetic: "", audio: "", partOfSpeech, definition, definitionZh, synonyms, antonyms, formOf, sensesZh };
+    return { phonetic: "", audio: "", partOfSpeech, definition, definitionZh, synonyms, antonyms, formOf: formOf2, sensesZh };
   }
   // Google with the dt=bd senses; MyMemory fallback has none ("").
   async translateWordWithSenses(w2) {
@@ -2020,6 +2020,10 @@ var en = {
   "ai.task.note.mainIdea": "Main idea",
   "noteReview.title": "Review this note",
   "noteReview.tab.vocab": "Words",
+  "noteReview.cloze.label": "Cloze",
+  "noteReview.cloze.aria": "Cloze mode: blank out your hearted words",
+  "noteReview.cloze.pick": "Pick the word for the blank",
+  "noteReview.cloze.skip": "Skip",
   "noteReview.tab.ai": "AI discussion",
   "noteReview.tab.passage": "Word story",
   "noteReview.passage.none": "No liked words in this note yet. Heart some words and a short passage using them will show up here.",
@@ -3343,6 +3347,10 @@ var zhTW = {
   "ai.task.note.mainIdea": "\u9019\u7BC7\u7684\u4E3B\u65E8",
   "noteReview.title": "\u8907\u7FD2\u9019\u7BC7\u7B46\u8A18",
   "noteReview.tab.vocab": "\u55AE\u5B57",
+  "noteReview.cloze.label": "\u6316\u7A7A",
+  "noteReview.cloze.aria": "\u6316\u7A7A\u6A21\u5F0F\uFF1A\u628A\u611B\u5FC3\u5B57\u6316\u6389\u8B93\u4F60\u9078",
+  "noteReview.cloze.pick": "\u9078\u4E00\u500B\u5B57\u586B\u5165\u7A7A\u683C",
+  "noteReview.cloze.skip": "\u8DF3\u904E",
   "noteReview.tab.ai": "AI \u8A0E\u8AD6",
   "noteReview.tab.passage": "\u751F\u5B57\u96C6\u77ED\u6587",
   "noteReview.passage.none": "\u9019\u7BC7\u9084\u6C92\u6709\u52A0\u611B\u5FC3\u7684\u5B57\u3002\u7D66\u55AE\u5B57\u52A0\u4E0A\u611B\u5FC3\uFF0C\u5C31\u80FD\u5728\u9019\u88E1\u8B80\u5230\u7528\u9019\u4E9B\u5B57\u5BEB\u7684\u77ED\u6587\u3002",
@@ -32907,7 +32915,8 @@ var QTYPE_NAMES = {
   paraphrase: "\u63DB\u53E5\u8A71\u8AAA",
   "which-sense": "\u54EA\u500B\u610F\u601D",
   "same-sense": "\u540C\u4E00\u500B\u610F\u601D",
-  "pick-word": "\u9078\u55AE\u5B57"
+  "pick-word": "\u9078\u55AE\u5B57",
+  "story-cloze": "\u6316\u7A7A"
 };
 function qtypeName(qtype) {
   var _a;
@@ -48280,6 +48289,7 @@ function parseReviewPrefs(raw) {
     const r = v5;
     const p = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" ? r.tab : "vocab" };
     if (typeof r.roundAt === "string" && r.roundAt) p.roundAt = r.roundAt;
+    if (r.cloze === true) p.cloze = true;
     out.set(path, p);
   }
   return out;
@@ -48478,6 +48488,7 @@ var ReviewPanel = class extends import_obsidian68.Component {
     this.observer = null;
     this.view = null;
     this.vocabTabEl = null;
+    this.clozeShown = false;
     this.root = createDiv({ cls: ["vt", PANEL_CLS] });
   }
   onload() {
@@ -48510,6 +48521,7 @@ var ReviewPanel = class extends import_obsidian68.Component {
   place(view) {
     var _a;
     this.view = view;
+    if (this.wantsCloze(view) !== this.clozeShown) this.draw();
     const target = slotFor(view);
     if (!target) return;
     if (this.root.parentElement !== target.parent || this.root.previousElementSibling !== target.after) {
@@ -48525,6 +48537,36 @@ var ReviewPanel = class extends import_obsidian68.Component {
   prefs() {
     return this.panels.prefsFor(this.path);
   }
+  // 規劃書 19: the 挖空 switch sits at the right end of the head, only on a
+  // story note (rf-source: story) in reading view.
+  wantsCloze(view) {
+    var _a;
+    return !!view && view.getMode() === "preview" && ((_a = this.host.frontmatterOf(this.path)) == null ? void 0 : _a["rf-source"]) === "story";
+  }
+  drawClozeSwitch(head, on) {
+    const sw = head.createSpan({
+      cls: "vt-nr-cloze",
+      attr: { role: "switch", tabindex: "0", "aria-checked": String(on), "aria-label": t("noteReview.cloze.aria") }
+    });
+    sw.toggleClass("is-on", on);
+    sw.createSpan({ cls: "vt-nr-cloze-label", text: t("noteReview.cloze.label") });
+    sw.createSpan({ cls: "vt-nr-cloze-track" }).createSpan({ cls: "vt-nr-cloze-knob" });
+    const flip = (e) => {
+      e.stopPropagation();
+      const p = this.prefs();
+      this.panels.setPrefs(this.path, { ...p, cloze: p.cloze === true ? void 0 : true });
+      this.host.resetCloze(this.path);
+      this.draw();
+      if (this.view) this.host.rerenderKeepingScroll(this.view);
+    };
+    sw.addEventListener("click", flip);
+    sw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flip(e);
+      }
+    });
+  }
   draw() {
     this.root.empty();
     const prefs = this.prefs();
@@ -48532,6 +48574,8 @@ var ReviewPanel = class extends import_obsidian68.Component {
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
     (0, import_obsidian68.setIcon)(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
+    this.clozeShown = this.wantsCloze(this.view);
+    if (this.clozeShown) this.drawClozeSwitch(head, prefs.cloze === true);
     const toggle2 = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
       this.draw();
@@ -48741,6 +48785,713 @@ function slotFor(view) {
   if (!sizer) return null;
   return { parent: sizer, after: sizer.querySelector(":scope > .inline-title") };
 }
+
+// src/core/reading/storyCloze.ts
+var POS_NAMES = {
+  n: "n.",
+  noun: "n.",
+  nouns: "n.",
+  v: "v.",
+  vt: "v.",
+  vi: "v.",
+  verb: "v.",
+  verbs: "v.",
+  adj: "adj.",
+  adjective: "adj.",
+  adv: "adv.",
+  adverb: "adv.",
+  phr: "phr.",
+  phrase: "phr.",
+  phrasal: "phr.",
+  idiom: "phr."
+};
+function normalizePos(raw) {
+  var _a, _b, _c;
+  const first = (_a = (raw != null ? raw : "").split(/[;,、/|]/)[0]) != null ? _a : "";
+  const head = (_b = first.trim().toLowerCase().replace(/\.+$/, "").split(/\s+/)[0]) != null ? _b : "";
+  return (_c = POS_NAMES[head]) != null ? _c : null;
+}
+var PAST = {
+  be: "was",
+  go: "went",
+  have: "had",
+  do: "did",
+  make: "made",
+  take: "took",
+  come: "came",
+  see: "saw",
+  get: "got",
+  give: "gave",
+  find: "found",
+  think: "thought",
+  tell: "told",
+  become: "became",
+  leave: "left",
+  feel: "felt",
+  put: "put",
+  bring: "brought",
+  begin: "began",
+  keep: "kept",
+  hold: "held",
+  write: "wrote",
+  stand: "stood",
+  hear: "heard",
+  let: "let",
+  mean: "meant",
+  set: "set",
+  meet: "met",
+  run: "ran",
+  pay: "paid",
+  sit: "sat",
+  speak: "spoke",
+  lie: "lay",
+  lead: "led",
+  read: "read",
+  grow: "grew",
+  lose: "lost",
+  fall: "fell",
+  send: "sent",
+  build: "built",
+  understand: "understood",
+  draw: "drew",
+  break: "broke",
+  spend: "spent",
+  cut: "cut",
+  rise: "rose",
+  drive: "drove",
+  buy: "bought",
+  wear: "wore",
+  choose: "chose",
+  eat: "ate",
+  say: "said",
+  know: "knew",
+  fly: "flew",
+  sell: "sold",
+  teach: "taught",
+  catch: "caught",
+  win: "won",
+  forget: "forgot",
+  hide: "hid",
+  sleep: "slept",
+  throw: "threw",
+  fight: "fought",
+  sing: "sang",
+  swim: "swam",
+  drink: "drank",
+  shake: "shook",
+  steal: "stole",
+  wake: "woke",
+  bear: "bore",
+  beat: "beat",
+  bite: "bit",
+  blow: "blew",
+  feed: "fed",
+  hang: "hung",
+  hit: "hit",
+  hurt: "hurt",
+  lend: "lent",
+  ride: "rode",
+  ring: "rang",
+  seek: "sought",
+  shut: "shut",
+  sink: "sank",
+  sweep: "swept",
+  tear: "tore",
+  forgive: "forgave",
+  overcome: "overcame"
+};
+var PARTICIPLE = {
+  be: "been",
+  go: "gone",
+  do: "done",
+  take: "taken",
+  see: "seen",
+  give: "given",
+  write: "written",
+  speak: "spoken",
+  grow: "grown",
+  fall: "fallen",
+  break: "broken",
+  drive: "driven",
+  wear: "worn",
+  choose: "chosen",
+  eat: "eaten",
+  know: "known",
+  fly: "flown",
+  forget: "forgotten",
+  hide: "hidden",
+  throw: "thrown",
+  sing: "sung",
+  swim: "swum",
+  drink: "drunk",
+  shake: "shaken",
+  steal: "stolen",
+  wake: "woken",
+  bear: "borne",
+  beat: "beaten",
+  bite: "bitten",
+  blow: "blown",
+  draw: "drawn",
+  ride: "ridden",
+  ring: "rung",
+  rise: "risen",
+  sink: "sunk",
+  tear: "torn",
+  begin: "begun",
+  run: "run",
+  come: "come",
+  become: "become",
+  forgive: "forgiven",
+  overcome: "overcome"
+};
+var IRREG_S = {
+  be: "is",
+  have: "has",
+  child: "children",
+  man: "men",
+  woman: "women",
+  person: "people",
+  foot: "feet",
+  tooth: "teeth",
+  mouse: "mice",
+  goose: "geese",
+  life: "lives",
+  knife: "knives",
+  wife: "wives",
+  leaf: "leaves",
+  wolf: "wolves",
+  half: "halves",
+  shelf: "shelves",
+  thief: "thieves",
+  self: "selves"
+};
+var O_ES = /* @__PURE__ */ new Set(["go", "do", "hero", "potato", "tomato", "echo", "veto", "torpedo"]);
+var IRREG_ER = {
+  good: ["better", "best"],
+  well: ["better", "best"],
+  bad: ["worse", "worst"],
+  far: ["farther", "farthest"],
+  little: ["less", "least"],
+  many: ["more", "most"],
+  much: ["more", "most"]
+};
+var DOUBLE_LAST = /* @__PURE__ */ new Set([
+  "admit",
+  "commit",
+  "permit",
+  "submit",
+  "omit",
+  "refer",
+  "prefer",
+  "occur",
+  "regret",
+  "control",
+  "begin",
+  "forget",
+  "equip",
+  "expel",
+  "compel",
+  "repel",
+  "upset",
+  "rebel",
+  "propel",
+  "patrol",
+  "transfer",
+  "defer",
+  "confer"
+]);
+var isVowel = (c4) => !!c4 && /[aeiou]/.test(c4);
+function syllables(w2) {
+  const m2 = w2.toLowerCase().replace(/e$/, "").match(/[aeiouy]+/g);
+  return Math.max(1, m2 ? m2.length : 1);
+}
+function doubles(w2) {
+  if (w2.length < 3) return false;
+  const [a2, b, c4] = [w2[w2.length - 3], w2[w2.length - 2], w2[w2.length - 1]];
+  if (isVowel(c4) || !isVowel(b) || isVowel(a2) || /[wxy]/.test(c4)) return false;
+  return syllables(w2) === 1 || DOUBLE_LAST.has(w2);
+}
+function inflect(lemma, form) {
+  const w2 = lemma.toLowerCase();
+  if (!/^[a-z][a-z'-]*$/.test(w2)) return null;
+  switch (form) {
+    case "base":
+      return w2;
+    case "s": {
+      if (IRREG_S[w2]) return IRREG_S[w2];
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ies";
+      if (/(s|x|z|ch|sh)$/.test(w2) || w2.endsWith("o") && O_ES.has(w2)) return w2 + "es";
+      return w2 + "s";
+    }
+    case "ed": {
+      if (PAST[w2]) return PAST[w2];
+      if (w2.endsWith("e")) return w2 + "d";
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ied";
+      return doubles(w2) ? w2 + w2[w2.length - 1] + "ed" : w2 + "ed";
+    }
+    case "ing": {
+      if (w2 === "be") return "being";
+      if (w2.endsWith("ie")) return w2.slice(0, -2) + "ying";
+      if (w2.endsWith("e") && !/(ee|ye|oe)$/.test(w2)) return w2.slice(0, -1) + "ing";
+      return doubles(w2) ? w2 + w2[w2.length - 1] + "ing" : w2 + "ing";
+    }
+    case "er":
+    case "est": {
+      const k = form === "er" ? 0 : 1;
+      if (IRREG_ER[w2]) return IRREG_ER[w2][k];
+      const n = syllables(w2);
+      if (n >= 3 || n === 2 && !/(y|le|ow|er)$/.test(w2)) return null;
+      if (/(ful|ous|ive|ing|ed|al|ic|ish)$/.test(w2)) return null;
+      const suf = form;
+      if (w2.endsWith("e")) return w2 + suf.slice(1);
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "i" + suf;
+      return doubles(w2) ? w2 + w2[w2.length - 1] + suf : w2 + suf;
+    }
+  }
+}
+var FORMS = ["base", "s", "ed", "ing", "er", "est"];
+function formOf(surface, lemma) {
+  const s2 = surface.toLowerCase();
+  const l4 = lemma.toLowerCase();
+  if (s2 === l4) return "base";
+  for (const f of FORMS) if (inflect(l4, f) === s2) return f;
+  if (PARTICIPLE[l4] === s2) return "ed";
+  return null;
+}
+function formFitsPos(form, pos) {
+  if (form === "base") return true;
+  if (pos === "n.") return form === "s";
+  if (pos === "v.") return form === "s" || form === "ed" || form === "ing";
+  if (pos === "adj." || pos === "adv.") return form === "er" || form === "est";
+  return false;
+}
+function matchCase(surface, word) {
+  if (surface.length > 1 && surface === surface.toUpperCase() && /[A-Z]/.test(surface)) return word.toUpperCase();
+  if (/^[A-Z]/.test(surface)) return word.charAt(0).toUpperCase() + word.slice(1);
+  return word;
+}
+function seedOf(s2) {
+  let h = 2166136261;
+  for (let i = 0; i < s2.length; i++) {
+    h ^= s2.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function rng(seed) {
+  let a2 = seed >>> 0;
+  return () => {
+    a2 = a2 + 1831565813 >>> 0;
+    let t2 = a2;
+    t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+    t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+    return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(xs, seed) {
+  const out = xs.slice();
+  const r = rng(seedOf(seed));
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function pickDistractors(answer2, chapterWords, unitWords, seed) {
+  const taken = /* @__PURE__ */ new Set([answer2.lemma.toLowerCase()]);
+  const answerForm = inflect(answer2.lemma, answer2.form);
+  const forms = new Set(answerForm ? [answerForm] : []);
+  const out = [];
+  for (const [i, group] of [chapterWords, unitWords].entries()) {
+    const pool = [];
+    for (const c4 of group) {
+      const lemma = c4.w.trim().toLowerCase();
+      if (!/^[a-z][a-z'-]*$/.test(lemma) || taken.has(lemma) || normalizePos(c4.pos) !== answer2.pos) continue;
+      const f = inflect(lemma, answer2.form);
+      if (!f || forms.has(f)) continue;
+      taken.add(lemma);
+      forms.add(f);
+      pool.push(lemma);
+    }
+    for (const lemma of shuffled(pool, `${seed}|${i}`)) {
+      out.push(lemma);
+      if (out.length === 3) return out;
+    }
+  }
+  return null;
+}
+function buildCloze(o) {
+  var _a, _b, _c;
+  const own = o.chapterWords.find((c4) => c4.w.trim().toLowerCase() === o.lemma.toLowerCase());
+  const pos = (_c = normalizePos((_a = own == null ? void 0 : own.pos) != null ? _a : "")) != null ? _c : normalizePos((_b = o.pos) != null ? _b : "");
+  if (!pos) return null;
+  const form = formOf(o.surface, o.lemma);
+  if (!form || !formFitsPos(form, pos)) return null;
+  const ds = pickDistractors({ lemma: o.lemma, pos, form }, o.chapterWords, o.unitWords, o.seed);
+  if (!ds) return null;
+  const words = [o.surface.toLowerCase(), ...ds.map((d) => inflect(d, form))];
+  const order = shuffled([0, 1, 2, 3], `${o.seed}|order`);
+  return {
+    form,
+    pos,
+    options: order.map((i) => matchCase(o.surface, words[i])),
+    answerIndex: order.indexOf(0)
+  };
+}
+
+// src/core/wordlists/vocabLookup.ts
+var NONE = [];
+var SINGLE_WORD = /^[a-z][a-z'-]*$/;
+function savedWords(entries) {
+  const out = /* @__PURE__ */ new Set();
+  for (const e of entries) {
+    if (e.deletedAt) continue;
+    const w2 = e.word.trim().toLowerCase();
+    if (SINGLE_WORD.test(w2)) out.add(w2);
+  }
+  return out;
+}
+function vocabLookup(words, inflections) {
+  const memo = /* @__PURE__ */ new Map();
+  return (word) => {
+    const lower2 = word.toLowerCase();
+    let hit = memo.get(lower2);
+    if (hit) return hit;
+    hit = NONE;
+    if (words.has(lower2)) hit = [lower2];
+    else if (inflections) {
+      const base2 = lemmaCandidates(lower2).find((b) => words.has(b));
+      if (base2) hit = [base2];
+    }
+    memo.set(lower2, hit);
+    return hit;
+  };
+}
+
+// src/ui/reading/examHighlight.ts
+var import_obsidian69 = require("obsidian");
+var EXAM_WORD_CLS = "vt-exam-word";
+var SKIP3 = [
+  "code",
+  "pre",
+  "a",
+  "mark",
+  "button",
+  "input",
+  "textarea",
+  "script",
+  "style",
+  ".math",
+  ".tag",
+  ".internal-link",
+  ".external-link",
+  ".frontmatter",
+  ".frontmatter-container",
+  ".metadata-container",
+  "[class*='block-language-']",
+  `.${EXAM_WORD_CLS}`,
+  ".vt-cloze"
+].join(", ");
+function highlightExamWords(el2, lookup, colorOf) {
+  var _a;
+  const walker = document.createTreeWalker(el2, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => {
+      var _a2, _b;
+      return ((_a2 = n.parentElement) == null ? void 0 : _a2.closest(SKIP3)) || !/[A-Za-z]/.test((_b = n.nodeValue) != null ? _b : "") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+  for (const node of nodes) {
+    const segments = segmentText((_a = node.nodeValue) != null ? _a : "", lookup);
+    if (!segments) continue;
+    const frag = document.createDocumentFragment();
+    for (const seg of segments) {
+      if (typeof seg === "string") {
+        frag.appendChild(document.createTextNode(seg));
+        continue;
+      }
+      const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
+      span.dataset.vtTags = seg.tags.join(" ");
+      span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
+      (0, import_obsidian69.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
+    }
+    node.replaceWith(frag);
+  }
+}
+
+// src/ui/reading/StoryCloze.ts
+var CLOZE_CLS = "vt-cloze";
+var MAX_PER_PARAGRAPH = 2;
+var UNIT_TTL_MS = 5e3;
+var BLANK2 = "____";
+function wordsOf3(fm) {
+  const raw = fm == null ? void 0 : fm["rf-words"];
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const r of raw) {
+    if (typeof r === "object" && r !== null && typeof r.w === "string") {
+      const o = r;
+      out.push({ w: o.w, pos: typeof o.pos === "string" ? o.pos : "" });
+    }
+  }
+  return out;
+}
+var StoryCloze = class {
+  constructor(deps) {
+    this.deps = deps;
+    // Same-session answers survive a re-render; not kept across restarts.
+    this.answered = /* @__PURE__ */ new Map();
+    this.unitCache = /* @__PURE__ */ new Map();
+    this.lookupKey = "";
+    this.lookup = null;
+    this.byWord = /* @__PURE__ */ new Map();
+    this.popup = null;
+    this.process = (el2, ctx) => {
+      const path = ctx.sourcePath;
+      if (!path || this.deps.prefs(path).cloze !== true) return;
+      const fm = this.deps.frontmatterOf(path);
+      if ((fm == null ? void 0 : fm["rf-source"]) !== "story") return;
+      this.buildLookup();
+      if (!this.lookup) return;
+      const chapter = wordsOf3(fm);
+      const paragraphs = el2.tagName === "P" ? [el2] : Array.from(el2.querySelectorAll("p"));
+      const info = ctx.getSectionInfo(el2);
+      let unit = null;
+      paragraphs.forEach((p, idx) => {
+        var _a;
+        if (p.closest(SKIP3) || p.querySelector(`.${CLOZE_CLS}`)) return;
+        const found = this.occurrences(p);
+        if (!found) return;
+        unit != null ? unit : unit = this.unitWords(path, fm);
+        this.blank(p, found.occ, found.text, path, chapter, unit, ((_a = info == null ? void 0 : info.lineStart) != null ? _a : 0) * 100 + idx);
+      });
+    };
+  }
+  reset(path) {
+    for (const k of [...this.answered.keys()]) if (k.startsWith(`${path}
+`)) this.answered.delete(k);
+    this.closePopup();
+  }
+  buildLookup() {
+    const infl = this.deps.inflections();
+    const liked = this.deps.entries().filter((e) => e.liked === true && !e.deletedAt);
+    const key7 = `${infl}|${liked.map((e) => e.id + e.word).join(",")}`;
+    if (key7 === this.lookupKey) return;
+    this.lookupKey = key7;
+    this.byWord = /* @__PURE__ */ new Map();
+    for (const e of liked) {
+      const w2 = e.word.trim().toLowerCase();
+      if (/^[a-z][a-z'-]*$/.test(w2) && !this.byWord.has(w2)) this.byWord.set(w2, e);
+    }
+    this.lookup = this.byWord.size ? vocabLookup(new Set(this.byWord.keys()), infl) : null;
+  }
+  // The hearted words in a paragraph, in reading order, with their place in
+  // the paragraph's text (the badge and our own cells aren't text).
+  occurrences(p) {
+    var _a, _b, _c;
+    const skipEl = `.vt-pbadge, .${CLOZE_CLS}`;
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        var _a2;
+        return ((_a2 = n.parentElement) == null ? void 0 : _a2.closest(skipEl)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const occ = [];
+    const seen = /* @__PURE__ */ new Map();
+    let text2 = "";
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const node = n;
+      const v5 = (_a = node.nodeValue) != null ? _a : "";
+      const skipped = !!((_b = node.parentElement) == null ? void 0 : _b.closest(SKIP3));
+      const segs = skipped || !/[A-Za-z]/.test(v5) ? null : segmentText(v5, this.lookup);
+      if (segs) {
+        let pos = 0;
+        for (const s2 of segs) {
+          if (typeof s2 === "string") {
+            pos += s2.length;
+            continue;
+          }
+          const lemma = s2.tags[0];
+          const entry = this.byWord.get(lemma);
+          if (entry) {
+            const nth = (_c = seen.get(lemma)) != null ? _c : 0;
+            seen.set(lemma, nth + 1);
+            occ.push({ node, start: pos, at: text2.length + pos, surface: s2.word, lemma, entry, nth });
+          }
+          pos += s2.word.length;
+        }
+      }
+      text2 += v5;
+    }
+    return occ.length ? { occ, text: text2 } : null;
+  }
+  unitWords(path, fm) {
+    var _a;
+    const book = fm == null ? void 0 : fm["book"];
+    const unit = fm == null ? void 0 : fm["rf-unit"];
+    if (book === void 0 || unit === void 0) return [];
+    const key7 = `${path}
+${String(book)}
+${String(unit)}`;
+    const hit = this.unitCache.get(key7);
+    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
+    const words = [];
+    const { vault, metadataCache } = this.deps.app;
+    for (const f of vault.getMarkdownFiles()) {
+      if (f.path === path) continue;
+      const o = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.frontmatter;
+      if ((o == null ? void 0 : o["rf-source"]) === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf3(o));
+    }
+    this.unitCache.set(key7, { at: Date.now(), words });
+    return words;
+  }
+  blank(p, occ, text2, path, chapter, unit, seq2) {
+    var _a;
+    const cells = [];
+    for (const o of occ) {
+      if (cells.length >= MAX_PER_PARAGRAPH) break;
+      const seed = `${path}|${text2}|${o.lemma}|${o.nth}`;
+      const built = buildCloze({ surface: o.surface, lemma: o.lemma, pos: o.entry.partOfSpeech, chapterWords: chapter, unitWords: unit, seed });
+      if (!built) continue;
+      const ids = ["a", "b", "c", "d"];
+      const now2 = (/* @__PURE__ */ new Date()).toISOString();
+      const q = {
+        id: `cloze:${sha1(seed).slice(0, 16)}`,
+        track: "vocab",
+        scenario: { id: `cloze:${path}`, scene: path.replace(/^.*\//, "").replace(/\.md$/i, ""), seq: seq2 },
+        kind: "pick-word",
+        text: text2.slice(0, o.at) + BLANK2 + text2.slice(o.at + o.surface.length),
+        options: built.options.map((x3, i) => ({ id: ids[i], text: x3 })),
+        answerId: ids[built.answerIndex],
+        explanation: "",
+        focus: { kind: "word", id: o.entry.id },
+        createdAt: now2,
+        updatedAt: now2
+      };
+      cells.push({ o, q, answerText: o.surface, correctId: q.answerId });
+    }
+    const byNode = /* @__PURE__ */ new Map();
+    for (const c4 of cells) byNode.set(c4.o.node, [...(_a = byNode.get(c4.o.node)) != null ? _a : [], c4]);
+    for (const [node, list2] of byNode) {
+      list2.sort((a2, b) => b.o.start - a2.o.start);
+      const cur = node;
+      for (const c4 of list2) {
+        cur.splitText(c4.o.start + c4.o.surface.length);
+        const mid = cur.splitText(c4.o.start);
+        const span = createSpan({ cls: CLOZE_CLS });
+        mid.replaceWith(span);
+        this.paint(span, c4, path);
+      }
+    }
+  }
+  paint(span, c4, path) {
+    const key7 = `${path}
+${c4.q.id}`;
+    const done = this.answered.get(key7);
+    span.empty();
+    span.removeClasses(["is-open", "is-correct", "is-wrong", "is-skipped", "is-flash"]);
+    if (done) {
+      this.showAnswered(span, c4.answerText, done);
+      return;
+    }
+    span.setText(BLANK2);
+    span.setAttr("role", "button");
+    span.setAttr("tabindex", "0");
+    span.setAttr("aria-label", t("noteReview.cloze.pick"));
+    const open = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      this.openPopup(span, c4, path);
+    };
+    span.addEventListener("click", open);
+    span.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") open(e);
+    });
+  }
+  showAnswered(span, answer2, a2) {
+    span.removeAttribute("role");
+    span.removeAttribute("tabindex");
+    span.removeAttribute("aria-label");
+    span.addClass("is-answered", `is-${a2.state}`);
+    span.createSpan({ cls: "vt-cloze-word", text: answer2 });
+    if (a2.state === "wrong" && a2.given) span.createEl("s", { cls: "vt-cloze-given", text: a2.given });
+  }
+  openPopup(span, c4, path) {
+    var _a;
+    this.closePopup();
+    span.addClass("is-open");
+    const el2 = document.body.createDiv({ cls: ["vt", "vt-cloze-pop"], attr: { role: "listbox", "aria-label": t("noteReview.cloze.pick") } });
+    const finish2 = (state, given) => {
+      this.closePopup();
+      this.answered.set(`${path}
+${c4.q.id}`, { state, given });
+      span.empty();
+      span.removeClasses(["is-open"]);
+      this.showAnswered(span, c4.answerText, { state, given });
+      if (state === "correct") {
+        span.addClass("is-flash");
+        window.setTimeout(() => span.removeClass("is-flash"), 1200);
+      }
+    };
+    const run = async (fn) => {
+      try {
+        await this.deps.learner.ensureLoaded();
+        this.deps.learner.upsertPracticeQuestions([c4.q]);
+        fn(this.deps.scenario(path));
+      } catch (err) {
+        console.error("Vocab Tracker: couldn't record the cloze answer", err);
+      }
+    };
+    for (const o of c4.q.options) {
+      const b = el2.createEl("button", { cls: "vt-cloze-opt", text: o.text, attr: { role: "option" } });
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ok = o.id === c4.q.answerId;
+        finish2(ok ? "correct" : "wrong", ok ? void 0 : o.text);
+        void run((s2) => s2.answer(c4.q, o.id, ok, { hinted: false, fromMistakes: false, qtype: "story-cloze" }));
+      });
+    }
+    const skip = el2.createEl("button", { cls: ["vt-cloze-opt", "vt-cloze-skip"], text: t("noteReview.cloze.skip") });
+    skip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      finish2("skipped");
+      void run((s2) => s2.skip(c4.q));
+    });
+    const r = span.getBoundingClientRect();
+    const w2 = Math.min(el2.offsetWidth || 240, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - w2 - 8));
+    el2.setCssStyles({ left: `${left}px`, maxWidth: `${window.innerWidth - 16}px` });
+    const h = el2.offsetHeight;
+    const below = r.bottom + 6;
+    el2.setCssStyles({ top: `${below + h > window.innerHeight - 8 && r.top - h - 6 > 8 ? r.top - h - 6 : below}px` });
+    const onDown = (e) => {
+      if (!el2.contains(e.target) && e.target !== span) this.closePopup();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") this.closePopup();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("keydown", onKey, true);
+    const scroller = span.closest(".markdown-preview-view, .cm-scroller");
+    scroller == null ? void 0 : scroller.addEventListener("scroll", () => this.closePopup(), { once: true });
+    this.popup = {
+      el: el2,
+      off: () => {
+        document.removeEventListener("pointerdown", onDown, true);
+        document.removeEventListener("keydown", onKey, true);
+        span.removeClass("is-open");
+      }
+    };
+    (_a = el2.firstElementChild) == null ? void 0 : _a.focus();
+  }
+  closePopup() {
+    if (!this.popup) return;
+    this.popup.off();
+    this.popup.el.remove();
+    this.popup = null;
+  }
+};
 
 // src/services/learner/ReadingTracker.ts
 var ReadingTracker = class {
@@ -52380,7 +53131,7 @@ var MorphemeService = class {
 };
 
 // src/ui/chat/SelectionTracker.ts
-var import_obsidian69 = require("obsidian");
+var import_obsidian70 = require("obsidian");
 var MAX_SELECTION_CHARS = 1500;
 var SelectionTracker = class {
   constructor(app) {
@@ -52404,7 +53155,7 @@ var SelectionTracker = class {
     if (!sel || !node) return;
     const el2 = node instanceof HTMLElement ? node : node.parentElement;
     if (!(el2 == null ? void 0 : el2.closest('.workspace-leaf-content[data-type="markdown"]'))) return;
-    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian69.MarkdownView && v5.containerEl.contains(el2));
+    const view = this.app.workspace.getLeavesOfType("markdown").map((leaf) => leaf.view).find((v5) => v5 instanceof import_obsidian70.MarkdownView && v5.containerEl.contains(el2));
     const raw = (view == null ? void 0 : view.getMode()) === "source" ? view.editor.getSelection() : sel.toString();
     const text2 = raw.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTION_CHARS);
     if (!text2) {
@@ -52421,7 +53172,7 @@ var SelectionTracker = class {
 };
 
 // src/ui/buddy/buddyWiring.ts
-var import_obsidian70 = require("obsidian");
+var import_obsidian71 = require("obsidian");
 
 // src/core/goals/today.ts
 var TODAY_GRAMMAR_TARGET = 3;
@@ -53013,7 +53764,7 @@ var BuddyWiring = class {
   async openNoteAt(path, threadId, start4) {
     const p = this.plugin;
     const file = p.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian70.TFile)) return;
+    if (!(file instanceof import_obsidian71.TFile)) return;
     const md = await p.readNote(path);
     const line2 = md ? batchLine(md, threadId, start4) : -1;
     const leaf = p.app.workspace.getLeaf(false);
@@ -53110,23 +53861,23 @@ var BuddyWiring = class {
       openSettings: () => this.openSettings(),
       activeGoals: () => this.activeGoals(),
       memory: p.device,
-      isMobile: () => import_obsidian70.Platform.isMobile
+      isMobile: () => import_obsidian71.Platform.isMobile
     };
   }
 };
 
 // src/ui/buddy/BuddyOrb.ts
-var import_obsidian72 = require("obsidian");
+var import_obsidian73 = require("obsidian");
 
 // src/ui/buddy/OrbPopover.ts
-var import_obsidian71 = require("obsidian");
+var import_obsidian72 = require("obsidian");
 var QUICK = [
   { taskId: "buddy.q.extend", key: "buddy.orb.q.extend" },
   { taskId: "buddy.q.why", key: "buddy.orb.q.why" },
   { taskId: "buddy.q.more", key: "buddy.orb.q.more" },
   { taskId: "buddy.q.common", key: "buddy.orb.q.common" }
 ];
-var OrbPopover = class extends import_obsidian71.Component {
+var OrbPopover = class extends import_obsidian72.Component {
   constructor(o) {
     super();
     this.o = o;
@@ -53257,7 +54008,7 @@ var OrbPopover = class extends import_obsidian71.Component {
 
 // src/ui/buddy/BuddyOrb.ts
 var BADGE_REFRESH_MS = 6e4;
-var BuddyOrb = class extends import_obsidian72.Component {
+var BuddyOrb = class extends import_obsidian73.Component {
   constructor(deps) {
     super();
     this.deps = deps;
@@ -53432,10 +54183,10 @@ var BuddyOrb = class extends import_obsidian72.Component {
 };
 
 // src/platform/ObsidianWordlists.ts
-var import_obsidian73 = require("obsidian");
+var import_obsidian74 = require("obsidian");
 var EXTENSIONS = /* @__PURE__ */ new Set(["md", "txt", "csv", "tsv"]);
 function inFolder(path, folder) {
-  return path.startsWith((0, import_obsidian73.normalizePath)(folder) + "/");
+  return path.startsWith((0, import_obsidian74.normalizePath)(folder) + "/");
 }
 var ObsidianWordlists = class {
   constructor(app) {
@@ -53446,12 +54197,12 @@ var ObsidianWordlists = class {
   }
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian73.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian74.TFile ? this.app.vault.cachedRead(file) : null;
   }
 };
 
 // src/core/wordlists/WordlistIndex.ts
-var NONE = [];
+var NONE2 = [];
 var WordlistIndex = class {
   constructor(lists = []) {
     this.byWord = /* @__PURE__ */ new Map();
@@ -53514,7 +54265,7 @@ var WordlistIndex = class {
   // Just the tags; empty when the word is in no list.
   lookup(word, inflections = true) {
     var _a, _b;
-    return (_b = (_a = this.match(word, inflections)) == null ? void 0 : _a.tags) != null ? _b : NONE;
+    return (_b = (_a = this.match(word, inflections)) == null ? void 0 : _a.tags) != null ? _b : NONE2;
   }
 };
 
@@ -53609,86 +54360,6 @@ var WordlistService = class extends TypedEmitter {
     return token2.promise;
   }
 };
-
-// src/ui/reading/examHighlight.ts
-var import_obsidian74 = require("obsidian");
-var EXAM_WORD_CLS = "vt-exam-word";
-var SKIP3 = [
-  "code",
-  "pre",
-  "a",
-  "mark",
-  "button",
-  "input",
-  "textarea",
-  "script",
-  "style",
-  ".math",
-  ".tag",
-  ".internal-link",
-  ".external-link",
-  ".frontmatter",
-  ".frontmatter-container",
-  ".metadata-container",
-  "[class*='block-language-']",
-  `.${EXAM_WORD_CLS}`
-].join(", ");
-function highlightExamWords(el2, lookup, colorOf) {
-  var _a;
-  const walker = document.createTreeWalker(el2, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => {
-      var _a2, _b;
-      return ((_a2 = n.parentElement) == null ? void 0 : _a2.closest(SKIP3)) || !/[A-Za-z]/.test((_b = n.nodeValue) != null ? _b : "") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-    }
-  });
-  const nodes = [];
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
-  for (const node of nodes) {
-    const segments = segmentText((_a = node.nodeValue) != null ? _a : "", lookup);
-    if (!segments) continue;
-    const frag = document.createDocumentFragment();
-    for (const seg of segments) {
-      if (typeof seg === "string") {
-        frag.appendChild(document.createTextNode(seg));
-        continue;
-      }
-      const span = frag.createSpan({ cls: EXAM_WORD_CLS, text: seg.word });
-      span.dataset.vtTags = seg.tags.join(" ");
-      span.style.setProperty("--vt-exam-color", colorOf(seg.tags[0]));
-      (0, import_obsidian74.setTooltip)(span, seg.tags.map(tagLabel).join(" \xB7 "), { delay: 300 });
-    }
-    node.replaceWith(frag);
-  }
-}
-
-// src/core/wordlists/vocabLookup.ts
-var NONE2 = [];
-var SINGLE_WORD = /^[a-z][a-z'-]*$/;
-function savedWords(entries) {
-  const out = /* @__PURE__ */ new Set();
-  for (const e of entries) {
-    if (e.deletedAt) continue;
-    const w2 = e.word.trim().toLowerCase();
-    if (SINGLE_WORD.test(w2)) out.add(w2);
-  }
-  return out;
-}
-function vocabLookup(words, inflections) {
-  const memo = /* @__PURE__ */ new Map();
-  return (word) => {
-    const lower2 = word.toLowerCase();
-    let hit = memo.get(lower2);
-    if (hit) return hit;
-    hit = NONE2;
-    if (words.has(lower2)) hit = [lower2];
-    else if (inflections) {
-      const base2 = lemmaCandidates(lower2).find((b) => words.has(b));
-      if (base2) hit = [base2];
-    }
-    memo.set(lower2, hit);
-    return hit;
-  };
-}
 
 // src/ui/reading/vocabHighlight.ts
 var VOCAB_AUTO_CLS = "vt-vocab-auto";
@@ -56996,7 +57667,8 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       })
     );
     new PluginNoteChrome(this.app).attach(this);
-    new NoteReviewPanels(this).attach(this);
+    this.noteReviewPanels = new NoteReviewPanels(this);
+    this.noteReviewPanels.attach(this);
     this.registerView(
       VOCAB_VIEW_TYPE,
       (leaf) => new VocabSidebarView(leaf, this)
@@ -57038,6 +57710,17 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     });
     this.register(this.paragraphBadges.attach());
     this.registerMarkdownPostProcessor(this.paragraphBadges.process);
+    this.storyCloze = new StoryCloze({
+      app: this.app,
+      entries: () => this.store.entries,
+      inflections: () => this.wordlistSettings().inflections,
+      prefs: (path) => this.noteReviewPanels.prefsFor(path),
+      frontmatterOf: (p) => this.frontmatterOf(p),
+      learner: this.learner,
+      scenario: (path) => this.noteScenario(path)
+    });
+    this.register(() => this.storyCloze.closePopup());
+    this.registerMarkdownPostProcessor(this.storyCloze.process);
     const vocabHighlight = new VocabHighlighter({
       entries: () => this.store.entries,
       enabled: () => resolveUiPrefs(this.store.settings.ui).highlightSaved,
@@ -57558,6 +58241,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       const view = leaf.view;
       if (view instanceof import_obsidian82.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
+  }
+  // NoteReviewHost: the 挖空 switch.
+  rerenderKeepingScroll(view) {
+    rerenderKeepingScroll(view);
+  }
+  resetCloze(path) {
+    this.storyCloze.reset(path);
   }
   refreshExamStrip() {
     var _a;

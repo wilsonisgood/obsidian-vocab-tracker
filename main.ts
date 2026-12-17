@@ -63,6 +63,7 @@ import { dueTopics, topicStatuses } from "./src/core/grammar/progress";
 import { catalogPromptList, GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
 import { NoteGlossCache } from "./src/ui/word/noteGlossCache";
 import { NoteReviewPanels } from "./src/ui/reading/NoteReviewPanel";
+import { StoryCloze } from "./src/ui/reading/StoryCloze";
 import { glossOf, type NoteGloss } from "./src/core/learner/gloss";
 import { ReadingTracker } from "./src/services/learner/ReadingTracker";
 import { pluginNoteKind } from "./src/ui/reading/pluginNote";
@@ -240,6 +241,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   noteGlosses!: NoteGlossCache;
   // 1030 #4: the scenario service of one note's 「複習這篇筆記」 (its own pool lane).
   noteScenario!: (path: string) => ScenarioService;
+  noteReviewPanels!: NoteReviewPanels;
+  storyCloze!: StoryCloze;
   reading!: ReadingTracker;
   grammarPages!: GrammarPages;
   grammarQuestions!: QuestionService;
@@ -866,7 +869,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     // The plugin's own notes: 「屬性」 folded / small, no doubled title.
     new PluginNoteChrome(this.app).attach(this);
     // 1030 #4: 「複習這篇筆記」 under the title of the user's notes.
-    new NoteReviewPanels(this).attach(this);
+    this.noteReviewPanels = new NoteReviewPanels(this);
+    this.noteReviewPanels.attach(this);
 
     // Sidebar
     this.registerView(
@@ -918,6 +922,20 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     });
     this.register(this.paragraphBadges.attach());
     this.registerMarkdownPostProcessor(this.paragraphBadges.process);
+
+    // 規劃書 19: 挖空 in story notes. Before the highlighters, which skip
+    // its cells.
+    this.storyCloze = new StoryCloze({
+      app: this.app,
+      entries: () => this.store.entries,
+      inflections: () => this.wordlistSettings().inflections,
+      prefs: (path) => this.noteReviewPanels.prefsFor(path),
+      frontmatterOf: (p) => this.frontmatterOf(p),
+      learner: this.learner,
+      scenario: (path) => this.noteScenario(path),
+    });
+    this.register(() => this.storyCloze.closePopup());
+    this.registerMarkdownPostProcessor(this.storyCloze.process);
 
     // Saved words highlighted in every note, not only the one they were
     // added from. Before processMarks (it makes these clickable too) and
@@ -1527,6 +1545,15 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       const view = leaf.view;
       if (view instanceof MarkdownView && view.previewMode) rerenderKeepingScroll(view);
     }
+  }
+
+  // NoteReviewHost: the 挖空 switch.
+  rerenderKeepingScroll(view: MarkdownView): void {
+    rerenderKeepingScroll(view);
+  }
+
+  resetCloze(path: string): void {
+    this.storyCloze.reset(path);
   }
 
   refreshExamStrip() {

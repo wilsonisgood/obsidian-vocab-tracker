@@ -11,14 +11,14 @@ import { report, type Row } from "./support/report";
 // section with 1,000 words and 200 threads. Every post-processor main.ts
 // registers runs on each section of the ~300-section article, in
 // registration order, and the per-section total is what's budgeted (p95):
-//   WordPageDecorator · ParagraphBadges · vocabHighlight · processMarks ·
+//   WordPageDecorator · ParagraphBadges · storyCloze · vocabHighlight · processMarks ·
 //   examHighlight.
 // The word page (單字/<word>.md, written by the plugin itself) is measured
 // the same way, since that's where WordPageDecorator does its work.
 
 const BUDGET_MS = 2;
 // main.ts registration order (onload).
-const NAMES = ["WordPageDecorator", "ParagraphBadges", "vocabHighlight", "processMarks", "examHighlight"];
+const NAMES = ["WordPageDecorator", "ParagraphBadges", "storyCloze", "vocabHighlight", "processMarks", "examHighlight"];
 
 const fx = buildStressFixture();
 let b: Booted;

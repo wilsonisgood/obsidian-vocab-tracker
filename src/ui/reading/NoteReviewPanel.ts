@@ -74,6 +74,9 @@ export interface NoteReviewHost {
   manifest: { id: string };
   frontmatterOf(path: string): Record<string, unknown> | null | undefined;
   noteScenario(path: string): ScenarioService;
+  // 規劃書 19 挖空: redraw one note's reading view in place; forget its answers.
+  rerenderKeepingScroll(view: MarkdownView): void;
+  resetCloze(path: string): void;
 }
 
 const SETTLE_MS = 120;
@@ -221,6 +224,7 @@ class ReviewPanel extends Component {
   private observer: MutationObserver | null = null;
   private view: MarkdownView | null = null;
   private vocabTabEl: HTMLElement | null = null;
+  private clozeShown = false;
 
   constructor(
     private host: NoteReviewHost,
@@ -260,6 +264,8 @@ class ReviewPanel extends Component {
   // Under the title of whichever mode the view shows now.
   place(view: MarkdownView): void {
     this.view = view;
+    // The reading ↔ editing switch shows or hides the 挖空 switch.
+    if (this.wantsCloze(view) !== this.clozeShown) this.draw();
     const target = slotFor(view);
     if (!target) return;
     if (this.root.parentElement !== target.parent || this.root.previousElementSibling !== target.after) {
@@ -278,6 +284,37 @@ class ReviewPanel extends Component {
     return this.panels.prefsFor(this.path);
   }
 
+  // 規劃書 19: the 挖空 switch sits at the right end of the head, only on a
+  // story note (rf-source: story) in reading view.
+  private wantsCloze(view: MarkdownView | null): boolean {
+    return !!view && view.getMode() === "preview" && this.host.frontmatterOf(this.path)?.["rf-source"] === "story";
+  }
+
+  private drawClozeSwitch(head: HTMLElement, on: boolean): void {
+    const sw = head.createSpan({
+      cls: "vt-nr-cloze",
+      attr: { role: "switch", tabindex: "0", "aria-checked": String(on), "aria-label": t("noteReview.cloze.aria") },
+    });
+    sw.toggleClass("is-on", on);
+    sw.createSpan({ cls: "vt-nr-cloze-label", text: t("noteReview.cloze.label") });
+    sw.createSpan({ cls: "vt-nr-cloze-track" }).createSpan({ cls: "vt-nr-cloze-knob" });
+    const flip = (e: Event) => {
+      e.stopPropagation(); // not the head's collapse / expand
+      const p = this.prefs();
+      this.panels.setPrefs(this.path, { ...p, cloze: p.cloze === true ? undefined : true });
+      this.host.resetCloze(this.path);
+      this.draw();
+      if (this.view) this.host.rerenderKeepingScroll(this.view);
+    };
+    sw.addEventListener("click", flip);
+    sw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flip(e);
+      }
+    });
+  }
+
   private draw(): void {
     this.root.empty();
     const prefs = this.prefs();
@@ -285,6 +322,8 @@ class ReviewPanel extends Component {
     const head = this.root.createDiv({ cls: "vt-nr-head", attr: { role: "button", tabindex: "0" } });
     setIcon(head.createSpan({ cls: "vt-nr-arrow" }), prefs.open ? "chevron-down" : "chevron-right");
     head.createSpan({ cls: "vt-nr-title", text: t("noteReview.title") });
+    this.clozeShown = this.wantsCloze(this.view);
+    if (this.clozeShown) this.drawClozeSwitch(head, prefs.cloze === true);
     const toggle = () => {
       this.panels.setPrefs(this.path, { ...this.prefs(), open: !this.prefs().open });
       this.draw();

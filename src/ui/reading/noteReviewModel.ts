@@ -16,6 +16,8 @@ export interface ReviewPrefs {
   // 1031: when this round of 單字 started (ISO): words answered since then
   // count as reviewed — 「單字 (3)17」. Absent = from the beginning.
   roundAt?: string;
+  // 規劃書 19: the 挖空 switch of a story note's reading view.
+  cloze?: boolean;
 }
 
 export const REVIEW_STORAGE_KEY = "vt-note-review";
@@ -30,6 +32,7 @@ export function parseReviewPrefs(raw: unknown): Map<string, ReviewPrefs> {
     const r = v as Record<string, unknown>;
     const p: ReviewPrefs = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" ? r.tab : "vocab" };
     if (typeof r.roundAt === "string" && r.roundAt) p.roundAt = r.roundAt;
+    if (r.cloze === true) p.cloze = true;
     out.set(path, p);
   }
   return out;

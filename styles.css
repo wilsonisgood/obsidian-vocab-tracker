@@ -7595,6 +7595,138 @@ body.is-mobile .vt-sp-chips .vt-sp-word {
   align-items: center;
 }
 
+/* src/styles/storyCloze.css */
+.vt-note-review .vt-nr-cloze {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 4px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.vt-note-review .vt-nr-cloze:focus-visible {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+.vt-note-review .vt-nr-cloze-track {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--background-modifier-border);
+  transition: background 0.15s;
+}
+.vt-note-review .vt-nr-cloze-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--background-primary);
+  transition: transform 0.15s;
+}
+.vt-note-review .vt-nr-cloze.is-on {
+  color: var(--text-normal);
+}
+.vt-note-review .vt-nr-cloze.is-on .vt-nr-cloze-track {
+  background: var(--interactive-accent);
+}
+.vt-note-review .vt-nr-cloze.is-on .vt-nr-cloze-knob {
+  transform: translateX(12px);
+}
+body.is-mobile .vt-note-review .vt-nr-cloze {
+  min-height: 44px;
+  padding: 0 8px;
+}
+.vt-cloze {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 0 0.35em;
+  border-bottom: 2px solid var(--interactive-accent);
+  border-radius: 3px 3px 0 0;
+  background: var(--background-modifier-hover);
+  color: var(--text-faint);
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.vt-cloze.is-open {
+  background: var(--background-modifier-active-hover, var(--background-modifier-hover));
+}
+.vt-cloze:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
+body.is-mobile .vt-cloze {
+  padding: 0.15em 0.45em;
+}
+.vt-cloze.is-answered {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+  color: inherit;
+}
+.vt-cloze.is-correct {
+  border-bottom: 1px dotted var(--interactive-accent);
+}
+.vt-cloze.is-flash {
+  animation: vt-cloze-flash 1.1s ease-out;
+}
+@keyframes vt-cloze-flash {
+  0%, 30% {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.vt-cloze.is-wrong {
+  border-bottom: 2px solid var(--text-error);
+}
+.vt-cloze.is-wrong .vt-cloze-word {
+  color: var(--text-error);
+  font-weight: var(--font-semibold);
+}
+.vt-cloze .vt-cloze-given {
+  margin-left: 0.4em;
+  color: var(--text-faint);
+  font-size: 0.85em;
+}
+.vt-cloze.is-skipped {
+  border-bottom: 1px dotted var(--text-faint);
+  color: var(--text-faint);
+}
+.vt-cloze-pop {
+  position: fixed;
+  z-index: var(--layer-popover, 40);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+}
+.vt-cloze-pop .vt-cloze-opt {
+  min-height: 32px;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+}
+body.is-mobile .vt-cloze-pop .vt-cloze-opt {
+  min-height: 44px;
+}
+.vt-cloze-pop .vt-cloze-skip {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
 /* src/grammar-visual/kinds/timeline/style.css */
 .gv-tl-board {
   position: relative;
