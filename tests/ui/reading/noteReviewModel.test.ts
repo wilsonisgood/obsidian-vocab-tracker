@@ -28,6 +28,7 @@ describe("noteReviewModel (1030 #4 複習這篇筆記)", () => {
     const all = parseReviewPrefs({ "a.md": { open: true, tab: "ai" }, "b.md": { open: "yes" }, bad: 3 });
     expect(reviewPrefsOf(all, "a.md")).toEqual({ open: true, tab: "ai" });
     expect(reviewPrefsOf(parseReviewPrefs({ "p.md": { open: true, tab: "passage" } }), "p.md").tab).toBe("passage");
+    expect(reviewPrefsOf(parseReviewPrefs({ "s.md": { open: true, tab: "scramble" } }), "s.md").tab).toBe("scramble");
     expect(reviewPrefsOf(all, "b.md")).toEqual({ open: false, tab: "vocab" });
     expect(reviewPrefsOf(all, "new.md")).toEqual({ open: false, tab: "vocab" });
     expect(renameReviewPrefs(all, "a.md", "x/a.md")).toBe(true);
