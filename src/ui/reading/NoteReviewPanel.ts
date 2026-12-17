@@ -2,10 +2,13 @@ import { Component, MarkdownView, setIcon, TFile, type App } from "obsidian";
 import { t } from "../../core/i18n";
 import { glossOf } from "../../core/learner/gloss";
 import type { VocabEntry } from "../../core/model/entry";
-import type { LearnEvent } from "../../core/model/learner";
+import type { LearnEvent, NotePassage } from "../../core/model/learner";
+import { correctCounts, quizScopeOf } from "../../core/reading/passage";
 import { resolveWordlistSettings } from "../../core/model/wordlists";
 import type { AiService } from "../../services/ai/AiService";
 import { noteCustom } from "../../services/ai/tasks/note";
+import { notePassageWrite } from "../../services/ai/tasks/notePassage";
+import { runStructured } from "../../services/learn/structured";
 import type { ScenarioService } from "../../services/practice/ScenarioService";
 import type { ThreadService } from "../../services/threads/ThreadService";
 import type { WordlistService } from "../../services/wordlists/WordlistService";
@@ -14,6 +17,7 @@ import type { NoteGlossCache } from "../word/noteGlossCache";
 import { ChatPanel, createChatUiState } from "../chat/ChatPanel";
 import type { SelectionTracker } from "../chat/SelectionTracker";
 import { openPluginSettings } from "../kit/openSettings";
+import { mountPassageTab } from "./PassageTab";
 import { mountScenarioPane } from "../blocks/practice/scenarioPane";
 import { mountScenarioPlayer } from "../blocks/practice/scenarioPlayer";
 import { toPlayerQuestion } from "../blocks/practice/scenarioQuestionView";
@@ -38,9 +42,11 @@ import {
 
 // 「複習這篇筆記」(1030 #4): a collapsible panel right under the title of
 // the user's own notes (reading view and Live Preview, desktop and iPhone).
-// Collapsed it's one line; open it has two tabs — 單字 (the practice hub's
-// 情境練習 player, on this note's words only, in its own pool lane) and AI
-// 討論 (one whole-note discussion: main idea, structure, free questions).
+// Collapsed it's one line; open it has three tabs — 生字集短文 (AI passage
+// of the note's liked words; the ticked ones are what 單字 asks), 單字 (the
+// practice hub's 情境練習 player, on this note's words only, in its own pool
+// lane) and AI 討論 (one whole-note discussion: main idea, structure, free
+// questions).
 // Whether it's open and which tab is remembered per note, for good.
 //
 // Obsidian gives no slot under the title, so the panel's element is placed
@@ -60,7 +66,9 @@ export interface NoteReviewHost {
   learner: {
     ensureLoaded(): Promise<void>;
     learnEvents(opts?: { track?: "vocab" }): readonly LearnEvent[];
-    events: { on(e: "gloss:change" | "event:add", fn: () => void): () => void };
+    notePassage(path: string): NotePassage | undefined;
+    setNotePassage(p: NotePassage): void;
+    events: { on(e: "gloss:change" | "event:add" | "passage:change", fn: () => void): () => void };
   };
   manifest: { id: string };
   frontmatterOf(path: string): Record<string, unknown> | null | undefined;
@@ -244,6 +252,7 @@ class ReviewPanel extends Component {
     if (!changed) return;
     this.updateCount();
     this.tabBodies.get("vocab")?.refresh?.();
+    this.tabBodies.get("passage")?.refresh?.();
   }
 
   // Under the title of whichever mode the view shows now.
@@ -292,8 +301,8 @@ class ReviewPanel extends Component {
     this.body = this.root.createDiv({ cls: "vt-nr-body" });
     const tabs = this.body.createDiv({ cls: ["vt-pr-tabs", "vt-nr-tabs"], attr: { role: "tablist" } });
     const holder = this.body.createDiv({ cls: "vt-nr-tab-body" });
-    for (const id of ["vocab", "ai"] as const) {
-      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: t(id === "vocab" ? "noteReview.tab.vocab" : "noteReview.tab.ai") });
+    for (const id of ["passage", "vocab", "ai"] as const) {
+      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: t(`noteReview.tab.${id}`) });
       if (id === "vocab") this.vocabTabEl = btn;
       btn.toggleClass("is-active", prefs.tab === id);
       btn.addEventListener("click", () => {
@@ -314,9 +323,18 @@ class ReviewPanel extends Component {
     return (w) => (map ? glossOf(map, w) : undefined);
   }
 
+  // The ticked liked words of the 生字集短文 tab are what 單字 asks; with
+  // none ticked, all of the note's words (規劃書 19 step 5).
+  private quizScope(): Set<string> {
+    const entries = this.host.store.entries as VocabEntry[];
+    const liked = new Set(entries.filter((e) => e.liked === true && !e.deletedAt).map((e) => e.id));
+    const checked = (this.host.learner.notePassage(this.path)?.checked ?? []).filter((id) => liked.has(id));
+    return quizScopeOf(checked, this.scope);
+  }
+
   // This round's reviewed words; a finished round starts over at (0).
   private progress(): { done: Set<string>; total: number } {
-    const all = noteVocabRefs(this.host.store.entries as VocabEntry[], this.scope, this.glossFor(), new Date(), Number.POSITIVE_INFINITY);
+    const all = noteVocabRefs(this.host.store.entries as VocabEntry[], this.quizScope(), this.glossFor(), new Date(), Number.POSITIVE_INFINITY);
     const ids = new Set(all.map((r) => r.id));
     const events = this.host.learner.learnEvents({ track: "vocab" });
     let p = reviewProgress(ids, events, this.prefs().roundAt);
@@ -346,7 +364,55 @@ class ReviewPanel extends Component {
     const entry: { el: HTMLElement; owner: Component; refresh?: () => void } = { el, owner };
     this.tabBodies.set(tab, entry);
     if (tab === "ai") this.mountAi(el, owner);
+    else if (tab === "passage") entry.refresh = this.mountPassage(el, owner);
     else entry.refresh = this.mountVocab(el, owner);
+  }
+
+  // 生字集短文: the passage of this note's liked words.
+  private likedWords(): VocabEntry[] {
+    return (this.host.store.entries as VocabEntry[]).filter((e) => e.liked === true && !e.deletedAt && this.scope.has(e.id));
+  }
+
+  private mountPassage(el: HTMLElement, owner: Component): () => void {
+    el.addClass("vt-learn");
+    const draw = mountPassageTab(el, owner, {
+      path: this.path,
+      liked: () => this.likedWords(),
+      passage: () => this.host.learner.notePassage(this.path),
+      save: (p) => this.host.learner.setNotePassage(p),
+      correct: (ids) => correctCounts(this.host.learner.learnEvents({ track: "vocab" }), ids),
+      aiStatus: () => this.host.ai.status(),
+      write: (words) => this.writePassage(words),
+      onChecked: () => this.updateCount(),
+    });
+    // Answers recolour the words; a heart added or removed changes the list.
+    owner.register(this.host.learner.events.on("event:add", draw));
+    owner.register(this.host.learner.events.on("passage:change", draw));
+    owner.register(this.host.store.events.on("data:changed", draw));
+    void this.host.learner.ensureLoaded().then(draw);
+    return draw;
+  }
+
+  private async writePassage(words: VocabEntry[]): Promise<string> {
+    await this.host.learner.ensureLoaded();
+    let body: string;
+    try {
+      body = (await this.host.notes.read(this.path)) ?? "";
+    } catch {
+      body = "";
+    }
+    const context = body.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "").trim().slice(0, 1500);
+    const gloss = this.glossFor();
+    const input = {
+      title: this.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
+      context,
+      level: this.host.store.settings.learner?.level ?? "",
+      words: words.map((e) => {
+        const g = gloss(e.word);
+        return { word: e.word, pos: e.partOfSpeech, ...(g?.zh ? { zh: g.zh } : {}) };
+      }),
+    };
+    return (await runStructured(this.host.ai, notePassageWrite, input)).value;
   }
 
   // 單字: the practice hub's scenario player alone — no filter bar, no
@@ -368,16 +434,16 @@ class ReviewPanel extends Component {
       if (!ready) return;
       // Words not reviewed yet this round are asked first.
       const { done } = this.progress();
-      const refs = noteVocabRefs(this.host.store.entries as VocabEntry[], this.scope, this.glossFor(), new Date(), undefined, done);
+      const refs = noteVocabRefs(this.host.store.entries as VocabEntry[], this.quizScope(), this.glossFor(), new Date(), undefined, done);
       const req = refs.length >= SCENARIO_MIN_WORDS ? ({ track: "vocab", words: refs } as const) : null;
-      pane.setRequest(req, req ? new Set(this.scope) : new Set());
+      pane.setRequest(req, req ? this.quizScope() : new Set());
     };
     owner.register(this.host.noteGlosses.onReady((p) => p === this.path && apply()));
     // After each answer the next refill asks the words not reviewed yet.
     owner.register(
       this.host.learner.events.on("event:add", () => {
         if (!ready) return;
-        const refs = noteVocabRefs(this.host.store.entries as VocabEntry[], this.scope, this.glossFor(), new Date(), undefined, this.progress().done);
+        const refs = noteVocabRefs(this.host.store.entries as VocabEntry[], this.quizScope(), this.glossFor(), new Date(), undefined, this.progress().done);
         if (refs.length >= SCENARIO_MIN_WORDS) pane.updateRequest({ track: "vocab", words: refs });
       })
     );

@@ -8,7 +8,7 @@ import type { GrammarAttempt, GrammarQuestion } from "../../core/model/grammar";
 import { localDayOf, normalizePickKey, readingId, sortKinds } from "../../core/learner/reading";
 import { asksFromThreads } from "../../core/learner/asks";
 import type { Thread } from "../../core/model/thread";
-import type { AskEvent, DiaryPick, GrammarNote, DiaryPickKind, LearnEvent, LearnerShard, MistakeItem, ParagraphGloss, PoolItem, ReadingKind, ReadingVisit, Track, WordTouch } from "../../core/model/learner";
+import type { AskEvent, DiaryPick, GrammarNote, DiaryPickKind, LearnEvent, LearnerShard, MistakeItem, NotePassage, ParagraphGloss, PoolItem, ReadingKind, ReadingVisit, Track, WordTouch } from "../../core/model/learner";
 import type { PracticeQuestion, ScenarioTrack } from "../../core/model/practice";
 import { isCefrTier, type CefrTier } from "../../core/wordlists/cefr";
 import type { StoragePort } from "../../core/ports";
@@ -38,6 +38,7 @@ export interface LearnerEvents {
   "filter:change": Track;
   "question:upsert": PracticeQuestion[];
   "gloss:change": ParagraphGloss;
+  "passage:change": NotePassage;
   "note:change": GrammarNote;
   "goal:change": GoalRecord;
   "placement:change": PlacementResult;
@@ -309,6 +310,18 @@ export class LearnerStore {
   upsertGloss(g: ParagraphGloss): void {
     this.upsert((this.data.glosses ??= []), g);
     this.events.emit("gloss:change", g);
+    this.scheduleWrite();
+  }
+
+  // ── 生字集短文 (規劃書 19), per note path ──────────────────────
+
+  notePassage(path: string): NotePassage | undefined {
+    return (this.data.notePassages ?? []).find((p) => p.id === path);
+  }
+
+  setNotePassage(p: NotePassage): void {
+    this.upsert((this.data.notePassages ??= []), p);
+    this.events.emit("passage:change", p);
     this.scheduleWrite();
   }
 

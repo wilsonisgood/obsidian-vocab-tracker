@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LearnerShard } from "../../../src/core/model/learner";
-import { emptyLearnerShard, learnerFingerprint, mergeLearner, normalizeLearnerShard, pruneLearner } from "../../../src/services/learner/learnerMerge";
+import { emptyLearnerShard, learnerFingerprint, mergeLearner, mergeNotePassages, normalizeLearnerShard, pruneLearner } from "../../../src/services/learner/learnerMerge";
 
 const F = { kind: "word" as const, id: "w" };
 const ev = (id: string, at = "2026-10-01T00:00:00Z") => ({ id, at, track: "vocab" as const, focus: F, result: "wrong" as const });
@@ -198,5 +198,23 @@ describe("grammarNote + answer time (規劃書 17)", () => {
     expect(pruneLearner(b, Date.parse("2026-12-07T00:00:00Z")).grammarNote!.text).toBe("new");
     expect(learnerFingerprint(a)).not.toBe(learnerFingerprint(b));
     expect(normalizeLearnerShard(JSON.parse(JSON.stringify(b))).grammarNote).toEqual(b.grammarNote);
+  });
+});
+
+describe("mergeNotePassages / shard", () => {
+  const np = (id: string, at: string, checked: string[], text?: string) => ({ id, path: id, checked, at, ...(text ? { text } : {}) });
+  it("newer at wins per note; each side's own notes are kept", () => {
+    const out = mergeNotePassages(
+      [np("a.md", "2026-12-01T00:00:00.000Z", ["x"], "old"), np("only-local.md", "2026-12-01T00:00:00.000Z", [])],
+      [np("a.md", "2026-12-02T00:00:00.000Z", ["y"], "new"), np("only-remote.md", "2026-12-01T00:00:00.000Z", [])]
+    );
+    expect(out.map((p) => p.id)).toEqual(["a.md", "only-local.md", "only-remote.md"]);
+    expect(out[0].text).toBe("new");
+    expect(out[0].checked).toEqual(["y"]);
+  });
+  it("survives normalize and merge of a shard", () => {
+    const shard = normalizeLearnerShard({ notePassages: [np("a.md", "2026-12-01T00:00:00.000Z", ["x"], "t"), { bad: 1 }] });
+    expect(shard.notePassages).toHaveLength(1);
+    expect(mergeLearner(shard, emptyLearnerShard()).notePassages?.[0].text).toBe("t");
   });
 });

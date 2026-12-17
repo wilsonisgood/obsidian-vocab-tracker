@@ -12,6 +12,7 @@ import type {
   LearnEvent,
   LearnerShard,
   MistakeItem,
+  NotePassage,
   ParagraphGloss,
   PoolItem,
   PoolRemoveReason,
@@ -281,6 +282,25 @@ function mergeGlosses(a: readonly ParagraphGloss[], b: readonly ParagraphGloss[]
   return [...map.values()].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
 }
 
+function normalizeNotePassage(raw: unknown): NotePassage | null {
+  if (!isObj(raw) || !str(raw.id) || typeof raw.path !== "string" || !isIso(raw.at)) return null;
+  const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+  const p: NotePassage = { id: raw.id, path: raw.path, checked: strs(raw.checked), at: raw.at };
+  if (typeof raw.text === "string" && raw.text) p.text = raw.text;
+  if (Array.isArray(raw.words)) p.words = strs(raw.words);
+  return p;
+}
+
+// Per note; the newer edit wins.
+export function mergeNotePassages(a: readonly NotePassage[], b: readonly NotePassage[]): NotePassage[] {
+  const map = new Map<string, NotePassage>();
+  for (const g of [...a, ...b]) {
+    const cur = map.get(g.id);
+    if (!cur || ms(g.at) > ms(cur.at)) map.set(g.id, g);
+  }
+  return [...map.values()].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
+}
+
 function mergeAsks(a: readonly AskEvent[], b: readonly AskEvent[]): AskEvent[] {
   const map = new Map<string, AskEvent>();
   for (const e of [...a, ...b]) {
@@ -478,6 +498,11 @@ interface ShardExtras {
   care?: CareState;
 }
 
+function withPassages(shard: LearnerShard, list: NotePassage[]): LearnerShard {
+  if (list.length) shard.notePassages = list;
+  return shard;
+}
+
 function withNote(shard: LearnerShard, note: GrammarNote | undefined, goals?: GoalRecord[], placement?: PlacementResult, prefs?: BuddyPrefs, topicLog?: TopicLogEntry[], extras: ShardExtras = {}): LearnerShard {
   if (extras.topicCards?.length) shard.topicCards = extras.topicCards;
   if (extras.buddyMemory) shard.buddyMemory = extras.buddyMemory;
@@ -505,7 +530,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
   const meta: LearnerShard["meta"] = {};
   if (isObj(s.meta) && isIso(s.meta.grammarMigratedAt)) meta.grammarMigratedAt = s.meta.grammarMigratedAt;
   if (isObj(s.meta) && isIso(s.meta.asksMigratedAt)) meta.asksMigratedAt = s.meta.asksMigratedAt;
-  return withNote({
+  return withPassages(withNote({
     events: sortEvents(normList(s.events, normalizeEvent)),
     pool: normList(s.pool, normalizePool),
     mistakes: normList(s.mistakes, normalizeMistake),
@@ -522,7 +547,7 @@ export function normalizeLearnerShard(raw: unknown): LearnerShard {
     topicCards: normalizeTopicCards(s.topicCards),
     buddyMemory: normalizeBuddyMemory(s.buddyMemory),
     care: normalizeCare(s.care),
-  });
+  }), mergeNotePassages(normList(s.notePassages, normalizeNotePassage), []));
 }
 
 export function sortEvents(list: LearnEvent[]): LearnEvent[] {
@@ -539,7 +564,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
   const meta: LearnerShard["meta"] = {};
   if (migrated) meta.grammarMigratedAt = migrated;
   if (asksMigrated) meta.asksMigratedAt = asksMigrated;
-  return withNote({
+  return withPassages(withNote({
     events: sortEvents(mergeRecords(local.events, remote.events, (l) => l)),
     pool: mergeRecords(local.pool, remote.pool),
     mistakes: mergeRecords(local.mistakes, remote.mistakes),
@@ -556,7 +581,7 @@ export function mergeLearner(local: LearnerShard, remote: LearnerShard): Learner
     topicCards: mergeTopicCards(local.topicCards ?? [], remote.topicCards ?? []),
     buddyMemory: mergeBuddyMemory(local.buddyMemory, remote.buddyMemory),
     care: mergeCare(local.care, remote.care),
-  });
+  }), mergeNotePassages(local.notePassages ?? [], remote.notePassages ?? []));
 }
 
 // What a merge can change, for deciding whether to write the union back.
@@ -573,6 +598,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
   for (const w of shard.wordTouches ?? []) rows.push(`w|${w.id}|${w.lookup}|${w.pronounce}|${w.saved}`);
   for (const c of shard.wordCefr ?? []) rows.push(`c|${c.id}|${c.level}|${c.at}`);
   for (const g of shard.glosses ?? []) rows.push(`g|${g.id}|${g.at}`);
+  for (const n of shard.notePassages ?? []) rows.push(`N|${n.id}|${n.at}`);
   if (shard.grammarNote) rows.push(`n|${shard.grammarNote.at}`);
   for (const g of shard.goals ?? []) rows.push(`G|${g.id}|${g.updatedAt}`);
   if (shard.buddyPrefs) rows.push(`B|${shard.buddyPrefs.surpriseAt ?? ""}|${shard.buddyPrefs.votes.map((v) => v.at).join(",")}`);
@@ -587,7 +613,7 @@ export function learnerFingerprint(shard: LearnerShard): string {
 export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
   const cutoff = readingCutoffDay(now);
   const touchCutoff = localDayOf(new Date(now - EVENT_TTL_MS));
-  return withNote({
+  return withPassages(withNote({
     events: shard.events.filter((e) => now - ms(e.at) < EVENT_TTL_MS),
     pool: shard.pool.filter((p) => !p.removedAt || now - ms(p.removedAt) < POOL_TOMBSTONE_TTL_MS),
     mistakes: shard.mistakes.filter((m) => !m.resolvedAt || now - ms(m.resolvedAt) < MISTAKE_RESOLVED_TTL_MS),
@@ -604,7 +630,7 @@ export function pruneLearner(shard: LearnerShard, now: number): LearnerShard {
     topicCards: shard.topicCards,
     buddyMemory: shard.buddyMemory,
     care: shard.care,
-  });
+  }), shard.notePassages ?? []);
 }
 
 // Questions that no live pool item and no open mistake points at go once
