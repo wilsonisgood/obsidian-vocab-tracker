@@ -179,6 +179,9 @@ export class NoteReviewPanels {
   private drop(view: MarkdownView, panel: ReviewPanel): void {
     panel.unload();
     this.panels.delete(view);
+    // 19 §1.5: answers aren't kept — the note closed (or left this view), so
+    // its blanks start over next time.
+    if (![...this.panels.values()].some((p) => p.path === panel.path)) this.host.resetCloze(panel.path);
   }
 
   // Shown on notes with a word of their own (本篇) or a discussion.

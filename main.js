@@ -48438,6 +48438,7 @@ var NoteReviewPanels = class {
   drop(view, panel) {
     panel.unload();
     this.panels.delete(view);
+    if (![...this.panels.values()].some((p) => p.path === panel.path)) this.host.resetCloze(panel.path);
   }
   // Shown on notes with a word of their own (本篇) or a discussion.
   async eligibility(file) {
