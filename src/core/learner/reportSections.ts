@@ -12,6 +12,7 @@ export const PART_ADVICE = "程度建議";
 export const PART_FOCUS = "照你的程度可以加強";
 export const PART_TRY = "下週一起試試";
 export const PART_READING = "適合你的閱讀";
+export const PART_STORY = "這週讀的故事";
 export const PART_OLD_ADVICE = "給你的建議";
 export const PART_ANALYSIS = "詳細分析";
 export const ANALYSIS_NOW = "詳細分析 · 現況";

@@ -26,6 +26,7 @@ import { merge } from "./src/core/store/merge";
 import { updateSourcePaths } from "./src/core/store/updateSourcePaths";
 import { nowStamp } from "./src/core/nowStamp";
 import { VocabSidebarView, VOCAB_VIEW_TYPE } from "./src/ui/sidebar/VocabSidebarView";
+import { computeNoteScope } from "./src/ui/sidebar/noteScope";
 import { GalaxyView, GALAXY_VIEW_TYPE } from "./src/ui/galaxy/GalaxyView";
 import { installGalaxyOpen } from "./src/ui/galaxy/galaxyOpen";
 import { registerBlocks } from "./src/ui/blocks/registry";
@@ -666,6 +667,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       learner: this.learner,
       vocab: this.store,
       learn: this.learn,
+      likedWords: (p) => this.likedWordsOfNote(p),
       vault: {
         exists: (p) => this.vault.exists(p),
         create: (p, c) => this.vault.create(p, c),
@@ -701,6 +703,11 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
         frontmatterOf: (p) => this.frontmatterOf(p),
       },
       folder: () => this.files.paths().report,
+      story: {
+        visits: (from, to) => this.learner.readingBetween(from, to),
+        events: () => this.learner.learnEvents({ track: "vocab" }),
+        likedWords: (p) => this.likedWordsOfNote(p),
+      },
       enabled: () => resolveReportSettings(this.store.settings.report).enabled,
       ai,
       aiReady: () => this.ai.status() === "ready",
@@ -1681,6 +1688,18 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
 
   frontmatterOf(path: string): Record<string, unknown> | undefined {
     return this.app.metadataCache.getCache(path)?.frontmatter;
+  }
+
+  // 規劃書 19 step 7: the hearted words of a note — same "words of this note"
+  // rule as NoteReviewPanels.eligibility() (computeNoteScope + words saved from it).
+  async likedWordsOfNote(path: string): Promise<{ id: string; word: string }[]> {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof TFile) || file.extension !== "md") return [];
+    const text = await this.notes.read(path);
+    const hits = (await this.wordlists.scan(path, file.stat.mtime, () => this.app.vault.cachedRead(file))).hits;
+    const scope = computeNoteScope(this.store.entries, hits, text, this.wordlistSettings().inflections);
+    for (const e of this.store.entries) if (!e.deletedAt && e.source?.path === path) scope.add(e.id);
+    return this.store.entries.filter((e) => e.liked === true && !e.deletedAt && scope.has(e.id)).map((e) => ({ id: e.id, word: e.word }));
   }
 
   readNote(path: string): Promise<string | null> {

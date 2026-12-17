@@ -4,6 +4,7 @@ import { baselineLevels, type LevelEstimate } from "./levelEstimate";
 import { baselineAxes, type RadarAxis } from "./radar";
 import type { ReportData, LevelAdvice } from "./report";
 import type { ReportAdvice } from "./reportAdvice";
+import { storyReportLines, type StoryChapterView } from "./storyWeek";
 import { hasTierData, tiersFenceJson } from "./vocabTiers";
 
 // Report file text (規劃書 15 §4). Pure; Traditional Chinese is hard-coded.
@@ -18,6 +19,8 @@ export interface ReportMeta {
   // Without `advice`: the rule-based fallbacks (default: computed from data).
   axes?: RadarAxis[];
   levels?: LevelEstimate[];
+  // 規劃書 19 step 7: story chapters read this period, with their liked words by stage.
+  story?: StoryChapterView[];
 }
 
 export const TASK_NAMES: Record<string, string> = {
@@ -192,7 +195,10 @@ export function renderReportFile(data: ReportData, meta: ReportMeta): string {
   body.push(...calloutLines("tip", "+", "接下來的建議", next), "");
 
   const nums = numbers(data);
-  body.push(...calloutLines("note", "-", "數字明細", nums.length ? nums : ["這週還沒有數字可以列。"]), "");
+  const story = storyReportLines(meta.story ?? []);
+  // The story block goes last in the callout: its "#### " heading ends whatever came before.
+  const detail = nums.length ? nums : story.length ? [] : ["這週還沒有數字可以列。"];
+  body.push(...calloutLines("note", "-", "數字明細", [...detail, ...story]), "");
   // 詳細分析 buttons (第二十一波 R4); the analysis itself sits inside the callouts above.
   body.push(analyzeFence(meta.key), "");
   return [...fm, ...body].join("\n").replace(/\n+$/, "\n");

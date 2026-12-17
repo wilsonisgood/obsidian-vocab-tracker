@@ -17,6 +17,8 @@ import { reportReview } from "../ai/tasks/reportReview";
 import type { LearnAi } from "../learn/ports";
 import { runStructured } from "../learn/structured";
 import type { LearnerModel } from "../learner/LearnerModel";
+import { chapterViews, storyChapters, type LikedWord, type StoryChapterView } from "../../core/learner/storyWeek";
+import type { LearnEvent, ReadingVisit } from "../../core/model/learner";
 import { applyAnalysis } from "./applyAnalysis";
 
 // Learning report writer (規劃書 15 §4): fills in last week's report the
@@ -63,6 +65,12 @@ export interface ReportServiceDeps {
   practiceQuestion?: (id: string) => { prompt: string; answer: string } | undefined;
   // Text of a report note (null when it can't be read).
   read?: (path: string) => Promise<string | null>;
+  // 規劃書 19 step 7: story chapters read in the period + their liked words.
+  story?: {
+    visits: (from: string, to: string) => ReadingVisit[];
+    events: () => LearnEvent[];
+    likedWords: (path: string) => Promise<LikedWord[]>;
+  };
 }
 
 export interface AnalyzeOptions {
@@ -197,6 +205,20 @@ export class ReportService {
     return { aiNote: "AI 這次沒寫成功", axes: baseline, levels, baseline: levels };
   }
 
+  private async storyViews(period: { from: string; to: string }): Promise<StoryChapterView[]> {
+    const s = this.deps.story;
+    if (!s) return [];
+    try {
+      const chapters = storyChapters(s.visits(period.from, period.to), (p) => this.deps.vault.frontmatterOf(p));
+      const liked = new Map<string, LikedWord[]>();
+      for (const c of chapters) liked.set(c.path, await s.likedWords(c.path));
+      return chapterViews(chapters, (p) => liked.get(p) ?? [], s.events());
+    } catch (e) {
+      console.error("Vocab Tracker: report story failed", e);
+      return [];
+    }
+  }
+
   async write(key: string, opts: { overwrite?: boolean } = {}): Promise<ReportWriteResult> {
     const path = this.pathOf(key);
     if (this.running.has(key)) return "busy";
@@ -227,7 +249,7 @@ export class ReportService {
         if (meta.levels) meta.levels = fresh;
         else if (meta.advice && meta.advice.levels === baseline) meta.advice = { ...meta.advice, levels: fresh };
       }
-      const content = renderReportFile(shown, { key, first, ...meta });
+      const content = renderReportFile(shown, { key, first, ...meta, story: await this.storyViews(shown.period) });
       if (this.deps.vault.exists(path)) await this.deps.vault.process(path, () => content);
       else await this.deps.vault.create(path, content);
       this.setState("idle");
