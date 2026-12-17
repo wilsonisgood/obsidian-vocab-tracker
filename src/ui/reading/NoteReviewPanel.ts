@@ -3,6 +3,7 @@ import { t } from "../../core/i18n";
 import { glossOf } from "../../core/learner/gloss";
 import type { VocabEntry } from "../../core/model/entry";
 import type { LearnEvent, NotePassage } from "../../core/model/learner";
+import type { PracticeQuestion } from "../../core/model/practice";
 import { correctCounts, quizScopeOf } from "../../core/reading/passage";
 import { resolveWordlistSettings } from "../../core/model/wordlists";
 import type { AiService } from "../../services/ai/AiService";
@@ -18,6 +19,8 @@ import { ChatPanel, createChatUiState } from "../chat/ChatPanel";
 import type { SelectionTracker } from "../chat/SelectionTracker";
 import { openPluginSettings } from "../kit/openSettings";
 import { mountPassageTab } from "./PassageTab";
+import { mountScrambleTab } from "./StoryScramble";
+import { UnitWords } from "./storyWords";
 import { mountScenarioPane } from "../blocks/practice/scenarioPane";
 import { mountScenarioPlayer } from "../blocks/practice/scenarioPlayer";
 import { toPlayerQuestion } from "../blocks/practice/scenarioQuestionView";
@@ -69,6 +72,7 @@ export interface NoteReviewHost {
     notePassage(path: string): NotePassage | undefined;
     setNotePassage(p: NotePassage): void;
     renameNotePassage(oldPath: string, newPath: string): boolean;
+    upsertPracticeQuestions(qs: PracticeQuestion[]): void;
     events: { on(e: "gloss:change" | "event:add" | "passage:change", fn: () => void): () => void };
   };
   manifest: { id: string };
@@ -262,6 +266,7 @@ class ReviewPanel extends Component {
     this.updateCount();
     this.tabBodies.get("vocab")?.refresh?.();
     this.tabBodies.get("passage")?.refresh?.();
+    this.tabBodies.get("scramble")?.refresh?.();
   }
 
   // Under the title of whichever mode the view shows now.
@@ -291,6 +296,10 @@ class ReviewPanel extends Component {
   // story note (rf-source: story) in reading view.
   private wantsCloze(view: MarkdownView | null): boolean {
     return !!view && view.getMode() === "preview" && this.host.frontmatterOf(this.path)?.["rf-source"] === "story";
+  }
+
+  private isStory(): boolean {
+    return this.host.frontmatterOf(this.path)?.["rf-source"] === "story";
   }
 
   private drawClozeSwitch(head: HTMLElement, on: boolean): void {
@@ -345,10 +354,12 @@ class ReviewPanel extends Component {
     this.body = this.root.createDiv({ cls: "vt-nr-body" });
     const tabs = this.body.createDiv({ cls: ["vt-pr-tabs", "vt-nr-tabs"], attr: { role: "tablist" } });
     const holder = this.body.createDiv({ cls: "vt-nr-tab-body" });
-    for (const id of ["passage", "vocab", "ai"] as const) {
-      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: t(`noteReview.tab.${id}`) });
+    const ids: ReviewTab[] = this.isStory() ? ["passage", "vocab", "scramble", "ai"] : ["passage", "vocab", "ai"];
+    const active: ReviewTab = ids.includes(prefs.tab) ? prefs.tab : "vocab";
+    for (const id of ids) {
+      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: id === "scramble" ? t("noteReview.scramble.tab") : t(`noteReview.tab.${id}`) });
       if (id === "vocab") this.vocabTabEl = btn;
-      btn.toggleClass("is-active", prefs.tab === id);
+      btn.toggleClass("is-active", active === id);
       btn.addEventListener("click", () => {
         if (this.prefs().tab === id) return;
         this.panels.setPrefs(this.path, { ...this.prefs(), tab: id });
@@ -356,7 +367,7 @@ class ReviewPanel extends Component {
       });
     }
     this.closeTabs();
-    this.mountTab(prefs.tab, holder);
+    this.mountTab(active, holder);
     this.updateCount();
   }
 
@@ -408,6 +419,7 @@ class ReviewPanel extends Component {
     const entry: { el: HTMLElement; owner: Component; refresh?: () => void } = { el, owner };
     this.tabBodies.set(tab, entry);
     if (tab === "ai") this.mountAi(el, owner);
+    else if (tab === "scramble") entry.refresh = this.mountScramble(el, owner);
     else if (tab === "passage") entry.refresh = this.mountPassage(el, owner);
     else entry.refresh = this.mountVocab(el, owner);
   }
@@ -435,6 +447,23 @@ class ReviewPanel extends Component {
     owner.register(this.host.store.events.on("data:changed", draw));
     void this.host.learner.ensureLoaded().then(draw);
     return draw;
+  }
+
+  // 拼句 (規劃書 19 §1.6): story notes only.
+  private mountScramble(el: HTMLElement, owner: Component): () => void {
+    const units = new UnitWords(this.host.app);
+    const refresh = mountScrambleTab(el, owner, {
+      path: this.path,
+      scene: this.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
+      liked: () => this.likedWords(),
+      inflections: () => resolveWordlistSettings(this.host.store.settings.wordlists).inflections,
+      read: () => this.host.notes.read(this.path),
+      frontmatter: () => this.host.frontmatterOf(this.path),
+      unitWords: (fm) => units.of(this.path, fm),
+      api: this.host.noteScenario(this.path),
+      learner: this.host.learner,
+    });
+    return refresh;
   }
 
   private async writePassage(words: VocabEntry[]): Promise<string> {

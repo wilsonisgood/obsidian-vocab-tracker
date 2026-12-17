@@ -7829,6 +7829,110 @@ body.is-mobile .vt-pr-mistake-line {
   color: var(--text-error);
 }
 
+/* src/styles/storyScramble.css */
+.vt-ss {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0;
+}
+.vt-ss .vt-ss-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.vt-ss .vt-ss-stage {
+  color: var(--text-accent);
+}
+.vt-ss .vt-ss-label {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.vt-ss .vt-ss-note,
+.vt-ss .vt-ss-done {
+  color: var(--text-muted);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.vt-ss .vt-ss-tray,
+.vt-ss .vt-ss-pool,
+.vt-ss .vt-ss-choices,
+.vt-ss .vt-ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vt-ss .vt-ss-tray {
+  min-height: 52px;
+  padding: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  align-content: flex-start;
+}
+.vt-ss .vt-ss-chunk,
+.vt-ss .vt-ss-choice {
+  min-height: 40px;
+  height: auto;
+  padding: 6px 12px;
+  white-space: normal;
+  text-align: left;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  cursor: pointer;
+  box-shadow: none;
+}
+.vt-ss .vt-ss-chunk:hover:not(:disabled),
+.vt-ss .vt-ss-choice:hover:not(:disabled) {
+  border-color: var(--interactive-accent);
+}
+.vt-ss .vt-ss-chunk.is-placed {
+  background: var(--background-modifier-hover);
+}
+.vt-ss .vt-ss-chunk:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.vt-ss .vt-ss-choice.is-picked {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+.vt-ss .vt-ss-choice.is-right {
+  border-color: var(--color-green);
+}
+.vt-ss .vt-ss-choice.is-wrong {
+  border-color: var(--color-red);
+}
+.vt-ss .vt-ss-actions .vt-learn-btn {
+  min-height: 40px;
+}
+.vt-ss .vt-ss-feedback {
+  padding: 8px 12px;
+  border-left: 3px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+}
+.vt-ss .vt-ss-feedback.is-right {
+  border-left-color: var(--color-green);
+}
+.vt-ss .vt-ss-feedback.is-wrong {
+  border-left-color: var(--color-red);
+}
+.vt-ss .vt-ss-verdict {
+  font-weight: var(--font-semibold);
+}
+.vt-ss .vt-ss-answer {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
 /* src/grammar-visual/kinds/timeline/style.css */
 .gv-tl-board {
   position: relative;

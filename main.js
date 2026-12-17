@@ -2024,6 +2024,28 @@ var en = {
   "noteReview.cloze.aria": "Cloze mode: blank out your hearted words",
   "noteReview.cloze.pick": "Pick the word for the blank",
   "noteReview.cloze.skip": "Skip",
+  "noteReview.scramble.tab": "Scramble",
+  "noteReview.scramble.loading": "Reading this note's sentences\u2026",
+  "noteReview.scramble.none": "No sentence here to scramble: it needs a hearted word, 8\u201318 words, and to cut into 6\u20138 chunks.",
+  "noteReview.scramble.progress": "Sentence {n} / {total}",
+  "noteReview.scramble.stage1": "Reorder",
+  "noteReview.scramble.stage2": "Reorder + fill the blank",
+  "noteReview.scramble.pool": "Tap the chunks to build the sentence in order",
+  "noteReview.scramble.tray": "Your sentence",
+  "noteReview.scramble.pickWord": "Pick the word for the blank",
+  "noteReview.scramble.check": "Check",
+  "noteReview.scramble.reset": "Reset",
+  "noteReview.scramble.skip": "Skip",
+  "noteReview.scramble.next": "Next sentence",
+  "noteReview.scramble.right": "Correct",
+  "noteReview.scramble.wrong": "Not quite",
+  "noteReview.scramble.answer": "Original",
+  "noteReview.scramble.guessed": "I guessed",
+  "noteReview.scramble.guessedDone": "Added to mistakes",
+  "noteReview.scramble.done": "You've practised every sentence of this note",
+  "noteReview.scramble.again": "Start over",
+  "noteReview.scramble.reportText": "Scramble: put the chunks in order to make a sentence",
+  "noteReview.scramble.reportBlank": "Scramble: order the chunks and pick the word for the blank",
   "noteReview.tab.ai": "AI discussion",
   "noteReview.tab.passage": "Word story",
   "noteReview.passage.none": "No liked words in this note yet. Heart some words and a short passage using them will show up here.",
@@ -3365,6 +3387,28 @@ var zhTW = {
   "noteReview.cloze.aria": "\u6316\u7A7A\u6A21\u5F0F\uFF1A\u628A\u611B\u5FC3\u5B57\u6316\u6389\u8B93\u4F60\u9078",
   "noteReview.cloze.pick": "\u9078\u4E00\u500B\u5B57\u586B\u5165\u7A7A\u683C",
   "noteReview.cloze.skip": "\u8DF3\u904E",
+  "noteReview.scramble.tab": "\u62FC\u53E5",
+  "noteReview.scramble.loading": "\u8B80\u53D6\u9019\u7BC7\u7684\u53E5\u5B50\u2026",
+  "noteReview.scramble.none": "\u9019\u7BC7\u627E\u4E0D\u5230\u53EF\u4EE5\u62FC\u7684\u53E5\u5B50\uFF1A\u8981\u6709\u52A0\u611B\u5FC3\u7684\u5B57\uFF0C\u53E5\u5B50 8\u201318 \u500B\u5B57\uFF0C\u53C8\u80FD\u5207\u6210 6\u20138 \u584A\u3002",
+  "noteReview.scramble.progress": "\u7B2C {n} / {total} \u53E5",
+  "noteReview.scramble.stage1": "\u91CD\u7D44",
+  "noteReview.scramble.stage2": "\u91CD\u7D44\uFF0B\u6316\u5B57",
+  "noteReview.scramble.pool": "\u9EDE\u7247\u8A9E\u584A\uFF0C\u7167\u9806\u5E8F\u6392\u6210\u53E5\u5B50",
+  "noteReview.scramble.tray": "\u4F60\u6392\u7684\u53E5\u5B50",
+  "noteReview.scramble.pickWord": "\u9078\u4E00\u500B\u5B57\u586B\u5165\u7A7A\u683C",
+  "noteReview.scramble.check": "\u6AA2\u67E5",
+  "noteReview.scramble.reset": "\u91CD\u6392",
+  "noteReview.scramble.skip": "\u8DF3\u904E",
+  "noteReview.scramble.next": "\u4E0B\u4E00\u53E5",
+  "noteReview.scramble.right": "\u7B54\u5C0D\u4E86",
+  "noteReview.scramble.wrong": "\u4E0D\u5C0D",
+  "noteReview.scramble.answer": "\u539F\u53E5",
+  "noteReview.scramble.guessed": "\u6211\u662F\u731C\u7684",
+  "noteReview.scramble.guessedDone": "\u5DF2\u8A18\u9032\u932F\u984C\u5340",
+  "noteReview.scramble.done": "\u9019\u7BC7\u7684\u53E5\u5B50\u90FD\u7DF4\u904E\u4E86",
+  "noteReview.scramble.again": "\u91CD\u65B0\u4F86",
+  "noteReview.scramble.reportText": "\u62FC\u53E5\uFF1A\u628A\u7247\u8A9E\u584A\u6392\u6210\u4E00\u500B\u901A\u9806\u7684\u82F1\u6587\u53E5\u5B50",
+  "noteReview.scramble.reportBlank": "\u62FC\u53E5\uFF1A\u6392\u597D\u53E5\u5B50\uFF0C\u4E26\u9078\u51FA\u7A7A\u683C\u7684\u5B57",
   "noteReview.tab.ai": "AI \u8A0E\u8AD6",
   "noteReview.tab.passage": "\u751F\u5B57\u96C6\u77ED\u6587",
   "noteReview.passage.none": "\u9019\u7BC7\u9084\u6C92\u6709\u52A0\u611B\u5FC3\u7684\u5B57\u3002\u7D66\u55AE\u5B57\u52A0\u4E0A\u611B\u5FC3\uFF0C\u5C31\u80FD\u5728\u9019\u88E1\u8B80\u5230\u7528\u9019\u4E9B\u5B57\u5BEB\u7684\u77ED\u6587\u3002",
@@ -15553,8 +15597,8 @@ function zoom_default2() {
       };
     });
   }
-  function gesture(that, args, clean4) {
-    return !clean4 && that.__zooming || new Gesture(that, args);
+  function gesture(that, args, clean5) {
+    return !clean5 && that.__zooming || new Gesture(that, args);
   }
   function Gesture(that, args) {
     this.that = that;
@@ -33139,9 +33183,9 @@ function toggleExcluded(f, senseId) {
 function testedSenseIds(f) {
   return new Set(sensesInFilter(f).tested.map((s2) => s2.id));
 }
-function wordCollapsed(word, wordCount2, overrides) {
+function wordCollapsed(word, wordCount3, overrides) {
   var _a;
-  return (_a = overrides.get(word)) != null ? _a : wordCount2 > 1;
+  return (_a = overrides.get(word)) != null ? _a : wordCount3 > 1;
 }
 function wordCheckedSummary(sec2) {
   return { checked: sec2.rows.filter((r) => r.checked && !r.outOfLevel).length, total: sec2.rows.length };
@@ -36918,12 +36962,12 @@ function parseFolds(raw) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return out;
   for (const [id2, secs] of Object.entries(data)) {
     if (!secs || typeof secs !== "object" || Array.isArray(secs)) continue;
-    const clean4 = {};
+    const clean5 = {};
     for (const s2 of FOLD_SECTIONS) {
       const v5 = secs[s2];
-      if (typeof v5 === "boolean") clean4[s2] = v5;
+      if (typeof v5 === "boolean") clean5[s2] = v5;
     }
-    out[id2] = clean4;
+    out[id2] = clean5;
   }
   return out;
 }
@@ -48641,6 +48685,822 @@ function mountPassageTab(el2, owner, o) {
   return draw;
 }
 
+// src/core/reading/storyCloze.ts
+var POS_NAMES = {
+  n: "n.",
+  noun: "n.",
+  nouns: "n.",
+  v: "v.",
+  vt: "v.",
+  vi: "v.",
+  verb: "v.",
+  verbs: "v.",
+  adj: "adj.",
+  adjective: "adj.",
+  adv: "adv.",
+  adverb: "adv.",
+  phr: "phr.",
+  phrase: "phr.",
+  phrasal: "phr.",
+  idiom: "phr."
+};
+function normalizePos(raw) {
+  var _a, _b, _c;
+  const first = (_a = (raw != null ? raw : "").split(/[;,、/|]/)[0]) != null ? _a : "";
+  const head = (_b = first.trim().toLowerCase().replace(/\.+$/, "").split(/\s+/)[0]) != null ? _b : "";
+  return (_c = POS_NAMES[head]) != null ? _c : null;
+}
+var PAST = {
+  be: "was",
+  go: "went",
+  have: "had",
+  do: "did",
+  make: "made",
+  take: "took",
+  come: "came",
+  see: "saw",
+  get: "got",
+  give: "gave",
+  find: "found",
+  think: "thought",
+  tell: "told",
+  become: "became",
+  leave: "left",
+  feel: "felt",
+  put: "put",
+  bring: "brought",
+  begin: "began",
+  keep: "kept",
+  hold: "held",
+  write: "wrote",
+  stand: "stood",
+  hear: "heard",
+  let: "let",
+  mean: "meant",
+  set: "set",
+  meet: "met",
+  run: "ran",
+  pay: "paid",
+  sit: "sat",
+  speak: "spoke",
+  lie: "lay",
+  lead: "led",
+  read: "read",
+  grow: "grew",
+  lose: "lost",
+  fall: "fell",
+  send: "sent",
+  build: "built",
+  understand: "understood",
+  draw: "drew",
+  break: "broke",
+  spend: "spent",
+  cut: "cut",
+  rise: "rose",
+  drive: "drove",
+  buy: "bought",
+  wear: "wore",
+  choose: "chose",
+  eat: "ate",
+  say: "said",
+  know: "knew",
+  fly: "flew",
+  sell: "sold",
+  teach: "taught",
+  catch: "caught",
+  win: "won",
+  forget: "forgot",
+  hide: "hid",
+  sleep: "slept",
+  throw: "threw",
+  fight: "fought",
+  sing: "sang",
+  swim: "swam",
+  drink: "drank",
+  shake: "shook",
+  steal: "stole",
+  wake: "woke",
+  bear: "bore",
+  beat: "beat",
+  bite: "bit",
+  blow: "blew",
+  feed: "fed",
+  hang: "hung",
+  hit: "hit",
+  hurt: "hurt",
+  lend: "lent",
+  ride: "rode",
+  ring: "rang",
+  seek: "sought",
+  shut: "shut",
+  sink: "sank",
+  sweep: "swept",
+  tear: "tore",
+  forgive: "forgave",
+  overcome: "overcame"
+};
+var PARTICIPLE = {
+  be: "been",
+  go: "gone",
+  do: "done",
+  take: "taken",
+  see: "seen",
+  give: "given",
+  write: "written",
+  speak: "spoken",
+  grow: "grown",
+  fall: "fallen",
+  break: "broken",
+  drive: "driven",
+  wear: "worn",
+  choose: "chosen",
+  eat: "eaten",
+  know: "known",
+  fly: "flown",
+  forget: "forgotten",
+  hide: "hidden",
+  throw: "thrown",
+  sing: "sung",
+  swim: "swum",
+  drink: "drunk",
+  shake: "shaken",
+  steal: "stolen",
+  wake: "woken",
+  bear: "borne",
+  beat: "beaten",
+  bite: "bitten",
+  blow: "blown",
+  draw: "drawn",
+  ride: "ridden",
+  ring: "rung",
+  rise: "risen",
+  sink: "sunk",
+  tear: "torn",
+  begin: "begun",
+  run: "run",
+  come: "come",
+  become: "become",
+  forgive: "forgiven",
+  overcome: "overcome"
+};
+var IRREG_S = {
+  be: "is",
+  have: "has",
+  child: "children",
+  man: "men",
+  woman: "women",
+  person: "people",
+  foot: "feet",
+  tooth: "teeth",
+  mouse: "mice",
+  goose: "geese",
+  life: "lives",
+  knife: "knives",
+  wife: "wives",
+  leaf: "leaves",
+  wolf: "wolves",
+  half: "halves",
+  shelf: "shelves",
+  thief: "thieves",
+  self: "selves"
+};
+var O_ES = /* @__PURE__ */ new Set(["go", "do", "hero", "potato", "tomato", "echo", "veto", "torpedo"]);
+var IRREG_ER = {
+  good: ["better", "best"],
+  well: ["better", "best"],
+  bad: ["worse", "worst"],
+  far: ["farther", "farthest"],
+  little: ["less", "least"],
+  many: ["more", "most"],
+  much: ["more", "most"]
+};
+var DOUBLE_LAST = /* @__PURE__ */ new Set([
+  "admit",
+  "commit",
+  "permit",
+  "submit",
+  "omit",
+  "refer",
+  "prefer",
+  "occur",
+  "regret",
+  "control",
+  "begin",
+  "forget",
+  "equip",
+  "expel",
+  "compel",
+  "repel",
+  "upset",
+  "rebel",
+  "propel",
+  "patrol",
+  "transfer",
+  "defer",
+  "confer"
+]);
+var isVowel = (c4) => !!c4 && /[aeiou]/.test(c4);
+function syllables(w2) {
+  const m2 = w2.toLowerCase().replace(/e$/, "").match(/[aeiouy]+/g);
+  return Math.max(1, m2 ? m2.length : 1);
+}
+function doubles(w2) {
+  if (w2.length < 3) return false;
+  const [a2, b, c4] = [w2[w2.length - 3], w2[w2.length - 2], w2[w2.length - 1]];
+  if (isVowel(c4) || !isVowel(b) || isVowel(a2) || /[wxy]/.test(c4)) return false;
+  return syllables(w2) === 1 || DOUBLE_LAST.has(w2);
+}
+function inflect(lemma, form) {
+  const w2 = lemma.toLowerCase();
+  if (!/^[a-z][a-z'-]*$/.test(w2)) return null;
+  switch (form) {
+    case "base":
+      return w2;
+    case "s": {
+      if (IRREG_S[w2]) return IRREG_S[w2];
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ies";
+      if (/(s|x|z|ch|sh)$/.test(w2) || w2.endsWith("o") && O_ES.has(w2)) return w2 + "es";
+      return w2 + "s";
+    }
+    case "ed": {
+      if (PAST[w2]) return PAST[w2];
+      if (w2.endsWith("e")) return w2 + "d";
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ied";
+      return doubles(w2) ? w2 + w2[w2.length - 1] + "ed" : w2 + "ed";
+    }
+    case "ing": {
+      if (w2 === "be") return "being";
+      if (w2.endsWith("ie")) return w2.slice(0, -2) + "ying";
+      if (w2.endsWith("e") && !/(ee|ye|oe)$/.test(w2)) return w2.slice(0, -1) + "ing";
+      return doubles(w2) ? w2 + w2[w2.length - 1] + "ing" : w2 + "ing";
+    }
+    case "er":
+    case "est": {
+      const k = form === "er" ? 0 : 1;
+      if (IRREG_ER[w2]) return IRREG_ER[w2][k];
+      const n = syllables(w2);
+      if (n >= 3 || n === 2 && !/(y|le|ow|er)$/.test(w2)) return null;
+      if (/(ful|ous|ive|ing|ed|al|ic|ish)$/.test(w2)) return null;
+      const suf = form;
+      if (w2.endsWith("e")) return w2 + suf.slice(1);
+      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "i" + suf;
+      return doubles(w2) ? w2 + w2[w2.length - 1] + suf : w2 + suf;
+    }
+  }
+}
+var FORMS = ["base", "s", "ed", "ing", "er", "est"];
+function formOf(surface, lemma) {
+  const s2 = surface.toLowerCase();
+  const l4 = lemma.toLowerCase();
+  if (s2 === l4) return "base";
+  for (const f of FORMS) if (inflect(l4, f) === s2) return f;
+  if (PARTICIPLE[l4] === s2) return "ed";
+  return null;
+}
+function formFitsPos(form, pos) {
+  if (form === "base") return true;
+  if (pos === "n.") return form === "s";
+  if (pos === "v.") return form === "s" || form === "ed" || form === "ing";
+  if (pos === "adj." || pos === "adv.") return form === "er" || form === "est";
+  return false;
+}
+function matchCase(surface, word) {
+  if (surface.length > 1 && surface === surface.toUpperCase() && /[A-Z]/.test(surface)) return word.toUpperCase();
+  if (/^[A-Z]/.test(surface)) return word.charAt(0).toUpperCase() + word.slice(1);
+  return word;
+}
+function seedOf(s2) {
+  let h = 2166136261;
+  for (let i = 0; i < s2.length; i++) {
+    h ^= s2.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function rng(seed) {
+  let a2 = seed >>> 0;
+  return () => {
+    a2 = a2 + 1831565813 >>> 0;
+    let t2 = a2;
+    t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+    t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+    return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(xs, seed) {
+  const out = xs.slice();
+  const r = rng(seedOf(seed));
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+function pickDistractors(answer2, chapterWords, unitWords, seed) {
+  const taken = /* @__PURE__ */ new Set([answer2.lemma.toLowerCase()]);
+  const answerForm = inflect(answer2.lemma, answer2.form);
+  const forms = new Set(answerForm ? [answerForm] : []);
+  const out = [];
+  for (const [i, group] of [chapterWords, unitWords].entries()) {
+    const pool = [];
+    for (const c4 of group) {
+      const lemma = c4.w.trim().toLowerCase();
+      if (!/^[a-z][a-z'-]*$/.test(lemma) || taken.has(lemma) || normalizePos(c4.pos) !== answer2.pos) continue;
+      const f = inflect(lemma, answer2.form);
+      if (!f || forms.has(f)) continue;
+      taken.add(lemma);
+      forms.add(f);
+      pool.push(lemma);
+    }
+    for (const lemma of shuffled(pool, `${seed}|${i}`)) {
+      out.push(lemma);
+      if (out.length === 3) return out;
+    }
+  }
+  return null;
+}
+function buildCloze(o) {
+  var _a, _b, _c;
+  const own = o.chapterWords.find((c4) => c4.w.trim().toLowerCase() === o.lemma.toLowerCase());
+  const pos = (_c = normalizePos((_a = own == null ? void 0 : own.pos) != null ? _a : "")) != null ? _c : normalizePos((_b = o.pos) != null ? _b : "");
+  if (!pos) return null;
+  const form = formOf(o.surface, o.lemma);
+  if (!form || !formFitsPos(form, pos)) return null;
+  const ds = pickDistractors({ lemma: o.lemma, pos, form }, o.chapterWords, o.unitWords, o.seed);
+  if (!ds) return null;
+  const words = [o.surface.toLowerCase(), ...ds.map((d) => inflect(d, form))];
+  const order = shuffled([0, 1, 2, 3], `${o.seed}|order`);
+  return {
+    form,
+    pos,
+    options: order.map((i) => matchCase(o.surface, words[i])),
+    answerIndex: order.indexOf(0)
+  };
+}
+
+// src/core/reading/storyScramble.ts
+var SCRAMBLE_MIN_WORDS = 8;
+var SCRAMBLE_MAX_WORDS = 18;
+var SCRAMBLE_MIN_CHUNKS = 6;
+var SCRAMBLE_MAX_CHUNKS = 8;
+var SCRAMBLE_STAGE2_AT = 2;
+var SCRAMBLE_BLANK = "____";
+var SCRAMBLE_JOIN = " / ";
+function noteParagraphs(markdown) {
+  const body = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/, "");
+  const out = [];
+  let fence = false;
+  for (const raw of body.split(/\r?\n/)) {
+    if (/^\s*(```|~~~)/.test(raw)) {
+      fence = !fence;
+      continue;
+    }
+    if (fence || /^\s*#{1,6}\s/.test(raw) || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(raw)) continue;
+    const line2 = clean4(raw);
+    if (/[A-Za-z]/.test(line2)) out.push(line2);
+  }
+  return out;
+}
+function clean4(raw) {
+  return raw.replace(/%%[\s\S]*?%%/g, " ").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^\s*>+\s?/, "").replace(/^\s*(?:[-+*]|\d+[.)])\s+/, "").replace(/==([^=]+)==/g, "$1").replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(^|[\s("“‘])\*([^*]+)\*(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/(^|[\s("“‘])_([^_]+)_(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/`/g, "").replace(/\s+/g, " ").trim();
+}
+var ABBREV2 = /^(mr|mrs|ms|dr|st|prof|sr|jr|vs|etc|mt|gen|col|capt|lt|sgt|rev|e\.g|i\.e|[a-z])$/i;
+function splitSentences2(paragraph) {
+  const toks = paragraph.split(/\s+/).filter(Boolean);
+  const out = [];
+  let cur = [];
+  toks.forEach((tok, i) => {
+    cur.push(tok);
+    const m2 = /^(.*?)[.!?]+["'”’)\]]*$/.exec(tok);
+    if (!m2) return;
+    const next = toks[i + 1];
+    const isAbbrev = /\.$/.test(tok) && !/[!?]/.test(tok) && ABBREV2.test(m2[1].replace(/^["'“‘(]+/, ""));
+    if (isAbbrev) return;
+    if (next !== void 0 && !/^["'“‘([]*[A-Z]/.test(next)) return;
+    out.push(cur.join(" "));
+    cur = [];
+  });
+  if (cur.length) out.push(cur.join(" "));
+  return out.map(unwrapQuotes);
+}
+function unwrapQuotes(s2) {
+  const m2 = /^["“]([^"“”]*)["”]$/.exec(s2);
+  return m2 ? m2[1] : s2;
+}
+function wordCount(s2) {
+  return s2.split(/\s+/).filter((w2) => /[A-Za-z]/.test(w2)).length;
+}
+function firstLiked(text2, lookup) {
+  const segs = segmentText(text2, lookup);
+  if (!segs) return null;
+  let at = 0;
+  for (const s2 of segs) {
+    if (typeof s2 === "string") at += s2.length;
+    else return { lemma: s2.tags[0], surface: s2.word, at };
+  }
+  return null;
+}
+function extractScrambleSentences(markdown, lookup) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  let seq2 = 0;
+  for (const par of noteParagraphs(markdown)) {
+    for (const raw of splitSentences2(par)) {
+      const text2 = raw.replace(/\s+/g, " ").trim();
+      const n = seq2++;
+      const wc = wordCount(text2);
+      if (wc < SCRAMBLE_MIN_WORDS || wc > SCRAMBLE_MAX_WORDS || seen.has(text2)) continue;
+      if (/[㐀-鿿]/.test(text2)) continue;
+      const hit = firstLiked(text2, lookup);
+      if (!hit) continue;
+      const chunks = chunkSentence(text2);
+      if (!chunks) continue;
+      seen.add(text2);
+      out.push({ text: text2, seq: n, chunks, ...hit });
+    }
+  }
+  return out;
+}
+var PREPOSITIONS = "in on at by for with from of to into onto over under through across after before during about against between among without within toward towards behind beside beyond near along around above below up down off out upon past until since like than";
+var CONJUNCTIONS = "and but or so yet because although though while when whenever if unless as that";
+var RELATIVES = "which who whom whose where why how what";
+var DETERMINERS = "a an the this these those his her their its my our your some any each every no";
+var BREAK_WORDS = new Set(`${PREPOSITIONS} ${CONJUNCTIONS} ${RELATIVES} ${DETERMINERS}`.split(" "));
+var bare = (tok) => tok.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, "");
+function chunkSentence(text2) {
+  const toks = text2.split(/\s+/).filter(Boolean);
+  if (toks.length === 0) return null;
+  let chunks = [[toks[0]]];
+  for (let i = 1; i < toks.length; i++) {
+    const afterPunct = /[,;:—–]$/.test(toks[i - 1]) || toks[i - 1] === "-";
+    const cut3 = afterPunct || BREAK_WORDS.has(bare(toks[i])) && !BREAK_WORDS.has(bare(toks[i - 1]));
+    if (cut3) chunks.push([toks[i]]);
+    else chunks[chunks.length - 1].push(toks[i]);
+  }
+  while (chunks.length > SCRAMBLE_MAX_CHUNKS) {
+    let best = 0;
+    let bestSize = Infinity;
+    for (let i = 0; i + 1 < chunks.length; i++) {
+      const size = chunks[i].length + chunks[i + 1].length;
+      if (size < bestSize) {
+        bestSize = size;
+        best = i;
+      }
+    }
+    chunks = [...chunks.slice(0, best), [...chunks[best], ...chunks[best + 1]], ...chunks.slice(best + 2)];
+  }
+  if (chunks.length < SCRAMBLE_MIN_CHUNKS) return null;
+  return chunks.map((c4) => c4.join(" "));
+}
+function chunkOptions(chunks) {
+  return chunks.map((text2, i) => ({ id: `c${i}`, text: text2 }));
+}
+function shuffleChunks(chunks, seed) {
+  const right = chunks.map((c4) => c4.text).join(" ");
+  for (let n = 0; n < 20; n++) {
+    const out = shuffled(chunks, n === 0 ? seed : `${seed}|${n}`);
+    if (out.map((c4) => c4.text).join(" ") !== right) return out;
+  }
+  return [...chunks.slice(1), chunks[0]];
+}
+function isScrambleRight(chunks, placed) {
+  if (placed.length !== chunks.length) return false;
+  const text2 = new Map(chunks.map((c4) => [c4.id, c4.text]));
+  const got = placed.map((id2) => text2.get(id2));
+  return got.every((g, i) => g !== void 0 && g === chunks[i].text);
+}
+var placedText = (chunks, placed) => placed.map((id2) => {
+  var _a, _b;
+  return (_b = (_a = chunks.find((c4) => c4.id === id2)) == null ? void 0 : _a.text) != null ? _b : "";
+});
+function scrambleGiven(texts, picked2) {
+  return texts.join(SCRAMBLE_JOIN) + (picked2 !== void 0 ? `${SCRAMBLE_JOIN}[${picked2}]` : "");
+}
+function scrambleIds(path, text2) {
+  const h = sha1(`${path}|${text2}`);
+  return { s1: `scramble:${h}`, s2: `scramble2:${h}` };
+}
+function stage1Correct(events, s1Id) {
+  let n = 0;
+  for (const e of events) if (e.questionId === s1Id && e.result === "correct") n++;
+  return n;
+}
+var scrambleStageOf = (correct) => correct >= SCRAMBLE_STAGE2_AT ? 2 : 1;
+function orderScramble(items, correct, done) {
+  return items.filter((s2) => !done(s2)).map((s2) => ({ s: s2, late: correct(s2) >= SCRAMBLE_STAGE2_AT ? 1 : 0 })).sort((a2, b) => a2.late - b.late || a2.s.seq - b.s.seq).map((x3) => x3.s);
+}
+function blankChunks(s2) {
+  let start4 = 0;
+  return s2.chunks.map((c4) => {
+    const from = s2.at - start4;
+    start4 += c4.length + 1;
+    if (from < 0 || from + s2.surface.length > c4.length) return c4;
+    return c4.slice(0, from) + SCRAMBLE_BLANK + c4.slice(from + s2.surface.length);
+  });
+}
+function buildScrambleQuestion(o) {
+  const { sentence: s2 } = o;
+  const ids = scrambleIds(o.path, s2.text);
+  const stage2 = o.stage === 2;
+  const opts = chunkOptions(stage2 ? blankChunks(s2) : s2.chunks);
+  return {
+    id: stage2 ? ids.s2 : ids.s1,
+    track: "vocab",
+    scenario: { id: `scramble:${o.path}`, scene: o.scene, seq: s2.seq },
+    kind: "scramble",
+    text: s2.text,
+    options: opts,
+    answerId: opts.map((c4) => c4.id).join(","),
+    explanation: "",
+    focus: { kind: "word", id: o.focusId },
+    createdAt: o.now,
+    updatedAt: o.now
+  };
+}
+
+// src/core/wordlists/vocabLookup.ts
+var NONE = [];
+var SINGLE_WORD = /^[a-z][a-z'-]*$/;
+function savedWords(entries) {
+  const out = /* @__PURE__ */ new Set();
+  for (const e of entries) {
+    if (e.deletedAt) continue;
+    const w2 = e.word.trim().toLowerCase();
+    if (SINGLE_WORD.test(w2)) out.add(w2);
+  }
+  return out;
+}
+function vocabLookup(words, inflections) {
+  const memo = /* @__PURE__ */ new Map();
+  return (word) => {
+    const lower2 = word.toLowerCase();
+    let hit = memo.get(lower2);
+    if (hit) return hit;
+    hit = NONE;
+    if (words.has(lower2)) hit = [lower2];
+    else if (inflections) {
+      const base2 = lemmaCandidates(lower2).find((b) => words.has(b));
+      if (base2) hit = [base2];
+    }
+    memo.set(lower2, hit);
+    return hit;
+  };
+}
+
+// src/ui/reading/storyWords.ts
+function wordsOf3(fm) {
+  const raw = fm == null ? void 0 : fm["rf-words"];
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const r of raw) {
+    if (typeof r === "object" && r !== null && typeof r.w === "string") {
+      const o = r;
+      out.push({ w: o.w, pos: typeof o.pos === "string" ? o.pos : "" });
+    }
+  }
+  return out;
+}
+var UNIT_TTL_MS = 5e3;
+var UnitWords = class {
+  constructor(app) {
+    this.app = app;
+    this.cache = /* @__PURE__ */ new Map();
+  }
+  of(path, fm) {
+    var _a;
+    const book = fm == null ? void 0 : fm["book"];
+    const unit = fm == null ? void 0 : fm["rf-unit"];
+    if (book === void 0 || unit === void 0) return [];
+    const key7 = `${path}
+${String(book)}
+${String(unit)}`;
+    const hit = this.cache.get(key7);
+    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
+    const words = [];
+    const { vault, metadataCache } = this.app;
+    for (const f of vault.getMarkdownFiles()) {
+      if (f.path === path) continue;
+      const o = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.frontmatter;
+      if ((o == null ? void 0 : o["rf-source"]) === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf3(o));
+    }
+    this.cache.set(key7, { at: Date.now(), words });
+    return words;
+  }
+};
+
+// src/ui/reading/StoryScramble.ts
+function mountScrambleTab(el2, owner, deps) {
+  el2.addClass("vt-learn", "vt-ss");
+  let sentences = [];
+  let byWord3 = /* @__PURE__ */ new Map();
+  let loaded = false;
+  let cur = null;
+  const seen = /* @__PURE__ */ new Set();
+  owner.register(() => clearQuestion(el2));
+  const correctOf = (s2) => stage1Correct(deps.learner.learnEvents({ track: "vocab" }), scrambleIds(deps.path, s2.text).s1);
+  async function load() {
+    await deps.learner.ensureLoaded();
+    let md;
+    try {
+      md = await deps.read();
+    } catch (e) {
+      md = null;
+    }
+    byWord3 = /* @__PURE__ */ new Map();
+    for (const e of deps.liked()) {
+      const w2 = e.word.trim().toLowerCase();
+      if (/^[a-z][a-z'-]*$/.test(w2) && !byWord3.has(w2)) byWord3.set(w2, e);
+    }
+    sentences = byWord3.size && md ? extractScrambleSentences(md, vocabLookup(new Set(byWord3.keys()), deps.inflections())) : [];
+    loaded = true;
+    if (!cur || !sentences.some((s2) => s2.text === cur.s.text)) cur = null;
+    if (!cur) next();
+    else render5();
+  }
+  function next() {
+    cur = null;
+    const fm = deps.frontmatter();
+    for (const s2 of orderScramble(sentences, correctOf, (x3) => seen.has(x3.text))) {
+      const entry = byWord3.get(s2.lemma);
+      if (!entry) {
+        seen.add(s2.text);
+        continue;
+      }
+      const n = correctOf(s2);
+      let stage2 = scrambleStageOf(n);
+      let choices;
+      if (stage2 === 2) {
+        const built = buildCloze({
+          surface: s2.surface,
+          lemma: s2.lemma,
+          pos: entry.partOfSpeech,
+          chapterWords: wordsOf3(fm),
+          unitWords: deps.unitWords(fm),
+          seed: `${deps.path}|${s2.text}`
+        });
+        if (built) choices = { options: built.options, answer: built.options[built.answerIndex] };
+        else stage2 = 1;
+      }
+      const q = buildScrambleQuestion({ path: deps.path, scene: deps.scene, stage: stage2, sentence: s2, focusId: entry.id, now: (/* @__PURE__ */ new Date()).toISOString() });
+      deps.learner.upsertPracticeQuestions([q]);
+      cur = { s: s2, stage: stage2, q, pool: shuffleChunks(q.options, `${q.id}|${n}`), placed: [], choices };
+      break;
+    }
+    render5();
+  }
+  function report() {
+    if (!cur) {
+      clearQuestion(el2);
+      return;
+    }
+    const done = !!cur.result;
+    const ref = {
+      source: "player",
+      kind: "scramble",
+      text: done ? cur.s.text : cur.stage === 2 ? t("noteReview.scramble.reportBlank") : t("noteReview.scramble.reportText"),
+      options: cur.pool.map((c4) => c4.text),
+      answered: done,
+      focus: cur.q.focus,
+      track: "vocab"
+    };
+    if (done) {
+      ref.answer = cur.s.text;
+      ref.given = placedText(cur.q.options, cur.placed).join(" ") + (cur.picked ? ` [${cur.picked}]` : "");
+      ref.correct = cur.result.correct;
+    }
+    reportQuestion(el2, ref);
+  }
+  function submit(c4) {
+    const orderOk = isScrambleRight(c4.q.options, c4.placed);
+    const correct = orderOk && (!c4.choices || c4.picked === c4.choices.answer);
+    const given = scrambleGiven(placedText(c4.q.options, c4.placed), c4.choices ? c4.picked : void 0);
+    deps.api.answer(c4.q, given, correct, { hinted: false, fromMistakes: false, qtype: "story-scramble" });
+    seen.add(c4.s.text);
+    c4.result = { correct, guessed: false };
+    render5();
+  }
+  function render5() {
+    el2.empty();
+    report();
+    if (!loaded) {
+      el2.createDiv({ cls: "vt-ss-note", text: t("noteReview.scramble.loading") });
+      return;
+    }
+    if (sentences.length === 0) {
+      el2.createDiv({ cls: "vt-ss-note", text: t("noteReview.scramble.none") });
+      return;
+    }
+    if (!cur) {
+      const box = el2.createDiv({ cls: "vt-ss-done" });
+      box.createDiv({ text: t("noteReview.scramble.done") });
+      learnButton(box, {
+        label: t("noteReview.scramble.again"),
+        cta: true,
+        onClick: () => {
+          seen.clear();
+          next();
+        }
+      });
+      return;
+    }
+    const c4 = cur;
+    const head = el2.createDiv({ cls: "vt-ss-head" });
+    head.createSpan({ text: t("noteReview.scramble.progress", { n: Math.min(seen.size + (c4.result ? 0 : 1), sentences.length), total: sentences.length }) });
+    head.createSpan({ cls: "vt-ss-stage", text: t(c4.stage === 2 ? "noteReview.scramble.stage2" : "noteReview.scramble.stage1") });
+    const answered = !!c4.result;
+    const used = new Set(c4.placed);
+    const textOf = (id2) => {
+      var _a, _b;
+      return (_b = (_a = c4.q.options.find((o) => o.id === id2)) == null ? void 0 : _a.text) != null ? _b : "";
+    };
+    el2.createDiv({ cls: "vt-ss-label", text: t("noteReview.scramble.tray") });
+    const tray = el2.createDiv({ cls: "vt-ss-tray" });
+    tray.toggleClass("is-empty", c4.placed.length === 0);
+    for (const id2 of c4.placed) {
+      const b = tray.createEl("button", { cls: "vt-ss-chunk is-placed", text: textOf(id2) });
+      b.disabled = answered;
+      b.addEventListener("click", () => {
+        c4.placed = c4.placed.filter((x3) => x3 !== id2);
+        render5();
+      });
+    }
+    if (!answered) {
+      el2.createDiv({ cls: "vt-ss-label", text: t("noteReview.scramble.pool") });
+      const pool = el2.createDiv({ cls: "vt-ss-pool" });
+      for (const ch of c4.pool) {
+        if (used.has(ch.id)) continue;
+        const b = pool.createEl("button", { cls: "vt-ss-chunk", text: ch.text });
+        b.addEventListener("click", () => {
+          c4.placed = [...c4.placed, ch.id];
+          render5();
+        });
+      }
+    }
+    if (c4.choices) {
+      el2.createDiv({ cls: "vt-ss-label", text: t("noteReview.scramble.pickWord") });
+      const row = el2.createDiv({ cls: "vt-ss-choices" });
+      for (const w2 of c4.choices.options) {
+        const b = row.createEl("button", { cls: "vt-ss-choice", text: w2 });
+        b.toggleClass("is-picked", c4.picked === w2);
+        if (answered) {
+          b.disabled = true;
+          if (w2 === c4.choices.answer) b.addClass("is-right");
+          else if (c4.picked === w2) b.addClass("is-wrong");
+        }
+        b.addEventListener("click", () => {
+          c4.picked = w2;
+          render5();
+        });
+      }
+    }
+    if (!answered) {
+      const actions2 = el2.createDiv({ cls: "vt-ss-actions" });
+      const ready = c4.placed.length === c4.q.options.length && (!c4.choices || c4.picked !== void 0);
+      const check = learnButton(actions2, { label: t("noteReview.scramble.check"), cta: true, onClick: () => submit(c4) });
+      check.disabled = !ready;
+      learnButton(actions2, {
+        label: t("noteReview.scramble.reset"),
+        ghost: true,
+        onClick: () => {
+          c4.placed = [];
+          c4.picked = void 0;
+          render5();
+        }
+      });
+      learnButton(actions2, {
+        label: t("noteReview.scramble.skip"),
+        ghost: true,
+        onClick: () => {
+          seen.add(c4.s.text);
+          next();
+        }
+      });
+      return;
+    }
+    const res = c4.result;
+    const fb = el2.createDiv({ cls: `vt-ss-feedback ${res.correct ? "is-right" : "is-wrong"}` });
+    fb.createDiv({ cls: "vt-ss-verdict", text: t(res.correct ? "noteReview.scramble.right" : "noteReview.scramble.wrong") });
+    fb.createDiv({ cls: "vt-ss-answer", text: `${t("noteReview.scramble.answer")}: ${c4.s.text}` });
+    const actions = el2.createDiv({ cls: "vt-ss-actions" });
+    if (res.correct) {
+      const g = learnButton(actions, {
+        label: t(res.guessed ? "noteReview.scramble.guessedDone" : "noteReview.scramble.guessed"),
+        ghost: true,
+        onClick: () => {
+          deps.api.markGuessed(c4.q);
+          res.guessed = true;
+          render5();
+        }
+      });
+      g.disabled = res.guessed;
+    }
+    learnButton(actions, { label: t("noteReview.scramble.next"), cta: true, onClick: next });
+  }
+  render5();
+  void load();
+  return () => void load();
+}
+
 // src/ui/reading/ParagraphBadges.ts
 var import_obsidian67 = require("obsidian");
 
@@ -49042,7 +49902,7 @@ function parseReviewPrefs(raw) {
   for (const [path, v5] of Object.entries(raw)) {
     if (typeof v5 !== "object" || v5 === null) continue;
     const r = v5;
-    const p = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" ? r.tab : "vocab" };
+    const p = { open: r.open === true, tab: r.tab === "ai" || r.tab === "passage" || r.tab === "scramble" ? r.tab : "vocab" };
     if (typeof r.roundAt === "string" && r.roundAt) p.roundAt = r.roundAt;
     if (r.cloze === true) p.cloze = true;
     out.set(path, p);
@@ -49265,13 +50125,14 @@ var ReviewPanel = class extends import_obsidian68.Component {
     });
   }
   setScope(scope) {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e, _f;
     const changed = scope.size !== this.scope.size || [...scope].some((id2) => !this.scope.has(id2));
     this.scope = scope;
     if (!changed) return;
     this.updateCount();
     (_b = (_a = this.tabBodies.get("vocab")) == null ? void 0 : _a.refresh) == null ? void 0 : _b.call(_a);
     (_d = (_c = this.tabBodies.get("passage")) == null ? void 0 : _c.refresh) == null ? void 0 : _d.call(_c);
+    (_f = (_e = this.tabBodies.get("scramble")) == null ? void 0 : _e.refresh) == null ? void 0 : _f.call(_e);
   }
   // Under the title of whichever mode the view shows now.
   place(view) {
@@ -49298,6 +50159,10 @@ var ReviewPanel = class extends import_obsidian68.Component {
   wantsCloze(view) {
     var _a;
     return !!view && view.getMode() === "preview" && ((_a = this.host.frontmatterOf(this.path)) == null ? void 0 : _a["rf-source"]) === "story";
+  }
+  isStory() {
+    var _a;
+    return ((_a = this.host.frontmatterOf(this.path)) == null ? void 0 : _a["rf-source"]) === "story";
   }
   drawClozeSwitch(head, on) {
     const sw = head.createSpan({
@@ -49350,10 +50215,12 @@ var ReviewPanel = class extends import_obsidian68.Component {
     this.body = this.root.createDiv({ cls: "vt-nr-body" });
     const tabs = this.body.createDiv({ cls: ["vt-pr-tabs", "vt-nr-tabs"], attr: { role: "tablist" } });
     const holder = this.body.createDiv({ cls: "vt-nr-tab-body" });
-    for (const id2 of ["passage", "vocab", "ai"]) {
-      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: t(`noteReview.tab.${id2}`) });
+    const ids = this.isStory() ? ["passage", "vocab", "scramble", "ai"] : ["passage", "vocab", "ai"];
+    const active3 = ids.includes(prefs.tab) ? prefs.tab : "vocab";
+    for (const id2 of ids) {
+      const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: id2 === "scramble" ? t("noteReview.scramble.tab") : t(`noteReview.tab.${id2}`) });
       if (id2 === "vocab") this.vocabTabEl = btn;
-      btn.toggleClass("is-active", prefs.tab === id2);
+      btn.toggleClass("is-active", active3 === id2);
       btn.addEventListener("click", () => {
         if (this.prefs().tab === id2) return;
         this.panels.setPrefs(this.path, { ...this.prefs(), tab: id2 });
@@ -49361,7 +50228,7 @@ var ReviewPanel = class extends import_obsidian68.Component {
       });
     }
     this.closeTabs();
-    this.mountTab(prefs.tab, holder);
+    this.mountTab(active3, holder);
     this.updateCount();
   }
   // The note's meanings in this note (語境意思), when read already.
@@ -49408,6 +50275,7 @@ var ReviewPanel = class extends import_obsidian68.Component {
     const entry = { el: el2, owner };
     this.tabBodies.set(tab, entry);
     if (tab === "ai") this.mountAi(el2, owner);
+    else if (tab === "scramble") entry.refresh = this.mountScramble(el2, owner);
     else if (tab === "passage") entry.refresh = this.mountPassage(el2, owner);
     else entry.refresh = this.mountVocab(el2, owner);
   }
@@ -49432,6 +50300,22 @@ var ReviewPanel = class extends import_obsidian68.Component {
     owner.register(this.host.store.events.on("data:changed", draw));
     void this.host.learner.ensureLoaded().then(draw);
     return draw;
+  }
+  // 拼句 (規劃書 19 §1.6): story notes only.
+  mountScramble(el2, owner) {
+    const units = new UnitWords(this.host.app);
+    const refresh = mountScrambleTab(el2, owner, {
+      path: this.path,
+      scene: this.path.replace(/^.*\//, "").replace(/\.md$/i, ""),
+      liked: () => this.likedWords(),
+      inflections: () => resolveWordlistSettings(this.host.store.settings.wordlists).inflections,
+      read: () => this.host.notes.read(this.path),
+      frontmatter: () => this.host.frontmatterOf(this.path),
+      unitWords: (fm) => units.of(this.path, fm),
+      api: this.host.noteScenario(this.path),
+      learner: this.host.learner
+    });
+    return refresh;
   }
   async writePassage(words) {
     var _a, _b, _c;
@@ -49542,388 +50426,6 @@ function slotFor(view) {
   return { parent: sizer, after: sizer.querySelector(":scope > .inline-title") };
 }
 
-// src/core/reading/storyCloze.ts
-var POS_NAMES = {
-  n: "n.",
-  noun: "n.",
-  nouns: "n.",
-  v: "v.",
-  vt: "v.",
-  vi: "v.",
-  verb: "v.",
-  verbs: "v.",
-  adj: "adj.",
-  adjective: "adj.",
-  adv: "adv.",
-  adverb: "adv.",
-  phr: "phr.",
-  phrase: "phr.",
-  phrasal: "phr.",
-  idiom: "phr."
-};
-function normalizePos(raw) {
-  var _a, _b, _c;
-  const first = (_a = (raw != null ? raw : "").split(/[;,、/|]/)[0]) != null ? _a : "";
-  const head = (_b = first.trim().toLowerCase().replace(/\.+$/, "").split(/\s+/)[0]) != null ? _b : "";
-  return (_c = POS_NAMES[head]) != null ? _c : null;
-}
-var PAST = {
-  be: "was",
-  go: "went",
-  have: "had",
-  do: "did",
-  make: "made",
-  take: "took",
-  come: "came",
-  see: "saw",
-  get: "got",
-  give: "gave",
-  find: "found",
-  think: "thought",
-  tell: "told",
-  become: "became",
-  leave: "left",
-  feel: "felt",
-  put: "put",
-  bring: "brought",
-  begin: "began",
-  keep: "kept",
-  hold: "held",
-  write: "wrote",
-  stand: "stood",
-  hear: "heard",
-  let: "let",
-  mean: "meant",
-  set: "set",
-  meet: "met",
-  run: "ran",
-  pay: "paid",
-  sit: "sat",
-  speak: "spoke",
-  lie: "lay",
-  lead: "led",
-  read: "read",
-  grow: "grew",
-  lose: "lost",
-  fall: "fell",
-  send: "sent",
-  build: "built",
-  understand: "understood",
-  draw: "drew",
-  break: "broke",
-  spend: "spent",
-  cut: "cut",
-  rise: "rose",
-  drive: "drove",
-  buy: "bought",
-  wear: "wore",
-  choose: "chose",
-  eat: "ate",
-  say: "said",
-  know: "knew",
-  fly: "flew",
-  sell: "sold",
-  teach: "taught",
-  catch: "caught",
-  win: "won",
-  forget: "forgot",
-  hide: "hid",
-  sleep: "slept",
-  throw: "threw",
-  fight: "fought",
-  sing: "sang",
-  swim: "swam",
-  drink: "drank",
-  shake: "shook",
-  steal: "stole",
-  wake: "woke",
-  bear: "bore",
-  beat: "beat",
-  bite: "bit",
-  blow: "blew",
-  feed: "fed",
-  hang: "hung",
-  hit: "hit",
-  hurt: "hurt",
-  lend: "lent",
-  ride: "rode",
-  ring: "rang",
-  seek: "sought",
-  shut: "shut",
-  sink: "sank",
-  sweep: "swept",
-  tear: "tore",
-  forgive: "forgave",
-  overcome: "overcame"
-};
-var PARTICIPLE = {
-  be: "been",
-  go: "gone",
-  do: "done",
-  take: "taken",
-  see: "seen",
-  give: "given",
-  write: "written",
-  speak: "spoken",
-  grow: "grown",
-  fall: "fallen",
-  break: "broken",
-  drive: "driven",
-  wear: "worn",
-  choose: "chosen",
-  eat: "eaten",
-  know: "known",
-  fly: "flown",
-  forget: "forgotten",
-  hide: "hidden",
-  throw: "thrown",
-  sing: "sung",
-  swim: "swum",
-  drink: "drunk",
-  shake: "shaken",
-  steal: "stolen",
-  wake: "woken",
-  bear: "borne",
-  beat: "beaten",
-  bite: "bitten",
-  blow: "blown",
-  draw: "drawn",
-  ride: "ridden",
-  ring: "rung",
-  rise: "risen",
-  sink: "sunk",
-  tear: "torn",
-  begin: "begun",
-  run: "run",
-  come: "come",
-  become: "become",
-  forgive: "forgiven",
-  overcome: "overcome"
-};
-var IRREG_S = {
-  be: "is",
-  have: "has",
-  child: "children",
-  man: "men",
-  woman: "women",
-  person: "people",
-  foot: "feet",
-  tooth: "teeth",
-  mouse: "mice",
-  goose: "geese",
-  life: "lives",
-  knife: "knives",
-  wife: "wives",
-  leaf: "leaves",
-  wolf: "wolves",
-  half: "halves",
-  shelf: "shelves",
-  thief: "thieves",
-  self: "selves"
-};
-var O_ES = /* @__PURE__ */ new Set(["go", "do", "hero", "potato", "tomato", "echo", "veto", "torpedo"]);
-var IRREG_ER = {
-  good: ["better", "best"],
-  well: ["better", "best"],
-  bad: ["worse", "worst"],
-  far: ["farther", "farthest"],
-  little: ["less", "least"],
-  many: ["more", "most"],
-  much: ["more", "most"]
-};
-var DOUBLE_LAST = /* @__PURE__ */ new Set([
-  "admit",
-  "commit",
-  "permit",
-  "submit",
-  "omit",
-  "refer",
-  "prefer",
-  "occur",
-  "regret",
-  "control",
-  "begin",
-  "forget",
-  "equip",
-  "expel",
-  "compel",
-  "repel",
-  "upset",
-  "rebel",
-  "propel",
-  "patrol",
-  "transfer",
-  "defer",
-  "confer"
-]);
-var isVowel = (c4) => !!c4 && /[aeiou]/.test(c4);
-function syllables(w2) {
-  const m2 = w2.toLowerCase().replace(/e$/, "").match(/[aeiouy]+/g);
-  return Math.max(1, m2 ? m2.length : 1);
-}
-function doubles(w2) {
-  if (w2.length < 3) return false;
-  const [a2, b, c4] = [w2[w2.length - 3], w2[w2.length - 2], w2[w2.length - 1]];
-  if (isVowel(c4) || !isVowel(b) || isVowel(a2) || /[wxy]/.test(c4)) return false;
-  return syllables(w2) === 1 || DOUBLE_LAST.has(w2);
-}
-function inflect(lemma, form) {
-  const w2 = lemma.toLowerCase();
-  if (!/^[a-z][a-z'-]*$/.test(w2)) return null;
-  switch (form) {
-    case "base":
-      return w2;
-    case "s": {
-      if (IRREG_S[w2]) return IRREG_S[w2];
-      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ies";
-      if (/(s|x|z|ch|sh)$/.test(w2) || w2.endsWith("o") && O_ES.has(w2)) return w2 + "es";
-      return w2 + "s";
-    }
-    case "ed": {
-      if (PAST[w2]) return PAST[w2];
-      if (w2.endsWith("e")) return w2 + "d";
-      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "ied";
-      return doubles(w2) ? w2 + w2[w2.length - 1] + "ed" : w2 + "ed";
-    }
-    case "ing": {
-      if (w2 === "be") return "being";
-      if (w2.endsWith("ie")) return w2.slice(0, -2) + "ying";
-      if (w2.endsWith("e") && !/(ee|ye|oe)$/.test(w2)) return w2.slice(0, -1) + "ing";
-      return doubles(w2) ? w2 + w2[w2.length - 1] + "ing" : w2 + "ing";
-    }
-    case "er":
-    case "est": {
-      const k = form === "er" ? 0 : 1;
-      if (IRREG_ER[w2]) return IRREG_ER[w2][k];
-      const n = syllables(w2);
-      if (n >= 3 || n === 2 && !/(y|le|ow|er)$/.test(w2)) return null;
-      if (/(ful|ous|ive|ing|ed|al|ic|ish)$/.test(w2)) return null;
-      const suf = form;
-      if (w2.endsWith("e")) return w2 + suf.slice(1);
-      if (/[^aeiou]y$/.test(w2)) return w2.slice(0, -1) + "i" + suf;
-      return doubles(w2) ? w2 + w2[w2.length - 1] + suf : w2 + suf;
-    }
-  }
-}
-var FORMS = ["base", "s", "ed", "ing", "er", "est"];
-function formOf(surface, lemma) {
-  const s2 = surface.toLowerCase();
-  const l4 = lemma.toLowerCase();
-  if (s2 === l4) return "base";
-  for (const f of FORMS) if (inflect(l4, f) === s2) return f;
-  if (PARTICIPLE[l4] === s2) return "ed";
-  return null;
-}
-function formFitsPos(form, pos) {
-  if (form === "base") return true;
-  if (pos === "n.") return form === "s";
-  if (pos === "v.") return form === "s" || form === "ed" || form === "ing";
-  if (pos === "adj." || pos === "adv.") return form === "er" || form === "est";
-  return false;
-}
-function matchCase(surface, word) {
-  if (surface.length > 1 && surface === surface.toUpperCase() && /[A-Z]/.test(surface)) return word.toUpperCase();
-  if (/^[A-Z]/.test(surface)) return word.charAt(0).toUpperCase() + word.slice(1);
-  return word;
-}
-function seedOf(s2) {
-  let h = 2166136261;
-  for (let i = 0; i < s2.length; i++) {
-    h ^= s2.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-function rng(seed) {
-  let a2 = seed >>> 0;
-  return () => {
-    a2 = a2 + 1831565813 >>> 0;
-    let t2 = a2;
-    t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
-    t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
-    return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
-  };
-}
-function shuffled(xs, seed) {
-  const out = xs.slice();
-  const r = rng(seedOf(seed));
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(r() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-function pickDistractors(answer2, chapterWords, unitWords, seed) {
-  const taken = /* @__PURE__ */ new Set([answer2.lemma.toLowerCase()]);
-  const answerForm = inflect(answer2.lemma, answer2.form);
-  const forms = new Set(answerForm ? [answerForm] : []);
-  const out = [];
-  for (const [i, group] of [chapterWords, unitWords].entries()) {
-    const pool = [];
-    for (const c4 of group) {
-      const lemma = c4.w.trim().toLowerCase();
-      if (!/^[a-z][a-z'-]*$/.test(lemma) || taken.has(lemma) || normalizePos(c4.pos) !== answer2.pos) continue;
-      const f = inflect(lemma, answer2.form);
-      if (!f || forms.has(f)) continue;
-      taken.add(lemma);
-      forms.add(f);
-      pool.push(lemma);
-    }
-    for (const lemma of shuffled(pool, `${seed}|${i}`)) {
-      out.push(lemma);
-      if (out.length === 3) return out;
-    }
-  }
-  return null;
-}
-function buildCloze(o) {
-  var _a, _b, _c;
-  const own = o.chapterWords.find((c4) => c4.w.trim().toLowerCase() === o.lemma.toLowerCase());
-  const pos = (_c = normalizePos((_a = own == null ? void 0 : own.pos) != null ? _a : "")) != null ? _c : normalizePos((_b = o.pos) != null ? _b : "");
-  if (!pos) return null;
-  const form = formOf(o.surface, o.lemma);
-  if (!form || !formFitsPos(form, pos)) return null;
-  const ds = pickDistractors({ lemma: o.lemma, pos, form }, o.chapterWords, o.unitWords, o.seed);
-  if (!ds) return null;
-  const words = [o.surface.toLowerCase(), ...ds.map((d) => inflect(d, form))];
-  const order = shuffled([0, 1, 2, 3], `${o.seed}|order`);
-  return {
-    form,
-    pos,
-    options: order.map((i) => matchCase(o.surface, words[i])),
-    answerIndex: order.indexOf(0)
-  };
-}
-
-// src/core/wordlists/vocabLookup.ts
-var NONE = [];
-var SINGLE_WORD = /^[a-z][a-z'-]*$/;
-function savedWords(entries) {
-  const out = /* @__PURE__ */ new Set();
-  for (const e of entries) {
-    if (e.deletedAt) continue;
-    const w2 = e.word.trim().toLowerCase();
-    if (SINGLE_WORD.test(w2)) out.add(w2);
-  }
-  return out;
-}
-function vocabLookup(words, inflections) {
-  const memo = /* @__PURE__ */ new Map();
-  return (word) => {
-    const lower2 = word.toLowerCase();
-    let hit = memo.get(lower2);
-    if (hit) return hit;
-    hit = NONE;
-    if (words.has(lower2)) hit = [lower2];
-    else if (inflections) {
-      const base2 = lemmaCandidates(lower2).find((b) => words.has(b));
-      if (base2) hit = [base2];
-    }
-    memo.set(lower2, hit);
-    return hit;
-  };
-}
-
 // src/ui/reading/examHighlight.ts
 var import_obsidian69 = require("obsidian");
 var EXAM_WORD_CLS = "vt-exam-word";
@@ -49975,47 +50477,6 @@ function highlightExamWords(el2, lookup, colorOf) {
     node.replaceWith(frag);
   }
 }
-
-// src/ui/reading/storyWords.ts
-function wordsOf3(fm) {
-  const raw = fm == null ? void 0 : fm["rf-words"];
-  if (!Array.isArray(raw)) return [];
-  const out = [];
-  for (const r of raw) {
-    if (typeof r === "object" && r !== null && typeof r.w === "string") {
-      const o = r;
-      out.push({ w: o.w, pos: typeof o.pos === "string" ? o.pos : "" });
-    }
-  }
-  return out;
-}
-var UNIT_TTL_MS = 5e3;
-var UnitWords = class {
-  constructor(app) {
-    this.app = app;
-    this.cache = /* @__PURE__ */ new Map();
-  }
-  of(path, fm) {
-    var _a;
-    const book = fm == null ? void 0 : fm["book"];
-    const unit = fm == null ? void 0 : fm["rf-unit"];
-    if (book === void 0 || unit === void 0) return [];
-    const key7 = `${path}
-${String(book)}
-${String(unit)}`;
-    const hit = this.cache.get(key7);
-    if (hit && Date.now() - hit.at < UNIT_TTL_MS) return hit.words;
-    const words = [];
-    const { vault, metadataCache } = this.app;
-    for (const f of vault.getMarkdownFiles()) {
-      if (f.path === path) continue;
-      const o = (_a = metadataCache.getFileCache(f)) == null ? void 0 : _a.frontmatter;
-      if ((o == null ? void 0 : o["rf-source"]) === "story" && o["book"] === book && o["rf-unit"] === unit) words.push(...wordsOf3(o));
-    }
-    this.cache.set(key7, { at: Date.now(), words });
-    return words;
-  }
-};
 
 // src/ui/reading/StoryCloze.ts
 var CLOZE_CLS = "vt-cloze";
@@ -51133,7 +51594,7 @@ var ABBREVIATIONS = /* @__PURE__ */ new Set(["mr", "mrs", "ms", "dr", "st", "vs"
 var BREAK_RE2 = /([.?!]+)([)"'”’\]]*)\s+(?=[A-Z0-9"“‘'([])/g;
 var SHORT_WORDS = 8;
 var HEADING_WORDS = 7;
-function wordCount(s2) {
+function wordCount2(s2) {
   return s2.split(/\s+/).filter(Boolean).length;
 }
 function isAbbreviation(before) {
@@ -51144,7 +51605,7 @@ function isAbbreviation(before) {
   if (/^(?:[A-Za-z]\.)+[A-Za-z]$/.test(token2)) return true;
   return ABBREVIATIONS.has(token2.toLowerCase());
 }
-function splitSentences2(text2) {
+function splitSentences3(text2) {
   var _a;
   const t2 = text2.replace(/\s+/g, " ").trim();
   if (!t2) return [];
@@ -51162,9 +51623,9 @@ function splitSentences2(text2) {
 function segmentParagraph(text2) {
   const out = [];
   let buf = "";
-  for (const s2 of splitSentences2(text2)) {
+  for (const s2 of splitSentences3(text2)) {
     buf = buf ? `${buf} ${s2}` : s2;
-    if (wordCount(buf) > SHORT_WORDS) {
+    if (wordCount2(buf) > SHORT_WORDS) {
       out.push(buf);
       buf = "";
     }
@@ -57207,15 +57668,15 @@ async function quickSave(word, deps) {
 }
 
 // src/services/anchors/restoreArticle.ts
-function bare(text2) {
+function bare2(text2) {
   return normalizeParagraph(text2.replace(/%%[\s\S]*?%%/g, " "));
 }
 var MIN_PREFIX = 20;
 function firstPiece(sections, snapshot2) {
-  const want = bare(snapshot2);
+  const want = bare2(snapshot2);
   if (!want) return void 0;
   return sections.find((s2) => {
-    const have = bare(s2.text);
+    const have = bare2(s2.text);
     return have === want || have.length >= MIN_PREFIX && want.startsWith(have);
   });
 }
