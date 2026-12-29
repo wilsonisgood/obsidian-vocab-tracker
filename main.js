@@ -35,7 +35,7 @@ __export(main_exports, {
   default: () => VocabTrackerPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian82 = require("obsidian");
+var import_obsidian83 = require("obsidian");
 
 // src/core/text/wordRe.ts
 function escapeRe(s2) {
@@ -65,8 +65,11 @@ function replaceOutsideCode(content, re, repl) {
   }
   return lines4.join("\n");
 }
+var FRONTMATTER = /^---[ \t]*\r?\n(?:[\s\S]*?\r?\n)?---[ \t]*(?:\r?\n|$)/;
 function wrapOutsideCode(content, re) {
-  return replaceOutsideCode(content, re, "==$&==");
+  var _a, _b;
+  const head = (_b = (_a = FRONTMATTER.exec(content)) == null ? void 0 : _a[0]) != null ? _b : "";
+  return head + replaceOutsideCode(content.slice(head.length), re, "==$&==");
 }
 
 // src/core/text/sentence.ts
@@ -50500,9 +50503,10 @@ var StoryCloze = class {
     this.popup = null;
     this.guessTimers = /* @__PURE__ */ new WeakMap();
     this.process = (el2, ctx) => {
+      var _a;
       const path = ctx.sourcePath;
       if (!path || this.deps.prefs(path).cloze !== true) return;
-      const fm = this.deps.frontmatterOf(path);
+      const fm = (_a = this.deps.frontmatterOf(path)) != null ? _a : ctx.frontmatter;
       if ((fm == null ? void 0 : fm["rf-source"]) !== "story") return;
       this.buildLookup();
       if (!this.lookup) return;
@@ -50511,12 +50515,12 @@ var StoryCloze = class {
       const info = ctx.getSectionInfo(el2);
       let unit = null;
       paragraphs.forEach((p, idx) => {
-        var _a;
+        var _a2;
         if (p.closest(SKIP3) || p.querySelector(`.${CLOZE_CLS}`)) return;
         const found = this.occurrences(p);
         if (!found) return;
         unit != null ? unit : unit = this.units.of(path, fm);
-        this.blank(p, found.occ, found.text, path, chapter, unit, ((_a = info == null ? void 0 : info.lineStart) != null ? _a : 0) * 100 + idx);
+        this.blank(p, found.occ, found.text, path, chapter, unit, ((_a2 = info == null ? void 0 : info.lineStart) != null ? _a2 : 0) * 100 + idx);
       });
     };
     this.units = new UnitWords(deps.app);
@@ -53523,9 +53527,9 @@ var TriviaService = class {
     const subject = this.entry(subjectOf2(this.thread(), turn));
     if (!subject) return void 0;
     const { title, body } = splitTrivia(turn.content);
-    const mentions = new WordIndex(this.deps.vocab.entries).mentions(`${title}
+    const mentions2 = new WordIndex(this.deps.vocab.entries).mentions(`${title}
 ${body}`, /* @__PURE__ */ new Set([subject.id]));
-    return this.deps.learn.putTrivia({ id: this.newId(), entryId: subject.id, mentions, title, body, fromTurnId: turnId });
+    return this.deps.learn.putTrivia({ id: this.newId(), entryId: subject.id, mentions: mentions2, title, body, fromTurnId: turnId });
   }
   unfavorite(itemId) {
     this.deps.learn.deleteTrivia(itemId);
@@ -55256,6 +55260,7 @@ var WordlistService = class extends TypedEmitter {
 };
 
 // src/ui/reading/vocabHighlight.ts
+var import_obsidian75 = require("obsidian");
 var VOCAB_AUTO_CLS = "vt-vocab-auto";
 function highlightVocabWords(el2, lookup) {
   var _a;
@@ -55282,28 +55287,67 @@ function highlightVocabWords(el2, lookup) {
     node.replaceWith(frag);
   }
 }
+function mentions(el2, lookup) {
+  var _a;
+  const walker = document.createTreeWalker(el2, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (segmentText((_a = n.nodeValue) != null ? _a : "", lookup)) return true;
+  return false;
+}
+function clearHighlights(el2) {
+  const parents = /* @__PURE__ */ new Set();
+  el2.querySelectorAll(`mark.${VOCAB_AUTO_CLS}, .${EXAM_WORD_CLS}`).forEach((hit) => {
+    if (hit.parentNode) parents.add(hit.parentNode);
+    hit.replaceWith(...Array.from(hit.childNodes));
+  });
+  parents.forEach((p) => p.normalize());
+}
+function changedWords(before, after) {
+  return /* @__PURE__ */ new Set([...[...before].filter((w2) => !after.has(w2)), ...[...after].filter((w2) => !before.has(w2))]);
+}
 var VocabHighlighter = class {
   constructor(deps) {
     this.deps = deps;
-    this.key = null;
+    this.settings = null;
+    this.words = /* @__PURE__ */ new Set();
     this.lookup = null;
-    this.process = (el2) => {
-      if (this.key === null) this.build();
+    // Sections on screen or kept by a reading view.
+    this.live = /* @__PURE__ */ new Set();
+    this.process = (el2, ctx) => {
+      if (this.settings === null) this.build();
+      const child = new import_obsidian75.MarkdownRenderChild(el2);
+      child.register(() => this.live.delete(el2));
+      this.live.add(el2);
+      ctx.addChild(child);
       if (this.lookup) highlightVocabWords(el2, this.lookup);
     };
   }
   // Call on the store's data:changed.
   refresh() {
-    const before = this.key;
+    var _a, _b;
+    const settings = this.settings;
+    const words = this.words;
     this.build();
-    if (before !== null && before !== this.key) this.deps.rerender();
+    if (settings === null) return;
+    if (settings !== this.settings) return this.deps.rerender();
+    const changed = changedWords(words, this.words);
+    if (!changed.size) return;
+    this.update(vocabLookup(changed, this.deps.inflections()));
+    (_b = (_a = this.deps).wordsChanged) == null ? void 0 : _b.call(_a);
+  }
+  update(changed) {
+    for (const el2 of this.live) {
+      if (!mentions(el2, changed)) continue;
+      clearHighlights(el2);
+      if (this.lookup) highlightVocabWords(el2, this.lookup);
+      this.deps.redecorate(el2);
+    }
   }
   build() {
     const enabled = this.deps.enabled();
     const inflections = this.deps.inflections();
-    const words = enabled ? savedWords(this.deps.entries()) : /* @__PURE__ */ new Set();
-    this.key = `${enabled}|${inflections}|${[...words].sort().join(" ")}`;
-    this.lookup = words.size > 0 ? vocabLookup(words, inflections) : null;
+    this.words = enabled ? savedWords(this.deps.entries()) : /* @__PURE__ */ new Set();
+    this.settings = `${enabled}|${inflections}`;
+    this.lookup = this.words.size > 0 ? vocabLookup(this.words, inflections) : null;
   }
 };
 
@@ -55589,7 +55633,7 @@ async function refreshStaleDictionary(entry, dictionary) {
 }
 
 // src/platform/ObsidianVault.ts
-var import_obsidian75 = require("obsidian");
+var import_obsidian76 = require("obsidian");
 var Unchanged = class {
   constructor(text2) {
     this.text = text2;
@@ -55614,7 +55658,7 @@ var ObsidianVault = class {
   // ── shared ────────────────────────────────────────────────────────────
   async read(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    return file instanceof import_obsidian75.TFile ? this.app.vault.cachedRead(file) : null;
+    return file instanceof import_obsidian76.TFile ? this.app.vault.cachedRead(file) : null;
   }
   // ── task G ────────────────────────────────────────────────────────────
   // vault.process(file, fn). Rethrow whatever `fn` throws unchanged:
@@ -55624,7 +55668,7 @@ var ObsidianVault = class {
   // minAppVersion ≥ 1.1.0 in manifest.json.
   async process(path, fn) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian75.TFile)) throw new Error(`File not found: ${path}`);
+    if (!(file instanceof import_obsidian76.TFile)) throw new Error(`File not found: ${path}`);
     try {
       return await this.app.vault.process(file, (text2) => {
         const next = fn(text2);
@@ -55670,19 +55714,19 @@ var ObsidianVault = class {
     component.registerEvent(
       vault.on("delete", (file) => {
         var _a, _b;
-        if (file instanceof import_obsidian75.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
+        if (file instanceof import_obsidian76.TFolder) (_a = this.managed) == null ? void 0 : _a.deleteUnder(file.path);
         else (_b = this.managed) == null ? void 0 : _b.delete(file.path);
       })
     );
     if (workspace.layoutReady) this.markResolved();
   }
   exists(path) {
-    return this.app.vault.getAbstractFileByPath((0, import_obsidian75.normalizePath)(path)) !== null;
+    return this.app.vault.getAbstractFileByPath((0, import_obsidian76.normalizePath)(path)) !== null;
   }
   // Creates missing parent folders; rejects when the file already exists.
   async create(path, content) {
     var _a;
-    const target = (0, import_obsidian75.normalizePath)(path);
+    const target = (0, import_obsidian76.normalizePath)(path);
     if (this.app.vault.getAbstractFileByPath(target)) throw new Error(`File already exists: ${target}`);
     await this.ensureFolder(parentOf(target));
     const file = await this.app.vault.create(target, content);
@@ -55693,8 +55737,8 @@ var ObsidianVault = class {
   // target exists (never overwrites).
   async rename(from, to) {
     var _a;
-    const source = (0, import_obsidian75.normalizePath)(from);
-    const target = (0, import_obsidian75.normalizePath)(to);
+    const source = (0, import_obsidian76.normalizePath)(from);
+    const target = (0, import_obsidian76.normalizePath)(to);
     const file = this.app.vault.getAbstractFileByPath(source);
     if (!file) throw new Error(`File not found: ${source}`);
     if (source === target) return;
@@ -55750,11 +55794,11 @@ var ObsidianVault = class {
     var _a;
     const index2 = this.managed;
     if (!index2) return;
-    if (file instanceof import_obsidian75.TFolder) {
+    if (file instanceof import_obsidian76.TFolder) {
       index2.moveUnder(oldPath, file.path);
     } else if (index2.has(oldPath)) {
       index2.move(oldPath, file.path);
-    } else if (file instanceof import_obsidian75.TFile) {
+    } else if (file instanceof import_obsidian76.TFile) {
       index2.set(file.path, managedRefOf((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter));
     }
   }
@@ -55776,12 +55820,12 @@ var ObsidianVault = class {
     for (let i = 1; i <= parts.length; i++) {
       const path = parts.slice(0, i).join("/");
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian75.TFolder) continue;
+      if (existing instanceof import_obsidian76.TFolder) continue;
       if (existing) throw new Error(`Not a folder: ${path}`);
       try {
         await this.app.vault.createFolder(path);
       } catch (e) {
-        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian75.TFolder)) throw e;
+        if (!(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian76.TFolder)) throw e;
       }
     }
   }
@@ -56897,8 +56941,8 @@ var SeedRecord = class {
 };
 
 // src/ui/blocks/wordReview.ts
-var import_obsidian76 = require("obsidian");
-var WordReviewModal = class extends import_obsidian76.Modal {
+var import_obsidian77 = require("obsidian");
+var WordReviewModal = class extends import_obsidian77.Modal {
   constructor(host, entry) {
     super(host.app);
     this.host = host;
@@ -56929,7 +56973,7 @@ function openWordReview(host, entry) {
 }
 
 // src/ui/reading/PluginNoteChrome.ts
-var import_obsidian77 = require("obsidian");
+var import_obsidian78 = require("obsidian");
 var PLUGIN_NOTE_CLASS = "vt-plugin-note";
 var HIDE_TITLE_CLASS = "vt-hide-inline-title";
 var HIDE_FIRST_HEADING_CLASS = "vt-hide-first-heading";
@@ -56964,7 +57008,7 @@ var PluginNoteChrome = class {
     if (this.disposed) return;
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian77.MarkdownView)) continue;
+      if (!(view instanceof import_obsidian78.MarkdownView)) continue;
       const file = view.file;
       const cache2 = file ? this.app.metadataCache.getFileCache(file) : null;
       const el2 = view.containerEl;
@@ -56986,7 +57030,7 @@ var PluginNoteChrome = class {
 };
 
 // src/ui/reading/openInPreview.ts
-var import_obsidian78 = require("obsidian");
+var import_obsidian79 = require("obsidian");
 function isInFolder(path, folder) {
   if (!/\.md$/i.test(path)) return false;
   const trimmed = folder.replace(/^\/+/, "").replace(/\/+$/, "");
@@ -57011,7 +57055,7 @@ function installOpenInPreview(plugin, folder) {
   let lastActive = null;
   const processLeaf = (leaf) => {
     const view = leaf.view;
-    if (!(view instanceof import_obsidian78.MarkdownView) || !view.file) return;
+    if (!(view instanceof import_obsidian79.MarkdownView) || !view.file) return;
     const next = { leafId: idOf(leaf), path: view.file.path };
     const switchNow = shouldSwitchToPreview(lastActive, next, folder());
     lastActive = next;
@@ -57021,7 +57065,7 @@ function installOpenInPreview(plugin, folder) {
       var _a;
       if (attempt > 20) return;
       const currentView = leaf.view;
-      if (!(currentView instanceof import_obsidian78.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
+      if (!(currentView instanceof import_obsidian79.MarkdownView) || ((_a = currentView.file) == null ? void 0 : _a.path) !== stable.path) return;
       if (currentView.getMode() !== "source") return;
       const viewState = leaf.getViewState();
       void leaf.setViewState({ ...viewState, state: { ...viewState.state, mode: "preview" } }).then(() => {
@@ -57063,10 +57107,10 @@ function planTap(action, tracked) {
 }
 
 // src/ui/mobile/WordSheet.ts
-var import_obsidian80 = require("obsidian");
+var import_obsidian81 = require("obsidian");
 
 // src/ui/mobile/BottomSheet.ts
-var import_obsidian79 = require("obsidian");
+var import_obsidian80 = require("obsidian");
 
 // src/ui/mobile/sheetGeometry.ts
 var TAP_SLOP_PX = 6;
@@ -57207,7 +57251,7 @@ var BottomSheet = class {
     grab.createDiv({ cls: "vt-sheet-grab" });
     const close = grab.createEl("button", { cls: "vt-sheet-close clickable-icon" });
     close.setAttr("aria-label", opts.closeLabel);
-    (0, import_obsidian79.setIcon)(close, "x");
+    (0, import_obsidian80.setIcon)(close, "x");
     close.addEventListener("click", () => this.close());
     grab.addEventListener("pointerdown", this.onPointerDown);
     grab.addEventListener("pointermove", this.onPointerMove);
@@ -57351,7 +57395,7 @@ function isTextInput(target) {
 
 // src/ui/mobile/WordSheet.ts
 var KEYBOARD_PROBE_PATH = "Vocab Tracker \u9375\u76E4\u8A3A\u65B7.md";
-var WordSheet = class extends import_obsidian80.Component {
+var WordSheet = class extends import_obsidian81.Component {
   constructor(plugin, opts = {}) {
     super();
     this.plugin = plugin;
@@ -57614,12 +57658,12 @@ ${block}`);
     this.cancelRebind();
     try {
       if (!await this.plugin.threads.rebindParagraph(threadId, ref)) return;
-      new import_obsidian80.Notice(t("paragraph.rebind.done"));
+      new import_obsidian81.Notice(t("paragraph.rebind.done"));
       this.view = { kind: "paragraph", route: { name: "paragraph", threadId } };
       this.show();
     } catch (e) {
       console.error("Vocab Tracker: rebind failed", e);
-      new import_obsidian80.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian81.Notice(t("paragraph.rebind.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
 };
@@ -57889,7 +57933,7 @@ function snapshot(e) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var import_obsidian81 = require("obsidian");
+var import_obsidian82 = require("obsidian");
 
 // src/ui/word/deleteEntryImpact.ts
 function deletionImpactLines(impact) {
@@ -57903,7 +57947,7 @@ function deletionImpactLines(impact) {
 }
 
 // src/ui/word/DeleteEntryModal.ts
-var DeleteEntryModal = class extends import_obsidian81.Modal {
+var DeleteEntryModal = class extends import_obsidian82.Modal {
   constructor(app, word, impact, onResult) {
     super(app);
     this.word = word;
@@ -57932,11 +57976,11 @@ var DeleteEntryModal = class extends import_obsidian81.Modal {
       el2.createEl("p", { text: t("deleteEntry.noLinks"), cls: "vt-settings-muted" });
     }
     if (this.impact.wordPageExists) {
-      new import_obsidian81.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
+      new import_obsidian82.Setting(el2).setName(t("deleteEntry.trashWordPage")).addToggle(
         (toggle2) => toggle2.setValue(this.trashWordPage).onChange((v5) => this.trashWordPage = v5)
       );
     }
-    new import_obsidian81.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
+    new import_obsidian82.Setting(el2).addButton((b) => b.setButtonText(t("deleteEntry.cancel")).onClick(() => this.close())).addButton(
       (b) => b.setButtonText(t("deleteEntry.confirm")).setWarning().onClick(() => {
         this.confirmed = true;
         this.onResult({ trashWordPage: this.trashWordPage });
@@ -57972,21 +58016,22 @@ function saveDnaBudget(v5) {
   } catch (e) {
   }
 }
-function rerenderKeepingScroll(view) {
-  const preview2 = view.previewMode;
-  const line2 = preview2.getScroll();
-  preview2.rerender(true);
-  requestAnimationFrame(() => {
-    preview2.applyScroll(line2);
-    requestAnimationFrame(() => preview2.applyScroll(line2));
-  });
-}
-var KEEP_PIXELS_MS = 1200;
-function rerenderKeepingPixels(view) {
+var KEEP_PLACE_MS = 1200;
+function rerenderKeepingScroll(view, settleMs = KEEP_PLACE_MS) {
   var _a;
   const preview2 = view.previewMode;
   const scroller = (_a = preview2.containerEl.querySelector(".markdown-preview-view")) != null ? _a : preview2.containerEl;
+  const sections = () => Array.from(scroller.querySelectorAll(".markdown-preview-sizer > div[class*='el-']")).map((el2) => {
+    var _a2;
+    return {
+      text: (_a2 = el2.textContent) != null ? _a2 : "",
+      top: el2.getBoundingClientRect().top,
+      bottom: el2.getBoundingClientRect().bottom
+    };
+  });
   const top = scroller.scrollTop;
+  const box = scroller.getBoundingClientRect();
+  const anchors = sections().filter((s2) => s2.text.trim() && s2.bottom > box.top && s2.top < box.bottom);
   let stopped = false;
   const stop = () => {
     stopped = true;
@@ -57994,16 +58039,24 @@ function rerenderKeepingPixels(view) {
   };
   preview2.rerender(true);
   for (const ev2 of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.addEventListener(ev2, stop, { passive: true });
-  const until = Date.now() + KEEP_PIXELS_MS;
+  const until = Date.now() + settleMs;
   const tick = () => {
     if (stopped) return;
-    if (Math.abs(scroller.scrollTop - top) > 1) scroller.scrollTop = top;
+    const now2 = sections();
+    let off = top - scroller.scrollTop;
+    for (const a2 of anchors) {
+      const same = now2.filter((s2) => s2.text === a2.text);
+      if (same.length !== 1) continue;
+      off = same[0].top - a2.top;
+      break;
+    }
+    if (Math.abs(off) > 1) scroller.scrollTop += off;
     if (Date.now() < until) requestAnimationFrame(tick);
     else stop();
   };
   requestAnimationFrame(tick);
 }
-var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
+var VocabTrackerPlugin = class extends import_obsidian83.Plugin {
   constructor() {
     super(...arguments);
     this.vocabData = { entries: [] };
@@ -58124,7 +58177,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         create: (p, c4) => this.vault.create(p, c4),
         process: (p, fn) => this.vault.process(p, fn),
         findNote: (id2) => this.vault.findManaged("ai-note", id2),
-        onSaved: (path) => new import_obsidian82.Notice(t("buddy.archived", { path })),
+        onSaved: (path) => new import_obsidian83.Notice(t("buddy.archived", { path })),
         digestReady: () => this.ai.status() === "ready",
         isSavedWord: (w2) => this.isWordSaved(w2),
         // 單字頁 of a word in the list; null when it has none yet.
@@ -58345,7 +58398,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian83.TFolder ? f.children.map((c4) => c4.path) : [];
         }
       },
       folder: () => this.files.paths().goals,
@@ -58411,7 +58464,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         read: (p) => this.vault.read(p),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian83.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -58437,7 +58490,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         process: (p, fn) => this.vault.process(p, fn),
         list: (folder) => {
           const f = this.app.vault.getAbstractFileByPath(folder);
-          return f instanceof import_obsidian82.TFolder ? f.children.map((c4) => c4.path) : [];
+          return f instanceof import_obsidian83.TFolder ? f.children.map((c4) => c4.path) : [];
         },
         frontmatterOf: (p) => this.frontmatterOf(p)
       },
@@ -58551,13 +58604,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       openPath: (p) => this.openNote(p)
     });
     this.registerEvent(
-      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian82.TFolder))
+      this.app.vault.on("rename", (file, oldPath) => void this.files.handleRename(oldPath, file.path, file instanceof import_obsidian83.TFolder))
     );
-    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian82.TFolder)));
+    this.registerEvent(this.app.vault.on("delete", (file) => this.files.handleDelete(file.path, file instanceof import_obsidian83.TFolder)));
     this.app.workspace.onLayoutReady(() => {
       this.registerEvent(
         this.app.vault.on("create", (file) => {
-          if (file instanceof import_obsidian82.TFile && file.extension === "md") void this.restoreArticle(file);
+          if (file instanceof import_obsidian83.TFile && file.extension === "md") void this.restoreArticle(file);
         })
       );
       window.setTimeout(() => void this.restoreLostArticles().catch((e) => console.error("Vocab Tracker: restore sweep failed", e)), 5e3);
@@ -58585,7 +58638,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         trivia: this.trivia,
         // The bottom sheet on iPhone.
         openInSidebar: (entry) => this.surfaces.openWordCard(entry.id, "ai"),
-        notify: (m2) => new import_obsidian82.Notice(m2)
+        notify: (m2) => new import_obsidian83.Notice(m2)
       })
     );
     new PluginNoteChrome(this.app).attach(this);
@@ -58624,7 +58677,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         var _a;
         for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
           const view = leaf.view;
-          if (view instanceof import_obsidian82.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
+          if (view instanceof import_obsidian83.MarkdownView && ((_a = view.file) == null ? void 0 : _a.path) === path && view.getMode() === "preview") {
             rerenderKeepingScroll(view);
           }
         }
@@ -58647,17 +58700,25 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       entries: () => this.store.entries,
       enabled: () => resolveUiPrefs(this.store.settings.ui).highlightSaved,
       inflections: () => this.wordlistSettings().inflections,
-      rerender: () => this.rerenderReadingViews()
+      rerender: () => this.rerenderReadingViews(),
+      redecorate: (el2) => {
+        el2.querySelectorAll(`mark.${VOCAB_AUTO_CLS}`).forEach((mark) => this.bindMark(mark));
+        this.underlineExamWords(el2);
+      },
+      // 挖空 turns liked words into blanks: those notes do need a re-render.
+      wordsChanged: () => {
+        for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
+          const view = leaf.view;
+          if (view instanceof import_obsidian83.MarkdownView && view.file && this.noteReviewPanels.prefsFor(view.file.path).cloze === true) {
+            rerenderKeepingScroll(view);
+          }
+        }
+      }
     });
     this.register(this.store.events.on("data:changed", () => vocabHighlight.refresh()));
     this.registerMarkdownPostProcessor(vocabHighlight.process);
     this.registerMarkdownPostProcessor(this.processMarks.bind(this));
-    this.registerMarkdownPostProcessor((el2) => {
-      const lookup = this.wordlists.highlightLookup();
-      if (!lookup) return;
-      const s2 = this.wordlistSettings();
-      highlightExamWords(el2, lookup, (tag) => tagColor(s2, tag));
-    });
+    this.registerMarkdownPostProcessor((el2) => this.underlineExamWords(el2));
     this.registerDomEvent(document, "click", this.handleReadingClick.bind(this));
     registerBlocks(this);
     this.addCommand({
@@ -58666,8 +58727,8 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       callback: () => {
         const key7 = previousWeek(this.report.today()).key;
         void this.report.write(key7, { overwrite: true }).then((r) => {
-          if (r === "written") new import_obsidian82.Notice(t("dashboard.report.written", { key: key7 }));
-          else if (r === "empty") new import_obsidian82.Notice(t("dashboard.report.empty"));
+          if (r === "written") new import_obsidian83.Notice(t("dashboard.report.written", { key: key7 }));
+          else if (r === "empty") new import_obsidian83.Notice(t("dashboard.report.empty"));
         });
       }
     });
@@ -58751,7 +58812,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", async (file, oldPath) => {
-        if (!(file instanceof import_obsidian82.TFile)) return;
+        if (!(file instanceof import_obsidian83.TFile)) return;
         const changed = updateSourcePaths(this.vocabData.entries, oldPath, file.path);
         if (changed.length) await this.store.touchMany(changed);
         await this.noteImports.rename(oldPath, file.path);
@@ -58881,7 +58942,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         await this.store.touch(existing);
       }
       if (!existing.liked) await this.store.setLiked(existing, true);
-      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian82.Notice(t("goal.vocab.added", { word: existing.word }));
+      if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian83.Notice(t("goal.vocab.added", { word: existing.word }));
       return existing;
     }
     const entry = this.newEntry(String(Date.now()), w2.word.trim(), {
@@ -58893,7 +58954,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     });
     await this.store.addEntry(entry);
     void this.enrichEntry(entry, { quiet: true });
-    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian82.Notice(t("goal.vocab.added", { word: entry.word }));
+    if (!(opts == null ? void 0 : opts.quiet)) new import_obsidian83.Notice(t("goal.vocab.added", { word: entry.word }));
     return entry;
   }
   goalModalDeps() {
@@ -58931,11 +58992,11 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     try {
       await this.loadLearner();
       const path = await this.goalWrite.openOrCreate(goalId);
-      if (!path) return void new import_obsidian82.Notice(t("goal.write.noGoal"));
+      if (!path) return void new import_obsidian83.Notice(t("goal.write.noGoal"));
       await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: open writing note failed", e);
-      new import_obsidian82.Notice(t("goal.write.openFailed"));
+      new import_obsidian83.Notice(t("goal.write.openFailed"));
     }
   }
   // Shows a goal on the grammar map's 我的目標 tab.
@@ -59080,7 +59141,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       if (plan.retag.length) await this.store.touchMany(plan.retag.map((r) => r.entry));
       await this.noteImports.mark(file.path, nowIso());
       if (created2.length || plan.retag.length) {
-        new import_obsidian82.Notice(
+        new import_obsidian83.Notice(
           t("exam.import.done", { note: file.basename, added: created2.length, tagged: plan.retag.length })
         );
         this.renderSidebar();
@@ -59130,7 +59191,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     (_a = this.sidebarView()) == null ? void 0 : _a.render();
   }
   registerWordlistEvents() {
-    const reload = (0, import_obsidian82.debounce)(() => void this.wordlists.reload(), 800, true);
+    const reload = (0, import_obsidian83.debounce)(() => void this.wordlists.reload(), 800, true);
     const inLists = (path) => inFolder(path, this.wordlistSettings().folder);
     const onChange = (file, oldPath) => {
       if (inLists(file.path) || oldPath && inLists(oldPath)) reload();
@@ -59138,7 +59199,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     this.registerEvent(this.app.vault.on("create", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("delete", (f) => onChange(f)));
     this.registerEvent(this.app.vault.on("rename", (f, oldPath) => onChange(f, oldPath)));
-    const rescanActive = (0, import_obsidian82.debounce)(() => this.refreshExamStrip(), 1500, true);
+    const rescanActive = (0, import_obsidian83.debounce)(() => this.refreshExamStrip(), 1500, true);
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
         var _a;
@@ -59158,15 +59219,17 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     });
   }
   // Re-runs post-processors so underlines follow the current lists/settings.
+  // No settling: this also runs at startup (lists loaded), while Obsidian is
+  // still restoring where the note was.
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof import_obsidian82.MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof import_obsidian83.MarkdownView && view.previewMode) rerenderKeepingScroll(view, 0);
     }
   }
   // NoteReviewHost: the 挖空 switch.
   rerenderKeepingScroll(view) {
-    rerenderKeepingPixels(view);
+    rerenderKeepingScroll(view);
   }
   resetCloze(path) {
     this.storyCloze.reset(path);
@@ -59209,7 +59272,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   }
   // Live Preview hint's 「切換到閱讀模式」.
   async switchToReadingView() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian82.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian83.MarkdownView);
     if (!view) return;
     await view.setState({ ...view.getState(), mode: "preview" }, { history: false });
   }
@@ -59242,7 +59305,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       await this.openNote(await this.files.ensure(id2), where);
     } catch (e) {
       console.error(`Vocab Tracker: couldn't open the ${id2} entry file`, e);
-      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian83.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // The 「單字頁」 button: the word's page, created now if it has none.
@@ -59254,7 +59317,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       if (path) await this.openNote(path);
     } catch (e) {
       console.error("Vocab Tracker: couldn't open the word page", e);
-      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian83.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   // "tab": a new tab, or the tab already showing the note.
@@ -59266,12 +59329,12 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   }
   async openNote(path, where = "current") {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian82.TFile)) return;
+    if (!(file instanceof import_obsidian83.TFile)) return;
     const { workspace } = this.app;
     if (where === "tab") {
       const open = workspace.getLeavesOfType("markdown").find((leaf) => {
         var _a;
-        return leaf.view instanceof import_obsidian82.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
+        return leaf.view instanceof import_obsidian83.MarkdownView && ((_a = leaf.view.file) == null ? void 0 : _a.path) === path;
       });
       if (open) {
         workspace.setActiveLeaf(open, { focus: true });
@@ -59290,7 +59353,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   async likedWordsOfNote(path) {
     var _a;
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof import_obsidian82.TFile) || file.extension !== "md") return [];
+    if (!(file instanceof import_obsidian83.TFile) || file.extension !== "md") return [];
     const text2 = await this.notes.read(path);
     const hits = (await this.wordlists.scan(path, file.stat.mtime, () => this.app.vault.cachedRead(file))).hits;
     const scope = computeNoteScope(this.store.entries, hits, text2, this.wordlistSettings().inflections);
@@ -59320,13 +59383,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       (p) => !!this.app.vault.getAbstractFileByPath(p)
     );
     const old = rename ? this.app.vault.getAbstractFileByPath(rename[0]) : null;
-    if (rename && old instanceof import_obsidian82.TFile) await this.app.fileManager.renameFile(old, rename[1]);
+    if (rename && old instanceof import_obsidian83.TFile) await this.app.fileManager.renameFile(old, rename[1]);
     if (this.app.vault.getAbstractFileByPath(VOCAB_FILE)) return;
     if (!this.app.vault.getAbstractFileByPath(VOCAB_FOLDER)) {
       await this.app.vault.createFolder(VOCAB_FOLDER);
     }
     const legacy = this.app.vault.getAbstractFileByPath(VOCAB_FILE_LEGACY);
-    if (legacy instanceof import_obsidian82.TFile) {
+    if (legacy instanceof import_obsidian83.TFile) {
       await this.app.fileManager.renameFile(legacy, VOCAB_FILE);
       return;
     }
@@ -59388,13 +59451,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     }
   }
   showWordMenu(evt, word, ctx, exists) {
-    const menu = new import_obsidian82.Menu();
+    const menu = new import_obsidian83.Menu();
     menu.addItem((item) => {
       item.setTitle(t(exists ? "mobile.menu.open" : "mobile.menu.add", { word }));
       item.setIcon(exists ? "book-open" : "plus");
       item.onClick(async () => {
         const added2 = await this.addWordToVocab(word, ctx);
-        if (added2) new import_obsidian82.Notice(t("mobile.menu.added", { word }));
+        if (added2) new import_obsidian83.Notice(t("mobile.menu.added", { word }));
       });
     });
     menu.showAtMouseEvent(evt);
@@ -59414,13 +59477,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
           await this.deleteEntry(entry);
           this.renderSidebar();
         },
-        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian82.Notice(text2)
+        notify: (text2, actions) => (actions == null ? void 0 : actions.length) ? actionNotice(text2, actions) : new import_obsidian83.Notice(text2)
       });
       this.renderSidebar();
       (_a = this.sidebarView()) == null ? void 0 : _a.locateWord(word);
     } catch (e) {
       console.error("Vocab Tracker: couldn't save the word", e);
-      new import_obsidian82.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
+      new import_obsidian83.Notice(t("wordPage.failed", { error: e instanceof Error ? e.message : String(e) }));
     }
   }
   getWordContext(x3, y3) {
@@ -59535,7 +59598,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     if (!entry.source || !entry.source.path) return;
     const file = this.app.vault.getAbstractFileByPath(entry.source.path);
     if (!file) {
-      new import_obsidian82.Notice("Source note not found: " + entry.source.path);
+      new import_obsidian83.Notice("Source note not found: " + entry.source.path);
       return;
     }
     const leaf = this.app.workspace.getLeaf(false);
@@ -59560,13 +59623,13 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
       await this.store.touch(entry);
       if (opts.quiet) return;
       this.renderSidebar();
-      if (opts.verbose) new import_obsidian82.Notice(`Vocab Tracker: fetched "${entry.word}"`);
+      if (opts.verbose) new import_obsidian83.Notice(`Vocab Tracker: fetched "${entry.word}"`);
     } catch (e) {
       console.error("Vocab Tracker: dictionary fetch failed", e);
       const kind = dictionaryErrorKind(e);
       if (kind === "network") this.unreachable.add(entry.id);
       if (opts.quiet) return;
-      new import_obsidian82.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
+      new import_obsidian83.Notice(t(`dictionary.error.${kind}`, { word: entry.word }), kind === "network" ? 8e3 : void 0);
     }
   }
   // See `unreachable`. At most every NETWORK_RETRY_GAP_MS: iPhone fires
@@ -59641,7 +59704,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
         return r.content;
       });
       if (result.rebound || result.highlighted) {
-        new import_obsidian82.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
+        new import_obsidian83.Notice(t("article.restored", { threads: result.rebound, words: result.highlighted }));
       }
     } catch (e) {
       console.error("Vocab Tracker: couldn't restore the article's anchors", e);
@@ -59657,7 +59720,7 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
     for (const e of this.store.entries) if (!e.deletedAt && ((_a = e.source) == null ? void 0 : _a.path)) paths.add(e.source.path);
     for (const path of paths) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (file instanceof import_obsidian82.TFile && file.extension === "md") await this.restoreArticle(file, true);
+      if (file instanceof import_obsidian83.TFile && file.extension === "md") await this.restoreArticle(file, true);
     }
   }
   async unhighlightWord(word, path) {
@@ -59670,14 +59733,21 @@ var VocabTrackerPlugin = class extends import_obsidian82.Plugin {
   }
   // ── Mark click handler ─────────────────────────────────────────
   processMarks(el2, _ctx) {
-    el2.querySelectorAll("mark").forEach((mark) => {
-      var _a, _b, _c;
-      const word = (_c = (_b = mark.dataset.vtWord) != null ? _b : (_a = mark.textContent) == null ? void 0 : _a.trim()) != null ? _c : "";
-      if (!word) return;
-      mark.addClass("vt-tracked-mark");
-      mark.setAttr("aria-label", t("mobile.mark.label", { word }));
-      mark.addEventListener("click", () => void this.surfaces.revealWord(word));
-    });
+    el2.querySelectorAll("mark").forEach((mark) => this.bindMark(mark));
+  }
+  bindMark(mark) {
+    var _a, _b, _c;
+    const word = (_c = (_b = mark.dataset.vtWord) != null ? _b : (_a = mark.textContent) == null ? void 0 : _a.trim()) != null ? _c : "";
+    if (!word) return;
+    mark.addClass("vt-tracked-mark");
+    mark.setAttr("aria-label", t("mobile.mark.label", { word }));
+    mark.addEventListener("click", () => void this.surfaces.revealWord(word));
+  }
+  underlineExamWords(el2) {
+    const lookup = this.wordlists.highlightLookup();
+    if (!lookup) return;
+    const s2 = this.wordlistSettings();
+    highlightExamWords(el2, lookup, (tag) => tagColor(s2, tag));
   }
 };
 /*! Bundled license information:

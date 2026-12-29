@@ -69,7 +69,8 @@ export class StoryCloze {
   process = (el: HTMLElement, ctx: MarkdownPostProcessorContext): void => {
     const path = ctx.sourcePath;
     if (!path || this.deps.prefs(path).cloze !== true) return;
-    const fm = this.deps.frontmatterOf(path);
+    // Just after ♡ writes its ==mark== the metadata cache is empty for a moment.
+    const fm = this.deps.frontmatterOf(path) ?? (ctx.frontmatter as Record<string, unknown> | undefined);
     if (fm?.["rf-source"] !== "story") return;
     this.buildLookup();
     if (!this.lookup) return;

@@ -17,6 +17,12 @@ export function replaceOutsideCode(content: string, re: RegExp, repl: string): s
   return lines.join("\n");
 }
 
+// Properties are data, not prose: a story's rf-words lists the very words
+// that get saved, and "==chemistry==" there no longer matches the chapter's
+// word. (Taking marks out still covers them, so old damage goes with the word.)
+const FRONTMATTER = /^---[ \t]*\r?\n(?:[\s\S]*?\r?\n)?---[ \t]*(?:\r?\n|$)/;
+
 export function wrapOutsideCode(content: string, re: RegExp): string {
-  return replaceOutsideCode(content, re, "==$&==");
+  const head = FRONTMATTER.exec(content)?.[0] ?? "";
+  return head + replaceOutsideCode(content.slice(head.length), re, "==$&==");
 }
