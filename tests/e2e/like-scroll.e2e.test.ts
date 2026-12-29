@@ -143,6 +143,10 @@ describe("按愛心時文章位置", () => {
     const r = await press(WORDS[2], false);
     console.log("[like-scroll] cloze", r);
     expect(r.cloze).toBe(true);
+    // ♡ marks the text, never the story's word list.
+    const note = await session.cdp.evaluate<string>(`app.vault.adapter.read(${JSON.stringify(NOTE)})`);
+    expect(note).toContain('{w: "wombat",');
+    expect(note).toContain("the ==wombat== went");
     expect(Math.abs(r.end)).toBeLessThanOrEqual(2);
   });
 

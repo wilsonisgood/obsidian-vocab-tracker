@@ -29,4 +29,21 @@ describe("wrapOutsideCode", () => {
   it("wraps matches in == highlight == markers", () => {
     expect(wrapOutsideCode("a cat sat", /cat/g)).toBe("a ==cat== sat");
   });
+
+  it("leaves the frontmatter alone", () => {
+    const fm = '---\nrf-words:\n  - {w: "cat", pos: "noun"}\n---\n';
+    expect(wrapOutsideCode(`${fm}a cat sat`, /cat/g)).toBe(`${fm}a ==cat== sat`);
+    const crlf = "---\r\nw: cat\r\n---\r\n";
+    expect(wrapOutsideCode(`${crlf}a cat`, /cat/g)).toBe(`${crlf}a ==cat==`);
+    expect(wrapOutsideCode("---\n---\ncat", /cat/g)).toBe("---\n---\n==cat==");
+  });
+
+  it("doesn't take a rule in the text, or an unclosed ---, for frontmatter", () => {
+    expect(wrapOutsideCode("cat\n---\ncat\n---\n", /cat/g)).toBe("==cat==\n---\n==cat==\n---\n");
+    expect(wrapOutsideCode("---\ncat", /cat/g)).toBe("---\n==cat==");
+  });
+
+  it("taking marks out still cleans the frontmatter", () => {
+    expect(replaceOutsideCode("---\nw: ==cat==\n---\n==cat==", /==(cat)==/g, "$1")).toBe("---\nw: cat\n---\ncat");
+  });
 });
