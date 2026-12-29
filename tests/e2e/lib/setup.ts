@@ -47,6 +47,9 @@ export async function startSession(port: number): Promise<E2eSession> {
           // 這之前跑完 onload）再判斷要不要自己 enable。
           const start = Date.now();
           while (!app.workspace.layoutReady && Date.now() - start < 20000) await new Promise((r) => setTimeout(r, 200));
+          // layoutReady 之後它可能還在載入（同一個 profile 開過之後就常這樣）：再等一下。
+          const wait = Date.now();
+          while (!app.plugins.plugins["vocab-tracker"] && Date.now() - wait < 4000) await new Promise((r) => setTimeout(r, 200));
           if (!app.plugins.plugins["vocab-tracker"]) {
             await app.plugins.enablePluginAndSave("vocab-tracker");
           }

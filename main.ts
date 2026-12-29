@@ -106,7 +106,7 @@ import { ObsidianWordlists, inFolder } from "./src/platform/ObsidianWordlists";
 import { WordlistService } from "./src/services/wordlists/WordlistService";
 import { resolveWordlistSettings, tagColor, tagEnabled, type WordlistSettings } from "./src/core/model/wordlists";
 import { EXAM_WORD_CLS, highlightExamWords } from "./src/ui/reading/examHighlight";
-import { VocabHighlighter } from "./src/ui/reading/vocabHighlight";
+import { VOCAB_AUTO_CLS, VocabHighlighter } from "./src/ui/reading/vocabHighlight";
 import { NoteImports } from "./src/services/wordlists/NoteImports";
 import { EntryWordIndex } from "./src/services/wordlists/EntryWordIndex";
 import { mergeLevel, planImport } from "./src/core/wordlists/importPlan";
@@ -204,30 +204,25 @@ function saveDnaBudget(v: { day: string; used: number }): void {
 
 // The plugin is the host of every vocab-* block (src/ui/blocks/registry.ts):
 // vocab-word's WordHeaderHost, the M7 blocks' WordLinkHost.
-// 1030: a full reading-view re-render (a first question's ^vt id, new
-// highlights) lands somewhere else — the reader was pulled up a section.
-// Keep the line at the top of the view where it was.
-function rerenderKeepingScroll(view: MarkdownView): void {
-  const preview = view.previewMode;
-  const line = preview.getScroll();
-  preview.rerender(true);
-  requestAnimationFrame(() => {
-    preview.applyScroll(line);
-    requestAnimationFrame(() => preview.applyScroll(line));
-  });
-}
-
-// 規劃書 19 §1.5 挖空: 「同一個位置，不跳走」. Restoring by line (above) puts
-// the top line's section at the top and loses the offset inside it, and a
-// story's figures load after the re-render — on the device the switch moved
-// the text 100–145 px. Keep the scroller's pixel offset instead (blanks
-// barely change heights), re-applied while figures settle; stops as soon as
-// the reader scrolls.
-const KEEP_PIXELS_MS = 1200;
-function rerenderKeepingPixels(view: MarkdownView): void {
+// A full reading-view re-render lands somewhere else, so put the reader back
+// (1030; 規劃書 19 §1.5 「同一個位置，不跳走」). getScroll() / applyScroll()
+// around a re-render came back 100–550 px off on the device, so: the pixel
+// offset first, then line up a section that was on screen (heights above may
+// have changed). A story's figures load after the re-render: `settleMs` keeps
+// at it while they settle, and stops as soon as the reader scrolls.
+const KEEP_PLACE_MS = 1200;
+function rerenderKeepingScroll(view: MarkdownView, settleMs = KEEP_PLACE_MS): void {
   const preview = view.previewMode;
   const scroller = preview.containerEl.querySelector<HTMLElement>(".markdown-preview-view") ?? preview.containerEl;
+  const sections = () =>
+    Array.from(scroller.querySelectorAll<HTMLElement>(".markdown-preview-sizer > div[class*='el-']")).map((el) => ({
+      text: el.textContent ?? "",
+      top: el.getBoundingClientRect().top,
+      bottom: el.getBoundingClientRect().bottom,
+    }));
   const top = scroller.scrollTop;
+  const box = scroller.getBoundingClientRect();
+  const anchors = sections().filter((s) => s.text.trim() && s.bottom > box.top && s.top < box.bottom);
   let stopped = false;
   const stop = () => {
     stopped = true;
@@ -235,10 +230,19 @@ function rerenderKeepingPixels(view: MarkdownView): void {
   };
   preview.rerender(true);
   for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) scroller.addEventListener(ev, stop, { passive: true });
-  const until = Date.now() + KEEP_PIXELS_MS;
+  const until = Date.now() + settleMs;
   const tick = () => {
     if (stopped) return;
-    if (Math.abs(scroller.scrollTop - top) > 1) scroller.scrollTop = top;
+    const now = sections();
+    let off = top - scroller.scrollTop;
+    // An anchor whose own text changed (a new blank) isn't found: next one.
+    for (const a of anchors) {
+      const same = now.filter((s) => s.text === a.text);
+      if (same.length !== 1) continue;
+      off = same[0].top - a.top;
+      break;
+    }
+    if (Math.abs(off) > 1) scroller.scrollTop += off;
     if (Date.now() < until) requestAnimationFrame(tick);
     else stop();
   };
@@ -980,6 +984,19 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
       enabled: () => resolveUiPrefs(this.store.settings.ui).highlightSaved,
       inflections: () => this.wordlistSettings().inflections,
       rerender: () => this.rerenderReadingViews(),
+      redecorate: (el) => {
+        el.querySelectorAll<HTMLElement>(`mark.${VOCAB_AUTO_CLS}`).forEach((mark) => this.bindMark(mark));
+        this.underlineExamWords(el);
+      },
+      // 挖空 turns liked words into blanks: those notes do need a re-render.
+      wordsChanged: () => {
+        for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
+          const view = leaf.view;
+          if (view instanceof MarkdownView && view.file && this.noteReviewPanels.prefsFor(view.file.path).cloze === true) {
+            rerenderKeepingScroll(view);
+          }
+        }
+      },
     });
     this.register(this.store.events.on("data:changed", () => vocabHighlight.refresh()));
     this.registerMarkdownPostProcessor(vocabHighlight.process);
@@ -988,12 +1005,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     this.registerMarkdownPostProcessor(this.processMarks.bind(this));
 
     // Underline exam-list words in reading mode (view-only)
-    this.registerMarkdownPostProcessor((el) => {
-      const lookup = this.wordlists.highlightLookup();
-      if (!lookup) return;
-      const s = this.wordlistSettings();
-      highlightExamWords(el, lookup, (tag) => tagColor(s, tag));
-    });
+    this.registerMarkdownPostProcessor((el) => this.underlineExamWords(el));
 
     // Click any plain English word in reading mode
     this.registerDomEvent(document, "click", this.handleReadingClick.bind(this));
@@ -1575,16 +1587,18 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   }
 
   // Re-runs post-processors so underlines follow the current lists/settings.
+  // No settling: this also runs at startup (lists loaded), while Obsidian is
+  // still restoring where the note was.
   rerenderReadingViews() {
     for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
-      if (view instanceof MarkdownView && view.previewMode) rerenderKeepingScroll(view);
+      if (view instanceof MarkdownView && view.previewMode) rerenderKeepingScroll(view, 0);
     }
   }
 
   // NoteReviewHost: the 挖空 switch.
   rerenderKeepingScroll(view: MarkdownView): void {
-    rerenderKeepingPixels(view);
+    rerenderKeepingScroll(view);
   }
 
   resetCloze(path: string): void {
@@ -2156,14 +2170,23 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   // ── Mark click handler ─────────────────────────────────────────
 
   processMarks(el: HTMLElement, _ctx: MarkdownPostProcessorContext) {
-    el.querySelectorAll<HTMLElement>("mark").forEach((mark) => {
-      // A saved-word highlight carries the saved form ("analyze" for "analyzed").
-      const word = mark.dataset.vtWord ?? mark.textContent?.trim() ?? "";
-      if (!word) return;
-      mark.addClass("vt-tracked-mark");
-      // aria-label, not title: no hover on touch screens (規劃書 01 §2).
-      mark.setAttr("aria-label", t("mobile.mark.label", { word }));
-      mark.addEventListener("click", () => void this.surfaces.revealWord(word));
-    });
+    el.querySelectorAll<HTMLElement>("mark").forEach((mark) => this.bindMark(mark));
+  }
+
+  private bindMark(mark: HTMLElement): void {
+    // A saved-word highlight carries the saved form ("analyze" for "analyzed").
+    const word = mark.dataset.vtWord ?? mark.textContent?.trim() ?? "";
+    if (!word) return;
+    mark.addClass("vt-tracked-mark");
+    // aria-label, not title: no hover on touch screens (規劃書 01 §2).
+    mark.setAttr("aria-label", t("mobile.mark.label", { word }));
+    mark.addEventListener("click", () => void this.surfaces.revealWord(word));
+  }
+
+  private underlineExamWords(el: HTMLElement): void {
+    const lookup = this.wordlists.highlightLookup();
+    if (!lookup) return;
+    const s = this.wordlistSettings();
+    highlightExamWords(el, lookup, (tag) => tagColor(s, tag));
   }
 }
