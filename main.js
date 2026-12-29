@@ -65,8 +65,11 @@ function replaceOutsideCode(content, re, repl) {
   }
   return lines4.join("\n");
 }
+var FRONTMATTER = /^---[ \t]*\r?\n(?:[\s\S]*?\r?\n)?---[ \t]*(?:\r?\n|$)/;
 function wrapOutsideCode(content, re) {
-  return replaceOutsideCode(content, re, "==$&==");
+  var _a, _b;
+  const head = (_b = (_a = FRONTMATTER.exec(content)) == null ? void 0 : _a[0]) != null ? _b : "";
+  return head + replaceOutsideCode(content.slice(head.length), re, "==$&==");
 }
 
 // src/core/text/sentence.ts
