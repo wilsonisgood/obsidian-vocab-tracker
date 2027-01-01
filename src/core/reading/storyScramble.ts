@@ -33,13 +33,13 @@ export function noteParagraphs(markdown: string): string[] {
       continue;
     }
     if (fence || /^\s*#{1,6}\s/.test(raw) || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(raw)) continue;
-    const line = clean(raw);
+    const line = cleanProse(raw);
     if (/[A-Za-z]/.test(line)) out.push(line);
   }
   return out;
 }
 
-function clean(raw: string): string {
+export function cleanProse(raw: string): string {
   return raw
     .replace(/%%[\s\S]*?%%/g, " ")
     .replace(/!\[\[[^\]]*\]\]/g, " ")
