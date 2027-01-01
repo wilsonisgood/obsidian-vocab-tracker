@@ -62,7 +62,7 @@ const FILES: Record<string, string> = {
     P(20, "Two wombats looked up."),
     P(21.5, "The end."),
   ]),
-  [`${DIR}/2 Two.md`]: note("TWO", "ch2.wav", [P(1, "Quiet."), P(10, "She played the trombone badly."), P(11.5, "He left.")]),
+  [`${DIR}/2 Two.md`]: note("TWO", "ch2.wav", [P(1, "Quiet."), P(10, "She played the trombone badly."), P(11.5, "He left."), ...Array.from({ length: 40 }, (_, i) => P(21.5 + i / 10, `Filler ${i}. ${"The road went on and on. ".repeat(8)}`)), P(26, "At last a walrus appeared.")]),
   [`${DIR}/3 Three.md`]: note("THREE", "ch3.wav", [P(1, "An unread zebra with a lantern.")]),
   [`${DIR}/10 Ten.md`]: note("TEN", "missing.wav", [P(2, "The walrus sang.")], "rf-read: 2026-12-01"),
   "Books/Other.md": "# Other\n\nA plain note.\n",
@@ -159,7 +159,7 @@ describe("愛心句：連續播放", () => {
     console.log("[liked-sentences]", JSON.stringify(heard), "said", said);
     expect(queue.at(-1)).toBe("TEN:2");
     expect(said).toEqual(["The walrus sang."]);
-    const ends: Record<string, number> = { "ONE:4": 5.5, "ONE:5.5": 7, "ONE:12": 20, "ONE:20": 21.5, "TWO:10": 11.5 };
+    const ends: Record<string, number> = { "ONE:4": 5.5, "ONE:5.5": 7, "ONE:12": 20, "ONE:20": 21.5, "TWO:10": 11.5, "TWO:26": 30 };
     for (const [k, r] of Object.entries(heard)) {
       if (k === "TEN:2") continue;
       const start = Number(k.split(":")[1]);
@@ -168,6 +168,18 @@ describe("愛心句：連續播放", () => {
       expect(r![1], k).toBeLessThanOrEqual(ends[k] + 0.2);
       expect(r![1], k).toBeGreaterThanOrEqual(ends[k] - 0.3);
     }
+  });
+
+  it("看原文: scrolls to the paragraph in this note, opens the other chapter at it", async () => {
+    const seen = (file: string, text: string) =>
+      `app.workspace.getActiveFile()?.path === ${JSON.stringify(`${DIR}/`)} + ${JSON.stringify(file)} && [...document.querySelectorAll(".markdown-preview-view p")].some((p) => { const r = p.getBoundingClientRect(); return p.textContent.startsWith(${JSON.stringify(text)}) && r.height > 0 && r.top > 0 && r.bottom < innerHeight; })`;
+    await click(`[...tab().querySelectorAll(".vt-ls-row")].find((r) => r.textContent.startsWith("Two wombats")).querySelector("button")`);
+    await until(seen("1 One.md", "Two wombats"), 5000);
+    await js(`${PRE} const r = [...document.querySelectorAll(".vt-ls-row")].find((x) => x.textContent.startsWith("At last a walrus")); r.querySelector("button").click(); return true;`);
+    await until(seen("2 Two.md", "At last a walrus"), 8000);
+    await js(`await app.workspace.getLeaf(false).openFile(app.vault.getAbstractFileByPath(${JSON.stringify(`${DIR}/1 One.md`)}), { state: { mode: "preview" } }); return true;`);
+    await until(`tab()?.querySelectorAll(".vt-ls-row").length`, 8000);
+    await js(`${PRE} tab().scrollIntoView(); return true;`);
   });
 
   it("keeps playing after leaving the note, with a bar to stop it", async () => {
