@@ -39,6 +39,7 @@
 @import "./passage.css";
 @import "./storyCloze.css";
 @import "./storyScramble.css";
+@import "./likedSentences.css";
 @import "../grammar-visual/styles.css";
 /* Last: its is-mobile / is-phone / is-tablet rules override the above. */
 @import "./mobile.css";

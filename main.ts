@@ -64,6 +64,7 @@ import { dueTopics, topicStatuses } from "./src/core/grammar/progress";
 import { catalogPromptList, GRAMMAR_TOPICS, topicById } from "./src/core/grammar/catalog";
 import { NoteGlossCache } from "./src/ui/word/noteGlossCache";
 import { NoteReviewPanels } from "./src/ui/reading/NoteReviewPanel";
+import { SentencesHub } from "./src/ui/reading/sentencesMiniBar";
 import { StoryCloze } from "./src/ui/reading/StoryCloze";
 import { glossOf, type NoteGloss } from "./src/core/learner/gloss";
 import { ReadingTracker } from "./src/services/learner/ReadingTracker";
@@ -275,6 +276,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   // 1030 #4: the scenario service of one note's 「複習這篇筆記」 (its own pool lane).
   noteScenario!: (path: string) => ScenarioService;
   noteReviewPanels!: NoteReviewPanels;
+  sentences!: SentencesHub;
   storyCloze!: StoryCloze;
   reading!: ReadingTracker;
   grammarPages!: GrammarPages;
@@ -908,6 +910,7 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
     // The plugin's own notes: 「屬性」 folded / small, no doubled title.
     new PluginNoteChrome(this.app).attach(this);
     // 1030 #4: 「複習這篇筆記」 under the title of the user's notes.
+    this.sentences = new SentencesHub();
     this.noteReviewPanels = new NoteReviewPanels(this);
     this.noteReviewPanels.attach(this);
 
@@ -1174,6 +1177,8 @@ export default class VocabTrackerPlugin extends Plugin implements WordHeaderHost
   async onunload() {
     // Stop any 🔊 playback and release cached recordings.
     disposePronouncer();
+    // 愛心句: stop playing and take the floating bar away.
+    this.sentences?.dispose();
     setBuddyPageHooks(null);
     this.unloaded = true;
     // Any pending undoable delete (row.ts's 10 秒復原窗) sends now, before
