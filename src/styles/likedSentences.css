@@ -1,0 +1,101 @@
+/* 規劃書 20: the 愛心句 tab of 「複習這篇筆記」 and its floating bar. */
+.vt-ls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+.vt-ls .vt-ls-scope,
+.vt-ls .vt-ls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.vt-ls .vt-ls-scope-btn {
+  min-height: 40px;
+  padding: 0 16px;
+}
+.vt-ls .vt-ls-scope-btn.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.vt-ls .vt-ls-btn,
+.vt-ls-mini .vt-ls-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.vt-ls .vt-ls-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.vt-ls .vt-ls-count {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.vt-ls .vt-ls-list {
+  max-height: 45vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vt-ls .vt-ls-note {
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+.vt-ls .vt-ls-chapter {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  padding: 10px 6px 4px;
+}
+.vt-ls .vt-ls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-left: 3px solid transparent;
+}
+.vt-ls .vt-ls-row.is-playing {
+  background: var(--background-modifier-hover);
+  border-left-color: var(--interactive-accent);
+}
+.vt-ls .vt-ls-text {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.vt-ls-mini {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  z-index: var(--layer-notice);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 8px 6px 14px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-s);
+}
+.vt-ls-mini .vt-ls-mini-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-ui-small);
+}
+/* Above the phone's bottom navigation bar. */
+body.is-mobile .vt.vt-ls-mini {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+}

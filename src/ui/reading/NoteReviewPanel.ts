@@ -20,6 +20,8 @@ import type { SelectionTracker } from "../chat/SelectionTracker";
 import { openPluginSettings } from "../kit/openSettings";
 import { mountPassageTab } from "./PassageTab";
 import { mountScrambleTab } from "./StoryScramble";
+import { mountSentencesTab } from "./SentencesTab";
+import type { SentencesHub } from "./sentencesMiniBar";
 import { UnitWords } from "./storyWords";
 import { mountScenarioPane } from "../blocks/practice/scenarioPane";
 import { mountScenarioPlayer } from "../blocks/practice/scenarioPlayer";
@@ -72,6 +74,7 @@ export interface NoteReviewHost {
     notePassage(path: string): NotePassage | undefined;
     setNotePassage(p: NotePassage): void;
     renameNotePassage(oldPath: string, newPath: string): boolean;
+    readingBetween(fromDay: string, toDay: string): readonly { path: string }[];
     upsertPracticeQuestions(qs: PracticeQuestion[]): void;
     events: { on(e: "gloss:change" | "event:add" | "passage:change", fn: () => void): () => void };
   };
@@ -81,6 +84,8 @@ export interface NoteReviewHost {
   // 規劃書 19 挖空: redraw one note's reading view in place; forget its answers.
   rerenderKeepingScroll(view: MarkdownView): void;
   resetCloze(path: string): void;
+  // 規劃書 20: the plugin-wide 愛心句 player.
+  sentences: SentencesHub;
 }
 
 const SETTLE_MS = 120;
@@ -267,6 +272,7 @@ class ReviewPanel extends Component {
     this.tabBodies.get("vocab")?.refresh?.();
     this.tabBodies.get("passage")?.refresh?.();
     this.tabBodies.get("scramble")?.refresh?.();
+    this.tabBodies.get("sentences")?.refresh?.();
   }
 
   // Under the title of whichever mode the view shows now.
@@ -356,7 +362,7 @@ class ReviewPanel extends Component {
     this.body = this.root.createDiv({ cls: "vt-nr-body" });
     const tabs = this.body.createDiv({ cls: ["vt-pr-tabs", "vt-nr-tabs"], attr: { role: "tablist" } });
     const holder = this.body.createDiv({ cls: "vt-nr-tab-body" });
-    const ids: ReviewTab[] = this.isStory() ? ["passage", "vocab", "scramble", "ai"] : ["passage", "vocab", "ai"];
+    const ids: ReviewTab[] = this.isStory() ? ["passage", "vocab", "sentences", "scramble", "ai"] : ["passage", "vocab", "sentences", "ai"];
     const active: ReviewTab = ids.includes(prefs.tab) ? prefs.tab : "vocab";
     for (const id of ids) {
       const btn = tabs.createEl("button", { cls: ["vt-pr-tab", "vt-nr-tab"], text: id === "scramble" ? t("noteReview.scramble.tab") : t(`noteReview.tab.${id}`) });
@@ -422,6 +428,7 @@ class ReviewPanel extends Component {
     this.tabBodies.set(tab, entry);
     if (tab === "ai") this.mountAi(el, owner);
     else if (tab === "scramble") entry.refresh = this.mountScramble(el, owner);
+    else if (tab === "sentences") entry.refresh = this.mountSentences(el, owner);
     else if (tab === "passage") entry.refresh = this.mountPassage(el, owner);
     else entry.refresh = this.mountVocab(el, owner);
   }
@@ -449,6 +456,25 @@ class ReviewPanel extends Component {
     owner.register(this.host.store.events.on("data:changed", draw));
     void this.host.learner.ensureLoaded().then(draw);
     return draw;
+  }
+
+  // 愛心句 (規劃書 20): every note.
+  private mountSentences(el: HTMLElement, owner: Component): () => void {
+    const refresh = mountSentencesTab(el, owner, {
+      app: this.host.app,
+      hub: this.host.sentences,
+      path: this.path,
+      entries: () => this.host.store.entries as VocabEntry[],
+      inflections: () => resolveWordlistSettings(this.host.store.settings.wordlists).inflections,
+      read: (path) => this.host.notes.read(path),
+      frontmatterOf: (path) => this.host.frontmatterOf(path),
+      visited: async () => {
+        await this.host.learner.ensureLoaded();
+        return this.host.learner.readingBetween("0000-00-00", "9999-99-99");
+      },
+    });
+    owner.register(this.host.store.events.on("data:changed", refresh));
+    return refresh;
   }
 
   // 拼句 (規劃書 19 §1.6): story notes only.
