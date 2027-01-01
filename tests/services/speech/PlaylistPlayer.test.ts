@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PlayItem } from "../../../src/core/reading/likedSentences";
-import { PlaylistPlayer, START_TIMEOUT_MS, TICK_MS, type PlaylistAudio } from "../../../src/services/speech/PlaylistPlayer";
+import { END_LEAD_S, PlaylistPlayer, START_TIMEOUT_MS, TICK_MS, type PlaylistAudio } from "../../../src/services/speech/PlaylistPlayer";
 
 class FakeAudio implements PlaylistAudio {
   muted = false;
@@ -86,6 +86,7 @@ const item = (line: number, start: number | null, end: number | null, audio: str
   end,
   audio,
   sentences: [`s${line}`],
+  parts: [{ text: `s${line}`, picked: true }],
   text: `s${line}`,
 });
 
@@ -105,6 +106,7 @@ afterEach(() => vi.useRealTimers());
 // Metadata in, and the position moving.
 function run(t: number) {
   if (audio.readyState === 0) audio.meta();
+  audio.fire("seeked");
   audio.to(t);
 }
 
@@ -116,8 +118,53 @@ describe("PlaylistPlayer", () => {
     expect(audio.seeks).toEqual([]);
     audio.meta();
     expect(audio.seeks).toEqual([10]);
-    audio.to(10.2);
+    expect(audio.paused).toBe(true); // silent until it's there
+    audio.fire("seeked");
+    expect(audio.paused).toBe(false);
     expect(audio.muted).toBe(false);
+  });
+
+  it("jumps silently: stops before the next paragraph starts, plays again once the seek is done", () => {
+    player.playFrom([item(1, 10, 20), item(2, 40, 50)]);
+    run(10.2);
+    audio.to(20 - END_LEAD_S - 0.02);
+    expect(at()).toBe(1);
+    audio.currentTime = 20 - END_LEAD_S;
+    vi.advanceTimersByTime(21); // not a whole tick
+    expect(at()).toBe(2);
+    expect(audio.seeks.at(-1)).toBe(40);
+    expect(audio.paused).toBe(true);
+    audio.seeking = true;
+    audio.fire("pause"); // our own, not the headphones
+    audio.fire("seeked"); // an earlier seek's
+    expect(player.status).toBe("playing");
+    expect(audio.paused).toBe(true);
+    audio.seeking = false;
+    audio.fire("seeked");
+    expect(audio.paused).toBe(false);
+  });
+
+  it("a pause during the jump holds; resume plays the new paragraph", () => {
+    player.playFrom([item(1, 10, 20), item(2, 40, 50)]);
+    run(10.2);
+    player.next();
+    player.pause();
+    audio.fire("seeked");
+    expect(audio.paused).toBe(true);
+    player.resume();
+    expect(audio.paused).toBe(false);
+    expect(audio.seeks.at(-1)).toBe(40);
+    expect(at()).toBe(2);
+  });
+
+  it("gives up on a jump that never finishes", () => {
+    player.playFrom([item(1, 10, 20), item(2, 40, 50)]);
+    run(10.2);
+    player.next();
+    vi.advanceTimersByTime(START_TIMEOUT_MS);
+    expect(synth.said).toEqual(["s2"]);
+    audio.fire("seeked");
+    expect(audio.paused).toBe(true);
   });
 
   it("runs into the very next paragraph without a seek", () => {

@@ -56,6 +56,12 @@ describe("pickSentences", () => {
       ["The fox slept."],
     ]);
   });
+  it("gives the whole paragraph as written, the chosen sentences marked", () => {
+    const text = '"Come in." He lit the lamp. "I waited," he said, "for hours."';
+    const [item] = pickSentences("a.md", parseNoteParagraphs(`${text} %%rf:3%%`), [{ word: "lamp" }], true);
+    expect(item.parts.map((p) => p.text).join(" ")).toBe(text);
+    expect(item.parts.filter((p) => p.picked).map((p) => p.text)).toEqual(["He lit the lamp."]);
+  });
   it("ignores the Source line and words that aren't there", () => {
     expect(pick([{ word: "site" }, { word: "zebra" }])).toEqual([]);
   });
@@ -71,5 +77,14 @@ describe("playItems", () => {
   it("leaves HLS to the system voice", () => {
     expect(playableAudio("http://h/x/master.m3u8?t=1")).toBeNull();
     expect(playableAudio(undefined)).toBeNull();
+  });
+});
+
+describe("a paragraph discussed with the AI", () => {
+  it("keeps its time and loses the ^vt-… block id", () => {
+    const [a, b] = parseNoteParagraphs('Look down for "no." %%rf:180.61%% ^vt-qdtcxl\n\nThe zebra slept. %%rf:190.00%%\n');
+    expect(a).toMatchObject({ start: 180.61, end: 190, text: 'Look down for "no."' });
+    expect(a.sentences.join(" ")).not.toContain("vt-");
+    expect(b.sentences).toEqual(["The zebra slept."]);
   });
 });

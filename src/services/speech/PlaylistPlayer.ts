@@ -5,6 +5,9 @@
 // - The first play() / speak() happens synchronously inside playFrom() /
 //   resume() (iOS only allows it from within the tap).
 // - The same audio element is reused; the same URL is only seeked.
+// - Jumping while it sounds: pause, seek, play once it's there. A playing
+//   element goes on with the old position until the seek is done (WebKit:
+//   some tenths of a second of the paragraph that isn't on the list).
 // - A paragraph whose recording fails is read by the system voice.
 // - `gen` changes with every start / pause / stop, so late callbacks of an
 //   earlier attempt are ignored.
@@ -38,6 +41,9 @@ export type PlayerStatus = "idle" | "playing" | "paused";
 
 export const START_TIMEOUT_MS = 8000;
 export const TICK_MS = 50;
+// Stop this much before the next paragraph: its speech starts right at its
+// time stamp, so even a slightly late stop lets its first sound through.
+export const END_LEAD_S = 0.08;
 // An utterance that never reports its end must not stall the list.
 const SYNTH_BASE_MS = 8000;
 const SYNTH_PER_CHAR_MS = 150;
@@ -50,8 +56,10 @@ export class PlaylistPlayer {
   private mode: "none" | "audio" | "synth" = "none";
   private url: string | null = null; // loaded into the element
   private pendingSeek = false;
+  private cueing = false; // paused by us until the seek is done
   private armed = false; // the position is inside this item
   private started = false; // and it's moving
+  private stopTimer: ReturnType<typeof setTimeout> | null = null;
   private tick: ReturnType<typeof setInterval> | null = null;
   private timeout: ReturnType<typeof setTimeout> | null = null;
   private listeners = new Set<() => void>();
@@ -62,7 +70,7 @@ export class PlaylistPlayer {
     this.handlers = [
       ["loadedmetadata", () => this.onMetadata()],
       ["timeupdate", () => this.check()],
-      ["seeked", () => this.check()],
+      ["seeked", () => this.onSeeked()],
       ["ended", () => this.onEnded()],
       ["error", () => this.onError()],
       ["pause", () => this.onPause()],
@@ -162,7 +170,9 @@ export class PlaylistPlayer {
   private clearTimers(): void {
     if (this.tick !== null) clearInterval(this.tick);
     if (this.timeout !== null) clearTimeout(this.timeout);
-    this.tick = this.timeout = null;
+    if (this.stopTimer !== null) clearTimeout(this.stopTimer);
+    this.tick = this.timeout = this.stopTimer = null;
+    this.cueing = false;
   }
 
   // Starts item `index`; one that nothing can voice is passed over, and the
@@ -205,6 +215,11 @@ export class PlaylistPlayer {
     } else if (audio.readyState >= 1) {
       this.pendingSeek = false;
       audio.muted = false;
+      if (!audio.paused) {
+        this.watchAudio();
+        this.cue(from);
+        return;
+      }
       audio.currentTime = from;
     } else {
       this.pendingSeek = true;
@@ -212,6 +227,22 @@ export class PlaylistPlayer {
     }
     this.watchAudio();
     this.playAudio();
+  }
+
+  // onSeeked() goes on from here.
+  private cue(from: number): void {
+    this.cueing = true;
+    this.audio.pause();
+    this.audio.currentTime = from;
+  }
+
+  private onSeeked(): void {
+    if (this.cueing && !this.audio.seeking) {
+      this.cueing = false;
+      this.audio.muted = false;
+      this.playAudio();
+    }
+    this.check();
   }
 
   private watchAudio(): void {
@@ -248,17 +279,16 @@ export class PlaylistPlayer {
   }
 
   private advance(): void {
+    if (!this.queue[this.index + 1]) return this.stop();
+    this.start(this.index + 1, this.mode === "audio" && !this.audio.ended && this.runsOn());
+  }
+
+  // The next item is the very next paragraph of the same recording.
+  private runsOn(): boolean {
     const cur = this.queue[this.index];
     const next = this.queue[this.index + 1];
-    if (!next) return this.stop();
-    const contiguous =
-      this.mode === "audio" &&
-      !this.audio.ended &&
-      cur.audio === next.audio &&
-      cur.end !== null &&
-      next.start !== null &&
-      Math.abs(next.start - cur.end) < 0.01;
-    this.start(this.index + 1, contiguous);
+    if (!next || cur.audio !== next.audio || cur.end === null || next.start === null) return false;
+    return Math.abs(next.start - cur.end) < 0.01;
   }
 
   // The recording can't be used for this item: the system voice reads it.
@@ -276,14 +306,17 @@ export class PlaylistPlayer {
   private onMetadata(): void {
     if (this.mode !== "audio" || !this.pendingSeek) return;
     this.pendingSeek = false;
-    this.audio.currentTime = this.queue[this.index].start!;
+    const from = this.queue[this.index].start!;
+    // Playing since the tap (muted): the same clean start as any other jump.
+    if (this.status === "playing" && from > 0) this.cue(from);
+    else this.audio.currentTime = from;
   }
 
   // The end of the stretch (timeupdate, and a finer timer so the next
   // paragraph isn't heard; timeupdate alone still works when throttled).
   private check(): void {
     const audio = this.audio;
-    if (this.status !== "playing" || this.mode !== "audio" || this.pendingSeek || audio.seeking) return;
+    if (this.status !== "playing" || this.mode !== "audio" || this.pendingSeek || this.cueing || audio.seeking) return;
     const { start, end } = this.queue[this.index];
     const at = audio.currentTime;
     if (!this.armed) {
@@ -296,7 +329,16 @@ export class PlaylistPlayer {
       if (this.timeout !== null) clearTimeout(this.timeout);
       this.timeout = null;
     }
-    if (end !== null && at >= end) this.advance();
+    if (end === null) return;
+    const left = (this.runsOn() ? end : end - END_LEAD_S) - at;
+    if (left <= 0) this.advance();
+    else if (left * 1000 < TICK_MS && this.stopTimer === null) {
+      // Sooner than the next tick.
+      this.stopTimer = setTimeout(() => {
+        this.stopTimer = null;
+        this.check();
+      }, left * 1000);
+    }
   }
 
   private onEnded(): void {
@@ -314,7 +356,7 @@ export class PlaylistPlayer {
   // Paused from outside (headphones out, a call, the system's controls).
   private onPause(): void {
     const audio = this.audio;
-    if (this.status !== "playing" || this.mode !== "audio" || !audio.paused || audio.ended) return;
+    if (this.status !== "playing" || this.mode !== "audio" || this.cueing || !audio.paused || audio.ended) return;
     this.status = "paused";
     this.gen++;
     this.clearTimers();

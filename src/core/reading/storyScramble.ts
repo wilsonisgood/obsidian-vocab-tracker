@@ -42,6 +42,7 @@ export function noteParagraphs(markdown: string): string[] {
 export function cleanProse(raw: string): string {
   return raw
     .replace(/%%[\s\S]*?%%/g, " ")
+    .replace(/\s\^[A-Za-z0-9-]+\s*$/, "") // a block id: every paragraph discussed with the AI has one (^vt-…)
     .replace(/!\[\[[^\]]*\]\]/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2")
@@ -61,6 +62,11 @@ export function cleanProse(raw: string): string {
 const ABBREV = /^(mr|mrs|ms|dr|st|prof|sr|jr|vs|etc|mt|gen|col|capt|lt|sgt|rev|e\.g|i\.e|[a-z])$/i;
 
 export function splitSentences(paragraph: string): string[] {
+  return splitVerbatim(paragraph).map(unwrapQuotes);
+}
+
+// As written, quotes untouched: joined by " " they give the paragraph back.
+export function splitVerbatim(paragraph: string): string[] {
   const toks = paragraph.split(/\s+/).filter(Boolean);
   const out: string[] = [];
   let cur: string[] = [];
@@ -76,7 +82,7 @@ export function splitSentences(paragraph: string): string[] {
     cur = [];
   });
   if (cur.length) out.push(cur.join(" "));
-  return out.map(unwrapQuotes);
+  return out;
 }
 
 // "Come in," she said stays; "Come in." loses its wrapping quotes; a quote

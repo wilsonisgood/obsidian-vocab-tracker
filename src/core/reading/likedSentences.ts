@@ -5,7 +5,7 @@
 import type { VocabSource } from "../model/entry";
 import { segmentText } from "../wordlists/scan";
 import { vocabLookup } from "../wordlists/vocabLookup";
-import { cleanProse, splitSentences } from "./storyScramble";
+import { cleanProse, splitVerbatim, unwrapQuotes } from "./storyScramble";
 
 export interface NotePara {
   line: number; // 0-based in the file, frontmatter included
@@ -13,6 +13,13 @@ export interface NotePara {
   end: number | null; // the next stamped paragraph's start; null = file end
   text: string;
   sentences: string[];
+  verbatim: string[]; // the same ones with their quotes: the paragraph as written
+}
+
+// The paragraph in pieces; `picked` = a chosen sentence.
+export interface ParaPart {
+  text: string;
+  picked: boolean;
 }
 
 export interface LikedWord {
@@ -26,6 +33,7 @@ export interface SentenceItem {
   start: number | null;
   end: number | null;
   sentences: string[]; // in the paragraph's order
+  parts: ParaPart[]; // the whole paragraph, as the recording reads it
 }
 
 export interface PlayItem {
@@ -36,6 +44,7 @@ export interface PlayItem {
   start: number | null;
   end: number | null;
   sentences: string[];
+  parts: ParaPart[]; // what the list shows
   text: string; // what the system voice reads
 }
 
@@ -58,7 +67,8 @@ export function parseNoteParagraphs(markdown: string): NotePara[] {
     const text = cleanProse(raw);
     if (!/[A-Za-z]/.test(text)) continue;
     const stamp = STAMP.exec(raw);
-    out.push({ line: i, start: stamp ? Number(stamp[1]) : null, end: null, text, sentences: splitSentences(text) });
+    const verbatim = splitVerbatim(text);
+    out.push({ line: i, start: stamp ? Number(stamp[1]) : null, end: null, text, sentences: verbatim.map(unwrapQuotes), verbatim });
   }
   // The closing "Source: …" line isn't part of the story.
   if (/^Source\s*[:：]/i.test(out[out.length - 1]?.text ?? "")) out.pop();
@@ -110,8 +120,15 @@ export function pickSentences(
   return [...chosen.keys()]
     .sort((a, b) => a - b)
     .map((p) => {
-      const { line, start, end, sentences } = paras[p];
-      return { line, start, end, sentences: [...chosen.get(p)!].sort((a, b) => a - b).map((s) => sentences[s]) };
+      const { line, start, end, sentences, verbatim } = paras[p];
+      const picked = chosen.get(p)!;
+      return {
+        line,
+        start,
+        end,
+        sentences: sentences.filter((_, s) => picked.has(s)),
+        parts: verbatim.map((text, s) => ({ text, picked: picked.has(s) })),
+      };
     });
 }
 
@@ -136,6 +153,7 @@ export function playItems(
     end: i.end,
     audio: i.start === null ? null : audio,
     sentences: i.sentences,
+    parts: i.parts,
     text: i.sentences.join(" "),
   }));
 }

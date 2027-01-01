@@ -129,10 +129,11 @@ describe("愛心句：連續播放", () => {
     server?.close();
   });
 
-  it("這篇: one sentence per word, the hearted one for zebra", async () => {
+  it("這篇: one paragraph per word, shown whole with its sentence standing out", async () => {
     const rows = JSON.parse(await js<string>(`${PRE} return JSON.stringify([...tab().querySelectorAll(".vt-ls-text")].map((e) => e.textContent));`)) as string[];
     expect(rows).toHaveLength(3);
-    expect(rows).toContain("A lantern hung over the door.");
+    expect(rows).toContain("It rained. A lantern hung over the door. Nobody came.");
+    expect(await js(`${PRE} return [...tab().querySelectorAll(".vt-ls-sentence")].map((e) => e.textContent).includes("A lantern hung over the door.");`)).toBe(true);
     expect(rows).toContain("Two wombats looked up.");
     await session.cdp.screenshot(screenshotPath("liked-sentences-note.png"));
   });
