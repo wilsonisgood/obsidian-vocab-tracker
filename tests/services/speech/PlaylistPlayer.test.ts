@@ -86,6 +86,7 @@ const item = (line: number, start: number | null, end: number | null, audio: str
   end,
   audio,
   sentences: [`s${line}`],
+  parts: [{ text: `s${line}`, picked: true }],
   text: `s${line}`,
 });
 

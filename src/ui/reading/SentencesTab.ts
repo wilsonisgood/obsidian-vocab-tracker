@@ -7,7 +7,7 @@ import { MarkdownView, setIcon, TFile, type App, type Component } from "obsidian
 import { t } from "../../core/i18n";
 import type { VocabEntry } from "../../core/model/entry";
 import { bookNotes, folderOf, isBookNote, parseFeedSeen } from "../../core/reading/bookPlaylist";
-import { parseNoteParagraphs, pickSentences, playItems, type PlayItem } from "../../core/reading/likedSentences";
+import { parseNoteParagraphs, pickSentences, playItems, type ParaPart, type PlayItem } from "../../core/reading/likedSentences";
 import { segmentText, type Lookup } from "../../core/wordlists/scan";
 import { vocabLookup } from "../../core/wordlists/vocabLookup";
 import { jumpToLine } from "./locateWord";
@@ -131,8 +131,9 @@ export function mountSentencesTab(el: HTMLElement, owner: Component, deps: Sente
     if (leaf.view instanceof MarkdownView) await jumpToLine(leaf.view, item.line);
   };
 
-  const sentence = (parent: HTMLElement, text: string) => {
-    const p = parent.createDiv({ cls: "vt-ls-sentence" });
+  // The whole paragraph, which is what's heard; the hearted sentences stand out.
+  const part = (parent: HTMLElement, { text, picked }: ParaPart) => {
+    const p = parent.createSpan({ cls: picked ? "vt-ls-sentence" : "vt-ls-rest" });
     for (const s of (lookup && segmentText(text, lookup)) || [text]) {
       if (typeof s === "string") p.appendText(s);
       else p.createEl("strong", { text: s.word });
@@ -156,7 +157,11 @@ export function mountSentencesTab(el: HTMLElement, owner: Component, deps: Sente
       }
       const row = list.createDiv({ cls: "vt-ls-row" });
       const main = row.createDiv({ cls: "vt-ls-text", attr: { role: "button", tabindex: "0" } });
-      for (const s of item.sentences) sentence(main, s);
+      const para = main.createDiv();
+      item.parts.forEach((p, k) => {
+        if (k) para.appendText(" ");
+        part(para, p);
+      });
       const from = () => player.playFrom(items!, i);
       main.addEventListener("click", from);
       main.addEventListener("keydown", (e) => {

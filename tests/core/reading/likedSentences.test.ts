@@ -56,6 +56,12 @@ describe("pickSentences", () => {
       ["The fox slept."],
     ]);
   });
+  it("gives the whole paragraph as written, the chosen sentences marked", () => {
+    const text = '"Come in." He lit the lamp. "I waited," he said, "for hours."';
+    const [item] = pickSentences("a.md", parseNoteParagraphs(`${text} %%rf:3%%`), [{ word: "lamp" }], true);
+    expect(item.parts.map((p) => p.text).join(" ")).toBe(text);
+    expect(item.parts.filter((p) => p.picked).map((p) => p.text)).toEqual(["He lit the lamp."]);
+  });
   it("ignores the Source line and words that aren't there", () => {
     expect(pick([{ word: "site" }, { word: "zebra" }])).toEqual([]);
   });
