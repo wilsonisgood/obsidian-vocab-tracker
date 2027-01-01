@@ -8009,6 +8009,9 @@ body.is-mobile .vt-pr-mistake-line {
   gap: 4px;
   cursor: pointer;
 }
+.vt-ls .vt-ls-rest {
+  color: var(--text-muted);
+}
 .vt-ls-mini {
   position: fixed;
   right: 16px;

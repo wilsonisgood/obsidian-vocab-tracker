@@ -49093,10 +49093,13 @@ function noteParagraphs(markdown) {
   return out;
 }
 function cleanProse(raw) {
-  return raw.replace(/%%[\s\S]*?%%/g, " ").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^\s*>+\s?/, "").replace(/^\s*(?:[-+*]|\d+[.)])\s+/, "").replace(/==([^=]+)==/g, "$1").replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(^|[\s("“‘])\*([^*]+)\*(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/(^|[\s("“‘])_([^_]+)_(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/`/g, "").replace(/\s+/g, " ").trim();
+  return raw.replace(/%%[\s\S]*?%%/g, " ").replace(/\s\^[A-Za-z0-9-]+\s*$/, "").replace(/!\[\[[^\]]*\]\]/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^\s*>+\s?/, "").replace(/^\s*(?:[-+*]|\d+[.)])\s+/, "").replace(/==([^=]+)==/g, "$1").replace(/(\*\*|__)(.+?)\1/g, "$2").replace(/(^|[\s("“‘])\*([^*]+)\*(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/(^|[\s("“‘])_([^_]+)_(?=[\s.,;:!?)"”’]|$)/g, "$1$2").replace(/`/g, "").replace(/\s+/g, " ").trim();
 }
 var ABBREV2 = /^(mr|mrs|ms|dr|st|prof|sr|jr|vs|etc|mt|gen|col|capt|lt|sgt|rev|e\.g|i\.e|[a-z])$/i;
 function splitSentences2(paragraph) {
+  return splitVerbatim(paragraph).map(unwrapQuotes);
+}
+function splitVerbatim(paragraph) {
   const toks = paragraph.split(/\s+/).filter(Boolean);
   const out = [];
   let cur = [];
@@ -49112,7 +49115,7 @@ function splitSentences2(paragraph) {
     cur = [];
   });
   if (cur.length) out.push(cur.join(" "));
-  return out.map(unwrapQuotes);
+  return out;
 }
 function unwrapQuotes(s2) {
   var _a;
@@ -49603,7 +49606,8 @@ function parseNoteParagraphs(markdown) {
     const text2 = cleanProse(raw);
     if (!/[A-Za-z]/.test(text2)) continue;
     const stamp = STAMP.exec(raw);
-    out.push({ line: i, start: stamp ? Number(stamp[1]) : null, end: null, text: text2, sentences: splitSentences2(text2) });
+    const verbatim = splitVerbatim(text2);
+    out.push({ line: i, start: stamp ? Number(stamp[1]) : null, end: null, text: text2, sentences: verbatim.map(unwrapQuotes), verbatim });
   }
   if (/^Source\s*[:：]/i.test((_d = (_c = out[out.length - 1]) == null ? void 0 : _c.text) != null ? _d : "")) out.pop();
   let next = null;
@@ -49647,8 +49651,15 @@ function pickSentences(path, paras, words, inflections) {
     else chosen.set(spot.p, /* @__PURE__ */ new Set([spot.s]));
   }
   return [...chosen.keys()].sort((a2, b) => a2 - b).map((p) => {
-    const { line: line2, start: start4, end, sentences } = paras[p];
-    return { line: line2, start: start4, end, sentences: [...chosen.get(p)].sort((a2, b) => a2 - b).map((s2) => sentences[s2]) };
+    const { line: line2, start: start4, end, sentences, verbatim } = paras[p];
+    const picked2 = chosen.get(p);
+    return {
+      line: line2,
+      start: start4,
+      end,
+      sentences: sentences.filter((_, s2) => picked2.has(s2)),
+      parts: verbatim.map((text2, s2) => ({ text: text2, picked: picked2.has(s2) }))
+    };
   });
 }
 function playableAudio(url) {
@@ -49665,6 +49676,7 @@ function playItems(path, title, frontmatter3, items) {
     end: i.end,
     audio: i.start === null ? null : audio,
     sentences: i.sentences,
+    parts: i.parts,
     text: i.sentences.join(" ")
   }));
 }
@@ -49765,8 +49777,8 @@ function mountSentencesTab(el2, owner, deps) {
     await app.workspace.revealLeaf(leaf);
     if (leaf.view instanceof import_obsidian67.MarkdownView) await jumpToLine(leaf.view, item.line);
   };
-  const sentence2 = (parent, text2) => {
-    const p = parent.createDiv({ cls: "vt-ls-sentence" });
+  const part = (parent, { text: text2, picked: picked2 }) => {
+    const p = parent.createSpan({ cls: picked2 ? "vt-ls-sentence" : "vt-ls-rest" });
     for (const s2 of lookup && segmentText(text2, lookup) || [text2]) {
       if (typeof s2 === "string") p.appendText(s2);
       else p.createEl("strong", { text: s2.word });
@@ -49789,7 +49801,11 @@ function mountSentencesTab(el2, owner, deps) {
       }
       const row = list2.createDiv({ cls: "vt-ls-row" });
       const main = row.createDiv({ cls: "vt-ls-text", attr: { role: "button", tabindex: "0" } });
-      for (const s2 of item.sentences) sentence2(main, s2);
+      const para = main.createDiv();
+      item.parts.forEach((p, k) => {
+        if (k) para.appendText(" ");
+        part(para, p);
+      });
       const from = () => player.playFrom(items, i);
       main.addEventListener("click", from);
       main.addEventListener("keydown", (e) => {
@@ -50819,6 +50835,7 @@ var import_obsidian70 = require("obsidian");
 // src/services/speech/PlaylistPlayer.ts
 var START_TIMEOUT_MS = 8e3;
 var TICK_MS = 50;
+var END_LEAD_S = 0.08;
 var SYNTH_BASE_MS = 8e3;
 var SYNTH_PER_CHAR_MS = 150;
 var PlaylistPlayer = class {
@@ -50832,10 +50849,13 @@ var PlaylistPlayer = class {
     this.url = null;
     // loaded into the element
     this.pendingSeek = false;
+    this.cueing = false;
+    // paused by us until the seek is done
     this.armed = false;
     // the position is inside this item
     this.started = false;
     // and it's moving
+    this.stopTimer = null;
     this.tick = null;
     this.timeout = null;
     this.listeners = /* @__PURE__ */ new Set();
@@ -50843,7 +50863,7 @@ var PlaylistPlayer = class {
     this.handlers = [
       ["loadedmetadata", () => this.onMetadata()],
       ["timeupdate", () => this.check()],
-      ["seeked", () => this.check()],
+      ["seeked", () => this.onSeeked()],
       ["ended", () => this.onEnded()],
       ["error", () => this.onError()],
       ["pause", () => this.onPause()]
@@ -50933,7 +50953,9 @@ var PlaylistPlayer = class {
   clearTimers() {
     if (this.tick !== null) clearInterval(this.tick);
     if (this.timeout !== null) clearTimeout(this.timeout);
-    this.tick = this.timeout = null;
+    if (this.stopTimer !== null) clearTimeout(this.stopTimer);
+    this.tick = this.timeout = this.stopTimer = null;
+    this.cueing = false;
   }
   // Starts item `index`; one that nothing can voice is passed over, and the
   // list stops after the last.
@@ -50974,6 +50996,11 @@ var PlaylistPlayer = class {
     } else if (audio.readyState >= 1) {
       this.pendingSeek = false;
       audio.muted = false;
+      if (!audio.paused) {
+        this.watchAudio();
+        this.cue(from);
+        return;
+      }
       audio.currentTime = from;
     } else {
       this.pendingSeek = true;
@@ -50981,6 +51008,20 @@ var PlaylistPlayer = class {
     }
     this.watchAudio();
     this.playAudio();
+  }
+  // onSeeked() goes on from here.
+  cue(from) {
+    this.cueing = true;
+    this.audio.pause();
+    this.audio.currentTime = from;
+  }
+  onSeeked() {
+    if (this.cueing && !this.audio.seeking) {
+      this.cueing = false;
+      this.audio.muted = false;
+      this.playAudio();
+    }
+    this.check();
   }
   watchAudio() {
     this.tick = setInterval(() => this.check(), TICK_MS);
@@ -51013,11 +51054,15 @@ var PlaylistPlayer = class {
     return false;
   }
   advance() {
+    if (!this.queue[this.index + 1]) return this.stop();
+    this.start(this.index + 1, this.mode === "audio" && !this.audio.ended && this.runsOn());
+  }
+  // The next item is the very next paragraph of the same recording.
+  runsOn() {
     const cur = this.queue[this.index];
     const next = this.queue[this.index + 1];
-    if (!next) return this.stop();
-    const contiguous = this.mode === "audio" && !this.audio.ended && cur.audio === next.audio && cur.end !== null && next.start !== null && Math.abs(next.start - cur.end) < 0.01;
-    this.start(this.index + 1, contiguous);
+    if (!next || cur.audio !== next.audio || cur.end === null || next.start === null) return false;
+    return Math.abs(next.start - cur.end) < 0.01;
   }
   // The recording can't be used for this item: the system voice reads it.
   fail() {
@@ -51033,13 +51078,15 @@ var PlaylistPlayer = class {
   onMetadata() {
     if (this.mode !== "audio" || !this.pendingSeek) return;
     this.pendingSeek = false;
-    this.audio.currentTime = this.queue[this.index].start;
+    const from = this.queue[this.index].start;
+    if (this.status === "playing" && from > 0) this.cue(from);
+    else this.audio.currentTime = from;
   }
   // The end of the stretch (timeupdate, and a finer timer so the next
   // paragraph isn't heard; timeupdate alone still works when throttled).
   check() {
     const audio = this.audio;
-    if (this.status !== "playing" || this.mode !== "audio" || this.pendingSeek || audio.seeking) return;
+    if (this.status !== "playing" || this.mode !== "audio" || this.pendingSeek || this.cueing || audio.seeking) return;
     const { start: start4, end } = this.queue[this.index];
     const at = audio.currentTime;
     if (!this.armed) {
@@ -51052,7 +51099,15 @@ var PlaylistPlayer = class {
       if (this.timeout !== null) clearTimeout(this.timeout);
       this.timeout = null;
     }
-    if (end !== null && at >= end) this.advance();
+    if (end === null) return;
+    const left = (this.runsOn() ? end : end - END_LEAD_S) - at;
+    if (left <= 0) this.advance();
+    else if (left * 1e3 < TICK_MS && this.stopTimer === null) {
+      this.stopTimer = setTimeout(() => {
+        this.stopTimer = null;
+        this.check();
+      }, left * 1e3);
+    }
   }
   onEnded() {
     if (this.status !== "playing" || this.mode !== "audio" || this.pendingSeek || !this.audio.ended) return;
@@ -51066,7 +51121,7 @@ var PlaylistPlayer = class {
   // Paused from outside (headphones out, a call, the system's controls).
   onPause() {
     const audio = this.audio;
-    if (this.status !== "playing" || this.mode !== "audio" || !audio.paused || audio.ended) return;
+    if (this.status !== "playing" || this.mode !== "audio" || this.cueing || !audio.paused || audio.ended) return;
     this.status = "paused";
     this.gen++;
     this.clearTimers();
