@@ -64,7 +64,7 @@ describe("複習這篇筆記 + 收合定位", () => {
         view.containerEl.querySelector(".vt-note-review .vt-nr-head")?.click();
         await sleep(400);
         const tabs = view.containerEl.querySelectorAll(".vt-note-review .vt-nr-tab").length;
-        const vocabLabel = view.containerEl.querySelector(".vt-note-review .vt-nr-tab")?.textContent;
+        const vocabLabel = [...view.containerEl.querySelectorAll(".vt-note-review .vt-nr-tab")].map((e) => e.textContent).find((x) => x.startsWith("單字")) ?? "";
 
         // Fold 「Part two」 (lines 6..11) and locate the word in it.
         const entry = plugin.store.entries.find((e) => e.word === "trade");
