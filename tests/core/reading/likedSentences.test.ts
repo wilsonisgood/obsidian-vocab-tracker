@@ -73,3 +73,12 @@ describe("playItems", () => {
     expect(playableAudio(undefined)).toBeNull();
   });
 });
+
+describe("a paragraph discussed with the AI", () => {
+  it("keeps its time and loses the ^vt-… block id", () => {
+    const [a, b] = parseNoteParagraphs('Look down for "no." %%rf:180.61%% ^vt-qdtcxl\n\nThe zebra slept. %%rf:190.00%%\n');
+    expect(a).toMatchObject({ start: 180.61, end: 190, text: 'Look down for "no."' });
+    expect(a.sentences.join(" ")).not.toContain("vt-");
+    expect(b.sentences).toEqual(["The zebra slept."]);
+  });
+});

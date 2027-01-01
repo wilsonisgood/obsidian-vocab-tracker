@@ -42,6 +42,7 @@ export function noteParagraphs(markdown: string): string[] {
 export function cleanProse(raw: string): string {
   return raw
     .replace(/%%[\s\S]*?%%/g, " ")
+    .replace(/\s\^[A-Za-z0-9-]+\s*$/, "") // a block id: every paragraph discussed with the AI has one (^vt-…)
     .replace(/!\[\[[^\]]*\]\]/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2")
